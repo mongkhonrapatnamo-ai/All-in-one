@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "as:steve_dummy",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/steve"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.custom"
+      },
+      "animations": {
+        "bang_victim_standoff": "animation.player.bang_victim_standoff",
+        "bang_victim_die": "animation.player.bang_victim_die"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

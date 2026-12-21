@@ -1,0 +1,23 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.scythe.first_person_hold": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"root_item": {
+					"rotation": [166.9201, -16.2421, 10.8034],
+					"position": [-1.39069, 3.98649, 7.13951]
+				}
+			}
+		},
+		"animation.scythe.third_person_hold": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"root_item": {
+					"rotation": [84.3342, -3.6909, 76.6634],
+					"position": [1, 7, 0.125]
+				}
+			}
+		}
+	}
+}

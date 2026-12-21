@@ -1,0 +1,16 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "as:steve_dummy",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": false },
+      "minecraft:health": { "value": 1, "max": 1 }
+    }
+  }
+}
