@@ -1,0 +1,43 @@
+{
+  "name": "สโมคเทสต์แอดออนตัวอย่าง",
+  "description": "เข้าเกม → เปิดเมนู → ใช้ไม้กายสิทธิ์ → ยิง scriptevent → ทุบบล็อก",
+  "autoRespondForms": false,
+  "players": [{ "name": "Steve", "gameMode": "survival" }],
+  "steps": [
+    { "wait": 5, "action": "log", "message": "เริ่มทดสอบ" },
+
+    { "action": "queueFormAnswer", "player": "Steve", "selection": 0 },
+    { "action": "chat", "player": "Steve", "message": "!menu", "settle": 5 },
+
+    { "action": "setHeldItem", "player": "Steve", "item": "mcsim:magic_wand" },
+    { "action": "useItem", "player": "Steve", "settle": 3 },
+
+    { "action": "chat", "player": "Steve", "message": "!uses", "settle": 3 },
+    { "action": "scriptEvent", "id": "mcsim:ping", "message": "hello", "player": "Steve", "settle": 3 },
+
+    { "action": "setBlock", "location": { "x": 0, "y": 62, "z": 0 }, "block": "minecraft:grass_block" },
+    { "action": "breakBlock", "player": "Steve", "location": { "x": 0, "y": 62, "z": 0 }, "settle": 3 },
+
+    { "action": "chat", "player": "Steve", "message": "!ไม่มีคำสั่งนี้", "settle": 3 }
+  ],
+  "duration": 120,
+  "expect": {
+    "noErrors": true,
+    "scriptLoaded": true,
+    "eventsSubscribed": ["chatSend", "itemUse", "playerSpawn", "scriptEventReceive"],
+    "logContains": [
+      "MCSim Demo: โหลดแอดออนเรียบร้อย",
+      "ยินดีต้อนรับ Steve",
+      "PONG จาก MCSim Demo",
+      "คุณใช้ไม้กายสิทธิ์ไปแล้ว 1 ครั้ง",
+      "คุณทุบหญ้า",
+      "ไม่รู้จักคำสั่ง",
+      "heartbeat"
+    ],
+    "playerTags": { "Steve": ["got_kit"] },
+    "scoreboard": { "demo_uses": { "Steve": 1 } },
+    "entityExists": ["minecraft:chicken"],
+    "blocks": [{ "x": 0, "y": 62, "z": 0, "block": "minecraft:air" }],
+    "maxHandlerErrors": 0
+  }
+}

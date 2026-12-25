@@ -1,0 +1,21 @@
+2026-09-28 07:43:43 [status] ⚙ ระบบ: working
+2026-09-28 07:43:43 [step] 🧠 นักวางแผน: นักวางแผนเริ่มออกแบบ
+2026-09-28 07:43:43 [say] 🧠 นักวางแผน: กำลังคิดสเปก…
+2026-09-28 07:44:44 [info] 🧠 นักวางแผน: qwen3.6:35b-a3b: 688 tok ใน 60.9 วิ (48 tok/s, โหลดโมเดล 23 วิ)
+2026-09-28 07:44:44 [error] ⚙ ระบบ: หยุดทำงาน: cannot use 'dict' as a set element (unhashable type: 'dict')
+2026-09-28 07:44:44 [info] ⚙ ระบบ: Traceback (most recent call last):
+  File "E:\Addon Gennerator\agent\core\pipeline.py", line 339, in run
+    if skip_ai:
+    
+  File "E:\Addon Gennerator\agent\core\pipeline.py", line 194, in plan
+  File "E:\Addon Gennerator\agent\core\pipeline.py", line 87, in _check_spec
+    specmod.autocorrect(spec, custom, fixes)
+       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Addon Gennerator\agent\core\spec.py", line 607, in validate
+    if it.get("model") and not it.get("texture"):
+  File "E:\Addon Gennerator\agent\core\spec.py", line 534, in check_steps
+    if f.get("required"):
+    
+TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+
+2026-09-28 07:44:44 [status] ⚙ ระบบ: error

@@ -1,0 +1,105 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.arena_test.dance": {
+      "loop": false,
+      "animation_length": 2,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              160
+            ],
+            "1.0": [
+              0,
+              0,
+              20
+            ],
+            "1.5": [
+              0,
+              0,
+              160
+            ],
+            "2.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              -160
+            ],
+            "1.0": [
+              0,
+              0,
+              -20
+            ],
+            "1.5": [
+              0,
+              0,
+              -160
+            ],
+            "2.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              360,
+              0
+            ],
+            "2.0": [
+              0,
+              720,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.arena_hat.spin": {
+      "loop": true,
+      "bones": {
+        "hat": {
+          "rotation": [
+            0,
+            "q.anim_time * 90",
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(q.anim_time * 180) * 0.5",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

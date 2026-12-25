@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MCSim — เครื่องจำลองทดสอบแอดออน</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MC<span>Sim</span></div>
+  <div class="status">
+    <span class="pill" id="tickPill">tick 0</span>
+    <span class="pill" id="connPill">กำลังเชื่อมต่อ…</span>
+    <span class="pill warnPill" id="errPill">0 error</span>
+  </div>
+  <div class="topActions">
+    <button id="btnStep" class="ghost" title="เดินหน้า 1 tick">⏭ 1 tick</button>
+    <button id="btnPause" class="ghost">⏸ หยุด</button>
+    <button id="btnResume" class="ghost">▶ เล่น</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ─────────────────────────── phone ─────────────────────────── -->
+  <section class="phoneCol">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" id="screen">
+        <div class="hud">
+          <div class="hudTop">
+            <span id="hudPlayer">Steve</span>
+            <span id="hudMode">survival</span>
+          </div>
+          <div class="hearts" id="hearts"></div>
+        </div>
+
+        <div class="titleLayer" id="titleLayer"></div>
+        <div class="chatLayer" id="chatLayer"></div>
+        <div class="actionbar" id="actionbar"></div>
+
+        <div class="hotbar" id="hotbar"></div>
+
+        <div class="touchControls">
+          <div class="dpad">
+            <button data-move="0,0,1">▲</button>
+            <div>
+              <button data-move="-1,0,0">◀</button>
+              <button data-move="1,0,0">▶</button>
+            </div>
+            <button data-move="0,0,-1">▼</button>
+          </div>
+          <div class="actionPad">
+            <button id="btnUse" title="ใช้ไอเทมที่ถืออยู่">USE</button>
+            <button id="btnBreak" title="ทุบบล็อกใต้เท้า">BREAK</button>
+            <button id="btnPlace" title="วางบล็อกใต้เท้า">PLACE</button>
+            <button id="btnSneak" title="sneak">SNEAK</button>
+          </div>
+        </div>
+
+        <div class="formOverlay hidden" id="formOverlay">
+          <div class="formBox">
+            <div class="formTitle" id="formTitle"></div>
+            <div class="formBody" id="formBody"></div>
+            <div class="formControls" id="formControls"></div>
+            <button class="formClose" id="formCancel">ปิด (ยกเลิก)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ส่งอินพุตเหมือนผู้เล่นจริง</h3>
+      <label>ผู้เล่น
+        <select id="playerSelect"></select>
+      </label>
+      <div class="row">
+        <input id="chatInput" placeholder="พิมพ์แชท เช่น !help" />
+        <button id="btnChat">ส่งแชท</button>
+      </div>
+      <div class="row">
+        <input id="cmdInput" placeholder="/say hello" />
+        <button id="btnCmd">รันคำสั่ง</button>
+      </div>
+      <div class="row">
+        <input id="seId" placeholder="scriptevent id เช่น myaddon:test" />
+        <input id="seMsg" placeholder="message" />
+        <button id="btnScriptEvent">ยิง</button>
+      </div>
+      <div class="row">
+        <input id="itemId" placeholder="minecraft:stick" />
+        <button id="btnGive">ให้ไอเทม</button>
+        <button id="btnHold">ถือ</button>
+      </div>
+      <div class="row">
+        <input id="blockId" placeholder="minecraft:stone" />
+        <input id="blockPos" placeholder="x,y,z (เว้นว่าง = ใต้เท้า)" />
+        <button id="btnBreakAt">ทุบ</button>
+        <button id="btnPlaceAt">วาง</button>
+      </div>
+      <div class="row">
+        <input id="entityId" placeholder="minecraft:zombie" />
+        <button id="btnSpawn">สปอว์น</button>
+        <button id="btnAttack">ตี</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── logs ─────────────────────────── -->
+  <section class="logCol">
+    <div class="card grow">
+      <div class="logHeader">
+        <h3>Log จากเกม</h3>
+        <div class="logTools">
+          <input id="logSearch" placeholder="ค้นหา…" />
+          <select id="logLevel">
+            <option value="trace">ทั้งหมด</option>
+            <option value="debug" selected>debug ขึ้นไป</option>
+            <option value="info">info ขึ้นไป</option>
+            <option value="warn">warn ขึ้นไป</option>
+            <option value="error">error เท่านั้น</option>
+          </select>
+          <label class="check"><input type="checkbox" id="autoScroll" checked /> เลื่อนอัตโนมัติ</label>
+          <button id="btnClear" class="ghost">ล้าง</button>
+          <button id="btnDownload" class="ghost">ดาวน์โหลด</button>
+        </div>
+      </div>
+      <div class="logList" id="logList"></div>
+    </div>
+
+    <div class="card stateCard">
+      <div class="tabs">
+        <button class="tab active" data-tab="players">ผู้เล่น</button>
+        <button class="tab" data-tab="entities">เอนทิตี</button>
+        <button class="tab" data-tab="events">อีเวนต์ที่ดักไว้</button>
+        <button class="tab" data-tab="data">ข้อมูล</button>
+      </div>
+      <div class="tabBody" id="tabBody"></div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

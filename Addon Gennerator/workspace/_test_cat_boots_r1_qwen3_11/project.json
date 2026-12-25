@@ -1,0 +1,183 @@
+{
+ "name": "_test_cat_boots_r1_qwen3.",
+ "slug": "_test_cat_boots_r1_qwen3_11",
+ "category": "wearable",
+ "created": 1790556757.2852175,
+ "updated": 1790556849.000623,
+ "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+ "files": [
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": {
+  "pack_name": "Cat Shoes",
+  "summary": "รองเท้าแมว ใส่แล้ววิ่งเร็วและกระโดดสูง",
+  "items": [
+   {
+    "id": "cat_shoes",
+    "name": "รองเท้าแมว",
+    "kind": "wearable",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "slot": "feet",
+    "durability": 100,
+    "while_worn": [
+     {
+      "do": "effect",
+      "effect": "speed",
+      "target": "self",
+      "seconds": 2,
+      "level": 2
+     },
+     {
+      "do": "effect",
+      "effect": "jump_boost",
+      "target": "self",
+      "seconds": 2,
+      "level": 2
+     }
+    ],
+    "stack": 1,
+    "damage": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "skills": [],
+    "menu": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "namespace": "mb",
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1790556757.310268,
+   "role": "user",
+   "text": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้"
+  },
+  {
+   "t": 1790556849.0006216,
+   "role": "ai",
+   "text": "แพ็ก: Cat Shoes  (รองเท้าแมว ใส่แล้ววิ่งเร็วและกระโดดสูง)\n• รองเท้าแมว (cat_shoes) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect, effect"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:cat_shoes: effects=6",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:cat_shoes": {
+    "uses": 1,
+    "while_worn": {
+     "effects": 6
+    },
+    "total": {
+     "effects": 6
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "effects": 6,
+   "effect:speed": 3,
+   "effect:jump_boost": 3
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "2ff284f6-28e1-4ed1-970f-52c06082fcc7",
+  "uuid_bp_data": "d5de53a3-32b8-43b8-afd8-92f612448eb1",
+  "uuid_bp_script": "e442e40a-0b92-40cd-ae8d-0c6cdfa8c7a2",
+  "uuid_rp": "053bcaa5-61a7-40d7-9fbc-f15adea69ba2",
+  "uuid_rp_res": "40f90561-59c2-41a5-93dd-9d7bd2550d93"
+ },
+ "changes": [],
+ "not_supported": []
+}

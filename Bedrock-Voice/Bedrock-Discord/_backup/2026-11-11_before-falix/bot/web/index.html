@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedrock-Discord</title>
+<style>
+  :root {
+    --bg: #0e1014; --card: #171a21; --line: #262b35; --text: #e7e9ee; --muted: #98a0ad;
+    --good: #35c27f; --bad: #ef5a5a; --warn: #f2a93b; --accent: #6c8cff; --input: #0f1218;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", "Leelawadee UI", Tahoma, system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(14,16,20,.92); backdrop-filter: blur(6px); z-index: 5; }
+  .brand { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+  .brand small { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: 8px; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; white-space: nowrap; }
+  .pill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--muted); vertical-align: 1px; }
+  .pill.good::before { background: var(--good); } .pill.bad::before { background: var(--bad); } .pill.warn::before { background: var(--warn); }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px; padding: 18px 20px; max-width: 1400px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  h2 .count { color: var(--muted); font-weight: 400; font-size: 14px; }
+  h2 .right { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .status { font-size: 22px; font-weight: 700; margin: 2px 0 4px; }
+  .status.good { color: var(--good); } .status.bad { color: var(--muted); } .status.warn { color: var(--warn); }
+  .meta, .hint { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  button { font: inherit; color: var(--text); background: #222733; border: 1px solid #2f3542; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.good { background: #17432f; border-color: #23694a; } button.bad { background: #4a1f22; border-color: #74302f; }
+  button.small { padding: 3px 9px; font-size: 13px; }
+  button.ghost { background: transparent; }
+  input[type=text], input[type=password], input:not([type]) { font: inherit; color: var(--text); background: var(--input); border: 1px solid #2f3542; border-radius: 8px; padding: 8px 10px; min-width: 0; flex: 1; }
+  ol.steps { margin: 10px 0 12px; padding-left: 22px; color: var(--muted); font-size: 14px; } ol.steps li { margin: 4px 0; } ol.steps b { color: var(--text); }
+  .banner button { margin-left: 8px; }
+  input:focus { outline: none; border-color: var(--accent); }
+  form.row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .banner { margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: #3d3016; border: 1px solid #6b5220; color: #ffd48a; font-size: 14px; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); min-width: 0; }
+  ul.list li:first-child { border-top: 0; }
+  .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 12px; padding: 1px 7px; border-radius: 6px; background: #252b37; color: var(--muted); white-space: nowrap; }
+  .tag.bp { background: #1d2c4a; color: #9db6ff; } .tag.rp { background: #3a2346; color: #e2a6ff; } .tag.op { background: #3d3016; color: #ffd48a; } .tag.warn { background: #3d3016; color: #ffd48a; }
+  .sub { color: var(--muted); font-size: 12.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .join { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .join:first-child { border-top: 0; }
+  .join b { font-family: Consolas, "Cascadia Mono", monospace; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 7px 4px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 400; border-top: 0; }
+  .empty { color: var(--muted); font-size: 14px; margin: 4px 0; }
+  .drop { display: block; border: 1.5px dashed #394152; border-radius: 10px; padding: 18px; text-align: center; color: var(--muted); cursor: pointer; margin-bottom: 12px; }
+  .drop.over { border-color: var(--accent); color: var(--text); background: #1a2030; }
+  .switch { position: relative; width: 40px; height: 22px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; background: #343a47; border-radius: 22px; transition: .15s; cursor: pointer; }
+  .switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #cfd3da; border-radius: 50%; transition: .15s; }
+  .switch input:checked + span { background: var(--good); } .switch input:checked + span::before { transform: translateX(18px); }
+  .switch input:disabled + span { opacity: .5; cursor: default; }
+  .log { height: 360px; overflow: auto; background: #0a0c10; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: 12.5px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-word; margin-bottom: 10px; }
+  .log .error { color: #ff8a80; } .log .warn { color: #ffd48a; } .log .bot { color: #9fd8b8; } .log .input { color: #9db6ff; }
+  .auto { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: auto; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .result { font-size: 14px; margin: 0 0 10px; } .result div { margin: 2px 0; }
+  .remote { font-size: 13.5px; margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: #1c2029; color: var(--muted); }
+  .remote.good { background: #14301f; color: #9fe0bd; } .remote.bad { background: #3a1c1e; color: #ffb3b3; }
+  footer { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 4px 20px 30px; max-width: 1400px; margin: 0 auto; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #222733; border: 1px solid #39414f; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: calc(100% - 32px); z-index: 9; }
+  #toast.show { opacity: 1; } #toast.bad { border-color: var(--bad); }
+  #offline { display: none; background: #4a1f22; color: #ffb3b3; text-align: center; padding: 8px; font-size: 14px; }
+  #offline.show { display: block; }
+  code { background: #232836; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  @media (max-width: 520px) { main { padding: 12px; gap: 12px; } header { padding: 12px; } .card { padding: 14px; } }
+  .join .grow, .remote { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="offline">ติดต่อบอทไม่ได้ — หน้าต่าง start.bat ถูกปิดไปหรือเปล่า</div>
+<header>
+  <div class="brand">Bedrock-Discord<small>แผงควบคุมเซิร์ฟ</small></div>
+  <div class="pills"><span id="pillServer" class="pill">เซิร์ฟ: …</span><span id="pillDiscord" class="pill">Discord: …</span></div>
+</header>
+<main>
+  <section class="card">
+    <h2>เซิร์ฟ Minecraft</h2>
+    <div id="serverStatus" class="status">…</div>
+    <div id="serverMeta" class="meta"></div>
+    <div class="buttons">
+      <button id="btnStart" class="good">▶ เปิดเซิร์ฟ</button>
+      <button id="btnStop" class="bad">■ ปิดเซิร์ฟ</button>
+      <button id="btnRestart">↻ รีสตาร์ท</button>
+    </div>
+    <div id="restartBanner" class="banner" hidden>เปลี่ยนแอดออนหรือการตั้งค่าแล้ว — กด รีสตาร์ท เพื่อให้มีผลในเกม</div>
+  </section>
+
+  <section class="card">
+    <h2>เซิร์ฟอยู่ที่ไหน</h2>
+    <div id="hostNow" class="status">…</div>
+    <div id="hostMeta" class="meta"></div>
+    <div id="hostProblem" class="remote bad" hidden></div>
+    <div id="hostSetup" hidden>
+      <ol class="steps">
+        <li>สร้างเซิร์ฟ <b>Minecraft Bedrock</b> ในเว็บ MC4.in (เลือกเวอร์ชันล่าสุด ให้ตรงกับเกมในมือถือ)</li>
+        <li>เข้า <b>panel.mc4.in</b> → ไอคอนบัญชีมุมขวาบน → <b>API Credentials</b> → ใส่คำอธิบาย เช่น บอทห้องเสียง (ช่อง Allowed IPs เว้นว่าง) → Create → คัดลอก key</li>
+        <li>วาง key ที่นี่แล้วกด <b>ตรวจ</b> — key เก็บในไฟล์ config.env ในเครื่องนี้ ส่งไปที่ MC4 เท่านั้น ห้ามส่ง key ให้ใคร</li>
+      </ol>
+      <form id="keyForm" class="row"><input id="hostKey" type="password" placeholder="API key ของ MC4 (ขึ้นต้นด้วย ptlc_)" autocomplete="off" spellcheck="false"><button>ตรวจ</button></form>
+      <button id="btnSavedKey" class="small" hidden>ใช้ key ที่บันทึกไว้</button>
+      <ul id="hostServers" class="list"></ul>
+    </div>
+    <div class="buttons">
+      <button id="btnHostSetup">ใช้เซิร์ฟบน MC4</button>
+      <button id="btnHostLocal" hidden>กลับมาใช้เซิร์ฟในเครื่องนี้</button>
+      <button id="btnHostForget" class="small ghost" hidden>ลบ key ที่บันทึกไว้</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>วิธีเข้าเซิร์ฟ</h2>
+    <div class="meta" style="margin:0 0 6px">Minecraft → Play → Servers → Add Server → ใส่ IP ด้านล่าง</div>
+    <div id="joinList"></div>
+    <p class="hint">พอร์ต <b id="port">19132</b> · <span id="joinRule">ทุกคนต้องอยู่ใน "คนที่เข้าเซิร์ฟได้" ก่อน</span> · ไม่ต้อง import addon เข้าเกม</p>
+    <div id="remoteStatus"></div>
+    <div class="buttons">
+      <button id="btnInvite">📋 คัดลอกข้อความชวนเพื่อน</button>
+      <button id="btnWall" class="small">ตรวจ Firewall อีกครั้ง</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>คนที่เข้าเซิร์ฟได้ <span id="allowCount" class="count"></span></h2>
+    <form id="allowForm" class="row"><input id="allowName" placeholder="ชื่อในเกม (Xbox Gamertag)" maxlength="32" autocomplete="off"><button>เพิ่ม</button></form>
+    <div id="allowOff" class="banner" hidden>allow-list ปิดอยู่ — ใครรู้ IP ก็เข้าได้<button id="btnAllowOn" class="small">เปิด allow-list</button></div>
+    <ul id="allowList" class="list"></ul>
+    <p class="hint">เพื่อนใน Discord พิมพ์ <code>/join ชื่อในเกม</code> เพิ่มตัวเองได้ · ★ แอดมิน = ให้ op (ถ้ายังไม่อยู่ในเกม จะได้ตอนเข้า)</p>
+  </section>
+
+  <section class="card">
+    <h2>ผู้เล่นในเกม <span id="playerCount" class="count"></span></h2>
+    <table id="players"><thead><tr><th>ชื่อ</th><th>โซน</th><th>Discord</th><th></th></tr></thead><tbody></tbody></table>
+    <p id="noPlayers" class="empty">ยังไม่มีใครในเกม</p>
+  </section>
+
+  <section class="card wide">
+    <h2>แอดออนในโลก <span id="worldName" class="right"></span></h2>
+    <label id="drop" class="drop"><input id="file" type="file" accept=".mcaddon,.mcpack,.zip" multiple hidden>ลากไฟล์ <b>.mcaddon / .mcpack / .zip</b> มาวางตรงนี้ หรือคลิกเพื่อเลือก — ใส่ให้โลกของเซิร์ฟเลย</label>
+    <div id="uploadResult" class="result"></div>
+    <ul id="addons" class="list"></ul>
+    <p class="hint">แพ็กที่มากับเซิร์ฟ (vanilla ฯลฯ) ไม่แสดง · ปิดแพ็ก = เอาออกจากโลก ไฟล์ยังอยู่ · เปลี่ยนแล้วต้องรีสตาร์ทเซิร์ฟ</p>
+  </section>
+
+  <section class="card wide">
+    <h2>คอนโซล <label class="auto"><input id="autoscroll" type="checkbox" checked> เลื่อนตามอัตโนมัติ</label></h2>
+    <div id="log" class="log"></div>
+    <form id="cmdForm" class="row"><input id="cmd" placeholder="คำสั่งเซิร์ฟ เช่น list · allowlist list · say สวัสดี" autocomplete="off"><button>ส่ง</button></form>
+  </section>
+</main>
+<footer>
+  <button id="btnQuit" class="bad ghost">ปิดทั้งหมด (บอท + เซิร์ฟ)</button>
+  <span class="hint">ปิดแท็บนี้ได้ บอทกับเซิร์ฟยังทำงานต่อ · เปิดหน้านี้ใหม่จากลิงก์ในหน้าต่าง start.bat</span>
+</footer>
+<div id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let since = 0;
+let state = null;
+const seen = {};
+
+async function api(path, options = {}) {
+  const headers = { 'X-VZ': '1', ...(options.headers || {}) };
+  if (typeof options.body === 'string') headers['Content-Type'] = 'application/json';
+  const res = await fetch(path, { ...options, headers, credentials: 'same-origin' });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+const post = (path, body) => api(path, { method: 'POST', body: JSON.stringify(body) });
+
+let toastTimer;
+function toast(text, bad = false) {
+  const t = $('toast');
+  t.textContent = text;
+  t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.className = ''), 3500);
+}
+const run = (fn) => async (...args) => {
+  try {
+    await fn(...args);
+  } catch (e) {
+    toast(e.message, true);
+  }
+};
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const c of children) if (c != null) node.append(c);
+  return node;
+};
+const changed = (key, value) => {
+  const text = JSON.stringify(value);
+  if (seen[key] === text) return false;
+  seen[key] = text;
+  return true;
+};
+
+function uptime(ms) {
+  const m = Math.floor(ms / 60000);
+  return m < 1 ? 'เพิ่งเปิด' : m < 60 ? `${m} นาที` : `${Math.floor(m / 60)} ชม. ${m % 60} นาที`;
+}
+
+function render(s) {
+  state = s;
+  const sv = s.server;
+  const mc4 = sv.host === 'mc4';
+  const unknown = mc4 && !sv.mc4.linked && sv.state === 'stopped';
+  const look = unknown ? ['ยังไม่รู้ (กำลังเชื่อม MC4)', 'warn'] : { stopped: ['ปิดอยู่', 'bad'], starting: ['กำลังเปิด…', 'warn'], running: ['เปิดอยู่', 'good'], stopping: ['กำลังปิด…', 'warn'] }[sv.state];
+  $('serverStatus').textContent = sv.state === 'running' ? `เปิดอยู่ · ${uptime(Date.now() - sv.startedAt)}` : look[0];
+  $('serverStatus').className = 'status ' + look[1];
+  $('pillServer').textContent = (mc4 ? 'MC4: ' : 'เซิร์ฟ: ') + look[0];
+  $('pillServer').className = 'pill ' + look[1];
+  const counts = `โซน ${s.zones.count} · ผูกห้องเสียงแล้ว ${s.zones.linked} · ผู้เล่น ${s.players.length}`;
+  $('serverMeta').textContent = mc4
+    ? (sv.mc4.name ? `MC4 · ${sv.mc4.name} · ${counts}` : (sv.mc4.problem || 'กำลังหาเซิร์ฟบน MC4…'))
+    : sv.installed ? counts : 'ไม่พบ bedrock_server.exe ในโฟลเดอร์ server — หรือใช้เซิร์ฟบน MC4 (การ์ด เซิร์ฟอยู่ที่ไหน)';
+  const ready = sv.installed && (!mc4 || Boolean(sv.mc4.name));
+  $('btnStart').disabled = sv.state !== 'stopped' || !ready;
+  $('btnStop').disabled = sv.state === 'stopped' || sv.state === 'stopping';
+  $('btnRestart').disabled = sv.state === 'stopping' || !ready;
+  $('restartBanner').hidden = !sv.restartNeeded;
+  $('btnWall').hidden = mc4;
+  $('btnQuit').textContent = mc4 ? 'ปิดบอท (เซิร์ฟบน MC4 ยังเปิดต่อ)' : 'ปิดทั้งหมด (บอท + เซิร์ฟ)';
+  const d = s.discord;
+  $('pillDiscord').textContent = d.online ? `Discord: ${d.user} · ${d.guilds.length} เซิร์ฟ` : 'Discord: ไม่ได้เชื่อม';
+  $('pillDiscord').className = 'pill ' + (d.online ? 'good' : 'bad');
+  if (changed('host', [sv.host, sv.mc4])) renderHost();
+
+  if (changed('wall', [sv.firewall, sv.addresses, sv.host])) {
+    const fw = sv.firewall;
+    const tailscale = sv.addresses.find((a) => a.tailscale);
+    const lines = mc4 ? [['good', '✅ เซิร์ฟอยู่บน MC4: เพื่อนต่างบ้านเข้าได้เลย ไม่ต้องใช้ Tailscale หรือ Firewall (บอทต้องเปิดค้างไว้ที่คอมนี้ ห้องเสียงถึงจะย้ายตามโซน)']] : [
+      !fw ? ['', 'Firewall: ยังตรวจไม่ได้'] : fw.blocked
+        ? ['bad', '⛔ Windows Firewall มีกฎ Block เซิร์ฟอยู่ เครื่องอื่นต่อไม่ได้ — Windows Security → Firewall → Allow an app แล้วเอา bedrock_server ที่ถูก Block ออก จากนั้นดับเบิลคลิก firewall-allow.bat']
+        : fw.allowed ? ['good', '✅ Windows Firewall อนุญาตเซิร์ฟแล้ว เครื่องอื่นต่อได้']
+          : ['bad', '⚠️ Windows Firewall ยังไม่อนุญาตเซิร์ฟ มือถือและเพื่อนจะต่อไม่ติด — ดับเบิลคลิก firewall-allow.bat ในโฟลเดอร์ Bedrock-Discord แล้วกด Yes'],
+      tailscale ? ['good', `✅ Tailscale พร้อม: เพื่อนต่างบ้านใช้ IP ${tailscale.address}`] : ['', 'เพื่อนต่างบ้าน: ลง Tailscale ที่เครื่องนี้ก่อน (ดูวิธีใช้.txt หัวข้อ เพื่อนต่างบ้าน)'],
+    ];
+    $('remoteStatus').replaceChildren(...lines.map(([kind, text]) => el('div', { className: 'remote ' + kind, textContent: text })));
+  }
+
+  if (changed('join', [sv.addresses, sv.port, sv.host, s.allowlist.on])) {
+    $('port').textContent = sv.port || '?';
+    $('joinRule').textContent = s.allowlist.on ? 'ทุกคนต้องอยู่ใน "คนที่เข้าเซิร์ฟได้" ก่อน' : 'allow-list ปิดอยู่ ใครรู้ IP ก็เข้าได้';
+    const rows = mc4 ? [] : [['เล่นบนคอมเครื่องนี้', '127.0.0.1']];
+    for (const a of sv.addresses) rows.push([mc4 ? 'ทุกคน (เข้าได้จากทุกที่ ไม่ต้องอยู่ Wi-Fi เดียวกัน)' : a.tailscale ? 'เพื่อนต่างบ้าน (Tailscale)' : 'มือถือ/เครื่องอื่นใน Wi-Fi บ้าน', a.address]);
+    if (!rows.length) rows.push(['ยังไม่รู้ที่อยู่ของเซิร์ฟ (รอเชื่อม MC4)', '—']);
+    const box = $('joinList');
+    box.replaceChildren(...rows.map(([label, ip]) => el('div', { className: 'join' },
+      el('span', { className: 'grow' }, label, el('br'), el('b', { textContent: ip })),
+      el('button', { className: 'small', textContent: 'คัดลอก', onclick: () => navigator.clipboard.writeText(ip).then(() => toast('คัดลอก ' + ip + ' แล้ว')) }))));
+  }
+
+  if (changed('allow', [s.allowlist, s.pendingOps])) {
+    $('allowCount').textContent = `(${s.allowlist.names.length})`;
+    $('allowOff').hidden = s.allowlist.on;
+    const pending = new Set(s.pendingOps.map((n) => n.toLowerCase()));
+    $('allowList').replaceChildren(...(s.allowlist.names.length ? s.allowlist.names.map((name) => el('li', {},
+      el('span', { className: 'grow', textContent: name }),
+      pending.has(name.toLowerCase()) ? el('span', { className: 'tag op', textContent: '★ รอเข้าเกม' }) : null,
+      el('button', { className: 'small', textContent: '★ แอดมิน', title: 'ให้เป็น op', onclick: run(() => post('/api/op', { name }).then((r) => toast(r.now ? `${r.name} เป็นแอดมินแล้ว` : `${r.name} จะเป็นแอดมินตอนเข้าเกม`))) }),
+      el('button', { className: 'small', textContent: '✕', title: 'เอาออก', onclick: run(async () => {
+        if (!confirm(`เอา ${name} ออกจาก allowlist?`)) return;
+        await post('/api/allowlist', { action: 'remove', name });
+        toast(`เอา ${name} ออกแล้ว`);
+      }) }))) : [el('li', { className: 'empty', textContent: 'ยังไม่มีใคร — ใส่ชื่อในเกมของคุณก่อน แล้วค่อยเข้าเซิร์ฟ' })]));
+  }
+
+  if (changed('players', s.players)) {
+    $('playerCount').textContent = `(${s.players.length})`;
+    $('noPlayers').hidden = s.players.length > 0;
+    $('players').hidden = !s.players.length;
+    $('players').tBodies[0].replaceChildren(...s.players.map((p) => el('tr', {},
+      el('td', { textContent: p.name }),
+      el('td', { textContent: p.zone || 'นอกโซน' }),
+      el('td', { textContent: p.linked ? '✓ เชื่อมแล้ว' : '— ยัง' }),
+      el('td', {}, el('button', { className: 'small', textContent: '★ op', onclick: run(() => post('/api/op', { name: p.name }).then((r) => toast(`${r.name} เป็นแอดมินแล้ว`))) })))));
+  }
+
+  if (s.logs.length) {
+    const box = $('log');
+    for (const line of s.logs) box.append(el('div', { className: line.kind, textContent: line.text }));
+    while (box.childElementCount > 1200) box.firstChild.remove();
+    since = s.logs[s.logs.length - 1].n;
+    if ($('autoscroll').checked) box.scrollTop = box.scrollHeight;
+  }
+}
+
+async function poll() {
+  try {
+    render(await api('/api/state?since=' + since));
+    $('offline').className = '';
+  } catch {
+    $('offline').className = 'show';
+  }
+  setTimeout(poll, 1000);
+}
+
+async function loadAddons() {
+  const { world, packs } = await api('/api/addons');
+  $('worldName').textContent = 'โลก: ' + world;
+  packs.sort((a, b) => Number(b.enabled) - Number(a.enabled) || a.name.localeCompare(b.name));
+  $('addons').replaceChildren(...(packs.length ? packs.map((p) => {
+    const box = el('input', { type: 'checkbox', checked: p.enabled, disabled: p.ours || p.missing });
+    box.onchange = run(async () => {
+      try {
+        await post('/api/addons/toggle', { uuid: p.uuid, enabled: box.checked });
+        toast(`${box.checked ? 'เปิด' : 'ปิด'} ${p.name} แล้ว — รีสตาร์ทเซิร์ฟเพื่อให้มีผล`);
+      } finally {
+        loadAddons();
+      }
+    });
+    return el('li', {},
+      el('span', { className: 'tag ' + (p.kind === 'behavior' ? 'bp' : 'rp'), textContent: p.kind === 'behavior' ? 'BP' : 'RP' }),
+      el('span', { className: 'grow' }, p.name, el('span', { className: 'sub', textContent: `v${p.version}${p.folder ? ' · ' + p.folder : ''}${p.description ? ' · ' + p.description : ''}` })),
+      p.ours ? el('span', { className: 'tag', textContent: 'ของบอท' }) : null,
+      p.betaApis ? el('span', { className: 'tag warn', textContent: 'ต้องเปิด Beta APIs', title: 'สคริปต์ใช้ Script API รุ่น beta ต้องเปิด Beta APIs ในโลก' }) : null,
+      p.missing ? el('span', { className: 'tag warn', textContent: 'ไม่พบไฟล์' }) : null,
+      el('label', { className: 'switch', title: p.ours ? 'แพ็กของ Voice Zones ปิดไม่ได้' : 'เปิด/ปิดในโลก' }, box, el('span')));
+  }) : [el('li', { className: 'empty', textContent: 'ยังไม่มีแอดออนอื่น' })]));
+}
+
+async function upload(files) {
+  const out = $('uploadResult');
+  for (const file of files) {
+    out.replaceChildren(el('div', { textContent: `กำลังใส่ ${file.name}…` }));
+    try {
+      const res = await fetch('/api/addons/upload', { method: 'POST', headers: { 'X-VZ': '1', 'X-File-Name': encodeURIComponent(file.name) }, body: file, credentials: 'same-origin' });
+      const r = await res.json();
+      if (!res.ok) throw new Error(r.error || res.statusText);
+      out.replaceChildren(
+        ...r.installed.map((p) => el('div', { textContent: `✅ ${p.updated ? 'อัปเดต' : 'ใส่'} ${p.name} (${p.kind === 'behavior' ? 'BP' : 'RP'} v${p.version})` })),
+        ...r.skipped.map((t) => el('div', { textContent: '➖ ' + t })),
+        ...r.warnings.map((t) => el('div', { textContent: '⚠️ ' + t })),
+        r.installed.length ? el('div', { className: 'sub', textContent: 'กดรีสตาร์ทเซิร์ฟเพื่อให้แอดออนทำงานในเกม' }) : null);
+    } catch (e) {
+      out.replaceChildren(el('div', { textContent: `❌ ${file.name}: ${e.message}` }));
+    }
+  }
+  loadAddons().catch(() => {});
+}
+
+// A message to paste to friends in Discord or LINE.
+function inviteText(sv) {
+  if (sv.host === 'mc4') {
+    return [
+      'มาเล่น Minecraft ด้วยกัน! (Bedrock มือถือหรือคอมก็ได้ อยู่ที่ไหนก็เข้าได้)',
+      '1) ใน Discord ของเรา พิมพ์ /join ตามด้วยชื่อในเกม (Xbox Gamertag) บอทจะเพิ่มชื่อให้เข้าเซิร์ฟได้ และให้รหัสเชื่อมบัญชี',
+      `2) Minecraft → Play → Servers → Add Server → IP ${sv.addresses[0]?.address ?? '(ถามแอดมิน)'} พอร์ต ${sv.port || '(ถามแอดมิน)'}`,
+      '3) เข้าเกมแล้วพิมพ์ /vz:link ตามด้วยรหัสจาก /join แล้วเข้าห้องเสียงใน Discord บอทจะย้ายห้องเสียงตามโซนในเกมให้เอง',
+    ].join('\n');
+  }
+  const tailscale = sv.addresses.find((a) => a.tailscale);
+  return [
+    'มาเล่น Minecraft ด้วยกัน! (Bedrock มือถือหรือคอมก็ได้)',
+    '1) ใน Discord ของเรา พิมพ์ /join ตามด้วยชื่อในเกม (Xbox Gamertag) บอทจะเพิ่มชื่อให้เข้าเซิร์ฟได้ และให้รหัสเชื่อมบัญชี',
+    tailscale
+      ? '2) ลงแอป Tailscale (ฟรี) ในเครื่องที่จะเล่น แล้วล็อกอิน จากนั้นกดลิงก์แชร์เครื่องที่แอดมินส่งให้ แล้วกดรับ'
+      : '2) อยู่ต่างบ้าน: รอแอดมินตั้ง Tailscale ก่อน (อยู่ Wi-Fi เดียวกับเครื่องเซิร์ฟ ข้ามข้อนี้ได้)',
+    `3) ${tailscale ? 'เปิด Tailscale ค้างไว้ แล้ว' : ''}Minecraft → Play → Servers → Add Server → IP ${tailscale ? tailscale.address : (sv.addresses[0]?.address ?? '(ถามแอดมิน)')} พอร์ต ${sv.port}`,
+    '4) เข้าเกมแล้วพิมพ์ /vz:link ตามด้วยรหัสจาก /join แล้วเข้าห้องเสียงใน Discord บอทจะย้ายห้องเสียงตามโซนในเกมให้เอง',
+  ].join('\n');
+}
+// ---- where the server runs: this computer or MC4.in ----
+let hostInfo = null; // { host, panel, server, keySaved } — never the key itself
+let hostAuth = null; // { key } typed on this page or { useSaved: true }, kept only until a server is chosen
+async function loadHost() {
+  hostInfo = await api('/api/host');
+  renderHost();
+}
+function renderHost() {
+  if (!state || !hostInfo) return;
+  const sv = state.server;
+  const mc4 = sv.host === 'mc4';
+  $('hostNow').textContent = mc4 ? `MC4.in · ${sv.mc4.name || 'กำลังหาเซิร์ฟ…'}` : 'คอมเครื่องนี้ (โฟลเดอร์ server)';
+  $('hostNow').className = 'status ' + (mc4 ? (sv.mc4.linked ? 'good' : 'warn') : '');
+  $('hostMeta').textContent = mc4
+    ? `${new URL(sv.mc4.panel).host} · เซิร์ฟ ${sv.mc4.id || '-'}${sv.mc4.egg ? ' · ' + sv.mc4.egg : ''} · คอนโซล: ${sv.mc4.linked ? 'เชื่อมแล้ว ✓' : 'กำลังต่อ…'}`
+    : 'บอทเปิด bedrock_server.exe ในเครื่องนี้ (เพื่อนต่างบ้านต้องใช้ Tailscale) — จะใช้เซิร์ฟที่เช่าบน MC4.in แทนก็ได้';
+  $('hostProblem').hidden = !(mc4 && sv.mc4.problem && !sv.mc4.linked);
+  $('hostProblem').textContent = mc4 ? '⚠️ ' + (sv.mc4.problem || '') : '';
+  $('btnHostSetup').textContent = mc4 ? 'เปลี่ยน key / เซิร์ฟ' : 'ใช้เซิร์ฟบน MC4';
+  $('btnHostLocal').hidden = !mc4;
+  $('btnHostForget').hidden = !hostInfo.keySaved;
+  $('btnSavedKey').hidden = !hostInfo.keySaved;
+}
+const later = () => setTimeout(() => loadHost().catch(() => {}), 4000);
+async function checkKey(auth) {
+  const box = $('hostServers');
+  box.replaceChildren(el('li', { className: 'empty', textContent: 'กำลังตรวจกับ MC4…' }));
+  let r;
+  try {
+    r = await post('/api/host/check', auth);
+  } catch (e) {
+    box.replaceChildren(el('li', { className: 'empty', textContent: '❌ ' + e.message }));
+    return;
+  }
+  hostAuth = auth;
+  if (!r.servers.length) return box.replaceChildren(el('li', { className: 'empty', textContent: 'key ใช้ได้ แต่บัญชีนี้ยังไม่มีเซิร์ฟ — สร้างเซิร์ฟ Minecraft Bedrock ในเว็บ MC4 ก่อน แล้วกดตรวจอีกครั้ง' }));
+  box.replaceChildren(...r.servers.map((s) => el('li', {},
+    el('span', { className: 'grow' }, s.name, el('span', { className: 'sub', textContent: [s.egg, s.address ? `${s.address.host}:${s.address.port}` : '', s.memory ? `RAM ${Math.round(s.memory / 102.4) / 10} GB` : '', s.suspended ? 'ถูกระงับ' : '', s.installing ? 'กำลังติดตั้ง' : ''].filter(Boolean).join(' · ') })),
+    s.bedrock ? null : el('span', { className: 'tag warn', textContent: 'ไม่ใช่ Bedrock?' }),
+    el('button', { className: 'small good', textContent: 'ใช้เซิร์ฟนี้', onclick: run(async () => {
+      const local = state?.server.host !== 'mc4';
+      if (!confirm(`ใช้เซิร์ฟ "${s.name}" บน MC4?\n\n${local ? 'บอทจะปิดเซิร์ฟในเครื่องนี้ (ถ้าเปิดอยู่) แล้ว' : ''}ไปคุมเซิร์ฟบน MC4 แทน: ใส่ addon Voice Zones ให้ และอาจรีสตาร์ทเซิร์ฟบน MC4 1 ครั้ง (ถ้าไม่มีใครเล่นอยู่)`)) return;
+      await post('/api/host/use', { ...hostAuth, panel: r.panel, server: s.id });
+      $('hostKey').value = '';
+      hostAuth = null;
+      box.replaceChildren();
+      $('hostSetup').hidden = true;
+      toast('กำลังสลับไปใช้เซิร์ฟบน MC4… ดูความคืบหน้าในคอนโซลด้านล่าง');
+      later();
+    }) }))));
+}
+$('btnHostSetup').onclick = () => {
+  $('hostSetup').hidden = !$('hostSetup').hidden;
+  if (!$('hostSetup').hidden) $('hostKey').focus();
+};
+$('keyForm').onsubmit = run(async (e) => {
+  e.preventDefault();
+  const key = $('hostKey').value.trim();
+  if (key) await checkKey({ key });
+});
+$('btnSavedKey').onclick = run(() => checkKey({ useSaved: true }));
+$('btnHostLocal').onclick = run(async () => {
+  if (!confirm('กลับมาใช้เซิร์ฟในเครื่องนี้?\n\nเซิร์ฟบน MC4 จะยังเปิดอยู่ที่นั่น (กดปิดเซิร์ฟก่อนสลับ หรือปิดเองในเว็บ MC4) · key ยังเก็บไว้ สลับกลับได้')) return;
+  await post('/api/host/local', {});
+  toast('กำลังกลับมาใช้เซิร์ฟในเครื่องนี้…');
+  later();
+});
+$('btnHostForget').onclick = run(async () => {
+  if (!confirm('ลบ API key ของ MC4 ที่บันทึกไว้ในเครื่องนี้?' + (state?.server.host === 'mc4' ? '\n\nบอทจะกลับมาใช้เซิร์ฟในเครื่องนี้' : ''))) return;
+  await post('/api/host/forget', {});
+  toast('ลบ key แล้ว — ถ้าจะเลิกใช้ key นี้จริง ลบที่หน้า API Credentials ใน panel.mc4.in ด้วย');
+  later();
+});
+$('btnAllowOn').onclick = run(async () => {
+  const names = state?.allowlist.names ?? [];
+  if (!names.length) return toast('ใส่ชื่อในเกมของคุณในรายชื่อก่อน ไม่งั้นจะไม่มีใครเข้าเซิร์ฟได้', true);
+  if (!confirm(`เปิด allow-list? หลังรีสตาร์ทเซิร์ฟ จะเข้าได้เฉพาะคนในรายชื่อ (${names.length} คน: ${names.join(', ')})\nเพื่อนใหม่พิมพ์ /join ใน Discord เพื่อเพิ่มชื่อตัวเอง`)) return;
+  await post('/api/allowlist', { action: 'on' });
+  toast('เปิด allow-list แล้ว — กดรีสตาร์ทเซิร์ฟเพื่อให้มีผล');
+});
+
+$('btnInvite').onclick = run(async () => {
+  if (!state) return;
+  await navigator.clipboard.writeText(inviteText(state.server));
+  toast('คัดลอกข้อความชวนเพื่อนแล้ว วางใน Discord หรือ LINE ได้เลย');
+});
+$('btnWall').onclick = run(async () => {
+  const { firewall } = await post('/api/firewall', {});
+  toast(!firewall ? 'ตรวจ Firewall ไม่ได้' : firewall.allowed && !firewall.blocked ? 'Firewall อนุญาตแล้ว ✅' : 'Firewall ยังไม่อนุญาต', !(firewall?.allowed && !firewall?.blocked));
+});
+
+$('btnStart').onclick = run(async () => {
+  const r = await post('/api/server', { action: 'start' });
+  if (!r.ok) toast(r.message, true);
+});
+$('btnStop').onclick = run(async () => {
+  if (state?.players.length && !confirm(`มีคนในเกม ${state.players.length} คน ปิดเซิร์ฟเลยไหม?`)) return;
+  await post('/api/server', { action: 'stop' });
+});
+$('btnRestart').onclick = run(async () => {
+  if (state?.players.length && !confirm(`มีคนในเกม ${state.players.length} คน รีสตาร์ทเลยไหม?`)) return;
+  await post('/api/server', { action: 'restart' });
+});
+$('allowForm').onsubmit = run(async (e) => {
+  e.preventDefault();
+  const name = $('allowName').value.trim();
+  if (!name) return;
+  const r = await post('/api/allowlist', { action: 'add', name });
+  toast(r.changed ? `เพิ่ม ${r.name} แล้ว เข้าเซิร์ฟได้เลย` : `${r.name} อยู่ในรายชื่อแล้ว`);
+  $('allowName').value = '';
+});
+$('cmdForm').onsubmit = run(async (e) => {
+  e.preventDefault();
+  const command = $('cmd').value.trim();
+  if (!command) return;
+  const r = await post('/api/command', { command });
+  if (!r.ok) return toast(r.message, true);
+  $('cmd').value = '';
+});
+$('btnQuit').onclick = run(async () => {
+  const mc4 = state?.server.host === 'mc4';
+  if (!confirm(mc4 ? 'ปิดบอท? เซิร์ฟบน MC4 ยังเปิดอยู่ คนยังเล่นได้ แต่ห้องเสียงจะไม่ย้ายตามโซน (ต้องเปิด start.bat ใหม่ถึงจะกลับมา)' : 'ปิดบอทและเซิร์ฟทั้งหมด? (ต้องเปิด start.bat ใหม่ถึงจะใช้ได้อีก)')) return;
+  await post('/api/quit', {});
+  document.body.replaceChildren(el('div', { style: 'padding:40px', textContent: mc4 ? 'กำลังปิดบอท… ปิดแท็บนี้ได้เลย' : 'กำลังปิดบอทและเซิร์ฟ… ปิดแท็บนี้ได้เลย' }));
+});
+$('file').onchange = () => upload([...$('file').files]).finally(() => ($('file').value = ''));
+const drop = $('drop');
+for (const name of ['dragenter', 'dragover']) drop.addEventListener(name, (e) => { e.preventDefault(); drop.classList.add('over'); });
+for (const name of ['dragleave', 'drop']) drop.addEventListener(name, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+drop.addEventListener('drop', (e) => upload([...e.dataTransfer.files]));
+
+poll();
+loadHost().catch(() => {});
+loadAddons().catch((e) => toast(e.message, true));
+setInterval(() => loadAddons().catch(() => {}), 15000);
+setInterval(() => loadHost().catch(() => {}), 30000);
+</script>
+</body>
+</html>

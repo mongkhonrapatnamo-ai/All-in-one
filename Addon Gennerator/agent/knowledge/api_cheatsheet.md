@@ -1,0 +1,381 @@
+# @minecraft/server 2.7.0 — สรุปจาก index.d.ts จริง (สร้างอัตโนมัติ)
+
+## World
+- readonly afterEvents: WorldAfterEvents
+- readonly beforeEvents: WorldBeforeEvents
+- clearDynamicProperties(): void
+- readonly gameRules: GameRules
+- getAbsoluteTime(): number
+- getAimAssist(): AimAssistRegistry
+- getAllPlayers(): Player[]
+- getDay(): number
+- getDefaultSpawnLocation(): Vector3
+- getDifficulty(): Difficulty
+- getDimension(dimensionId: string): Dimension
+- getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined
+- getDynamicPropertyIds(): string[]
+- getDynamicPropertyTotalByteCount(): number
+- getEntity(id: string): Entity | undefined
+- getLootTableManager(): LootTableManager
+- getMoonPhase(): MoonPhase
+- getPlayers(options?: EntityQueryOptions): Player[]
+- getTimeOfDay(): number
+- readonly isHardcore: boolean
+- playMusic(trackId: string, musicOptions?: MusicOptions): void
+- queueMusic(trackId: string, musicOptions?: MusicOptions): void
+- readonly scoreboard: Scoreboard
+- readonly seed: string
+- sendMessage(message: (RawMessage | string)[] | RawMessage | string): void
+- setAbsoluteTime(absoluteTime: number): void
+- setDefaultSpawnLocation(spawnLocation: Vector3): void
+- setDifficulty(difficulty: Difficulty): void
+- setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void
+- setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void
+- setTimeOfDay(timeOfDay: number | TimeOfDay): void
+- stopMusic(): void
+- readonly structureManager: StructureManager
+- readonly tickingAreaManager: TickingAreaManager
+
+## WorldAfterEvents
+- readonly blockExplode: BlockExplodeAfterEventSignal
+- readonly buttonPush: ButtonPushAfterEventSignal
+- readonly dataDrivenEntityTrigger: DataDrivenEntityTriggerAfterEventSignal
+- readonly effectAdd: EffectAddAfterEventSignal
+- readonly entityDie: EntityDieAfterEventSignal
+- readonly entityHeal: EntityHealAfterEventSignal
+- readonly entityHealthChanged: EntityHealthChangedAfterEventSignal
+- readonly entityHitBlock: EntityHitBlockAfterEventSignal
+- readonly entityHitEntity: EntityHitEntityAfterEventSignal
+- readonly entityHurt: EntityHurtAfterEventSignal
+- readonly entityItemDrop: EntityItemDropAfterEventSignal
+- readonly entityItemPickup: EntityItemPickupAfterEventSignal
+- readonly entityLoad: EntityLoadAfterEventSignal
+- readonly entityRemove: EntityRemoveAfterEventSignal
+- readonly entitySpawn: EntitySpawnAfterEventSignal
+- readonly explosion: ExplosionAfterEventSignal
+- readonly gameRuleChange: GameRuleChangeAfterEventSignal
+- readonly itemCompleteUse: ItemCompleteUseAfterEventSignal
+- readonly itemReleaseUse: ItemReleaseUseAfterEventSignal
+- readonly itemStartUse: ItemStartUseAfterEventSignal
+- readonly itemStartUseOn: ItemStartUseOnAfterEventSignal
+- readonly itemStopUse: ItemStopUseAfterEventSignal
+- readonly itemStopUseOn: ItemStopUseOnAfterEventSignal
+- readonly itemUse: ItemUseAfterEventSignal
+- readonly leverAction: LeverActionAfterEventSignal
+- readonly pistonActivate: PistonActivateAfterEventSignal
+- readonly playerBreakBlock: PlayerBreakBlockAfterEventSignal
+- readonly playerButtonInput: PlayerButtonInputAfterEventSignal
+- readonly playerDimensionChange: PlayerDimensionChangeAfterEventSignal
+- readonly playerEmote: PlayerEmoteAfterEventSignal
+- readonly playerGameModeChange: PlayerGameModeChangeAfterEventSignal
+- readonly playerHotbarSelectedSlotChange: PlayerHotbarSelectedSlotChangeAfterEventSignal
+- readonly playerInputModeChange: PlayerInputModeChangeAfterEventSignal
+- readonly playerInputPermissionCategoryChange: PlayerInputPermissionCategoryChangeAfterEventSignal
+- readonly playerInteractWithBlock: PlayerInteractWithBlockAfterEventSignal
+- readonly playerInteractWithEntity: PlayerInteractWithEntityAfterEventSignal
+- readonly playerInventoryItemChange: PlayerInventoryItemChangeAfterEventSignal
+- readonly playerJoin: PlayerJoinAfterEventSignal
+- readonly playerLeave: PlayerLeaveAfterEventSignal
+- readonly playerPlaceBlock: PlayerPlaceBlockAfterEventSignal
+- readonly playerSpawn: PlayerSpawnAfterEventSignal
+- readonly playerSwingStart: PlayerSwingStartAfterEventSignal
+- readonly pressurePlatePop: PressurePlatePopAfterEventSignal
+- readonly pressurePlatePush: PressurePlatePushAfterEventSignal
+- readonly projectileHitBlock: ProjectileHitBlockAfterEventSignal
+- readonly projectileHitEntity: ProjectileHitEntityAfterEventSignal
+- readonly targetBlockHit: TargetBlockHitAfterEventSignal
+- readonly tripWireTrip: TripWireTripAfterEventSignal
+- readonly weatherChange: WeatherChangeAfterEventSignal
+- readonly worldLoad: WorldLoadAfterEventSignal
+
+## WorldBeforeEvents
+- readonly effectAdd: EffectAddBeforeEventSignal
+- readonly entityHeal: EntityHealBeforeEventSignal
+- readonly entityHurt: EntityHurtBeforeEventSignal
+- readonly entityItemPickup: EntityItemPickupBeforeEventSignal
+- readonly entityRemove: EntityRemoveBeforeEventSignal
+- readonly explosion: ExplosionBeforeEventSignal
+- readonly itemUse: ItemUseBeforeEventSignal
+- readonly playerBreakBlock: PlayerBreakBlockBeforeEventSignal
+- readonly playerGameModeChange: PlayerGameModeChangeBeforeEventSignal
+- readonly playerInteractWithBlock: PlayerInteractWithBlockBeforeEventSignal
+- readonly playerInteractWithEntity: PlayerInteractWithEntityBeforeEventSignal
+- readonly playerLeave: PlayerLeaveBeforeEventSignal
+- readonly weatherChange: WeatherChangeBeforeEventSignal
+
+## System
+- readonly afterEvents: SystemAfterEvents
+- readonly beforeEvents: SystemBeforeEvents
+- clearJob(jobId: number): void
+- clearRun(runId: number): void
+- readonly currentTick: number
+- readonly isEditorWorld: boolean
+- run(callback: () => void): number
+- runInterval(callback: () => void, tickInterval?: number): number
+- runJob(generator: Generator<void, void, void>): number
+- runTimeout(callback: () => void, tickDelay?: number): number
+- sendScriptEvent(id: string, message: string): void
+- readonly serverSystemInfo: SystemInfo
+- waitTicks(ticks: number): Promise<void>
+
+## Entity
+- addEffect(effectType: EffectType | string, duration: number, options?: EntityEffectOptions): Effect | undefined
+- addItem(itemStack: ItemStack): ItemStack | undefined
+- addTag(tag: string): boolean
+- applyDamage(amount: number, options?: EntityApplyDamageByProjectileOptions | EntityApplyDamageOptions): boolean
+- applyImpulse(vector: Vector3): void
+- applyKnockback(horizontalForce: VectorXZ, verticalStrength: number): void
+- clearDynamicProperties(): void
+- clearVelocity(): void
+- readonly dimension: Dimension
+- extinguishFire(useEffects?: boolean): boolean
+- getAABB(): AABB
+- getAllBlocksStandingOn(options?: GetBlocksStandingOnOptions): Block[]
+- getBlockFromViewDirection(options?: BlockRaycastOptions): BlockRaycastHit | undefined
+- getBlockStandingOn(options?: GetBlocksStandingOnOptions): Block | undefined
+- getComponents(): EntityComponent[]
+- getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined
+- getDynamicPropertyIds(): string[]
+- getDynamicPropertyTotalByteCount(): number
+- getEffect(effectType: EffectType | string): Effect | undefined
+- getEffects(): Effect[]
+- getEntitiesFromViewDirection(options?: EntityRaycastOptions): EntityRaycastHit[]
+- getHeadLocation(): Vector3
+- getProperty(identifier: string): boolean | number | string | undefined
+- getRotation(): Vector2
+- getTags(): string[]
+- getVelocity(): Vector3
+- getViewDirection(): Vector3
+- hasComponent(componentId: string): boolean
+- hasTag(tag: string): boolean
+- readonly id: string
+- readonly isClimbing: boolean
+- readonly isFalling: boolean
+- readonly isInWater: boolean
+- readonly isOnGround: boolean
+- readonly isSleeping: boolean
+- isSneaking: boolean
+- readonly isSprinting: boolean
+- readonly isSwimming: boolean
+- readonly isValid: boolean
+- kill(): boolean
+- readonly localizationKey: string
+- readonly location: Vector3
+- lookAt(targetLocation: Vector3): void
+- matches(options: EntityQueryOptions): boolean
+- nameTag: string
+- playAnimation(animationName: string, options?: PlayAnimationOptions): void
+- remove(): void
+- removeEffect(effectType: EffectType | string): boolean
+- removeTag(tag: string): boolean
+- resetProperty(identifier: string): boolean | number | string
+- runCommand(commandString: string): CommandResult
+- readonly scoreboardIdentity: ScoreboardIdentity
+- setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void
+- setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void
+- setOnFire(seconds: number, useEffects?: boolean): boolean
+- setProperty(identifier: string, value: boolean | number | string): void
+- setRotation(rotation: Vector2): void
+- teleport(location: Vector3, teleportOptions?: TeleportOptions): void
+- triggerEvent(eventName: string): void
+- tryTeleport(location: Vector3, teleportOptions?: TeleportOptions): boolean
+- readonly typeId: string
+
+## Player extends Entity
+- addExperience(amount: number): number
+- addLevels(amount: number): number
+- readonly camera: Camera
+- clearPropertyOverridesForEntity(targetEntity: Entity | string): void
+- readonly clientSystemInfo: ClientSystemInfo
+- commandPermissionLevel: CommandPermissionLevel
+- getAimAssist(): PlayerAimAssist
+- getControlScheme(): ControlScheme
+- getGameMode(): GameMode
+- getItemCooldown(cooldownCategory: string): number
+- getSpawnPoint(): DimensionLocation | undefined
+- getTotalXp(): number
+- readonly graphicsMode: GraphicsMode
+- readonly inputInfo: InputInfo
+- readonly inputPermissions: PlayerInputPermissions
+- readonly isEmoting: boolean
+- readonly isFlying: boolean
+- readonly isGliding: boolean
+- readonly isJumping: boolean
+- readonly level: number
+- readonly name: string
+- readonly onScreenDisplay: ScreenDisplay
+- playMusic(trackId: string, musicOptions?: MusicOptions): void
+- playSound(soundId: string, soundOptions?: PlayerSoundOptions): void
+- readonly playerPermissionLevel: PlayerPermissionLevel
+- queueMusic(trackId: string, musicOptions?: MusicOptions): void
+- removePropertyOverrideForEntity(targetEntity: Entity, identifier: string): void
+- resetLevel(): void
+- selectedSlotIndex: number
+- sendMessage(message: (RawMessage | string)[] | RawMessage | string): void
+- setControlScheme(controlScheme?: ControlScheme): void
+- setGameMode(gameMode?: GameMode): void
+- setPropertyOverrideForEntity(targetEntity: Entity, identifier: string, value: boolean | number | string): void
+- setSpawnPoint(spawnPoint?: DimensionLocation): void
+- spawnParticle(effectName: string, location: Vector3, molangVariables?: MolangVariableMap): void
+- startItemCooldown(cooldownCategory: string, tickDuration: number): void
+- stopMusic(): void
+- readonly totalXpNeededForNextLevel: number
+- readonly xpEarnedAtCurrentLevel: number
+
+## Dimension
+- containsBiomes(volume: BlockVolumeBase, biomeFilter: BiomeFilter, isSuperset: boolean): boolean
+- containsBlock(volume: BlockVolumeBase, filter: BlockFilter, allowUnloadedChunks?: boolean): boolean
+- createExplosion(location: Vector3, radius: number, explosionOptions?: ExplosionOptions): boolean
+- fillBlocks( volume: BlockVolumeBase, block: BlockPermutation | BlockType | string, options?: BlockFillOptions, ): ListBlockVolume
+- getBiome(location: Vector3): BiomeType
+- getBlock(location: Vector3): Block | undefined
+- getBlockAbove(location: Vector3, options?: BlockRaycastOptions): Block | undefined
+- getBlockBelow(location: Vector3, options?: BlockRaycastOptions): Block | undefined
+- getBlockFromRay(location: Vector3, direction: Vector3, options?: BlockRaycastOptions): BlockRaycastHit | undefined
+- getBlocks(volume: BlockVolumeBase, filter: BlockFilter, allowUnloadedChunks?: boolean): ListBlockVolume
+- getEntities(options?: EntityQueryOptions): Entity[]
+- getEntitiesAtBlockLocation(location: Vector3): Entity[]
+- getEntitiesFromRay(location: Vector3, direction: Vector3, options?: EntityRaycastOptions): EntityRaycastHit[]
+- getLightLevel(location: Vector3): number
+- getPlayers(options?: EntityQueryOptions): Player[]
+- getSkyLightLevel(location: Vector3): number
+- getTopmostBlock(locationXZ: VectorXZ, minHeight?: number): Block | undefined
+- readonly heightRange: minecraftcommon.NumberRange
+- readonly id: string
+- isChunkLoaded(location: Vector3): boolean
+- readonly localizationKey: string
+- placeFeature(featureName: string, location: Vector3, shouldThrow?: boolean): boolean
+- placeFeatureRule(featureRuleName: string, location: Vector3): boolean
+- playSound(soundId: string, location: Vector3, soundOptions?: WorldSoundOptions): void
+- runCommand(commandString: string): CommandResult
+- setBlockPermutation(location: Vector3, permutation: BlockPermutation): void
+- setBlockType(location: Vector3, blockType: BlockType | string): void
+- setWeather(weatherType: WeatherType, duration?: number): void
+- spawnEntity(identifier: EntityType | string, location: Vector3, options?: SpawnEntityOptions): Entity
+- spawnItem(itemStack: ItemStack, location: Vector3): Entity
+- spawnParticle(effectName: string, location: Vector3, molangVariables?: MolangVariableMap): void
+
+## ItemStack
+- amount: number
+- clone(): ItemStack
+- getCanDestroy(): string[]
+- getCanPlaceOn(): string[]
+- getComponents(): ItemComponent[]
+- getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined
+- getDynamicPropertyIds(): string[]
+- getDynamicPropertyTotalByteCount(): number
+- getLore(): string[]
+- getRawLore(): RawMessage[]
+- getTags(): string[]
+- hasComponent(componentId: string): boolean
+- hasTag(tag: string): boolean
+- readonly isStackable: boolean
+- isStackableWith(itemStack: ItemStack): boolean
+- keepOnDeath: boolean
+- readonly localizationKey: string
+- lockMode: ItemLockMode
+- matches(itemName: string, states?: Record<string, boolean | number | string>): boolean
+- readonly maxAmount: number
+- nameTag: string
+- setCanDestroy(blockIdentifiers?: string[]): void
+- setCanPlaceOn(blockIdentifiers?: string[]): void
+- setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void
+- setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void
+- setLore(loreList?: (RawMessage | string)[]): void
+- readonly typeId: string
+- readonly weight: number
+
+## ScreenDisplay
+- getHiddenHudElements(): HudElement[]
+- hideAllExcept(hudElements?: HudElement[]): void
+- isForcedHidden(hudElement: HudElement): boolean
+- readonly isValid: boolean
+- resetHudElementsVisibility(): void
+- setActionBar(text: (RawMessage | string)[] | RawMessage | string): void
+- setHudVisibility(visible: HudVisibility, hudElements?: HudElement[]): void
+- setTitle(title: (RawMessage | string)[] | RawMessage | string, options?: TitleDisplayOptions): void
+- updateSubtitle(subtitle: (RawMessage | string)[] | RawMessage | string): void
+
+## EntityHealthComponent extends EntityAttributeComponent
+
+## EntityEquippableComponent extends EntityComponent
+- getEquipment(equipmentSlot: EquipmentSlot): ItemStack | undefined
+- getEquipmentSlot(equipmentSlot: EquipmentSlot): ContainerSlot
+- setEquipment(equipmentSlot: EquipmentSlot, itemStack?: ItemStack): boolean
+- readonly totalArmor: number
+- readonly totalToughness: number
+
+## EntityInventoryComponent extends EntityComponent
+- readonly additionalSlotsPerStrength: number
+- readonly canBeSiphonedFrom: boolean
+- readonly container: Container
+- readonly containerType: string
+- readonly inventorySize: number
+- readonly restrictToOwner: boolean
+
+## Container
+- addItem(itemStack: ItemStack): ItemStack | undefined
+- clearAll(): void
+- readonly containerRules: ContainerRules
+- contains(itemStack: ItemStack): boolean
+- readonly emptySlotsCount: number
+- find(itemStack: ItemStack): number | undefined
+- findLast(itemStack: ItemStack): number | undefined
+- firstEmptySlot(): number | undefined
+- firstItem(): number | undefined
+- getItem(slot: number): ItemStack | undefined
+- getSlot(slot: number): ContainerSlot
+- readonly isValid: boolean
+- moveItem(fromSlot: number, toSlot: number, toContainer: Container): void
+- setItem(slot: number, itemStack?: ItemStack): void
+- readonly size: number
+- swapItems(slot: number, otherSlot: number, otherContainer: Container): void
+- transferItem(fromSlot: number, toContainer: Container): ItemStack | undefined
+- readonly weight: number
+
+## Block
+- above(steps?: number): Block | undefined
+- below(steps?: number): Block | undefined
+- bottomCenter(): Vector3
+- canBeDestroyedByLiquidSpread(liquidType: LiquidType): boolean
+- canContainLiquid(liquidType: LiquidType): boolean
+- center(): Vector3
+- readonly dimension: Dimension
+- east(steps?: number): Block | undefined
+- getComponents(): BlockComponent[]
+- getItemStack(amount?: number, withData?: boolean): ItemStack | undefined
+- getLightLevel(): number
+- getRedstonePower(): number | undefined
+- getSkyLightLevel(): number
+- getTags(): string[]
+- hasComponent(componentId: string): boolean
+- hasTag(tag: string): boolean
+- readonly isAir: boolean
+- readonly isLiquid: boolean
+- isLiquidBlocking(liquidType: LiquidType): boolean
+- readonly isValid: boolean
+- readonly isWaterlogged: boolean
+- liquidCanFlowFromDirection(liquidType: LiquidType, flowDirection: Direction): boolean
+- liquidSpreadCausesSpawn(liquidType: LiquidType): boolean
+- readonly localizationKey: string
+- readonly location: Vector3
+- matches(blockName: string, states?: Record<string, boolean | number | string>): boolean
+- north(steps?: number): Block | undefined
+- offset(offset: Vector3): Block | undefined
+- readonly permutation: BlockPermutation
+- setPermutation(permutation: BlockPermutation): void
+- setType(blockType: BlockType | string): void
+- setWaterlogged(isWaterlogged: boolean): void
+- south(steps?: number): Block | undefined
+- readonly typeId: string
+- west(steps?: number): Block | undefined
+- readonly x: number
+- readonly y: number
+- readonly z: number
+
+## enum ที่ใช้บ่อย
+- EntityDamageCause: anvil, blockExplosion, campfire, charging, contact, drowning, entityAttack, entityExplosion, fall, fallingBlock, fire, fireTick, fireworks, flyIntoWall, freezing, lava, lightning, maceSmash, magic, magma, none, override, piston, projectile, ramAttack, selfDestruct, sonicBoom, soulCampfire, stalactite, stalagmite, starve, suffocation, temperature, thorns, wither
+- EquipmentSlot: Chest, Feet, Head, Legs, Mainhand, Offhand
+- GameMode: Adventure, Creative, Spectator, Survival
+- CommandPermissionLevel: Any, GameDirectors, Admin, Host, Owner
+- CustomCommandParamType: BlockType, Boolean, EntitySelector, EntityType, Enum, Float, Integer, ItemType, Location, PlayerSelector, String

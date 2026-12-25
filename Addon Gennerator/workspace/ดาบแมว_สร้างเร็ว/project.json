@@ -1,0 +1,512 @@
+{
+ "name": "ดาบแมว (สร้างเร็ว)",
+ "slug": "ดาบแมว_สร้างเร็ว",
+ "category": "weapon",
+ "created": 1790554097.6619277,
+ "updated": 1790554224.5641725,
+ "request": "",
+ "files": [
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "",
+   "size": 414
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "",
+   "size": 585492
+  },
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "",
+   "size": 3816
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 197429
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": {
+  "pack_name": "ดาบแมว (สร้างเร็ว)",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "item_1",
+    "name": "ดาบแมวเพลิง",
+    "kind": "weapon",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "damage": 11,
+    "use": [
+     {
+      "do": "sound",
+      "id": "mob.blaze.shoot"
+     },
+     {
+      "do": "projectile",
+      "speed": 1.4,
+      "range": 20,
+      "trail": "minecraft:basic_flame_particle",
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 9,
+        "cause": "fire"
+       },
+       {
+        "do": "fire",
+        "seconds": 4
+       }
+      ],
+      "on_end": [
+       {
+        "do": "particle",
+        "id": "minecraft:large_explosion",
+        "at": "pos"
+       },
+       {
+        "do": "sound",
+        "id": "random.explode",
+        "at": "pos",
+        "volume": 0.6
+       }
+      ]
+     }
+    ],
+    "on_hit": [
+     {
+      "do": "fire",
+      "seconds": 5
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_flame_particle",
+      "at": "target",
+      "pattern": "sphere",
+      "radius": 0.8,
+      "points": 10
+     },
+     {
+      "do": "chance",
+      "percent": 30,
+      "steps": [
+       {
+        "do": "lightning",
+        "at": "target"
+       }
+      ]
+     }
+    ],
+    "while_held": [],
+    "while_worn": [],
+    "skills": [],
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    },
+    "use_cooldown": 3.0,
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto"
+   },
+   {
+    "id": "item_2",
+    "name": "รองเท้าแมว",
+    "kind": "skill",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": [
+     "item_2_s1"
+    ],
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto"
+   }
+  ],
+  "skills": [
+   {
+    "id": "item_2_s1",
+    "name": "พายุฟ้าผ่ารอบตัว",
+    "cooldown": 5,
+    "mana": 0,
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder",
+      "volume": 0.7
+     },
+     {
+      "do": "repeat",
+      "times": 4,
+      "interval": 15,
+      "steps": [
+       {
+        "do": "aoe",
+        "center": "origin",
+        "radius": 8,
+        "limit": 4,
+        "hit_players": false,
+        "on_each": [
+         {
+          "do": "lightning",
+          "at": "target"
+         },
+         {
+          "do": "damage",
+          "amount": 5,
+          "cause": "lightning"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "color": "§c"
+   }
+  ],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1790554097.9690742,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790554098.4671564,
+   "role": "ai",
+   "text": "แพ็ก: ดาบแมว (สร้างเร็ว)  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• ดาบแมวเพลิง (item_1) — อาวุธ · ดาเมจ 11 · โมเดล mysword.geo.json · กดใช้: sound, projectile · ตีโดน: fire, particle\n• รองเท้าแมว (item_2) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect"
+  },
+  {
+   "t": 1790554173.183237,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790554173.6912405,
+   "role": "ai",
+   "text": "แพ็ก: ดาบแมว (สร้างเร็ว)  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• ดาบแมวเพลิง v2 (v2) — อาวุธ · ดาเมจ 11 · โมเดล mysword.geo.json · กดใช้: sound, projectile · ตีโดน: fire, particle\n• รองเท้าแมว (item_2) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect"
+  },
+  {
+   "t": 1790554192.266295,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790554192.6964862,
+   "role": "ai",
+   "text": "แพ็ก: ดาบแมว (สร้างเร็ว)  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• ดาบแมวเพลิง (item_1) — อาวุธ · ดาเมจ 11 · โมเดล mysword.geo.json · กดใช้: sound, projectile · ตีโดน: fire, particle\n• รองเท้าแมว (item_2) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect"
+  },
+  {
+   "t": 1790554224.133245,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790554224.5641706,
+   "role": "ai",
+   "text": "แพ็ก: ดาบแมว (สร้างเร็ว)  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• ดาบแมวเพลิง (item_1) — อาวุธ · ดาเมจ 11 · โมเดล mysword.geo.json · กดใช้: sound, projectile · ตีโดน: fire, particle, chance\n• รองเท้าแมว (item_2) — ไอเทมสกิล · โมเดล cat_shoe.geo.json · สกิล 1 อัน\n  ✦ สกิล พายุฟ้าผ่ารอบตัว: คูลดาวน์ 5 วิ → sound → repeat(aoe(lightning, damage 5))"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล item_2_s1: damage_total=60, damage_calls=12, sounds=1, spawnEntity=12 ; ไอเทม mb:item_1: damage_total=9, damage_calls=1, particles=12, sounds=2, spawnEntity=1, fire=2 ; ไอเทม mb:item_2: damage_total=60, damage_calls=12, sounds=1, spawnEntity=12",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:item_1": {
+    "uses": 1,
+    "on_hit": {
+     "particles": 10,
+     "spawnEntity": 1,
+     "fire": 1
+    },
+    "total": {
+     "damage_total": 9,
+     "damage_calls": 1,
+     "particles": 12,
+     "sounds": 2,
+     "spawnEntity": 1,
+     "fire": 2
+    }
+   },
+   "mb:item_2": {
+    "uses": 1,
+    "total": {
+     "damage_total": 60,
+     "damage_calls": 12,
+     "sounds": 1,
+     "spawnEntity": 12
+    }
+   }
+  },
+  "skills": {
+   "item_2_s1": {
+    "damage_total": 60,
+    "damage_calls": 12,
+    "sounds": 1,
+    "spawnEntity": 12
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 3,
+   "particles": 12,
+   "getEntities": 5,
+   "damage_calls": 13,
+   "damage_total": 69,
+   "fire": 2,
+   "spawnEntity": 13,
+   "spawn:minecraft:lightning_bolt": 13,
+   "actionbar": 33,
+   "kills": 3
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 2 · สกิล 1 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 4,
+ "meta": {
+  "uuid_bp": "95dc0e34-2607-4fb0-b39f-58934c175e90",
+  "uuid_bp_data": "4c26a3d1-6174-4da2-8ca4-4e5722c2655e",
+  "uuid_bp_script": "4a5a3aa4-2d39-4792-b00e-497c41da2c17",
+  "uuid_rp": "7a670b59-8bd0-42a1-bab6-4c47ae420041",
+  "uuid_rp_res": "d4b66ded-05d3-4b64-9350-48bd3e82e463"
+ },
+ "quick": {
+  "pack_name": "ดาบแมว (สร้างเร็ว)",
+  "items": [
+   {
+    "name": "ดาบแมวเพลิง",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "abilities": [
+     {
+      "where": "on_hit",
+      "preset": "fire",
+      "params": {
+       "seconds": 5
+      }
+     },
+     {
+      "where": "use",
+      "preset": "fireball",
+      "params": {
+       "damage": 9
+      },
+      "cooldown": 3
+     },
+     {
+      "where": "on_hit",
+      "preset": "lightning",
+      "params": {}
+     }
+    ],
+    "skills": [],
+    "buttons": [],
+    "kind": "weapon",
+    "damage": 11,
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    }
+   },
+   {
+    "name": "รองเท้าแมว",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "abilities": [
+     {
+      "where": "on_hit",
+      "preset": "",
+      "params": {}
+     }
+    ],
+    "skills": [
+     {
+      "name": "",
+      "preset": "storm",
+      "params": {},
+      "cooldown": 5,
+      "mana": 0
+     },
+     {
+      "name": "",
+      "preset": "",
+      "params": {},
+      "cooldown": 5,
+      "mana": 0
+     }
+    ],
+    "buttons": [],
+    "kind": "skill",
+    "slot": "feet"
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "_auto": false
+ },
+ "not_supported": []
+}

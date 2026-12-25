@@ -1,0 +1,557 @@
+{
+  "namespace": "bunny",
+  "menu_title": "ตู้เสื้อผ้า (Wardrobe)",
+  "categories": [
+    {
+      "id": "models",
+      "name": "§0§lชุดโมเดล (Models)",
+      "kind": "overlay",
+      "slot": "variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "1",
+          "name": "§5§l1",
+          "texture": "textures/entity/models_skin/1",
+          "model": "geometry.mb_ear_yanyu",
+          "icon": "textures/ui/bunny/1"
+        },
+        {
+          "id": "2",
+          "name": "§5§l2",
+          "texture": "textures/entity/models_skin/2",
+          "model": "geometry.mb_ranka",
+          "icon": "textures/ui/bunny/2"
+        },
+        {
+          "id": "3",
+          "name": "§5§l3",
+          "texture": "textures/entity/models_skin/3",
+          "model": "geometry.doll_empty",
+          "icon": ""
+        },
+        {
+          "id": "4",
+          "name": "§5§l4",
+          "texture": "textures/entity/models_skin/4",
+          "model": "geometry.mb_squid",
+          "icon": "textures/ui/bunny/4"
+        },
+        {
+          "id": "5",
+          "name": "§5§l5",
+          "texture": "textures/entity/models_skin/5",
+          "model": "geometry.mb_yanyu",
+          "icon": "textures/ui/bunny/5"
+        },
+        {
+          "id": "6",
+          "name": "§5§l6",
+          "texture": "textures/entity/models_skin/6",
+          "model": "geometry.mb_ravella",
+          "icon": "textures/ui/bunny/6"
+        }
+      ]
+    },
+    {
+      "id": "outfit",
+      "name": "§0§lชุด (Outfit)",
+      "kind": "skin",
+      "slot": "mark_variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "12",
+          "name": "§5§l1",
+          "texture": "textures/entity/outfit_skin/12",
+          "model": null,
+          "icon": "textures/ui/bunny/12"
+        },
+        {
+          "id": "22",
+          "name": "§5§l2",
+          "texture": "textures/entity/outfit_skin/22",
+          "model": null,
+          "icon": "textures/ui/bunny/22"
+        },
+        {
+          "id": "32",
+          "name": "§5§l3",
+          "texture": "textures/entity/outfit_skin/32",
+          "model": null,
+          "icon": "textures/ui/bunny/32"
+        },
+        {
+          "id": "42",
+          "name": "§5§l4",
+          "texture": "textures/entity/outfit_skin/42",
+          "model": null,
+          "icon": "textures/ui/bunny/42"
+        },
+        {
+          "id": "52",
+          "name": "§5§l5",
+          "texture": "textures/entity/outfit_skin/52",
+          "model": null,
+          "icon": "textures/ui/bunny/52"
+        },
+        {
+          "id": "62",
+          "name": "§5§l6",
+          "texture": "textures/entity/outfit_skin/62",
+          "model": null,
+          "icon": "textures/ui/bunny/62"
+        },
+        {
+          "id": "7",
+          "name": "§5§l7",
+          "texture": "textures/entity/outfit_skin/7",
+          "model": null,
+          "icon": "textures/ui/bunny/7"
+        },
+        {
+          "id": "8",
+          "name": "§5§l8",
+          "texture": "textures/entity/outfit_skin/8",
+          "model": null,
+          "icon": "textures/ui/bunny/8"
+        },
+        {
+          "id": "9",
+          "name": "§5§l9",
+          "texture": "textures/entity/outfit_skin/9",
+          "model": null,
+          "icon": "textures/ui/bunny/9"
+        },
+        {
+          "id": "10",
+          "name": "§5§l10",
+          "texture": "textures/entity/outfit_skin/10",
+          "model": null,
+          "icon": "textures/ui/bunny/10"
+        },
+        {
+          "id": "11",
+          "name": "§5§l11",
+          "texture": "textures/entity/outfit_skin/11",
+          "model": null,
+          "icon": "textures/ui/bunny/11"
+        },
+        {
+          "id": "122",
+          "name": "§5§l12",
+          "texture": "textures/entity/outfit_skin/122",
+          "model": null,
+          "icon": "textures/ui/bunny/122"
+        },
+        {
+          "id": "13",
+          "name": "§5§l13",
+          "texture": "textures/entity/outfit_skin/13",
+          "model": null,
+          "icon": "textures/ui/bunny/13"
+        },
+        {
+          "id": "14",
+          "name": "§5§l14",
+          "texture": "textures/entity/outfit_skin/14",
+          "model": null,
+          "icon": "textures/ui/bunny/14"
+        },
+        {
+          "id": "15",
+          "name": "§5§l15",
+          "texture": "textures/entity/outfit_skin/15",
+          "model": null,
+          "icon": "textures/ui/bunny/15"
+        },
+        {
+          "id": "16",
+          "name": "§5§l16",
+          "texture": "textures/entity/outfit_skin/16",
+          "model": null,
+          "icon": "textures/ui/bunny/16"
+        },
+        {
+          "id": "17",
+          "name": "§5§l17",
+          "texture": "textures/entity/outfit_skin/17",
+          "model": null,
+          "icon": "textures/ui/bunny/17"
+        },
+        {
+          "id": "18",
+          "name": "§5§l18",
+          "texture": "textures/entity/outfit_skin/18",
+          "model": null,
+          "icon": "textures/ui/bunny/18"
+        },
+        {
+          "id": "19",
+          "name": "§5§l19",
+          "texture": "textures/entity/outfit_skin/19",
+          "model": null,
+          "icon": "textures/ui/bunny/19"
+        },
+        {
+          "id": "20",
+          "name": "§5§l20",
+          "texture": "textures/entity/outfit_skin/20",
+          "model": null,
+          "icon": "textures/ui/bunny/20"
+        },
+        {
+          "id": "21",
+          "name": "§5§l21",
+          "texture": "textures/entity/outfit_skin/21",
+          "model": null,
+          "icon": "textures/ui/bunny/21"
+        },
+        {
+          "id": "222",
+          "name": "§5§l22",
+          "texture": "textures/entity/outfit_skin/222",
+          "model": null,
+          "icon": "textures/ui/bunny/222"
+        },
+        {
+          "id": "23",
+          "name": "§5§l23",
+          "texture": "textures/entity/outfit_skin/23",
+          "model": null,
+          "icon": "textures/ui/bunny/23"
+        },
+        {
+          "id": "24",
+          "name": "§5§l24",
+          "texture": "textures/entity/outfit_skin/24",
+          "model": null,
+          "icon": "textures/ui/bunny/24"
+        },
+        {
+          "id": "25",
+          "name": "§5§l25",
+          "texture": "textures/entity/outfit_skin/25",
+          "model": null,
+          "icon": "textures/ui/bunny/25"
+        },
+        {
+          "id": "26",
+          "name": "§5§l26",
+          "texture": "textures/entity/outfit_skin/26",
+          "model": null,
+          "icon": "textures/ui/bunny/26"
+        },
+        {
+          "id": "27",
+          "name": "§5§l27",
+          "texture": "textures/entity/outfit_skin/27",
+          "model": null,
+          "icon": "textures/ui/bunny/27"
+        }
+      ]
+    }
+  ],
+  "models": {
+    "geometry.bunny_head": {
+      "file": "models/entity/black_head.geo.json",
+      "textures": [
+        "textures/entity/head_skin/black_head",
+        "textures/entity/head_skin/white_head"
+      ],
+      "locked": false,
+      "attach_source": "auto",
+      "attach": "head",
+      "role": "main"
+    },
+    "geometry.bunny_head2": {
+      "file": "models/entity/black_head2.geo.json",
+      "textures": [
+        "textures/entity/head_skin/purple_head"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "main"
+    },
+    "geometry.bunny_headband": {
+      "file": "models/entity/headband.geo.json",
+      "textures": [
+        "textures/entity/headband"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_hat_squid": {
+      "file": "models/entity/mb_clothes.geo.json",
+      "textures": [
+        "textures/entity/clothes/squid"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_body_shape": {
+      "file": "models/entity/mb_clothes.geo.json",
+      "textures": [],
+      "locked": false,
+      "attach": "body",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_chest_shape": {
+      "file": "models/entity/mb_clothes.geo.json",
+      "textures": [],
+      "locked": false,
+      "attach": "body",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_ear_yanyu": {
+      "file": "models/entity/1.geo.json",
+      "textures": [
+        "textures/entity/models_skin/1"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_ranka": {
+      "file": "models/entity/2.geo.json",
+      "textures": [
+        "textures/entity/models_skin/2"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.doll_empty": {
+      "file": "models/entity/3.geo.json",
+      "textures": [
+        "textures/entity/models_skin/3"
+      ],
+      "locked": false,
+      "attach": "",
+      "attach_source": ""
+    },
+    "geometry.mb_squid": {
+      "file": "models/entity/4.geo.json",
+      "textures": [
+        "textures/entity/models_skin/4"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_yanyu": {
+      "file": "models/entity/5.geo.json",
+      "textures": [
+        "textures/entity/models_skin/5"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    },
+    "geometry.mb_ravella": {
+      "file": "models/entity/6.geo.json",
+      "textures": [
+        "textures/entity/models_skin/6"
+      ],
+      "locked": false,
+      "attach": "head",
+      "attach_source": "auto",
+      "role": "accessory"
+    }
+  },
+  "textures": {
+    "textures/entity/models_skin/1": {
+      "kind": "entity"
+    },
+    "textures/entity/models_skin/2": {
+      "kind": "entity"
+    },
+    "textures/entity/models_skin/3": {
+      "kind": "entity"
+    },
+    "textures/entity/models_skin/4": {
+      "kind": "entity"
+    },
+    "textures/entity/models_skin/5": {
+      "kind": "entity"
+    },
+    "textures/entity/models_skin/6": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/12": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/22": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/32": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/42": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/52": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/62": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/7": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/8": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/9": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/10": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/11": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/122": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/13": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/14": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/15": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/16": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/17": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/18": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/19": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/20": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/21": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/222": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/23": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/24": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/25": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/26": {
+      "kind": "entity"
+    },
+    "textures/entity/outfit_skin/27": {
+      "kind": "entity"
+    }
+  },
+  "host": {
+    "enabled": false,
+    "reasons": [],
+    "uninstalled": true
+  },
+  "merge_with": [],
+  "owned_files": [
+    "models/entity/1.geo.json",
+    "textures/entity/models_skin/1.png",
+    "textures/ui/bunny/1.png",
+    "models/entity/2.geo.json",
+    "textures/entity/models_skin/2.png",
+    "textures/ui/bunny/2.png",
+    "models/entity/3.geo.json",
+    "textures/entity/models_skin/3.png",
+    "models/entity/4.geo.json",
+    "textures/entity/models_skin/4.png",
+    "textures/ui/bunny/4.png",
+    "models/entity/5.geo.json",
+    "textures/entity/models_skin/5.png",
+    "textures/ui/bunny/5.png",
+    "models/entity/6.geo.json",
+    "textures/entity/models_skin/6.png",
+    "textures/ui/bunny/6.png",
+    "textures/entity/outfit_skin/12.png",
+    "textures/ui/bunny/12.png",
+    "textures/entity/outfit_skin/22.png",
+    "textures/ui/bunny/22.png",
+    "textures/entity/outfit_skin/32.png",
+    "textures/ui/bunny/32.png",
+    "textures/entity/outfit_skin/42.png",
+    "textures/ui/bunny/42.png",
+    "textures/entity/outfit_skin/52.png",
+    "textures/ui/bunny/52.png",
+    "textures/entity/outfit_skin/62.png",
+    "textures/ui/bunny/62.png",
+    "textures/entity/outfit_skin/7.png",
+    "textures/ui/bunny/7.png",
+    "textures/entity/outfit_skin/8.png",
+    "textures/ui/bunny/8.png",
+    "textures/entity/outfit_skin/9.png",
+    "textures/ui/bunny/9.png",
+    "textures/entity/outfit_skin/10.png",
+    "textures/ui/bunny/10.png",
+    "textures/entity/outfit_skin/11.png",
+    "textures/ui/bunny/11.png",
+    "textures/entity/outfit_skin/122.png",
+    "textures/ui/bunny/122.png",
+    "textures/entity/outfit_skin/13.png",
+    "textures/ui/bunny/13.png",
+    "textures/entity/outfit_skin/14.png",
+    "textures/ui/bunny/14.png",
+    "textures/entity/outfit_skin/15.png",
+    "textures/ui/bunny/15.png",
+    "textures/entity/outfit_skin/16.png",
+    "textures/ui/bunny/16.png",
+    "textures/entity/outfit_skin/17.png",
+    "textures/ui/bunny/17.png",
+    "textures/entity/outfit_skin/18.png",
+    "textures/ui/bunny/18.png",
+    "textures/entity/outfit_skin/19.png",
+    "textures/ui/bunny/19.png",
+    "textures/entity/outfit_skin/20.png",
+    "textures/ui/bunny/20.png",
+    "textures/entity/outfit_skin/21.png",
+    "textures/ui/bunny/21.png",
+    "textures/entity/outfit_skin/222.png",
+    "textures/ui/bunny/222.png",
+    "textures/entity/outfit_skin/23.png",
+    "textures/ui/bunny/23.png",
+    "textures/entity/outfit_skin/24.png",
+    "textures/ui/bunny/24.png",
+    "textures/entity/outfit_skin/25.png",
+    "textures/ui/bunny/25.png",
+    "textures/entity/outfit_skin/26.png",
+    "textures/ui/bunny/26.png",
+    "textures/entity/outfit_skin/27.png",
+    "textures/ui/bunny/27.png"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+ "name": "_test_menu_tools_r1_qwen3.",
+ "slug": "_test_menu_tools_r1_qwen3_7",
+ "category": "menu",
+ "created": 1790539498.4243748,
+ "updated": 1790539601.5346618,
+ "request": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Help Menu Stick",
+  "summary": "ไม้ค้ำเมนูช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีลตัวเอง, วาร์ปไปข้างหน้า, บัฟพลังโจมตี",
+  "items": [
+   {
+    "id": "help_menu_stick",
+    "name": "§bไม้เมนูช่วยเหลือ",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "menu": "help_menu",
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [
+   {
+    "id": "help_menu",
+    "title": "§bเมนูช่วยเหลือ",
+    "buttons": [
+     {
+      "text": "§aฮีล 10 เลือด",
+      "steps": [
+       {
+        "do": "heal",
+        "amount": 20,
+        "target": "self"
+       },
+       {
+        "do": "effect",
+        "effect": "regeneration",
+        "seconds": 3,
+        "level": 1
+       },
+       {
+        "do": "sound",
+        "id": "random.levelup",
+        "volume": 0.8
+       }
+      ]
+     },
+     {
+      "text": "§eวาร์ปไปข้างหน้า 8 บล็อก",
+      "steps": [
+       {
+        "do": "blink",
+        "distance": 8
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:basic_portal_particle",
+        "pattern": "ring",
+        "points": 20
+       },
+       {
+        "do": "sound",
+        "id": "mob.endermen.portal",
+        "volume": 0.6
+       }
+      ]
+     },
+     {
+      "text": "§cบัฟพลังโจมตี (30 วิ)",
+      "steps": [
+       {
+        "do": "effect",
+        "effect": "strength",
+        "seconds": 30,
+        "level": 1
+       },
+       {
+        "do": "sound",
+        "id": "random.levelup",
+        "volume": 0.8
+       }
+      ]
+     }
+    ],
+    "body": ""
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [
+   "การตั้งค่ามานา (เมนูนี้ใช้ฟรี)"
+  ],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790539498.4327662,
+   "role": "user",
+   "text": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ"
+  },
+  {
+   "t": 1790539601.5346596,
+   "role": "ai",
+   "text": "แพ็ก: Help Menu Stick  (ไม้ค้ำเมนูช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีลตัวเอง, วาร์ปไปข้างหน้า, บัฟพลังโจมตี)\n• §bไม้เมนูช่วยเหลือ (help_menu_stick) — ไอเทมเมนู\n  ☰ เมนู §bเมนูช่วยเหลือ: §aฮีล 10 เลือด, §eวาร์ปไปข้างหน้า 8 บล็อก, §cบัฟพลังโจมตี (30 วิ)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:help_menu_stick: heals=1, effects=2, particles=20, sounds=3, teleports=1, forms=3",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "help_menu_stick: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:help_menu_stick": {
+    "uses": 3,
+    "total": {
+     "heals": 1,
+     "effects": 2,
+     "particles": 20,
+     "sounds": 3,
+     "teleports": 1,
+     "forms": 3
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "help_menu#0": {
+    "heals": 1,
+    "effects": 1,
+    "sounds": 1,
+    "forms": 1
+   },
+   "help_menu#1": {
+    "particles": 20,
+    "sounds": 1,
+    "teleports": 1,
+    "forms": 1
+   },
+   "help_menu#2": {
+    "effects": 1,
+    "sounds": 1,
+    "forms": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 3,
+   "heals": 1,
+   "effects": 2,
+   "effect:regeneration": 1,
+   "sounds": 3,
+   "teleports": 1,
+   "particles": 20,
+   "effect:strength": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "df4eca82-fa25-4787-985d-618d93cf3654",
+  "uuid_bp_data": "f62779bc-c5d6-4150-b5b7-a4b6baee23bb",
+  "uuid_bp_script": "0ee3d090-a6f1-4d63-a723-61724fcfc197",
+  "uuid_rp": "261c5d38-7523-473d-9dc7-cfe5d1de2e97",
+  "uuid_rp_res": "d039cb8d-838d-4578-adbd-2ed398caf005"
+ },
+ "changes": [],
+ "not_supported": [
+  "การตั้งค่ามานา (เมนูนี้ใช้ฟรี)"
+ ]
+}

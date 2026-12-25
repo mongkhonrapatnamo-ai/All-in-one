@@ -1,0 +1,337 @@
+{
+ "name": "_test_skill_book_r2_ornith",
+ "slug": "_test_skill_book_r2_ornith_edit",
+ "category": "skill",
+ "created": 1790521542.7327738,
+ "updated": 1790523434.7318373,
+ "request": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Skill Doll",
+  "summary": "ตุ๊กตาเวทมนตร์สายฟ้า 4 สกิล สกิล 1 ดาเมจ 15 สกิล 4 วาร์ป 10 บล็อก คูลดาวน์ 8 วิ",
+  "items": [
+   {
+    "id": "skill_doll",
+    "name": "§dตุ๊กตาเวทมนตร์",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "skills": [
+     "lightning_bolt",
+     "storm_dot",
+     "ultimate_lightning",
+     "blink"
+    ],
+    "stack_size": 1,
+    "damage_value": 0,
+    "durability_value": 0,
+    "hold_type": "auto",
+    "use_steps": [],
+    "on_hit_steps": [],
+    "while_held_steps": [],
+    "while_worn_steps": [],
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": []
+   }
+  ],
+  "skills": [
+   {
+    "id": "lightning_bolt",
+    "name": "Lightning Bolt",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder",
+      "volume": 0.8,
+      "pitch": 1.2
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 1.5,
+      "points": 12
+     },
+     {
+      "do": "projectile",
+      "speed": 1.8,
+      "range": 24,
+      "radius": 1.5,
+      "trail": "minecraft:electric_spark_particle",
+      "hit_players": true,
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 15,
+        "cause": "lightning",
+        "target": "target"
+       },
+       {
+        "do": "lightning",
+        "at": "target"
+       },
+       {
+        "do": "sound",
+        "id": "ambient.weather.lightning.impact",
+        "volume": 0.7
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:electric_spark_particle",
+        "at": "target",
+        "pattern": "sphere",
+        "radius": 2.5,
+        "points": 16
+       }
+      ]
+     }
+    ],
+    "cooldown": 5,
+    "mana": 25,
+    "color": "§c"
+   },
+   {
+    "id": "storm_dot",
+    "name": "Storm",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder",
+      "volume": 0.9
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "ring",
+      "radius": 3,
+      "points": 20
+     },
+     {
+      "do": "aoe",
+      "center": "self",
+      "radius": 6,
+      "limit": 32,
+      "hit_players": true,
+      "on_each": [
+       {
+        "do": "dot",
+        "damage_per_second": 5,
+        "seconds": 5,
+        "cause": "lightning",
+        "target": "target"
+       }
+      ]
+     }
+    ],
+    "cooldown": 10,
+    "mana": 30,
+    "color": "§6"
+   },
+   {
+    "id": "ultimate_lightning",
+    "name": "Ultimate Lightning",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder",
+      "volume": 1
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 4,
+      "points": 32
+     },
+     {
+      "do": "aoe",
+      "center": "self",
+      "radius": 12,
+      "limit": 64,
+      "hit_players": true,
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 20,
+        "cause": "lightning",
+        "target": "target"
+       },
+       {
+        "do": "lightning",
+        "at": "target"
+       },
+       {
+        "do": "sound",
+        "id": "ambient.weather.lightning.impact",
+        "volume": 0.6
+       }
+      ]
+     }
+    ],
+    "cooldown": 30,
+    "mana": 60,
+    "color": "§e"
+   },
+   {
+    "id": "blink",
+    "name": "Blink",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mob.endermen.portal",
+      "volume": 0.7
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_portal_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 1.5,
+      "points": 16
+     },
+     {
+      "do": "blink",
+      "distance": 10
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_portal_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 1.5,
+      "points": 16
+     }
+    ],
+    "cooldown": 8,
+    "mana": 15,
+    "color": "§a"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 3
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790521542.7381794,
+   "role": "user",
+   "text": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ"
+  },
+  {
+   "t": 1790523142.1609662,
+   "role": "user",
+   "text": "แก้: สกิล1 ดาเมจเป็น 15 และเพิ่มสกิลที่ 4 เป็นวาร์ปไปข้างหน้า 10 บล็อก คูลดาวน์ 8 วิ"
+  },
+  {
+   "t": 1790523434.7318351,
+   "role": "ai",
+   "text": "แพ็ก: Skill Doll  (ตุ๊กตาเวทมนตร์สายฟ้า 4 สกิล สกิล 1 ดาเมจ 15 สกิล 4 วาร์ป 10 บล็อก คูลดาวน์ 8 วิ)\n• §dตุ๊กตาเวทมนตร์ (skill_doll) — ไอเทมสกิล · สกิล 4 อัน\n  ✦ สกิล Lightning Bolt: คูลดาวน์ 5 วิ, มานา 25 → sound → particle → projectile(damage 15, lightning, sound, particle)\n  ✦ สกิล Storm: คูลดาวน์ 10 วิ, มานา 30 → sound → particle → aoe(dot)\n  ✦ สกิล Ultimate Lightning: คูลดาวน์ 30 วิ, มานา 60 → sound → particle → aoe(damage 20, lightning, sound)\n  ✦ สกิล Blink: คูลดาวน์ 8 วิ, มานา 15 → sound → particle → blink → particle"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล lightning_bolt: damage_total=15, damage_calls=1, particles=29, sounds=2, spawnEntity=1 ; สกิล storm_dot: damage_total=50, damage_calls=10, particles=20, sounds=1 ; สกิล ultimate_lightning: damage_total=60, damage_calls=3, particles=32, sounds=4, spawnEntity=3 ; สกิล blink: particles=32, sounds=1, teleports=1 ; ไอเทม mb:skill_doll: damage_total=125, damage_calls=14, particles=113, sounds=12, teleports=1, spawnEntity=4",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "skill_doll: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:skill_doll": {
+    "uses": 4,
+    "total": {
+     "damage_total": 125,
+     "damage_calls": 14,
+     "particles": 113,
+     "sounds": 12,
+     "teleports": 1,
+     "spawnEntity": 4
+    }
+   }
+  },
+  "skills": {
+   "lightning_bolt": {
+    "damage_total": 15,
+    "damage_calls": 1,
+    "particles": 29,
+    "sounds": 2,
+    "spawnEntity": 1
+   },
+   "storm_dot": {
+    "damage_total": 50,
+    "damage_calls": 10,
+    "particles": 20,
+    "sounds": 1
+   },
+   "ultimate_lightning": {
+    "damage_total": 60,
+    "damage_calls": 3,
+    "particles": 32,
+    "sounds": 4,
+    "spawnEntity": 3
+   },
+   "blink": {
+    "particles": 32,
+    "sounds": 1,
+    "teleports": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 12,
+   "particles": 113,
+   "actionbar": 347,
+   "getEntities": 5,
+   "damage_calls": 14,
+   "damage_total": 125,
+   "spawnEntity": 4,
+   "spawn:minecraft:lightning_bolt": 4,
+   "kills": 4,
+   "teleports": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 4 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "6659fe98-b9bf-446e-8c1c-cf0f5636cbf9",
+  "uuid_bp_data": "2f025e49-1f89-4155-a26a-164544f31393",
+  "uuid_bp_script": "abeebbda-bd81-4c3e-b04e-015f63b60348",
+  "uuid_rp": "4368cfd7-046d-41bd-b832-ec7f99c1c8be",
+  "uuid_rp_res": "53430b33-d626-47fb-a27b-1f9da947da22"
+ },
+ "changes": [
+  "แก้: สกิล1 ดาเมจเป็น 15 และเพิ่มสกิลที่ 4 เป็นวาร์ปไปข้างหน้า 10 บล็อก คูลดาวน์ 8 วิ"
+ ],
+ "not_supported": []
+}

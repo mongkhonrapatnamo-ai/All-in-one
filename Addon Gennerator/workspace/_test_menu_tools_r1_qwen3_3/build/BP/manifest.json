@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Help Menu Staff [BP]",
+    "description": "ไม้ค้ำเมนูช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า, บัฟพลังโจมตี\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "5c8502f8-8b65-469a-b7a1-5e40d04e4952",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "35eaa011-d68b-4ca7-9ba1-3a5195824f91",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "349304f5-a702-488e-9acc-b0002390e849",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c5151ee7-b458-4172-9a48-99225d1b9160",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "addon-generator",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["agent/server.py", "--no-browser"],
+      "port": 1560
+    },
+    {
+      "name": "addon-generator-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["agent/server.py", "--no-browser", "--port=1561"],
+      "port": 1561
+    }
+  ]
+}

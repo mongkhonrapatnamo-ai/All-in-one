@@ -1,0 +1,49 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sword of Flame [BP]",
+    "description": "ดาบเพลิง ดาเมจ 10 ฟันโดนติดไฟ 4 วินาที พร้อมพาร์ติเคิลไฟ\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "24a2a76b-7698-4666-9404-bca5b7ef873e",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ec3f9c19-d57b-4785-9b7c-465a333a7c14",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b6f36ade-a6b5-45be-b754-d6bd0e57c1f9",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

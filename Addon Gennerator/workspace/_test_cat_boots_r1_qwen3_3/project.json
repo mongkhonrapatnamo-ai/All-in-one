@@ -1,0 +1,90 @@
+{
+ "name": "_test_cat_boots_r1_qwen3.",
+ "slug": "_test_cat_boots_r1_qwen3_3",
+ "category": "wearable",
+ "created": 1790524004.5011184,
+ "updated": 1790524263.2250783,
+ "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+ "files": [
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": null,
+ "history": [
+  {
+   "t": 1790524004.526872,
+   "role": "user",
+   "text": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้"
+  }
+ ],
+ "issues": [],
+ "warnings": [],
+ "playtest": null,
+ "status": "error",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "dfb8baee-e914-4c4a-a9c4-9b90a7df3fcf",
+  "uuid_bp_data": "f195c54c-88e6-4bcc-98c1-ae7113bf661e",
+  "uuid_bp_script": "61a09072-2a50-4790-86fd-5bab574b2e92",
+  "uuid_rp": "bdb200dc-0661-47a3-a7de-853a13032a48",
+  "uuid_rp_res": "ebdb0301-f5ef-4755-a614-3ee388ae738f"
+ },
+ "changes": []
+}

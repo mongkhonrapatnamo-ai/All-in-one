@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ink Skill Doll [BP]",
+    "description": "ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัวทำให้ตาบอดและติดพิษ\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "45c1665b-944b-4ad1-8765-4a4ada6fd3b8",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a4982c37-d0b4-49b6-98db-96d4b7b43183",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "41bcaae8-7edc-4b2c-a0ec-7df3217d0c69",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ebe34838-9f6e-4823-ab13-cb6b03a69905",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

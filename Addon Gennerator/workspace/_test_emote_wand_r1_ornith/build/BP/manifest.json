@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Emote Staff BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "743058e7-194a-4f25-9627-89f2a6a5a070",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "a5b3ca19-c68a-4ab8-a8d1-9b17a533780c",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "91f468c0-74fd-4c6e-addc-73a4a417c11f",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2c245c8b-4bba-4440-bd89-5d4c4e0b2b04",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

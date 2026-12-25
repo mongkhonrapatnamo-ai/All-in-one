@@ -1,0 +1,155 @@
+{
+ "name": "หัว",
+ "slug": "หัว_2",
+ "category": "wearable",
+ "created": 1790671814.6482613,
+ "updated": 1790671870.1547546,
+ "request": "",
+ "files": [
+  {
+   "name": "alex (62).png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     512,
+     512
+    ]
+   },
+   "summary": "alex (62).png: รูป 512x512 px",
+   "note": "",
+   "size": 12541
+  },
+  {
+   "name": "Black hair, red eyes .geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.unknown",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "Waist",
+       "Head",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "Waist"
+      ],
+      "cubes": 3,
+      "poly_mesh": false,
+      "attach_guess": "head"
+     }
+    ]
+   },
+   "summary": "Black hair, red eyes .geo.json: โมเดล geometry.unknown (tex 64x64, 3 bones: Waist, Head, bone; น่าจะติดที่ head)",
+   "note": "",
+   "size": 798
+  }
+ ],
+ "spec": {
+  "pack_name": "หัว",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "black_hair_red_eyes",
+    "name": "Black Hair Red Eyes",
+    "kind": "wearable",
+    "icon": null,
+    "model": "Black hair, red eyes .geo.json",
+    "texture": "alex (62).png",
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "slot": "head",
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1790671870.0423415,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790671870.1547499,
+   "role": "ai",
+   "text": "แพ็ก: หัว  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Black Hair Red Eyes (black_hair_red_eyes) — ของสวมใส่ · ใส่ที่ head · โมเดล Black hair, red eyes .geo.json"
+  }
+ ],
+ "issues": [],
+ "warnings": [
+  "black_hair_red_eyes: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "black_hair_red_eyes: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกไว้กับ 'head' ให้แล้ว ตำแหน่งอาจต้องขยับใน Blockbench"
+ ],
+ "playtest": null,
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "f5a257e6-51a9-454f-b28a-79ecdfe18baf",
+  "uuid_bp_data": "accf8e7c-5fc0-4b2a-b7a3-f51b104c440a",
+  "uuid_bp_script": "e12e80a6-1e42-4e94-9f09-f39f8a7c4de0",
+  "uuid_rp": "709232c1-7570-439b-a349-50bfc561fafa",
+  "uuid_rp_res": "1608b0f5-44f4-4804-ac11-0b8ed09eae83"
+ },
+ "quick": {
+  "pack_name": "หัว",
+  "items": [
+   {
+    "name": "Black Hair Red Eyes",
+    "icon": null,
+    "model": "Black hair, red eyes .geo.json",
+    "texture": "alex (62).png",
+    "abilities": [],
+    "skills": [],
+    "buttons": [],
+    "kind": "wearable",
+    "slot": "head"
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "_auto": true
+ },
+ "quick_map": {
+  "items": [
+   "black_hair_red_eyes"
+  ],
+  "skills": {},
+  "buttons": {},
+  "events": {},
+  "sets": {},
+  "ns": "mb"
+ },
+ "not_supported": []
+}

@@ -1,0 +1,294 @@
+{
+ "name": "_test_ink_doll_r1_qwen3.",
+ "slug": "_test_ink_doll_r1_qwen3_6",
+ "category": "skill",
+ "created": 1790539601.6025968,
+ "updated": 1790540050.1915197,
+ "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+ "files": [
+  {
+   "name": "ink_strike.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_strike.ogg: ไฟล์เสียง",
+   "note": "เสียงยิงหมึก",
+   "size": 132516
+  },
+  {
+   "name": "ink_blast.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_blast.ogg: ไฟล์เสียง",
+   "note": "เสียงระเบิดหมึก",
+   "size": 132964
+  },
+  {
+   "name": "ranka_shot.particle.json",
+   "role": "particle",
+   "kind": "particle",
+   "info": {
+    "identifier": "mb:ranka_shot",
+    "texture": "textures/particle/mb_ring",
+    "material": "particles_blend"
+   },
+   "summary": "ranka_shot.particle.json: พาร์ติเคิล mb:ranka_shot (รูป textures/particle/mb_ring)",
+   "note": "หางของลูกหมึก",
+   "size": 2169
+  },
+  {
+   "name": "mb_ring.png",
+   "role": "particle_texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     256,
+     256
+    ]
+   },
+   "summary": "mb_ring.png: รูป 256x256 px",
+   "note": "รูปของพาร์ติเคิล ranka_shot",
+   "size": 21117
+  }
+ ],
+ "spec": {
+  "pack_name": "Ink Skill Doll",
+  "summary": "ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัว",
+  "items": [
+   {
+    "id": "ink_skill_doll",
+    "name": "§0ตุ๊กตาสกิลหมึก",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "skills": [
+     "ink_piercing_shot",
+     "ink_burst_aoe"
+    ],
+    "use_cooldown": 0.5,
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "animations": {
+     "third_person": "animation.player.shield_block_main_hand",
+     "first_person": "animation.player.first_person.map_hold_main_hand"
+    },
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": []
+   },
+   {
+    "id": "mb_ring_texture",
+    "name": "§rTexture: mb_ring",
+    "kind": "misc",
+    "icon": null,
+    "model": null,
+    "texture": "mb_ring.png",
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [
+   {
+    "id": "ink_piercing_shot",
+    "name": "Ink Piercing Shot",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_strike",
+      "volume": 1,
+      "pitch": 1.2
+     },
+     {
+      "do": "projectile",
+      "speed": 2.5,
+      "pierce": true,
+      "trail": "mb:ranka_shot",
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 10,
+        "cause": "magic"
+       }
+      ]
+     },
+     {
+      "do": "particle",
+      "id": "mb:ranka_shot",
+      "pattern": "ring",
+      "points": 8
+     }
+    ],
+    "cooldown": 4,
+    "mana": 25,
+    "color": "§c"
+   },
+   {
+    "id": "ink_burst_aoe",
+    "name": "Ink Burst AOE",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_blast",
+      "volume": 1.5,
+      "pitch": 0.8
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:explosion_particle",
+      "pattern": "sphere",
+      "points": 32
+     },
+     {
+      "do": "aoe",
+      "radius": 8,
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 6,
+        "cause": "magic"
+       },
+       {
+        "do": "effect",
+        "effect": "blindness",
+        "seconds": 5
+       },
+       {
+        "do": "effect",
+        "effect": "poison",
+        "seconds": 5
+       }
+      ]
+     },
+     {
+      "do": "shake",
+      "intensity": 0.4
+     }
+    ],
+    "cooldown": 15,
+    "mana": 60,
+    "color": "§6"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 2
+  },
+  "not_supported": [
+   "Explicitly linking mb_ring.png to the particle definition in the spec JSON is not possible as this is handled by the builder via uploaded file metadata; the spec assumes the builder correctly associates mb_ring.png with mb:ranka_shot."
+  ],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790539601.6206658,
+   "role": "user",
+   "text": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast"
+  },
+  {
+   "t": 1790540050.1914973,
+   "role": "ai",
+   "text": "แพ็ก: Ink Skill Doll  (ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัว)\n• §0ตุ๊กตาสกิลหมึก (ink_skill_doll) — ไอเทมสกิล · สกิล 2 อัน\n• §rTexture: mb_ring (mb_ring_texture) — ไอเทม\n  ✦ สกิล Ink Piercing Shot: คูลดาวน์ 4 วิ, มานา 25 → sound → projectile(damage 10) → particle\n  ✦ สกิล Ink Burst AOE: คูลดาวน์ 15 วิ, มานา 60 → sound → particle → aoe(damage 6, effect blindness, effect poison) → shake"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล ink_piercing_shot: damage_total=20, damage_calls=2, particles=15, sounds=1 ; สกิล ink_burst_aoe: damage_total=18, damage_calls=3, effects=6, particles=32, sounds=1, commands=1 ; ไอเทม mb:ink_skill_doll: damage_total=38, damage_calls=5, effects=6, particles=47, sounds=4, commands=1 ; ไอเทม mb:mb_ring_texture: ไม่เกิดอะไร",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "ink_skill_doll: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "mb_ring_texture: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:ink_skill_doll": {
+    "uses": 2,
+    "total": {
+     "damage_total": 38,
+     "damage_calls": 5,
+     "effects": 6,
+     "particles": 47,
+     "sounds": 4,
+     "commands": 1
+    }
+   },
+   "mb:mb_ring_texture": {
+    "uses": 1,
+    "total": {}
+   }
+  },
+  "skills": {
+   "ink_piercing_shot": {
+    "damage_total": 20,
+    "damage_calls": 2,
+    "particles": 15,
+    "sounds": 1
+   },
+   "ink_burst_aoe": {
+    "damage_total": 18,
+    "damage_calls": 3,
+    "effects": 6,
+    "particles": 32,
+    "sounds": 1,
+    "commands": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 4,
+   "particles": 47,
+   "actionbar": 135,
+   "getEntities": 19,
+   "damage_calls": 5,
+   "damage_total": 38,
+   "effects": 6,
+   "effect:blindness": 3,
+   "effect:poison": 3,
+   "commands": 1
+  },
+  "commands": [
+   "camerashake add @s 0.4 0.6 positional"
+  ],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 2 · สกิล 2 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "59480d48-b9bb-4d98-b595-0f93ce173f38",
+  "uuid_bp_data": "41d05f55-3e1d-42f0-b92c-c81053513095",
+  "uuid_bp_script": "1c8d62e4-2f47-410b-84c7-4797496da347",
+  "uuid_rp": "6a6721d1-1bc3-4bda-a803-0c69a69e4ec5",
+  "uuid_rp_res": "b6cc62ef-313f-4b75-b56b-11af49101cbf"
+ },
+ "changes": [],
+ "not_supported": [
+  "Explicitly linking mb_ring.png to the particle definition in the spec JSON is not possible as this is handled by the builder via uploaded file metadata; the spec assumes the builder correctly associates mb_ring.png with mb:ranka_shot."
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ดาบแมว (สร้างเร็ว) BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "95dc0e34-2607-4fb0-b39f-58934c175e90",
+    "version": [
+      1,
+      0,
+      4
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "4c26a3d1-6174-4da2-8ca4-4e5722c2655e",
+      "version": [
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "4a5a3aa4-2d39-4792-b00e-497c41da2c17",
+      "version": [
+        1,
+        0,
+        4
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7a670b59-8bd0-42a1-bab6-4c47ae420041",
+      "version": [
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

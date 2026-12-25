@@ -1,0 +1,785 @@
+{
+ "aimassist": {
+  "description": "Enable Aim Assist",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<players> <set> [x angle] [y angle] [max distance] [target mode] [preset id]",
+   "<players> <clear>"
+  ]
+ },
+ "allowlist": {
+  "description": "Manages the server allowlist.",
+  "aliases": [
+   "whitelist"
+  ],
+  "permission": 4,
+  "forms": [
+   "<action> [name]"
+  ]
+ },
+ "camera": {
+  "description": "Issues a camera instruction",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<players> <set> <preset> <ease> <easeTime> <easeType> <pos> <position> <rot> <xRot> <yRot>",
+   "<players> <set> <preset> <ease> <easeTime> <easeType> <pos> <position> <facing> <lookAtEntity>",
+   "<players> <set> <preset> <ease> <easeTime> <easeType> <pos> <position> <facing> <lookAtPosition>",
+   "<players> <set> <preset> <ease> <easeTime> <easeType> <pos> <position>",
+   "<players> <set> <preset> <ease> <easeTime> <easeType> <rot> <xRot> <yRot>",
+   "<players> <set> <preset> <ease> <easeTime> <easeType> <facing> <lookAtEntity>"
+  ]
+ },
+ "camerashake": {
+  "description": "Applies shaking to the players' camera with a specified intensity and duration.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<action> <player> [intensity] [seconds] [shakeType]",
+   "<action> [player]"
+  ]
+ },
+ "changesetting": {
+  "description": "Changes a setting on the dedicated server while it's running.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   "<setting> <value>",
+   "<setting> <value>",
+   "<setting> <value>"
+  ]
+ },
+ "clear": {
+  "description": "Clears items from player inventory.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "[player] [itemName] [data] [maxCount]"
+  ]
+ },
+ "clearspawnpoint": {
+  "description": "Removes the spawn point for a player.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "[player]"
+  ]
+ },
+ "clone": {
+  "description": "Clones blocks from one region to another.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<begin> <end> <destination> [maskMode] [cloneMode]",
+   "<begin> <end> <destination> <maskMode> <cloneMode> <tileName> [blockStates]"
+  ]
+ },
+ "controlscheme": {
+  "description": "Sets or clears control scheme.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<players> <set> <control scheme>",
+   "<players> <clear>"
+  ]
+ },
+ "damage": {
+  "description": "Apply damage to the specified entities.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<target> <amount> [cause]",
+   "<target> <amount> <cause> <origin> <damager>"
+  ]
+ },
+ "daylock": {
+  "description": "Locks and unlocks the day-night cycle.",
+  "aliases": [
+   "alwaysday"
+  ],
+  "permission": 1,
+  "forms": [
+   "[lock]"
+  ]
+ },
+ "deop": {
+  "description": "Revokes operator status from a player.",
+  "aliases": [],
+  "permission": 2,
+  "forms": [
+   "<player>"
+  ]
+ },
+ "dialogue": {
+  "description": "Opens NPC dialogue for a player.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<open> <npc> <player> [sceneName]",
+   "<change> <npc> <sceneName> [players]"
+  ]
+ },
+ "difficulty": {
+  "description": "Sets the difficulty level.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<difficulty>",
+   "<difficulty>"
+  ]
+ },
+ "editor-allowlist": {
+  "description": "Manages the editor allowlist.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   "<action>"
+  ]
+ },
+ "effect": {
+  "description": "Add or remove status effects.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<player> <Mode> [effect]",
+   "<player> <effect> [seconds] [amplifier] [hideParticles]",
+   "<player> <effect> <Mode> [amplifier] [hideParticles]"
+  ]
+ },
+ "enchant": {
+  "description": "Adds an enchantment to a player's selected item.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<player> <enchantmentName> [level]",
+   "<player> <enchantmentId> [level]"
+  ]
+ },
+ "event": {
+  "description": "Triggers an event for the specified object(s)",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<entity> <target> <eventName>"
+  ]
+ },
+ "execute": {
+  "description": "Executes a command on behalf of one or more entities.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<subcommand> <origin> <chainedCommand>",
+   "<subcommand> <origin> <chainedCommand>",
+   "<subcommand> <dimension> <chainedCommand>",
+   "<subcommand> <position> <chainedCommand>",
+   "<subcommand> <secondary subcommand> <origin> <chainedCommand>",
+   "<subcommand> <yaw> <pitch> <chainedCommand>"
+  ]
+ },
+ "fill": {
+  "description": "Fills all or parts of a region with a specific block.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<from> <to> <tileName> <blockStates> [oldBlockHandling]",
+   "<from> <to> <tileName> [oldBlockHandling]",
+   "<from> <to> <tileName> <blockStates> <oldBlockHandling> [replaceTileName] [replaceBlockStates]",
+   "<from> <to> <tileName> <oldBlockHandling> [replaceTileName] [replaceBlockStates]"
+  ]
+ },
+ "fog": {
+  "description": "Add or remove fog settings file",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<victim> <mode> <fogId> <userProvidedId>",
+   "<victim> <mode> <userProvidedId>"
+  ]
+ },
+ "function": {
+  "description": "Runs commands found in the corresponding function file.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<name>"
+  ]
+ },
+ "gamemode": {
+  "description": "Sets a player's game mode.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<gameMode> [player]",
+   "<gameMode> [player]"
+  ]
+ },
+ "gamerule": {
+  "description": "Sets or queries a game rule value.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "",
+   "<rule> <value>",
+   "<rule> [value]",
+   "<rule> [value]"
+  ]
+ },
+ "gametest": {
+  "description": "Interacts with gametest.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<mode>",
+   "<mode> <testName> [rotationSteps]",
+   "<mode> <testName> <stopOnFailure> <repeatCount> [rotationSteps]",
+   "<mode> [tag] [rotationSteps]",
+   "<mode> [tag] [rotationSteps]",
+   "<mode>"
+  ]
+ },
+ "give": {
+  "description": "Gives an item to a player.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<player> <itemName> [amount] [data] [components]"
+  ]
+ },
+ "help": {
+  "description": "Provides help/list of commands.",
+  "aliases": [
+   "?"
+  ],
+  "permission": 0,
+  "forms": [
+   "[command]",
+   "<page>"
+  ]
+ },
+ "hud": {
+  "description": "Changes the visibility of hud elements.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<target> <visible> [hud_element]"
+  ]
+ },
+ "inputpermission": {
+  "description": "Sets whether or not a player's input can affect their character.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<option> <targets> <permission> <state>",
+   "<option> <targets> <permission> [state]"
+  ]
+ },
+ "kick": {
+  "description": "Kicks a player from the server.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<name> <reason>"
+  ]
+ },
+ "kill": {
+  "description": "Kills entities (players, mobs, etc.).",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "[target]"
+  ]
+ },
+ "list": {
+  "description": "Lists players on the server.",
+  "aliases": [],
+  "permission": 0,
+  "forms": [
+   ""
+  ]
+ },
+ "locate": {
+  "description": "Displays the coordinates for the closest structure or biome of a given type.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<subcommand> <structure> [useNewChunksOnly]",
+   "<subcommand> <biome>"
+  ]
+ },
+ "loot": {
+  "description": "Drops the given loot table into the specified inventory or into the world.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<target> <position> <source> <loot_table> [<tool>|mainhand|offhand]",
+   "<target> <position> <source> <entity> [<tool>|mainhand|offhand]",
+   "<target> <position> <source> <TargetBlockPosition> [<tool>|mainhand|offhand]",
+   "<target> <players> <source> <loot_table> [<tool>|mainhand|offhand]",
+   "<target> <players> <source> <entity> [<tool>|mainhand|offhand]",
+   "<target> <players> <source> <TargetBlockPosition> [<tool>|mainhand|offhand]"
+  ]
+ },
+ "me": {
+  "description": "Displays a message about yourself.",
+  "aliases": [],
+  "permission": 0,
+  "forms": [
+   "<message>"
+  ]
+ },
+ "mobevent": {
+  "description": "Controls what mob events are allowed to run.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<event> [value]"
+  ]
+ },
+ "music": {
+  "description": "Allows you to control playing music tracks.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<action> <trackName> [volume] [fadeSeconds] [repeatMode]",
+   "<action> <trackName> [volume] [fadeSeconds] [repeatMode]",
+   "<action> [fadeSeconds]",
+   "<action> <volume>"
+  ]
+ },
+ "op": {
+  "description": "Grants operator status to a player.",
+  "aliases": [],
+  "permission": 2,
+  "forms": [
+   "<player>"
+  ]
+ },
+ "packstack": {
+  "description": "Prints client or server pack stack to chat",
+  "aliases": [],
+  "permission": 0,
+  "forms": [
+   "<stackType> [verbose] [exclude-vanilla]"
+  ]
+ },
+ "particle": {
+  "description": "Creates a particle emitter",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<effect> [position]"
+  ]
+ },
+ "permission": {
+  "description": "Reloads and applies permissions.",
+  "aliases": [
+   "ops"
+  ],
+  "permission": 2,
+  "forms": [
+   "<action>",
+   "<action> <player> [permission]"
+  ]
+ },
+ "place": {
+  "description": "Places a jigsaw structure, feature, or feature rule in the world.",
+  "aliases": [],
+  "permission": 2,
+  "forms": [
+   "<action> <structure> [pos] [ignoreStartHeight] [keepJigsaws] [includeEntities] [liquidSettings]",
+   "<action> <pool> <jigsawTarget> <maxDepth> [pos] [keepJigsaws] [includeEntities] [liquidSettings]",
+   "<action> <feature> [position]",
+   "<action> <featurerule> [position]"
+  ]
+ },
+ "playanimation": {
+  "description": "Makes one or more entities play a one-off animation. Assumes all variables are setup correctly.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<entity> <animation> [next_state] [blend_out_time] [stop_expression] [controller]"
+  ]
+ },
+ "playsound": {
+  "description": "Plays a sound.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<sound> [player] [position] [volume] [pitch] [minimumVolume]"
+  ]
+ },
+ "project": {
+  "description": "Manipulate the currently loaded project",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<subcommand> <exportType>"
+  ]
+ },
+ "recipe": {
+  "description": "Unlocks recipe in the recipe book for a player.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<give> <player> <recipe>",
+   "<take> <player> <recipe>"
+  ]
+ },
+ "reload": {
+  "description": "Reloads all function and script files from all behavior packs, or optionally reloads the world and all resource and behavior packs.",
+  "aliases": [],
+  "permission": 2,
+  "forms": [
+   "[all]"
+  ]
+ },
+ "reloadconfig": {
+  "description": "Reloads configuration files relating to variables, secrets, permissions, etc.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   ""
+  ]
+ },
+ "reloadpacketlimitconfig": {
+  "description": "Reload packet limit config from file",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   ""
+  ]
+ },
+ "replaceitem": {
+  "description": "Replaces items in inventories.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<block> <position> <slotType> <slotId> <itemName> [amount] [data] [components]",
+   "<entity> <target> <slotType> <slotId> <itemName> [amount] [data] [components]",
+   "<block> <position> <slotType> <slotId> <oldItemHandling> <itemName> [amount] [data] [components]",
+   "<entity> <target> <slotType> <slotId> <oldItemHandling> <itemName> [amount] [data] [components]"
+  ]
+ },
+ "ride": {
+  "description": "Makes entities ride other entities, stops entities from riding, makes rides evict their riders, or summons rides or riders.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<riders> <mode> <ride> [teleportRules] [howToFill]",
+   "<riders> <mode>",
+   "<rides> <mode>",
+   "<rides> <mode> <entityType> [spawnEvent] [nameTag]",
+   "<riders> <mode> <entityType> [rideRules] [spawnEvent] [nameTag]"
+  ]
+ },
+ "save": {
+  "description": "Control or check how the game saves data to disk.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   "<mode>"
+  ]
+ },
+ "say": {
+  "description": "Sends a message in the chat to other players.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<message>"
+  ]
+ },
+ "schedule": {
+  "description": "Schedules an action to be executed once an area is loaded, or after a certain amount of time.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<mode> <condition> <function> <time> [DelayMode]",
+   "<mode> <condition> <function> <time> [DelayMode]",
+   "<mode> <condition> <function> <time> [DelayMode]",
+   "<mode> <condition> <function> <time> [DelayMode]",
+   "<mode> <condition> <function>",
+   "<mode> <function>"
+  ]
+ },
+ "scoreboard": {
+  "description": "Tracks and displays scores for various objectives.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<category> <action> <objective> <criteria> [displayName]",
+   "<category> <action> <objective>",
+   "<category> <action>",
+   "<category> <action> <displaySlot> [objective] [sortOrder]",
+   "<category> <action> <displaySlot> [objective]",
+   "<category> <action> [playername]"
+  ]
+ },
+ "script": {
+  "description": "Script debugger commands.",
+  "aliases": [],
+  "permission": 2,
+  "forms": [
+   "<mode> <action> <port>",
+   "<mode> <action> [host] [port]",
+   "<mode> <action>",
+   "<mode> <action>",
+   "<mode> <action>",
+   "<mode> <action>"
+  ]
+ },
+ "scriptevent": {
+  "description": "Triggers a script event with an ID and message.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<messageId> <message>"
+  ]
+ },
+ "sendshowstoreoffer": {
+  "description": "Sends a request to show a store offer to the target player.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   "<player> <redirectType> <offerId>",
+   "<player> <redirectType>"
+  ]
+ },
+ "setblock": {
+  "description": "Changes a block to another block.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<position> <tileName> <blockStates> [oldBlockHandling]",
+   "<position> <tileName> [oldBlockHandling]"
+  ]
+ },
+ "setmaxplayers": {
+  "description": "Sets the maximum number of players for this game session.",
+  "aliases": [],
+  "permission": 3,
+  "forms": [
+   "<maxPlayers>"
+  ]
+ },
+ "setworldspawn": {
+  "description": "Sets the world spawn.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "[spawnPoint]"
+  ]
+ },
+ "spawnpoint": {
+  "description": "Sets the spawn point for a player.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "[player] [spawnPos]"
+  ]
+ },
+ "spreadplayers": {
+  "description": "Teleports entities to random locations.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<x> <z> <spreadDistance> <maxRange> <victim> [maxHeight]"
+  ]
+ },
+ "stop": {
+  "description": "Stops the server.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   ""
+  ]
+ },
+ "stopsound": {
+  "description": "Stops a sound.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<player> [sound]"
+  ]
+ },
+ "structure": {
+  "description": "Saves or loads a structure in the world.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<action> <name> <from> <to> [saveMode]",
+   "<action> <name> <from> <to> [includeEntities] [saveMode] [includeBlocks]",
+   "<action> <name>",
+   "<action> <name> <to> [rotation] [mirror] [includeEntities] [includeBlocks] [waterlogged] [integrity] [seed]",
+   "<action> <name> <to> [rotation] [mirror] [animationMode] [animationSeconds] [includeEntities] [includeBlocks] [waterlogged] [integrity] [seed]"
+  ]
+ },
+ "summon": {
+  "description": "Summons an entity.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<entityType> [spawnPos] [yRot] [xRot] [spawnEvent] [nameTag]",
+   "<entityType> <nameTag> [spawnPos]",
+   "<entityType> [spawnPos] <facing> <lookAtPosition> [spawnEvent] [nameTag]",
+   "<entityType> [spawnPos] <facing> <lookAtEntity> [spawnEvent] [nameTag]"
+  ]
+ },
+ "tag": {
+  "description": "Manages tags stored in entities.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<entity> <action> <name>",
+   "<entity> <action>"
+  ]
+ },
+ "teleport": {
+  "description": "Teleports entities (players, mobs, etc.).",
+  "aliases": [
+   "tp"
+  ],
+  "permission": 1,
+  "forms": [
+   "<destination> [checkForBlocks]",
+   "<destination> [yRot] [xRot] [checkForBlocks]",
+   "<destination> <facing> <lookAtPosition> [checkForBlocks]",
+   "<destination> <facing> <lookAtEntity> [checkForBlocks]",
+   "<victim> <destination> [yRot] [xRot] [checkForBlocks]",
+   "<victim> <destination> [checkForBlocks]"
+  ]
+ },
+ "tell": {
+  "description": "Sends a private message to one or more players.",
+  "aliases": [
+   "w",
+   "msg"
+  ],
+  "permission": 0,
+  "forms": [
+   "<target> <message>"
+  ]
+ },
+ "tellraw": {
+  "description": "Sends a JSON message to players.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<target> <raw json message>"
+  ]
+ },
+ "testfor": {
+  "description": "Counts entities (players, mobs, items, etc.) matching specified conditions.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<victim>"
+  ]
+ },
+ "testforblock": {
+  "description": "Tests whether a certain block is in a specific location.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<position> <tileName> [blockStates]"
+  ]
+ },
+ "testforblocks": {
+  "description": "Tests whether the blocks in two regions match.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<begin> <end> <destination> [mode]"
+  ]
+ },
+ "tickingarea": {
+  "description": "Add, remove, or list ticking areas.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<mode> <from> <to> [name] [preload]",
+   "<mode> <circle> <center> <radius> [name] [preload]",
+   "<mode> <position>",
+   "<mode> <name>",
+   "<mode>",
+   "<mode> [all-dimensions]"
+  ]
+ },
+ "time": {
+  "description": "Changes or queries the world's game time.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<mode> <amount>",
+   "<mode> <amount>",
+   "<mode> <time>",
+   "<mode> <time>"
+  ]
+ },
+ "title": {
+  "description": "Controls screen titles.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<player> <clear>",
+   "<player> <reset>",
+   "<player> <titleLocation> <titleText>",
+   "<player> <times> <fadeIn> <stay> <fadeOut>"
+  ]
+ },
+ "titleraw": {
+  "description": "Controls screen titles with JSON messages.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<player> <clear>",
+   "<player> <reset>",
+   "<player> <titleLocation> <raw json titleText>",
+   "<player> <times> <fadeIn> <stay> <fadeOut>"
+  ]
+ },
+ "toggledownfall": {
+  "description": "Toggles the weather.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   ""
+  ]
+ },
+ "transfer": {
+  "description": "Transfers a player to another server.",
+  "aliases": [],
+  "permission": 4,
+  "forms": [
+   "<pfidOrMSA> <server> [port]"
+  ]
+ },
+ "weather": {
+  "description": "Sets the weather.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<type> [duration]",
+   "<query>"
+  ]
+ },
+ "wsserver": {
+  "description": "Attempts to connect to the websocket server on the provided URL.",
+  "aliases": [
+   "connect"
+  ],
+  "permission": 2,
+  "forms": [
+   "<serverUri>"
+  ]
+ },
+ "xp": {
+  "description": "Adds or removes player experience.",
+  "aliases": [],
+  "permission": 1,
+  "forms": [
+   "<amount> [player]",
+   "<amount> [player]"
+  ]
+ }
+}

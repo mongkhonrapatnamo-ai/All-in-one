@@ -1,0 +1,69 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.axe_off_hide": {
+			"loop": true,
+			"bones": {
+				"axe-main": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.axe_invis": {
+			"loop": true,
+			"bones": {
+				"axe-main": {
+					"scale": 0
+				},
+				"axe-offhand": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.dagger_off_hide": {
+			"loop": true,
+			"bones": {
+				"dagger-main": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_2": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_1": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_2": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.dagger_invis": {
+			"loop": true,
+			"bones": {
+				"dagger-main": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_2": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_1": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_2": {
+					"scale": 0
+				},
+				"dagger-offhand": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.katana_back_hide": {
+			"loop": true,
+			"bones": {
+				"katana-offhand-body": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gesture Stick [BP]",
+    "description": "ไม้ท่าทาง กดใช้เปิดเมนูเลือกท่า โบกมือและโค้งคำนับ\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "14293f7c-753a-46c4-b059-049df68d62c0",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "84b8a5a3-b75d-481c-b625-35191434eca7",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ae98812d-8f8d-40f7-9c1c-7593bb38a8f3",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "42b7bc8c-484d-470f-a9b5-2f9a7d040a09",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

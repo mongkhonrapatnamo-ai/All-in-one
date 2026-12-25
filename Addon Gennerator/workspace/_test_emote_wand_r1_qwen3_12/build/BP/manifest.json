@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gesture Staff BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "7141a7e7-7654-4a08-bc60-87b3d04d8716",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "aec410b5-ab84-4b5f-9330-51b878f66472",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "1500497b-4f90-470e-8b18-9acb2ea1f2c8",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bb086cd1-5f83-4cd0-943f-18c4fc446c46",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

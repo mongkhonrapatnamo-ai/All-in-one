@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fire Sword [BP]",
+    "description": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "4406a1d3-13a6-4b61-b670-48b8eab12840",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6ea0eb8d-5928-4fea-a0eb-d2959d146c48",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ff911c6b-c454-478e-83b6-75c12b9cc73b",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "29fdc999-1402-4425-8d0f-9f12dc450b0b",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

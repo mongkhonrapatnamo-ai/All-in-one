@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Broken Demo BP",
+    "description": "แพ็กตัวอย่างที่ 'พัง' ไว้ดูว่า MCSim จับอะไรได้บ้าง",
+    "uuid": "9b2e0000-1111-4222-8333-444455556666",
+    "version": [1, 0, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9b2e0000-1111-4222-8333-444455556666",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "9b2e0000-1111-4222-8333-444455557777",
+      "version": "1.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.13.0"
+    }
+  ]
+}

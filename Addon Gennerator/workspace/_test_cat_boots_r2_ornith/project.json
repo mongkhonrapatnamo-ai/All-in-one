@@ -1,0 +1,188 @@
+{
+ "name": "_test_cat_boots_r2_ornith",
+ "slug": "_test_cat_boots_r2_ornith",
+ "category": "wearable",
+ "created": 1790522355.161867,
+ "updated": 1790522523.5625267,
+ "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+ "files": [
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": {
+  "pack_name": "Cat Shoes",
+  "summary": "รองเท้าแมว ใส่แล้ววิ่งเร็วและกระโดดสูง",
+  "items": [
+   {
+    "id": "cat_shoe",
+    "name": "รองเท้าแมว",
+    "kind": "wearable",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "slot": "feet",
+    "durability": 200,
+    "while_worn": [
+     {
+      "do": "effect",
+      "effect": "speed",
+      "seconds": 30,
+      "level": 2,
+      "target": "self"
+     },
+     {
+      "do": "effect",
+      "effect": "jump_boost",
+      "seconds": 30,
+      "level": 2,
+      "target": "self"
+     }
+    ],
+    "stack_size": 1,
+    "damage_value": 0,
+    "hold_type": "auto",
+    "use_cooldown_value": 0,
+    "on_hit_value": [],
+    "while_held_value": [],
+    "skills_value": [],
+    "stack": 1,
+    "damage": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790522355.187715,
+   "role": "user",
+   "text": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้"
+  },
+  {
+   "t": 1790522523.5625246,
+   "role": "ai",
+   "text": "แพ็ก: Cat Shoes  (รองเท้าแมว ใส่แล้ววิ่งเร็วและกระโดดสูง)\n• รองเท้าแมว (cat_shoe) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect, effect"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:cat_shoe: effects=6",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:cat_shoe": {
+    "uses": 1,
+    "while_worn": {
+     "effects": 6
+    },
+    "total": {
+     "effects": 6
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "effects": 6,
+   "effect:speed": 3,
+   "effect:jump_boost": 3
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "58d90e09-dd09-4730-892b-0718e7fc6acd",
+  "uuid_bp_data": "3fd93101-75ad-475f-874c-9dfa991797b1",
+  "uuid_bp_script": "d8a6037f-a3ae-4ea4-af5a-f898bed27add",
+  "uuid_rp": "efcbb806-68f3-49ea-839a-191c35de2e52",
+  "uuid_rp_res": "8f92c44f-45c2-4709-8cfd-b1ae92e7caa0"
+ },
+ "changes": [],
+ "not_supported": []
+}

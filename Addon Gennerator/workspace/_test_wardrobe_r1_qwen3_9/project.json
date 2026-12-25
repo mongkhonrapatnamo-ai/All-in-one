@@ -1,0 +1,234 @@
+{
+ "name": "_test_wardrobe_r1_qwen3.",
+ "slug": "_test_wardrobe_r1_qwen3_9",
+ "category": "wardrobe",
+ "created": 1790557442.1692636,
+ "updated": 1790557661.4525757,
+ "request": "ตู้เสื้อผ้า มีหมวดทรงผม 2 แบบ: ผมกระต่าย (bunny_head) กับ ผมกระต่ายสีเข้ม (ใช้โมเดลเดียวกันแต่เท็กซ์เจอร์ bunny_head_dark) ใช้ไอคอน bunny_head_icon กับทั้งสองแบบ",
+ "files": [
+  {
+   "name": "bunny_head.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mb_player_body",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "PRoot",
+       "PWaist",
+       "PBody1",
+       "PBody2",
+       "PRightArm1",
+       "PRightArm2",
+       "bone3",
+       "PLeftArm1",
+       "PLeftArm2",
+       "PRightLeg1",
+       "PRightLeg2",
+       "PLeftLeg1",
+       "PLeftLeg2",
+       "PHead"
+      ],
+      "bone_count": 14,
+      "roots": [
+       "PRoot"
+      ],
+      "cubes": 22,
+      "poly_mesh": false,
+      "attach_guess": "hand_or_unknown"
+     }
+    ]
+   },
+   "summary": "bunny_head.geo.json: โมเดล geometry.mb_player_body (tex 64x64, 14 bones: PRoot, PWaist, PBody1, PBody2, PRightArm1, PRightArm2, bone3, PLeftArm1, PLeftArm2, PRightLeg1, PRightLeg2, PLeftLeg1...; น่าจะติดที่ hand_or_unknown)",
+   "note": "โมเดลหัว/ทรงผม",
+   "size": 7378
+  },
+  {
+   "name": "bunny_head.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "bunny_head.png: รูป 1024x1024 px",
+   "note": "ลายผมปกติ",
+   "size": 109589
+  },
+  {
+   "name": "bunny_head_dark.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "bunny_head_dark.png: รูป 1024x1024 px",
+   "note": "ลายผมสีเข้ม",
+   "size": 67870
+  },
+  {
+   "name": "bunny_head_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     66,
+     140
+    ]
+   },
+   "summary": "bunny_head_icon.png: รูป 66x140 px",
+   "note": "รูปปุ่มในเมนูตู้",
+   "size": 16035
+  }
+ ],
+ "spec": {
+  "pack_name": "Bunny Wardrobe",
+  "summary": "ตู้เสื้อผ้าสำหรับเปลี่ยนทรงผมกระต่าย มี 2 แบบ: ผมปกติและผมสีเข้ม ใช้โมเดลเดียวกันแต่ต่างเท็กซ์เจอร์",
+  "items": [
+   {
+    "id": "wardrobe_opener",
+    "name": "§dตู้เสื้อผ้าทรงผม",
+    "kind": "menu",
+    "icon": "bunny_head_icon.png",
+    "model": null,
+    "texture": null,
+    "slot": null,
+    "damage": 0,
+    "durability": 0,
+    "glint": false,
+    "skills": [],
+    "use": [
+     {
+      "do": "open_wardrobe"
+     }
+    ],
+    "use_cooldown": 0,
+    "on_hit": [],
+    "on_hit_cooldown": 0,
+    "while_held": [],
+    "while_worn": [],
+    "menu": null,
+    "animations": {},
+    "stack": 1,
+    "hold": "auto",
+    "wardrobe": true
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "wardrobe": {
+   "title": "§dเลือกทรงผม",
+   "categories": [
+    {
+     "id": "bunny_hair",
+     "name": "ทรงผมกระต่าย",
+     "attach": "head",
+     "options": [
+      {
+       "name": "ผมกระต่าย (ปกติ)",
+       "model": "bunny_head.geo.json",
+       "texture": "bunny_head.png",
+       "icon": "bunny_head_icon.png"
+      },
+      {
+       "name": "ผมกระต่าย (สีเข้ม)",
+       "model": "bunny_head.geo.json",
+       "texture": "bunny_head_dark.png",
+       "icon": "bunny_head_icon.png"
+      }
+     ]
+    }
+   ]
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790557442.2018728,
+   "role": "user",
+   "text": "ตู้เสื้อผ้า มีหมวดทรงผม 2 แบบ: ผมกระต่าย (bunny_head) กับ ผมกระต่ายสีเข้ม (ใช้โมเดลเดียวกันแต่เท็กซ์เจอร์ bunny_head_dark) ใช้ไอคอน bunny_head_icon กับทั้งสองแบบ"
+  },
+  {
+   "t": 1790557661.4525738,
+   "role": "ai",
+   "text": "แพ็ก: Bunny Wardrobe  (ตู้เสื้อผ้าสำหรับเปลี่ยนทรงผมกระต่าย มี 2 แบบ: ผมปกติและผมสีเข้ม ใช้โมเดลเดียวกันแต่ต่างเท็กซ์เจอร์)\n• §dตู้เสื้อผ้าทรงผม (wardrobe_opener) — ไอเทมเมนู · กดใช้: open_wardrobe\n  👗 ตู้เสื้อผ้า หมวด ทรงผมกระต่าย (ติดที่ head): ผมกระต่าย (ปกติ), ผมกระต่าย (สีเข้ม)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:wardrobe_opener: sounds=1, forms=3, properties_set=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "ตู้เสื้อผ้า ผมกระต่าย (ปกติ): โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)",
+  "ตู้เสื้อผ้า ผมกระต่าย (สีเข้ม): โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)",
+  "ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:wardrobe_opener": {
+    "uses": 1,
+    "total": {
+     "sounds": 1,
+     "forms": 3,
+     "properties_set": 1
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "wardrobe:bunny_hair": {
+    "sounds": 1,
+    "forms": 3,
+    "properties_set": 1,
+    "worn": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 3,
+   "properties_set": 1,
+   "sounds": 1,
+   "actionbar": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "1adcdc61-7587-4a4a-a3ae-cdd456afe2a9",
+  "uuid_bp_data": "6ef5eccb-80b3-4eb0-b235-f2f45fa726f8",
+  "uuid_bp_script": "41e35974-99d0-47cb-b17a-3badec62f59e",
+  "uuid_rp": "b4367d3d-49d9-4c2c-95a7-be8cdf6f5c41",
+  "uuid_rp_res": "86ab222b-8f66-4057-9955-d0c8560833d9"
+ },
+ "changes": [],
+ "not_supported": []
+}

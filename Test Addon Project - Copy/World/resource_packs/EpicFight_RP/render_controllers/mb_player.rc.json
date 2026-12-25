@@ -1,0 +1,148 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // แยกเป็น 2 ตัวเพราะ render controller หนึ่งตัวใช้ texture ได้แบบเดียว
+    // แต่ตัวคนต้องใช้ "สกินจริงของผู้เล่น" ส่วนดาบต้องใช้ epicfight_player.png
+    // (แพตเทิร์นเดียวกับ Titanfall ที่แยก controller.render.pilot_player
+    //  ออกจาก controller.render.pilot_back_battery — คนละ geometry คนละ texture
+    //  แต่ชื่อ bone ชุดเดียวกัน อนิเมชั่นตัวเดียวเลยขยับพร้อมกันเป๊ะ)
+
+    // ---- ตัวคน ----
+    // geometry.mb_player_body = EpicFight.geo.json ที่ตัด bone/bone2 (ดาบ) ออก
+    // texture.default บน entity ผู้เล่น = สกินที่ผู้เล่นใส่อยู่จริง
+    // UV ของ cube ทุกชิ้นตรงกับผังสกิน 64x64 มาตรฐาน (แขนกว้าง 3 = ทรง slim/Alex)
+    // ============ โมเดล steve เดิม ============
+    //  สำเนาของ vanilla (เดิมยกมาจาก Clothes-Ex เพื่อสลับชุด — ตู้เสื้อผ้าถอดออก 18 ก.ย. ค่ำ เหลือ Texture.default)
+    //  ใช้ตอน "ปิด" โหมดต่อสู้ / มุมมองที่ 1 / รูปเล็กในช่องไอเทม
+    "controller.render.player.first_person": {
+      // ===== ทดลอง 16 ก.ย. (แก้ "ไอเทมแบน/บล็อกค้างที่พุง" ตอนเปิด combat) =====
+      //  ข้อเท็จจริงที่พิสูจน์แล้ว (13 ก.ย.): ของในมือที่เอนจินวาดเอง + attachable ของเกม
+      //  ยึดโครงกระดูกของ geometry ใน "render controller ตัวแรกของลิสต์" = ตัวนี้
+      //  ปกติตัวนี้ชี้ steve ซึ่งไม่ถูกวาดตอนเปิด combat (มุมมองที่ 3) -> กระดูกค้าง bind pose
+      //  -> ไอเทมที่ไม่มี attachable ของเราเลยไปกองอยู่ที่มือ steve ท่ายืนตรง (ตรงพุง)
+      //
+      //  ทดลอง: ให้ "geometry" ของตัวนี้ชี้ไปที่โมเดลที่กำลังถูกวาดจริงในขณะนั้น
+      //    มุมมองที่ 1 / paperdoll / ปิด combat -> steve  (เท่าเดิมเป๊ะ ไม่กระทบอะไร)
+      //    มุมมองที่ 3 + เปิด combat            -> mb_player_body (ตัวนี้ไม่ได้ถูกวาดอยู่แล้วในมุมมองที่ 3
+      //                                           มีผลแค่ "โครงที่เอนจินใช้หาตำแหน่งไอเทม")
+      //  ถ้าไม่ได้ผล = เอนจินเลือกโครงด้วยกฎอื่น -> เปลี่ยนบรรทัด geometry กลับเป็น
+      //    "geometry": "Geometry.vanilla_body",
+      "geometry": "(variable.is_first_person || variable.is_paperdoll || !(variable.mb_enable ?? 0.0)) ? Geometry.vanilla_body : Geometry.mb_player_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        }
+      ]
+    },
+
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.vanilla_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        }
+      ]
+    },
+
+    "controller.render.mb_player_body": {
+      "geometry": "geometry.mb_player_body",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "Texture.default" ],
+      "is_hurt_color": {}
+    },
+
+    // ---- ดาบ ----
+    // geometry.mb_player_sword = โครง bone ชุดเดิมทั้งหมด (ไว้รับอนิเมชั่น)
+    // แต่เหลือแค่ poly_mesh 2 ก้อน: bone = ดาบมือขวา, bone2 = ฝัก/มือซ้าย
+    "controller.render.mb_player_sword": {
+      "geometry": "geometry.mb_player_sword",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_sword" ],
+      "is_hurt_color": {}
+    },
+
+    // ---- ขวาน / มีดคู่ (17 ก.ย.): geometry จาก tools/build_weapon_geo.py — โครง P* + เมชอาวุธของผู้ใช้ ----
+    //  วาดเป็นส่วนหนึ่งของตัวละครตอนเปิด combat (เกาะปลายแขน/ลำตัวตามท่าทุกท่า) ส่วน attachable ซ่อนตัวเองตอนนั้น
+    "controller.render.mb_player_axe": {
+      "geometry": "geometry.mb_player_axe",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_axe" ],
+      "is_hurt_color": {}
+    },
+    "controller.render.mb_player_dagger": {
+      "geometry": "geometry.mb_player_dagger",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_dagger" ],
+      "is_hurt_color": {}
+    }
+  }
+}

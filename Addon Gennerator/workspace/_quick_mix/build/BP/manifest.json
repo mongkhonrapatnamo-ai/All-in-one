@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "_quick_mix BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "a98a2b9a-2f81-404d-a09d-85a0a3fb5953",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "7576f1b1-5b1c-4471-9f39-bcc7d9534893",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ec3ae881-5064-4228-a681-c6745976aa1e",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "447c01f2-93e2-4097-9e2a-7eeb18c13385",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

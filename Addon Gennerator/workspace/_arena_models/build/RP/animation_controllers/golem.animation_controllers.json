@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.arena_golem.move": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "walking": "q.is_moving"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "walking": {
+          "animations": [
+            {
+              "walk": "q.modified_move_speed * 1.2"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "!q.is_moving"
+            }
+          ],
+          "blend_transition": 0.2,
+          "particle_effects": [
+            {
+              "effect": "spark",
+              "locator": "top"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

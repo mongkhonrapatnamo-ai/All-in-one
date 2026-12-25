@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:item_29",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.boots"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mb_item_29",
+      "minecraft:display_name": {
+        "value": "ของใส่ กระโดดสองชั้น (กดกระโดดกลางอากาศ)"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 0
+      }
+    }
+  }
+}

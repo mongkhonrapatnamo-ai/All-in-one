@@ -1,0 +1,112 @@
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ mysword.animation.json → เดาว่าเป็น อนิเมชั่น (mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone))
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ mysword.geo.json → เดาว่าเป็น โมเดล (.geo.json) (mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand))
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ mysword_icon.png → เดาว่าเป็น ไอคอนไอเทม (รูปในช่องกระเป๋า) (mysword_icon.png: รูป 64x64 px)
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ mysword_texture.png → เดาว่าเป็น เท็กซ์เจอร์ของโมเดล (mysword_texture.png: รูป 1024x1024 px)
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ cat_shoe.geo.json → เดาว่าเป็น โมเดล (.geo.json) (cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs))
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ cat_shoe_icon.png → เดาว่าเป็น ไอคอนไอเทม (รูปในช่องกระเป๋า) (cat_shoe_icon.png: รูป 16x16 px)
+2026-09-28 07:08:17 [info] ⚙ ระบบ: รับไฟล์ cat_shoe_texture.png → เดาว่าเป็น เท็กซ์เจอร์ของโมเดล (cat_shoe_texture.png: รูป 1024x1024 px)
+2026-09-28 07:08:17 [info] ⚙ ระบบ: จัดไฟล์อัตโนมัติ: ได้ 2 ไอเทม
+2026-09-28 07:08:17 [status] ⚙ ระบบ: working
+2026-09-28 07:08:17 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-28 07:08:17 [file] 🔨 ช่างสร้าง: เขียน RP/animations/mysword_animation.json
+2026-09-28 07:08:17 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_1.png
+2026-09-28 07:08:17 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_1.json
+2026-09-28 07:08:17 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_1.geo.json
+2026-09-28 07:08:17 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_1.png
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_1.attachable.json
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_2.png
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_2.json
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_2.geo.json
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_2.png
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_2.attachable.json
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-28 07:08:18 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-28 07:08:18 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-28 07:08:18 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-28 07:08:18 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:item_1: damage_total=9, damage_calls=1, particles=12, sounds=2, fire=2 ; ไอเทม mb:item_2: effects=3
+2026-09-28 07:08:18 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: ดาบแมว_สร้างเร็ว.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-28 07:08:18 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-28 07:08:18 [status] ⚙ ระบบ: ok
+2026-09-28 07:09:33 [status] ⚙ ระบบ: working
+2026-09-28 07:09:33 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/animations/mysword_animation.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_v2.png
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/items/v2.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_v2.geo.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/v2.png
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_v2.attachable.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_2.png
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_2.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_2.geo.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_2.png
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_2.attachable.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-28 07:09:33 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-28 07:09:33 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-28 07:09:33 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-28 07:09:33 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:item_2: effects=3 ; ไอเทม mb:v2: damage_total=9, damage_calls=1, particles=12, sounds=2, fire=2
+2026-09-28 07:09:33 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: ดาบแมว_สร้างเร็ว.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-28 07:09:33 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 1 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-28 07:09:33 [status] ⚙ ระบบ: ok
+2026-09-28 07:09:52 [status] ⚙ ระบบ: working
+2026-09-28 07:09:52 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/animations/mysword_animation.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_1.png
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_1.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_1.geo.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_1.png
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_1.attachable.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_2.png
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_2.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_2.geo.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_2.png
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_2.attachable.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-28 07:09:52 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-28 07:09:52 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-28 07:09:52 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-28 07:09:52 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:item_1: damage_total=9, damage_calls=1, particles=12, sounds=2, fire=2 ; ไอเทม mb:item_2: effects=3
+2026-09-28 07:09:52 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: ดาบแมว_สร้างเร็ว.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-28 07:09:52 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-28 07:09:52 [status] ⚙ ระบบ: ok
+2026-09-28 07:10:24 [status] ⚙ ระบบ: working
+2026-09-28 07:10:24 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/animations/mysword_animation.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_1.png
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_1.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_1.geo.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_1.png
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_1.attachable.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_2.png
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_2.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_item_2.geo.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/item_2.png
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_item_2.attachable.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-28 07:10:24 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-28 07:10:24 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-28 07:10:24 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-28 07:10:24 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: สกิล item_2_s1: damage_total=60, damage_calls=12, sounds=1, spawnEntity=12 ; ไอเทม mb:item_1: damage_total=9, damage_calls=1, particles=12, sounds=2, spawnEntity=1, fire=2 ; ไอเทม mb:item_2: damage_total=60, damage_calls=12, sounds=1, spawnEntity=12
+2026-09-28 07:10:24 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: ดาบแมว_สร้างเร็ว.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-28 07:10:24 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-28 07:10:24 [status] ⚙ ระบบ: ok

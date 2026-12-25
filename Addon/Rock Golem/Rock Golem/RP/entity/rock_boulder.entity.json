@@ -1,0 +1,27 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "darkage:rock_boulder",
+			"materials": {
+				"default": "entity"
+			},
+			"textures": {
+				"stone": "textures/blocks/stone",
+				"dirt":  "textures/blocks/dirt",
+				"wood":  "textures/blocks/log_oak",
+				"tnt":   "textures/blocks/tnt_side"
+			},
+			"geometry": {
+				"default": "geometry.rock_boulder"
+			},
+			"animations": {
+				"spin": "animation.rock_boulder.spin"
+			},
+			"scripts": {
+				"animate": ["spin"]
+			},
+			"render_controllers": ["controller.render.rock_boulder"]
+		}
+	}
+}

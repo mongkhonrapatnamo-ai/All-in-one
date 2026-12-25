@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Helpful Menu Stick [BP]",
+    "description": "ไม้ค้ำช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีลตัวเอง 10 เลือด, วาร์ปไปข้างหน้า 8 บล็อก, และเพิ่มพลังโจมตี 30 วินาที\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "5e9db8af-5c89-403a-acb7-db2a38ee91ad",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "732155c1-93e4-4d08-b4e0-5edf3c117686",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "f594c912-a157-4451-8bd1-9e7a1fed243d",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f9a592e3-098d-4840-9488-77957971f2f6",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

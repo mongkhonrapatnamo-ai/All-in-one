@@ -1,0 +1,200 @@
+{
+ "name": "_test_emote_wand_r1_qwen3.",
+ "slug": "_test_emote_wand_r1_qwen3_2",
+ "category": "animation",
+ "created": 1790516430.938268,
+ "updated": 1790516549.0892458,
+ "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+ "files": [
+  {
+   "name": "emotes.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.gen.wave",
+      "loop": false,
+      "length": 1.5,
+      "bones": [
+       "rightArm"
+      ],
+      "player_bones": [
+       "rightArm"
+      ]
+     },
+     {
+      "name": "animation.gen.bow",
+      "loop": false,
+      "length": 1.0,
+      "bones": [
+       "body",
+       "head"
+      ],
+      "player_bones": [
+       "body",
+       "head"
+      ]
+     }
+    ]
+   },
+   "summary": "emotes.animation.json: อนิเมชั่น animation.gen.wave (ครั้งเดียว, 1.5s; bones: rightArm); animation.gen.bow (ครั้งเดียว, 1.0s; bones: body, head)",
+   "note": "ท่าทางผู้เล่น โบกมือ + โค้ง",
+   "size": 1463
+  }
+ ],
+ "spec": {
+  "pack_name": "Gesture Stick",
+  "summary": "ไม้ท่าทาง กดใช้เล่นท่า โบกมือและโค้งคำนับ ไม่ต้องเปิดเมนู",
+  "items": [
+   {
+    "id": "gesture_stick",
+    "name": "§eไม้ท่าทาง",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "slot": "offhand",
+    "damage": 0,
+    "durability": 0,
+    "glint": false,
+    "skills": [
+     "gesture_wave",
+     "gesture_bow"
+    ],
+    "use": [],
+    "use_cooldown": 1,
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "stack": 1,
+    "hold": "auto"
+   }
+  ],
+  "skills": [
+   {
+    "id": "gesture_wave",
+    "name": "Wave Gesture",
+    "steps": [
+     {
+      "do": "animation",
+      "name": "animation.gen.wave",
+      "target": "self"
+     },
+     {
+      "do": "sound",
+      "id": "random.toast",
+      "at": "self"
+     }
+    ],
+    "color": "§c",
+    "cooldown": 5,
+    "mana": 0
+   },
+   {
+    "id": "gesture_bow",
+    "name": "Bow Gesture",
+    "steps": [
+     {
+      "do": "animation",
+      "name": "animation.gen.bow",
+      "target": "self"
+     },
+     {
+      "do": "sound",
+      "id": "random.toast",
+      "at": "self"
+     }
+    ],
+    "color": "§6",
+    "cooldown": 5,
+    "mana": 0
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [
+   "การสลับสกิลด้วย sneak+use อาจไม่ทำงานในบางเวอร์ชันของ Bedrock"
+  ],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790516430.9469888,
+   "role": "user",
+   "text": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้"
+  },
+  {
+   "t": 1790516549.0892441,
+   "role": "ai",
+   "text": "แพ็ก: Gesture Stick  (ไม้ท่าทาง กดใช้เล่นท่า โบกมือและโค้งคำนับ ไม่ต้องเปิดเมนู)\n• §eไม้ท่าทาง (gesture_stick) — ไอเทมสกิล · สกิล 2 อัน\n  ✦ สกิล Wave Gesture: คูลดาวน์ 5 วิ → animation → sound\n  ✦ สกิล Bow Gesture: คูลดาวน์ 5 วิ → animation → sound"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล gesture_wave: sounds=1, animations=1 ; สกิล gesture_bow: sounds=1, animations=1 ; ไอเทม mb:gesture_stick: sounds=4, animations=2",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "gesture_stick: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:gesture_stick": {
+    "uses": 2,
+    "total": {
+     "sounds": 4,
+     "animations": 2
+    }
+   }
+  },
+  "skills": {
+   "gesture_wave": {
+    "sounds": 1,
+    "animations": 1
+   },
+   "gesture_bow": {
+    "sounds": 1,
+    "animations": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "animations": 2,
+   "sounds": 4,
+   "actionbar": 95
+  },
+  "commands": [],
+  "log": [
+   "[warn] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 2 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 3,
+ "meta": {
+  "uuid_bp": "146ad185-63b9-46d3-857d-df86a25e3e6d",
+  "uuid_bp_data": "9c037fd3-3854-4ecc-8598-e59605d920c8",
+  "uuid_bp_script": "ce13ecda-1e51-484c-836a-585aeb22bb62",
+  "uuid_rp": "7c24a318-379d-4953-bdf7-5c90a09ca2cc",
+  "uuid_rp_res": "d6a42d23-aa81-4ce9-8806-64fc593bad7d"
+ },
+ "changes": [],
+ "not_supported": [
+  "การสลับสกิลด้วย sneak+use อาจไม่ทำงานในบางเวอร์ชันของ Bedrock"
+ ]
+}

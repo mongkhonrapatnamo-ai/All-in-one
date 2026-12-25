@@ -1,0 +1,21 @@
+{
+  "name": "mcsim",
+  "version": "0.1.0",
+  "description": "Minecraft Bedrock (mobile) addon simulator - test behavior/resource packs and Script API addons offline, capture logs.",
+  "type": "module",
+  "bin": {
+    "mcsim": "bin/mcsim.js"
+  },
+  "scripts": {
+    "validate": "node --experimental-vm-modules --no-warnings bin/mcsim.js validate",
+    "run": "node --experimental-vm-modules --no-warnings bin/mcsim.js run",
+    "test": "node --experimental-vm-modules --no-warnings bin/mcsim.js test",
+    "serve": "node --experimental-vm-modules --no-warnings bin/mcsim.js serve",
+    "demo": "node --experimental-vm-modules --no-warnings bin/mcsim.js serve examples/sample_addon"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "dependencies": {},
+  "private": true
+}

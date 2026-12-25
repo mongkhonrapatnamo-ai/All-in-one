@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fire Sword BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "c769bedb-aaea-4db8-af2a-685233b760f0",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "42d0c864-0b68-48ed-bc1d-142de5dcc32e",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "9b41755c-5ef1-42f7-8e60-42eb296aef46",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e988702f-17d3-4bff-9f67-06dec14da500",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

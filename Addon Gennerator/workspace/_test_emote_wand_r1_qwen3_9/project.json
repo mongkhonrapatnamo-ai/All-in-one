@@ -1,0 +1,67 @@
+{
+ "name": "_test_emote_wand_r1_qwen3.",
+ "slug": "_test_emote_wand_r1_qwen3_9",
+ "category": "animation",
+ "created": 1790556284.4484644,
+ "updated": 1790556284.4552093,
+ "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+ "files": [
+  {
+   "name": "emotes.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.gen.wave",
+      "loop": false,
+      "length": 1.5,
+      "bones": [
+       "rightArm"
+      ],
+      "player_bones": [
+       "rightArm"
+      ]
+     },
+     {
+      "name": "animation.gen.bow",
+      "loop": false,
+      "length": 1.0,
+      "bones": [
+       "body",
+       "head"
+      ],
+      "player_bones": [
+       "body",
+       "head"
+      ]
+     }
+    ]
+   },
+   "summary": "emotes.animation.json: อนิเมชั่น animation.gen.wave (ครั้งเดียว, 1.5s; bones: rightArm); animation.gen.bow (ครั้งเดียว, 1.0s; bones: body, head)",
+   "note": "ท่าทางผู้เล่น โบกมือ + โค้ง",
+   "size": 1463
+  }
+ ],
+ "spec": null,
+ "history": [
+  {
+   "t": 1790556284.455207,
+   "role": "user",
+   "text": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้"
+  }
+ ],
+ "issues": [],
+ "warnings": [],
+ "playtest": null,
+ "status": "working",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "d5343d8e-078a-4463-b288-caa66e87d776",
+  "uuid_bp_data": "bb649b19-046e-4b88-bede-f506fb0dda17",
+  "uuid_bp_script": "23113e07-610f-45a7-878b-3b1a5b74c699",
+  "uuid_rp": "65047a98-2037-4f49-92e6-72d452a63ff2",
+  "uuid_rp_res": "ceb3ddd0-76ea-4f25-8127-8cab33e42377"
+ },
+ "changes": []
+}

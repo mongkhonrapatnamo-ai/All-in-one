@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "vz:zone_wand",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:icon": "vz_zone_wand",
+      "minecraft:display_name": { "value": "ไม้สร้างโซน (Voice Zones)" },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:glint": true
+    }
+  }
+}

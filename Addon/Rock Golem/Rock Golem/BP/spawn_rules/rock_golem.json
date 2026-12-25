@@ -1,0 +1,40 @@
+{
+	"format_version": "1.8.0",
+	"minecraft:spawn_rules": {
+		"description": {
+			"identifier": "darkage:rock_golem",
+			"population_control": "animal"
+		},
+		"conditions": [
+			{
+				"filters": {
+					"all_of": [
+						{
+							"test": "is_difficulty",
+							"operator": "!=",
+							"value": "peaceful"
+						}
+					]
+				},
+				"minecraft:spawns_on_surface": {},
+				"minecraft:brightness_filter": {
+					"min": 0,
+					"max": 15,
+					"adjust_for_weather": false
+				},
+				"minecraft:weight": {
+					"default": 0
+				},
+				"minecraft:herd": {
+					"min_size": 1,
+					"max_size": 1
+				},
+				"minecraft:biome_filter": {
+					"test": "has_biome_tag",
+					"operator": "==",
+					"value": "village"
+				}
+			}
+		]
+	}
+}

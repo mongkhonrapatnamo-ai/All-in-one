@@ -1,0 +1,272 @@
+{
+ "name": "_quick_sword",
+ "slug": "_quick_sword",
+ "category": "weapon",
+ "created": 1792456825.1714048,
+ "updated": 1792456825.708843,
+ "request": "",
+ "files": [
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "",
+   "size": 414
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "",
+   "size": 585492
+  },
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "",
+   "size": 3816
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 197429
+  }
+ ],
+ "spec": {
+  "pack_name": "_quick_sword",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "mysword",
+    "name": "Mysword",
+    "kind": "weapon",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "damage": 7,
+    "use": [],
+    "on_hit": [
+     {
+      "do": "fire",
+      "seconds": 5
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_flame_particle",
+      "at": "target",
+      "pattern": "sphere",
+      "radius": 0.8,
+      "points": 10
+     }
+    ],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    },
+    "on_hit_cooldown": 0,
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "slot": null
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1792456825.2323616,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1792456825.7088385,
+   "role": "ai",
+   "text": "แพ็ก: _quick_sword  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Mysword (mysword) — อาวุธ · ดาเมจ 7 · โมเดล mysword.geo.json · ตีโดนแล้ว: fire, particle"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:mysword: particles=10, fire=1",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:mysword": {
+    "uses": 1,
+    "on_hit": {
+     "particles": 10,
+     "fire": 1
+    },
+    "total": {
+     "particles": 10,
+     "fire": 1
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "events": {},
+  "sets": {},
+  "timeline": {
+   "mb:mysword|on_hit": [
+    {
+     "t": 0,
+     "k": "fire",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "particle",
+     "d": "basic_flame_particle",
+     "n": 10
+    }
+   ]
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "fire": 1,
+   "particles": 10
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "0fa18cdc-448f-4b6d-b722-7fee50c4ac4e",
+  "uuid_bp_data": "c70693c5-bdf0-4376-83d0-672c551df354",
+  "uuid_bp_script": "1b2c51b3-2a3f-41b6-8d86-d392222f1b39",
+  "uuid_rp": "f72d1ab1-acdb-4d79-83e6-dba492db8752",
+  "uuid_rp_res": "c4156854-d09f-4fa6-90e4-b5b90b994be3"
+ },
+ "quick": {
+  "pack_name": "_quick_sword",
+  "items": [
+   {
+    "name": "Mysword",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "abilities": [
+     {
+      "where": "on_hit",
+      "preset": "fire",
+      "params": {
+       "seconds": 5
+      }
+     }
+    ],
+    "skills": [],
+    "buttons": [],
+    "kind": "weapon",
+    "damage": 7,
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    }
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  }
+ },
+ "not_supported": []
+}

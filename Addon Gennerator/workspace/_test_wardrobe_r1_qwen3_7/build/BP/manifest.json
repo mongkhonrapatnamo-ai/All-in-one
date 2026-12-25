@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bunny Wardrobe [BP]",
+    "description": "ตู้เสื้อผ้าสำหรับเปลี่ยนทรงผมกระต่าย 2 แบบ (ปกติและสีเข้ม)\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "073dbff2-bd35-4acd-bee0-786c02b57786",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ef1a50c3-8b9e-423a-b9cf-7e13113b7310",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "02e13006-f6fd-497b-bcfc-483e6efbd4a3",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "acab1397-f7c5-4a3d-8247-3735120af51a",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

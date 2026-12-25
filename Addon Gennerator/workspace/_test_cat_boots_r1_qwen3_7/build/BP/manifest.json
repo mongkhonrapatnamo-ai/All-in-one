@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cat Shoes [BP]",
+    "description": "รองเท้าแมวจุดขายตัวเล็กๆ ที่ใส่แล้วทำให้วิ่งเร็วและกระโดดสูง\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "6b121211-bd94-4d17-b39e-c6e0cf9584b5",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c269a527-7339-400f-a3ab-be52cd2e4497",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "1320fe8f-6940-4354-9322-3b604534409a",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5c7fd225-2a28-4655-a0bf-1b467af6fb89",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

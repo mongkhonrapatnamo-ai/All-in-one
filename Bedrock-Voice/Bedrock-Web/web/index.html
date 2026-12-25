@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151c">
+<title>Bedrock Voice</title>
+<style>
+  :root { --bg: #11151c; --card: #1a202b; --line: #2a3242; --text: #e8edf5; --muted: #93a0b5; --good: #4ade80; --bad: #f87171; --warn: #fbbf24; --accent: #60a5fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, "Segoe UI", "Noto Sans Thai", sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  section { display: none; }
+  section.on { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 14px; }
+  ul.points { padding-left: 20px; margin: 8px 0; }
+  ul.points li { margin: 4px 0; }
+  button { font: inherit; color: var(--text); background: #2b3546; border: 1px solid #3a4558; border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  button.main { width: 100%; background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 600; padding: 13px; margin-top: 8px; }
+  button.on { background: #3b2020; border-color: var(--bad); color: #ffd1d1; }
+  button:disabled { opacity: .5; }
+  .code { font-size: 54px; letter-spacing: 10px; font-weight: 700; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .cmd { text-align: center; font-family: ui-monospace, Consolas, monospace; background: #0d1117; border-radius: 8px; padding: 8px; font-size: 18px; user-select: all; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  input[type=text] { font: inherit; color: var(--text); background: #0d1117; border: 1px solid var(--line); border-radius: 10px; padding: 10px; width: 100%; }
+  input[type=range] { width: 100%; }
+  .meter { height: 8px; background: #0d1117; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .meter > div { height: 100%; width: 0; background: var(--good); transition: width .08s; }
+  .status { font-weight: 600; }
+  .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  ul.people { list-style: none; padding: 0; margin: 8px 0 0; }
+  ul.people li { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid var(--line); }
+  ul.people li:first-child { border-top: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a4558; flex: none; }
+  .dot.talk { background: var(--good); box-shadow: 0 0 8px var(--good); }
+  .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .tag { font-size: 13px; color: var(--muted); }
+  .small { font-size: 13px; padding: 6px 10px; }
+  label.line { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎙️ Bedrock Voice</h1>
+  <div class="sub">คุยเสียงตามระยะในเกม Minecraft — ใกล้ดัง ไกลเบา</div>
+
+  <section id="intro">
+    <div class="card">
+      <b>ก่อนเริ่มคุย</b>
+      <ul class="points">
+        <li>เสียงของคุณส่งสดๆ ไปให้ผู้เล่นที่อยู่ใกล้คุณในเกม (หรืออยู่ห้องเดียวกัน) ได้ยินเท่านั้น</li>
+        <li>เซิร์ฟไม่อัดและไม่เก็บเสียง ตำแหน่งในเกมใช้แค่คำนวณว่าใครได้ยินใคร</li>
+        <li>คนที่ได้ยินคุณอาจอัดเสียงเองได้ อย่าพูดข้อมูลส่วนตัว</li>
+        <li>ใส่หูฟังจะดีที่สุด เสียงจากลำโพงอาจหลุดเข้าไมค์ให้คนอื่นได้ยิน</li>
+        <li>มือถือ: เปิดหน้านี้ค้างไว้ แล้วสลับไปเล่นเกม (Android ใช้ได้ · iPhone เบราว์เซอร์มักหยุดไมค์เมื่อสลับแอป)</li>
+      </ul>
+      <button id="btnStart" class="main">ยอมรับและเริ่มคุย (อนุญาตไมค์)</button>
+      <div id="startError" class="bad" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="insecure">
+    <div class="card">
+      <b class="warn">หน้านี้ใช้ไมค์ไม่ได้</b>
+      <p>เบราว์เซอร์ให้ใช้ไมค์เฉพาะหน้าที่เปิดผ่าน <b>https</b> (หรือเปิดบนคอมที่รันเซิร์ฟด้วย 127.0.0.1)</p>
+      <p id="httpsLink">ขอลิงก์ https จากแอดมินเซิร์ฟ</p>
+    </div>
+  </section>
+
+  <section id="wait">
+    <div class="card"><span class="status warn">กำลังเชื่อมต่อ…</span></div>
+  </section>
+
+  <section id="code">
+    <div class="card">
+      <b>เชื่อมหน้านี้กับตัวละครในเกม</b>
+      <div class="sub">เข้าเซิร์ฟ Minecraft แล้วพิมพ์ในแชท:</div>
+      <div class="code" id="codeNum">····</div>
+      <div class="cmd" id="codeCmd">/vz:link ····</div>
+      <div class="sub" style="margin-top:8px">ทำครั้งเดียวต่อเครื่อง ครั้งต่อไปเปิดหน้านี้แล้วคุยได้เลย</div>
+    </div>
+    <div class="card">
+      <b>เข้าเซิร์ฟไม่ได้?</b>
+      <div class="sub">ใส่ชื่อในเกม (Xbox Gamertag) เพื่อขอให้เซิร์ฟรับชื่อนี้</div>
+      <form id="allowForm" class="row" style="margin-top:8px"><input id="allowName" type="text" maxlength="32" autocomplete="off" placeholder="ชื่อในเกม"><button style="flex:none">ขอเข้า</button></form>
+      <div id="allowResult" class="sub" style="margin-top:6px"></div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="card">
+      <div class="row"><div class="grow"><b id="myName"></b><div id="myWhere" class="sub"></div></div><span id="myDot" class="dot" style="flex:none"></span></div>
+      <div class="meter"><div id="meter"></div></div>
+      <div class="row" style="margin-top:12px">
+        <button id="btnMute">🎤 ปิดไมค์</button>
+        <button id="btnDeaf">🔈 ปิดเสียงคนอื่น</button>
+      </div>
+      <button id="btnEcho" style="width:100%;margin-top:8px">🔁 ทดสอบไมค์ (ได้ยินเสียงตัวเอง)</button>
+      <label class="line">ความดังของเสียงคนอื่น <input id="volume" type="range" min="0" max="200" value="100"></label>
+      <label class="line">ความไวไมค์ (ขวา = เสียงเบาก็ส่ง) <input id="sense" type="range" min="0" max="100" value="60"></label>
+      <div id="netStatus" class="sub" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <b>คนรอบตัว</b> <span id="peerCount" class="tag"></span>
+      <ul id="people" class="people"></ul>
+      <div class="sub" style="margin-top:6px">แตะชื่อเพื่อปิด/เปิดเสียงคนนั้นเฉพาะในเครื่องคุณ</div>
+    </div>
+    <button id="btnUnlink" class="small" style="margin-top:14px">เลิกเชื่อม (ใช้เครื่องนี้กับชื่ออื่น)</button>
+  </section>
+
+  <section id="replaced">
+    <div class="card"><b class="warn">ชื่อนี้เปิดหน้าเว็บเสียงจากเครื่องอื่นแล้ว</b><p>หน้านี้หยุดทำงาน ถ้าจะใช้เครื่องนี้ ให้โหลดหน้าใหม่</p></div>
+  </section>
+
+  <section id="failed">
+    <div class="card"><b class="bad" id="failText"></b></div>
+  </section>
+</main>
+<script src="/client.js"></script>
+</body>
+</html>

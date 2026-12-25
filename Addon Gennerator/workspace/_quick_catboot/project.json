@@ -1,0 +1,235 @@
+{
+ "name": "_quick_catboot",
+ "slug": "_quick_catboot",
+ "category": "wearable",
+ "created": 1792456825.7134635,
+ "updated": 1792456826.1828427,
+ "request": "",
+ "files": [
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": {
+  "pack_name": "_quick_catboot",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "cat_shoe",
+    "name": "Cat Shoe",
+    "kind": "wearable",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [
+     {
+      "do": "effect",
+      "effect": "speed",
+      "target": "self",
+      "seconds": 2,
+      "level": 2
+     }
+    ],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "slot": "feet",
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1792456825.7392092,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1792456826.1828406,
+   "role": "ai",
+   "text": "แพ็ก: _quick_catboot  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Cat Shoe (cat_shoe) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect speed 2วิ"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:cat_shoe: effects=3",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:cat_shoe": {
+    "uses": 1,
+    "while_worn": {
+     "effects": 3
+    },
+    "total": {
+     "effects": 3
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "events": {},
+  "sets": {},
+  "timeline": {
+   "mb:cat_shoe|while_worn": [
+    {
+     "t": 10,
+     "k": "effect",
+     "d": "speed → player",
+     "n": 1
+    },
+    {
+     "t": 30,
+     "k": "effect",
+     "d": "speed → player",
+     "n": 1
+    },
+    {
+     "t": 50,
+     "k": "effect",
+     "d": "speed → player",
+     "n": 1
+    }
+   ]
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "effects": 3,
+   "effect:speed": 3
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "4f3befa9-9e44-4e44-a331-776778e8d3b9",
+  "uuid_bp_data": "97e756c3-d75a-4f39-9ead-d002818d62c2",
+  "uuid_bp_script": "553a31bd-8538-481a-a6d3-23595d3d7741",
+  "uuid_rp": "bce55a6d-9864-4b40-9426-7e5fb3a09422",
+  "uuid_rp_res": "83f354fb-c746-4e52-b0c1-e2574b926a78"
+ },
+ "quick": {
+  "pack_name": "_quick_catboot",
+  "items": [
+   {
+    "name": "Cat Shoe",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "abilities": [
+     {
+      "where": "while_worn",
+      "preset": "speed",
+      "params": {
+       "level": 2
+      }
+     }
+    ],
+    "skills": [],
+    "buttons": [],
+    "kind": "wearable",
+    "slot": "feet"
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  }
+ },
+ "not_supported": []
+}

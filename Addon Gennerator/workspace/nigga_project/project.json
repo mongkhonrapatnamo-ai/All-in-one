@@ -1,0 +1,92 @@
+{
+ "name": "nigga project",
+ "slug": "nigga_project",
+ "category": "misc",
+ "created": 1790759397.521494,
+ "updated": 1790765186.890452,
+ "request": "",
+ "files": [],
+ "spec": {
+  "pack_name": "nigga project",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [],
+ "issues": [
+  {
+   "level": "info",
+   "file": "RP/attachables/demon_spell.entity.json",
+   "msg": "texture 'default' = textures/attachables/demon_spell ไม่มีไฟล์จริง — แต่โมเดลว่าง (ล่องหน) เลยไม่มีผลในเกม",
+   "fix": "",
+   "autofix": ""
+  },
+  {
+   "level": "info",
+   "file": "RP/attachables/demon_spell.entity.json",
+   "msg": "อนิเมชัน first_person = animation.demon_spell.f1 ไม่มีในโฟลเดอร์ animations → แต่โมเดลว่าง (ล่องหน) เลยไม่มีผลในเกม",
+   "fix": "",
+   "autofix": ""
+  },
+  {
+   "level": "info",
+   "file": "BP/scripts",
+   "msg": "สคริปต์ใช้ @minecraft/server 1.14.0 — ตัวจำลองรองรับเฉพาะ 2.x เลยตรวจแค่ไวยากรณ์",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": null,
+ "status": "ok",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "f841f1e6-a7c3-4fa0-96a6-49788f15a1e1",
+  "uuid_bp_data": "0e0e8448-14c5-4a0a-9db1-94c380ba6264",
+  "uuid_bp_script": "e22211d3-9781-480c-998d-e84d732970ce",
+  "uuid_rp": "9b73a52c-842e-4d09-a063-cc2e0173dfc7",
+  "uuid_rp_res": "f11b5770-20a2-45ab-90ba-257b2a445b0e"
+ },
+ "quick": {
+  "pack_name": "nigga project",
+  "items": [],
+  "_auto": true,
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  }
+ },
+ "quick_map": {
+  "items": [],
+  "skills": {},
+  "buttons": {},
+  "events": {},
+  "sets": {},
+  "ns": "mb"
+ },
+ "manual": [
+  "RP/attachables/my_attachable.attachable.json",
+  "RP/attachables/demon_spear.png",
+  "BP/items/item.json",
+  "RP/particles/particle_effect.particle.json",
+  "RP/attachables/demon_spell.entity.json",
+  "RP/attachables/demon_spear.entity.json",
+  "BP/scripts/demon_spear.js"
+ ],
+ "deleted": [
+  "RP/item.json",
+  "BP/items",
+  "BP/items/my_item.json",
+  "RP/texture"
+ ]
+}

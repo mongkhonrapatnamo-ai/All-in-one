@@ -1,0 +1,33 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bedrock-Discord Voice Zones",
+    "description": "ส่งโซนที่ผู้เล่นยืนอยู่ให้บอท Discord ย้ายห้องเสียงตาม + ไอเท็มสร้าง/ตั้งค่าโซน (ใช้คู่กับ start.bat ใน Bedrock-Discord)",
+    "uuid": "e1768426-bcf4-4e7d-89fe-b0d0519ac848",
+    "version": [1, 3, 2],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "683b4866-1ec3-4ab7-bece-48640cb51df8",
+      "version": [1, 3, 2],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.1.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    },
+    {
+      "uuid": "ab3fb595-05f7-4f05-9875-9beb42a9e3a4",
+      "version": [1, 0, 0]
+    }
+  ]
+}

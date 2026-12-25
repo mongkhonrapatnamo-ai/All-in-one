@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Thunder Magic Book [BP]",
+    "description": "หนังสือเวทสายฟ้า 4 สกิล ใช้มานา: ยิงสายฟ้า(ดาเมจ15), พายุรอบตัว, อัลติฟ้าผ่า, วาร์ปไปหน้า\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "98149a3e-7548-451e-bd9c-a8ea8b5046e0",
+    "version": [
+      1,
+      0,
+      2
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ff2e77aa-cbc5-4837-a584-5d9b8e83c331",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "c789bde9-3ce7-4d0e-828c-e04d7db4ca4e",
+      "version": [
+        1,
+        0,
+        2
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "17a10ed1-073b-4c4e-8f04-bad54ccdbdfa",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

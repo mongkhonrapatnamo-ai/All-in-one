@@ -1,0 +1,233 @@
+{
+ "name": "หัว",
+ "slug": "หัว",
+ "category": "weapon",
+ "created": 1790576311.2015622,
+ "updated": 1790577757.6546052,
+ "request": "ทำพลังให้หูนี้หน่อย ขอมีวิ่งเร็ว 3 ตอนใส่ไอเท็มแล้ว แล้วก็มีอนิเมชั่นด้วย",
+ "files": [
+  {
+   "name": "bunny_barabellzzz.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.bunny_barabellzzz",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "head",
+       "bone5",
+       "beveled_cuboid6",
+       "bone8",
+       "beveled_cuboid8",
+       "body",
+       "bone14"
+      ],
+      "bone_count": 7,
+      "roots": [
+       "head",
+       "body"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "head"
+     }
+    ]
+   },
+   "summary": "bunny_barabellzzz.geo.json: โมเดล geometry.bunny_barabellzzz (tex 64x64, 7 bones: head, bone5, beveled_cuboid6, bone8, beveled_cuboid8, body, bone14; น่าจะติดที่ head)",
+   "note": "",
+   "size": 91151
+  },
+  {
+   "name": "bunny_barabellzzz.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     512,
+     512
+    ]
+   },
+   "summary": "bunny_barabellzzz.png: รูป 512x512 px",
+   "note": "",
+   "size": 54111
+  },
+  {
+   "name": "bunny_barabellzzz.animation1.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.new2",
+      "loop": "hold_on_last_frame",
+      "length": 2.5833,
+      "bones": [
+       "beveled_cuboid6",
+       "beveled_cuboid8",
+       "bone14"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "bunny_barabellzzz.animation1.json: อนิเมชั่น animation.new2 (วน, 2.5833s; bones: beveled_cuboid6, beveled_cuboid8, bone14)",
+   "note": "เล่นอนิเมชั่นของไอเท็ม bunny",
+   "size": 568
+  }
+ ],
+ "spec": {
+  "pack_name": "Bunny Barbell Power",
+  "summary": "ไอเทมดัมเบลรูปกระต่าย เพิ่มความเร็วระดับ 3 เมื่อถือ และมีอนิเมชั่นหมุน",
+  "items": [
+   {
+    "id": "bunny_barbell",
+    "name": "§eดัมเบลกระต่าย",
+    "kind": "weapon",
+    "icon": "bunny_barabellzzz.png",
+    "model": "bunny_barabellzzz.geo.json",
+    "texture": "bunny_barabellzzz.png",
+    "slot": "offhand",
+    "damage": 2,
+    "durability": 1000,
+    "while_held": [
+     {
+      "do": "effect",
+      "effect": "speed",
+      "target": "self",
+      "seconds": 2,
+      "level": 3
+     }
+    ],
+    "animations": {
+     "third_person": "animation.new2",
+     "first_person": "animation.new2"
+    },
+    "stack": 1,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_worn": [],
+    "skills": [],
+    "menu": null
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790576385.6242902,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790576385.713642,
+   "role": "ai",
+   "text": "แพ็ก: หัว  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Bunny Barabellzzz (bunny_barabellzzz) — ของสวมใส่ · ใส่ที่ head · โมเดล bunny_barabellzzz.geo.json"
+  },
+  {
+   "t": 1790577190.0838902,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790577190.1705208,
+   "role": "ai",
+   "text": "แพ็ก: หัว  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Bunny Barabellzzz (bunny_barabellzzz) — ของสวมใส่ · ใส่ที่ head · โมเดล bunny_barabellzzz.geo.json"
+  },
+  {
+   "t": 1790577408.8746734,
+   "role": "user",
+   "text": "ทำพลังให้หูนี้หน่อย ขอมีวิ่งเร็ว 3 ตอนใส่ไอเท็มแล้ว แล้วก็มีอนิเมชั่นด้วย"
+  },
+  {
+   "t": 1790577757.6545997,
+   "role": "ai",
+   "text": "แพ็ก: Bunny Barbell Power  (ไอเทมดัมเบลรูปกระต่าย เพิ่มความเร็วระดับ 3 เมื่อถือ และมีอนิเมชั่นหมุน)\n• §eดัมเบลกระต่าย (bunny_barbell) — อาวุธ · ดาเมจ 2 · โมเดล bunny_barabellzzz.geo.json · ถือไว้: effect"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:bunny_barbell: effects=6",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:bunny_barbell": {
+    "uses": 1,
+    "while_held": {
+     "effects": 3
+    },
+    "total": {
+     "effects": 6
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "effects": 6,
+   "effect:speed": 6
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 3,
+ "meta": {
+  "uuid_bp": "87d921f6-a339-482a-a31e-e8e3f46d1a06",
+  "uuid_bp_data": "bd2cf0af-3eb8-4234-a0f6-7033fa4ef547",
+  "uuid_bp_script": "419d465f-9679-429f-a6ff-1900c6051aff",
+  "uuid_rp": "602584b3-98c6-4f32-88bd-6bc0d967b364",
+  "uuid_rp_res": "eb38d2d1-187f-4673-b721-174b6f58175a"
+ },
+ "quick": {
+  "pack_name": "หัว",
+  "items": [
+   {
+    "name": "Bunny Barabellzzz",
+    "icon": null,
+    "model": "bunny_barabellzzz.geo.json",
+    "texture": "bunny_barabellzzz.png",
+    "abilities": [],
+    "skills": [],
+    "buttons": [],
+    "kind": "wearable",
+    "slot": "head",
+    "animations": {}
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "_auto": true
+ },
+ "not_supported": [],
+ "changes": []
+}

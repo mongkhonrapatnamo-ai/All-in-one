@@ -1,0 +1,304 @@
+{
+ "name": "_test_ink_doll_r2_ornith",
+ "slug": "_test_ink_doll_r2_ornith",
+ "category": "skill",
+ "created": 1790522623.6757436,
+ "updated": 1790522995.3004637,
+ "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+ "files": [
+  {
+   "name": "ink_strike.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_strike.ogg: ไฟล์เสียง",
+   "note": "เสียงยิงหมึก",
+   "size": 132516
+  },
+  {
+   "name": "ink_blast.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_blast.ogg: ไฟล์เสียง",
+   "note": "เสียงระเบิดหมึก",
+   "size": 132964
+  },
+  {
+   "name": "ranka_shot.particle.json",
+   "role": "particle",
+   "kind": "particle",
+   "info": {
+    "identifier": "mb:ranka_shot",
+    "texture": "textures/particle/mb_ring",
+    "material": "particles_blend"
+   },
+   "summary": "ranka_shot.particle.json: พาร์ติเคิล mb:ranka_shot (รูป textures/particle/mb_ring)",
+   "note": "หางของลูกหมึก",
+   "size": 2169
+  },
+  {
+   "name": "mb_ring.png",
+   "role": "particle_texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     256,
+     256
+    ]
+   },
+   "summary": "mb_ring.png: รูป 256x256 px",
+   "note": "รูปของพาร์ติเคิล ranka_shot",
+   "size": 21117
+  }
+ ],
+ "spec": {
+  "pack_name": "Ink Skill Doll",
+  "summary": "ตุ๊กตาสกิลหมึก 2 สกิล ยิงทะลุและระเบิดหมึกรอบตัว",
+  "items": [
+   {
+    "id": "ink_skill_doll",
+    "name": "ตุ๊กตาสกิลหมึก",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "durability": 500,
+    "skills": [
+     "ink_shot",
+     "ink_bomb"
+    ],
+    "stack_size": 1,
+    "damage_type": "projectile",
+    "damage_value": 0,
+    "hold_type": "auto",
+    "use_cooldown_seconds": 0,
+    "on_hit_cooldown_seconds": 0,
+    "while_worn_seconds": 0,
+    "while_held_seconds": 0,
+    "stack": 1,
+    "damage": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": []
+   }
+  ],
+  "skills": [
+   {
+    "id": "ink_shot",
+    "name": "ยิงหมึกทะลุ",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_strike",
+      "volume": 1.2,
+      "pitch": 1
+     },
+     {
+      "do": "projectile",
+      "speed": 1.5,
+      "range": 32,
+      "radius": 1.2,
+      "pierce": true,
+      "gravity": 0,
+      "trail": "mb:ranka_shot",
+      "hit_players": true,
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 10,
+        "cause": "projectile",
+        "target": "target"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:water_splash_particle",
+        "at": "target",
+        "pattern": "point",
+        "radius": 1.5,
+        "points": 8
+       }
+      ]
+     }
+    ],
+    "cooldown": 4,
+    "mana": 15,
+    "color": "§c"
+   },
+   {
+    "id": "ink_bomb",
+    "name": "ระเบิดหมึกรอบตัว",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_blast",
+      "volume": 1.5,
+      "pitch": 0.8
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:explosion_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 5,
+      "points": 32
+     },
+     {
+      "do": "aoe",
+      "center": "self",
+      "radius": 6,
+      "range": 16,
+      "hit_players": false,
+      "limit": 32,
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 8,
+        "cause": "magic",
+        "target": "target"
+       },
+       {
+        "do": "effect",
+        "effect": "blindness",
+        "seconds": 4,
+        "level": 1,
+        "target": "target"
+       },
+       {
+        "do": "effect",
+        "effect": "poison",
+        "seconds": 5,
+        "level": 1,
+        "target": "target"
+       }
+      ]
+     },
+     {
+      "do": "shake",
+      "intensity": 0.4,
+      "seconds": 0.8,
+      "target": "self"
+     },
+     {
+      "do": "title",
+      "text": "§0ระเบิดหมึก!",
+      "target": "self",
+      "radius": 16
+     }
+    ],
+    "cooldown": 12,
+    "mana": 40,
+    "color": "§6"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 3
+  },
+  "not_supported": [
+   "การแยกเฉพาะศัตรูใน aoe (ระบบไม่มี filter 'enemies' ใน aoe)"
+  ],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790522623.6946406,
+   "role": "user",
+   "text": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast"
+  },
+  {
+   "t": 1790522995.3004618,
+   "role": "ai",
+   "text": "แพ็ก: Ink Skill Doll  (ตุ๊กตาสกิลหมึก 2 สกิล ยิงทะลุและระเบิดหมึกรอบตัว)\n• ตุ๊กตาสกิลหมึก (ink_skill_doll) — ไอเทมสกิล · สกิล 2 อัน\n  ✦ สกิล ยิงหมึกทะลุ: คูลดาวน์ 4 วิ, มานา 15 → sound → projectile(damage 10, particle)\n  ✦ สกิล ระเบิดหมึกรอบตัว: คูลดาวน์ 12 วิ, มานา 40 → sound → particle → aoe(damage 8, effect blindness, effect poison) → shake → title"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล ink_shot: damage_total=20, damage_calls=2, particles=23, sounds=1 ; สกิล ink_bomb: damage_total=8, damage_calls=1, effects=2, particles=32, sounds=1, commands=1, titles=1 ; ไอเทม mb:ink_skill_doll: damage_total=28, damage_calls=3, effects=2, particles=55, sounds=4, commands=1, titles=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "ink_skill_doll: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:ink_skill_doll": {
+    "uses": 2,
+    "total": {
+     "damage_total": 28,
+     "damage_calls": 3,
+     "effects": 2,
+     "particles": 55,
+     "sounds": 4,
+     "commands": 1,
+     "titles": 1
+    }
+   }
+  },
+  "skills": {
+   "ink_shot": {
+    "damage_total": 20,
+    "damage_calls": 2,
+    "particles": 23,
+    "sounds": 1
+   },
+   "ink_bomb": {
+    "damage_total": 8,
+    "damage_calls": 1,
+    "effects": 2,
+    "particles": 32,
+    "sounds": 1,
+    "commands": 1,
+    "titles": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 4,
+   "particles": 55,
+   "actionbar": 123,
+   "getEntities": 63,
+   "damage_calls": 3,
+   "damage_total": 28,
+   "effects": 2,
+   "effect:blindness": 1,
+   "effect:poison": 1,
+   "commands": 1,
+   "titles": 1
+  },
+  "commands": [
+   "camerashake add @s 0.4 0.8 positional"
+  ],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 2 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "3936fda7-b4ce-4a9f-8dc4-6668a8ae28df",
+  "uuid_bp_data": "e1099f24-42da-45a7-a346-505b7e505fba",
+  "uuid_bp_script": "2ce09ef0-61e0-4e1b-a8b2-5e5a1d545d98",
+  "uuid_rp": "7d0af469-dbec-44c5-97f5-0a8ae6fbb5e3",
+  "uuid_rp_res": "ea5268eb-1520-48ca-997f-92fd623e371f"
+ },
+ "changes": [],
+ "not_supported": [
+  "การแยกเฉพาะศัตรูใน aoe (ระบบไม่มี filter 'enemies' ใน aoe)"
+ ]
+}

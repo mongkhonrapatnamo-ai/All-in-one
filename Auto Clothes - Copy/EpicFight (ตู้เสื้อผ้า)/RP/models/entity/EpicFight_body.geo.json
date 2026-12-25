@@ -1,0 +1,178 @@
+{"format_version":"1.12.0","minecraft:geometry":[{"description":{"identifier":"geometry.mb_player_body","texture_width":64,"texture_height":64,"visible_bounds_width":13,"visible_bounds_height":13,"visible_bounds_offset":[0,3.5,0]},"bones":[{"name":"PRoot","pivot":[0,0,0]},{"name":"PWaist","parent":"PRoot","pivot":[0,12,0]},{"name":"PBody1","parent":"PWaist","pivot":[0,12,0],"cubes":[{"origin":[-4,12,-2],"size":[8,6,4],"inflate":-0.01,"uv":{"north":{"uv":[20,26],"uv_size":[8,6]},"east":{"uv":[16,26],"uv_size":[4,6]},"south":{"uv":[32,26],"uv_size":[8,6]},"west":{"uv":[28,26],"uv_size":[4,6]},"up":{"uv":[20,16],"uv_size":[8,4]},"down":{"uv":[28,20],"uv_size":[8,-4]}}},{"origin":[-4,12,-2],"size":[8,6,4],"inflate":0.24,"uv":{"north":{"uv":[20,42],"uv_size":[8,6]},"east":{"uv":[16,42],"uv_size":[4,6]},"south":{"uv":[32,42],"uv_size":[8,6]},"west":{"uv":[28,42],"uv_size":[4,6]},"up":{"uv":[20,32],"uv_size":[8,4]},"down":{"uv":[28,36],"uv_size":[8,-4]}}}]},{"name":"PBody2","parent":"PBody1","pivot":[0,18,0],"cubes":[{"origin":[-4,17,-2],"size":[8,7,4],"uv":{"north":{"uv":[20,20],"uv_size":[8,7]},"east":{"uv":[16,20],"uv_size":[4,7]},"south":{"uv":[32,20],"uv_size":[8,7]},"west":{"uv":[28,20],"uv_size":[4,7]},"up":{"uv":[20,16],"uv_size":[8,4]},"down":{"uv":[28,20],"uv_size":[8,-4]}}},{"origin":[-4,17,-2],"size":[8,7,4],"inflate":0.25,"uv":{"north":{"uv":[20,36],"uv_size":[8,7]},"east":{"uv":[16,36],"uv_size":[4,7]},"south":{"uv":[32,36],"uv_size":[8,7]},"west":{"uv":[28,36],"uv_size":[4,7]},"up":{"uv":[20,32],"uv_size":[8,4]},"down":{"uv":[28,36],"uv_size":[8,-4]}}}]},{"name":"PRightArm1","parent":"PBody2","pivot":[-5.01324,22,0],"cubes":[{"origin":[-7.01324,17,-2],"size":[3,7,4],"uv":{"north":{"uv":[44,20],"uv_size":[4,7]},"east":{"uv":[40,20],"uv_size":[4,7]},"south":{"uv":[52,20],"uv_size":[4,7]},"west":{"uv":[48,20],"uv_size":[4,7]},"up":{"uv":[44,16],"uv_size":[4,4]},"down":{"uv":[44,29],"uv_size":[4,-4]}}},{"origin":[-7.01324,18,-2],"size":[3,6,4],"inflate":0.25,"uv":{"north":{"uv":[44,36],"uv_size":[4,6]},"east":{"uv":[40,36],"uv_size":[4,6]},"south":{"uv":[52,36],"uv_size":[4,6]},"west":{"uv":[48,36],"uv_size":[4,6]},"up":{"uv":[44,32],"uv_size":[4,4]},"down":{"uv":[60,4],"uv_size":[4,-4]}}}]},{"name":"PRightArm2","parent":"rightArm","pivot":[-6.01324,18,-1],"cubes":[{"origin":[-7.01324,12,-2],"size":[3,7,4],"inflate":-0.01,"uv":{"north":{"uv":[44,25],"uv_size":[4,7]},"east":{"uv":[40,25],"uv_size":[4,7]},"south":{"uv":[52,25],"uv_size":[4,7]},"west":{"uv":[48,25],"uv_size":[4,7]},"up":{"uv":[44,28],"uv_size":[4,-4]},"down":{"uv":[48,20],"uv_size":[4,-4]}}},{"origin":[-7.01324,12,-2],"size":[3,6,4],"inflate":0.24,"uv":{"north":{"uv":[44,42],"uv_size":[4,6]},"east":{"uv":[40,42],"uv_size":[4,6]},"south":{"uv":[52,42],"uv_size":[4,6]},"west":{"uv":[48,42],"uv_size":[4,6]},"up":{"uv":[60,0],"uv_size":[4,4]},"down":{"uv":[48,42],"uv_size":[4,-4]}}}]},{"name":"PLeftArm1","parent":"PBody2","pivot":[5,22,0],"cubes":[{"origin":[4,17,-2],"size":[3,7,4],"uv":{"north":{"uv":[36,52],"uv_size":[4,7]},"east":{"uv":[32,52],"uv_size":[4,7]},"south":{"uv":[44,52],"uv_size":[4,7]},"west":{"uv":[40,52],"uv_size":[4,7]},"up":{"uv":[36,48],"uv_size":[4,4]},"down":{"uv":[40,61],"uv_size":[4,-4]}}},{"origin":[4,18,-2],"size":[3,6,4],"inflate":0.25,"uv":{"north":{"uv":[52,52],"uv_size":[4,6]},"east":{"uv":[48,52],"uv_size":[4,6]},"south":{"uv":[60,52],"uv_size":[4,6]},"west":{"uv":[56,52],"uv_size":[4,6]},"up":{"uv":[52,48],"uv_size":[4,4]},"down":{"uv":[60,4],"uv_size":[4,-4]}}}]},{"name":"PLeftArm2","parent":"leftArm","pivot":[6,18,-1],"cubes":[{"origin":[4,12,-2],"size":[3,7,4],"inflate":-0.01,"uv":{"north":{"uv":[36,57],"uv_size":[4,7]},"east":{"uv":[32,57],"uv_size":[4,7]},"south":{"uv":[44,57],"uv_size":[4,7]},"west":{"uv":[40,57],"uv_size":[4,7]},"up":{"uv":[36,60],"uv_size":[4,-4]},"down":{"uv":[40,52],"uv_size":[4,-4]}}},{"origin":[4,12,-2],"size":[3,6,4],"inflate":0.24,"uv":{"north":{"uv":[52,58],"uv_size":[4,6]},"east":{"uv":[48,58],"uv_size":[4,6]},"south":{"uv":[60,58],"uv_size":[4,6]},"west":{"uv":[56,58],"uv_size":[4,6]},"up":{"uv":[60,0],"uv_size":[4,4]},"down":{"uv":[56,58],"uv_size":[4,-4]}}}]},{"name":"PRightLeg1","parent":"PWaist","pivot":[-1.9,12,0],"cubes":[{"origin":[-4,6,-2],"size":[4,6,4],"uv":{"north":{"uv":[4,20],"uv_size":[4,5]},"east":{"uv":[0,20],"uv_size":[4,6]},"south":{"uv":[12,20],"uv_size":[4,6]},"west":{"uv":[8,20],"uv_size":[4,6]},"up":{"uv":[4,16],"uv_size":[4,4]},"down":{"uv":[4,26],"uv_size":[4,-6]}}},{"origin":[-4,6,-2],"size":[4,6,4],"inflate":0.25,"uv":{"north":{"uv":[4,36],"uv_size":[4,6]},"east":{"uv":[0,36],"uv_size":[4,6]},"south":{"uv":[12,36],"uv_size":[4,6]},"west":{"uv":[8,36],"uv_size":[4,6]},"up":{"uv":[4,32],"uv_size":[4,4]},"down":{"uv":[60,4],"uv_size":[4,-4]}}}]},{"name":"PRightLeg2","parent":"PRightLeg1","pivot":[-2,6,-0.5],"cubes":[{"origin":[-4,0,-2],"size":[4,7,4],"inflate":-0.01,"uv":{"north":{"uv":[4,25],"uv_size":[4,7]},"east":{"uv":[0,25],"uv_size":[4,7]},"south":{"uv":[12,25],"uv_size":[4,7]},"west":{"uv":[8,25],"uv_size":[4,7]},"up":{"uv":[4,21],"uv_size":[4,4]},"down":{"uv":[8,20],"uv_size":[4,-4]}}},{"origin":[-4,0,-2],"size":[4,6,4],"inflate":0.24,"uv":{"north":{"uv":[4,42],"uv_size":[4,6]},"east":{"uv":[0,42],"uv_size":[4,6]},"south":{"uv":[12,42],"uv_size":[4,6]},"west":{"uv":[8,42],"uv_size":[4,6]},"up":{"uv":[60,0],"uv_size":[4,4]},"down":{"uv":[8,41],"uv_size":[4,-4]}}}]},{"name":"PLeftLeg1","parent":"PWaist","pivot":[1.9,12,0],"cubes":[{"origin":[0,6,-2],"size":[4,6,4],"uv":{"north":{"uv":[20,52],"uv_size":[4,5]},"east":{"uv":[16,52],"uv_size":[4,6]},"south":{"uv":[28,52],"uv_size":[4,6]},"west":{"uv":[24,52],"uv_size":[4,6]},"up":{"uv":[20,48],"uv_size":[4,4]},"down":{"uv":[20,58],"uv_size":[4,-6]}}},{"origin":[0,6,-2],"size":[4,6,4],"inflate":0.25,"uv":{"north":{"uv":[4,52],"uv_size":[4,6]},"east":{"uv":[0,52],"uv_size":[4,6]},"south":{"uv":[12,52],"uv_size":[4,6]},"west":{"uv":[8,52],"uv_size":[4,6]},"up":{"uv":[4,48],"uv_size":[4,4]},"down":{"uv":[60,4],"uv_size":[4,-4]}}}]},{"name":"PLeftLeg2","parent":"PLeftLeg1","pivot":[2,6,-0.5],"cubes":[{"origin":[0,0,-2],"size":[4,7,4],"inflate":-0.01,"uv":{"north":{"uv":[20,57],"uv_size":[4,7]},"east":{"uv":[16,57],"uv_size":[4,7]},"south":{"uv":[28,57],"uv_size":[4,7]},"west":{"uv":[24,57],"uv_size":[4,7]},"up":{"uv":[20,53],"uv_size":[4,4]},"down":{"uv":[24,52],"uv_size":[4,-4]}}},{"origin":[0,0,-2],"size":[4,6,4],"inflate":0.24,"uv":{"north":{"uv":[4,58],"uv_size":[4,6]},"east":{"uv":[0,58],"uv_size":[4,6]},"south":{"uv":[12,58],"uv_size":[4,6]},"west":{"uv":[8,58],"uv_size":[4,6]},"up":{"uv":[60,0],"uv_size":[4,4]},"down":{"uv":[8,57],"uv_size":[4,-4]}}}]},{"name":"PHead","parent":"PWaist","pivot":[0,24,0],"cubes":[{"origin":[-4,24,-4],"size":[8,8,8],"uv":{"north":{"uv":[8,8],"uv_size":[8,8]},"east":{"uv":[0,8],"uv_size":[8,8]},"south":{"uv":[24,8],"uv_size":[8,8]},"west":{"uv":[16,8],"uv_size":[8,8]},"up":{"uv":[8,0],"uv_size":[8,8]},"down":{"uv":[16,8],"uv_size":[8,-8]}}},{"origin":[-4,24,-4],"size":[8,8,8],"inflate":0.5,"uv":{"north":{"uv":[40,8],"uv_size":[8,8]},"east":{"uv":[32,8],"uv_size":[8,8]},"south":{"uv":[56,8],"uv_size":[8,8]},"west":{"uv":[48,8],"uv_size":[8,8]},"up":{"uv":[40,0],"uv_size":[8,8]},"down":{"uv":[48,8],"uv_size":[8,-8]}}}]},
+
+// ================= จุดแขวนไอเทมในมือ =================
+//
+//  *** ยืนยันด้วยการทดสอบแล้ว: ค่าสองตัวนี้คุมของในมือได้จริง ***
+//  ทดลองขยับ pivot Y จาก 14 -> 30 แล้วดาบลอยขึ้นเหนือหัวจริง
+//
+//  ต่างจาก v.mb_item_rx/ry/rz ใน player.entity.json ซึ่งเป็น "อนิเมชั่น"
+//  และพิสูจน์แล้วว่าไม่มีผลเลย (ดันขึ้น 20 หน่วยแล้วของในมือไม่ขยับ)
+//  เอนจินอ่าน bone นี้ตอนโหลดโมเดล ไม่ได้อ่านตอนเล่นท่า
+//
+//  *** ปรับอาวุธไม่เข้าที่ ให้แก้ที่บรรทัด rightItem / leftItem ข้างล่างนี้ ***
+//     pivot    [-6, 14, 1]   เลื่อนตำแหน่ง (Y เพิ่ม = สูงขึ้น, Z เพิ่ม = ออกหน้า)
+//     rotation [0, 0, 0]     ปรับมุม  X = ก้ม/เงย   Y = หันซ้ายขวา   Z = เอียงข้าง
+//
+//  *** ไฟล์นี้โดน Blockbench เขียนทับทุกครั้งที่ export ***
+//  ค่าที่จูนไว้จะหาย ต้องใส่กลับเอง (หรือบอกให้ผมใส่ให้)
+//  *** ชื่อสองตัวนี้ต้องสะกดแบบนี้เป๊ะ ๆ  rightItem / leftItem (I ตัวใหญ่) ***
+//  เอนจินหาชื่อนี้เพื่อวางของที่ถืออยู่ในมือ  สะกดเป็น rightitem ตัวเล็ก = หาไม่เจอ
+//  ดาบจะไปลอยอยู่ตำแหน่งมือของ vanilla แทนที่จะอยู่ที่มือของโมเดล Epic Fight
+//
+//  ยืนยันจากแพ็กอื่นในเครื่องที่ทำได้จริงทุกอัน ใช้ชื่อและ pivot ชุดนี้เหมือนกันหมด:
+//     geometry.default_player  rightItem parent=rightArm   pivot=[-6,15,1]
+//     geometry.mysword         rightItem parent=rightArm   pivot=[-6,15,1]
+//     geometry.modelslim       rightItem parent=rigarmin2  pivot=[-6,15,1]
+//  ตัวสุดท้ายเป็นโมเดลผู้เล่นแต่งเองที่แขวนไว้ใต้ bone ชื่อของตัวเอง
+//  -> แขวนใต้ PRightArm2 / PLeftArm2 ของเราได้ ขอแค่ตั้ง "ชื่อ bone" ให้ถูก
+//
+//  *** pivot [-6, 14, 1] มาจากไหน: จุดที่มือจับดาบคาตานะ ***
+//  ดูใน EpicFight_sword.geo.json จะเห็น
+//      bone3  parent=PRightArm2  pivot=[-6,14,1]  rotation=[90,0,-90]
+//        bone   -> poly_mesh ของดาบ
+//  ส่วนตอนโหมดปกติ (ดาบเป็นไอเทมในมือ) mb_katana_item.geo.json ใส่ mesh ไว้ที่
+//      mb_katana  rotation=[90,0,-90]  ใต้ rightitem pivot [0,0,0]
+//  เมชตัวเดียวกัน หมุน [90,0,-90] เท่ากันทั้งสองทาง
+//  -> จุดที่เอนจินวางไอเทม ต้องอยู่ตรง [-6,14,1] ใต้ PRightArm2 พอดี
+//     อาวุธอื่นถึงจะไปอยู่ "ในมือ" ที่เดียวกับที่ดาบคาตานะอยู่ และขยับตามท่าเหมือนกันเป๊ะ
+//
+//  *** ห้ามใส่ rotation [90,0,-90] ให้ bone นี้ ***
+//  ค่านั้นเป็นการแก้แกนของ "ตัวเมชดาบ" ไม่ใช่ทิศของมือ
+//  ใส่แล้วอาวุธ vanilla ทุกชิ้นจะหันผิดทาง
+//
+//  ถ้าวันหลังขยับ bone3 ในโมเดลดาบ ต้องขยับสองบรรทัดล่างตามด้วย
+//  -> retune.py ขั้นที่ 4 เทียบให้ทุกครั้ง ถ้าไม่ตรงมันจะเตือน
+//  ปรับละเอียดได้ที่ v.mb_item_* ใน player.entity.json (ไม่ต้องแก้ไฟล์นี้)
+// ====================================================
+{"name":"mb_hand_r3","parent":"PRightArm2","pivot":[-6,14,1]},{"name":"mb_hand_r","parent":"mb_hand_r3","pivot":[-6,14,1],"rotation":[0,0,0]},{"name":"rightItem","parent":"mb_hand_r","pivot":[-6,14,1],"rotation":[0,0,0]},
+{"name":"mb_hand_l3","parent":"PLeftArm2","pivot":[6,14,1]},{"name":"mb_hand_l","parent":"mb_hand_l3","pivot":[6,14,1],"rotation":[0,0,0]},{"name":"leftItem","parent":"mb_hand_l","pivot":[6,14,1],"rotation":[0,0,0]},
+{"name":"root","parent":"PRoot","pivot":[0,0,0]},{"name":"waist","parent":"PWaist","pivot":[0,12,0]},
+{"name":"body","parent":"PBody2","pivot":[0,24,0]},
+
+// ===================== จุดแขวนชุดเกราะ =====================
+//  ชื่อพวกนี้คือชื่อ bone มาตรฐานของโครงกระดูกผู้เล่น vanilla
+//  ชุดเกราะ (ทั้งของเกมเองและของแอดออนอื่น) เกาะกับ "ชื่อ" พวกนี้
+//  แล้ววิ่งตามท่า Epic Fight ให้เอง เพราะเราแขวนมันไว้ใต้ bone ของเรา
+//
+//  ไม่ต้องมี animation.mb.armor_pin แล้ว (ลบไปแล้ว) เพราะ mb_root.ac.json
+//  ปิด root ของ vanilla ทิ้งตอนเปิดโหมดต่อสู้อยู่แล้ว = ไม่มีใครมาแย่งเขียน
+//
+//  ---------------- รองรับแอดออนอื่น ----------------
+//  แอดออนเสื้อผ้า/เกราะ/ปีก บน Bedrock ใช้ชื่อชุดนี้กันหมด:
+//     head  body  leftArm  rightArm  leftLeg  rightLeg   (+ hat / cape)
+//  ตรวจจากของจริงในเครื่องแล้ว เช่น
+//     Addon general/Cat Boot          -> leftLeg / rightLeg
+//     Addon general/Clothes           -> body / rightArm / leftArm / rightLeg / leftLeg
+//     Addon general/Rosella           -> Waist / body / แขน / ขา
+//  ครบทุกชื่อแล้วในไฟล์นี้ (Bedrock เทียบชื่อ bone แบบไม่สนตัวพิมพ์เล็ก-ใหญ่
+//  เพราะงั้น waist ตัวเล็กของเราก็รับ Waist ตัวใหญ่ของ Rosella ได้)
+//
+//  *** ห้ามตั้งชื่อ bone แบบโหล ๆ (bone / bone2 / bone3) ในไฟล์นี้ ***
+//  เพราะเป็นชื่อที่ Blockbench แจกให้อัตโนมัติ แอดออนอื่นก็มีชื่อนี้เต็มไปหมด
+//  (Cat Boot มี bone3 ด้วย) ถ้าชนกันของเขาจะเด้งไปเกาะผิดที่
+//  เลยลบ bone3 ที่ไม่มี cube อะไรเลยออกจากไฟล์นี้ไปแล้ว
+//  -> ถ้า export โมเดลตัวใหม่จาก Blockbench มาทับ ให้ลบซ้ำอีกที
+//     (ตัวดาบ EpicFight_sword.geo.json ยังใช้ bone/bone2/bone3 อยู่ แต่ไม่เป็นไร
+//      เพราะเป็นคนละ geometry ที่ render controller ของเราวาดเอง)
+// =========================================================
+{"name":"head","parent":"PHead","pivot":[0,24,0]},
+{"name":"rightArm","parent":"PRightArm1","pivot":[-5,22,0]},
+{"name":"leftArm","parent":"PLeftArm1","pivot":[5,22,0]},
+
+// ------------------- ขา: กางเกง กับ รองเท้า -------------------
+//  *** อ่านก่อนแก้ ***
+//  ที่สั่งมาว่า "leg1 = ขาใส่กางเกง / leg2 = รองเท้า" แยกกันไม่ได้จริง ๆ
+//  เพราะ Bedrock ใช้ชื่อ bone "ตัวเดียวกัน" ทั้งกางเกงและรองเท้า คือ leftLeg / rightLeg
+//  (พิสูจน์จากของจริง: Addon general/Cat Boot ซึ่งเป็น "รองเท้า" ล้วน ๆ
+//   geometry ของมันมี bone แค่ leftLeg / rightLeg pivot [±1.9,12,0]
+//   เหมือนกับ addon เสื้อ/กางเกงเป๊ะ -> เอนจินแยกไม่ออกว่าชิ้นไหนคือรองเท้า)
+//
+//  แปลว่าเราเลือกได้อย่างเดียวว่าจะให้ "ทั้งชุดขา" ไปเกาะท่อนบนหรือท่อนล่าง
+//  และหัวเข่าของเราหมุนได้ถึง 92 องศา (วัดจากท่าปีนบันได) เลยเห็นผลชัดแน่นอน
+//
+//     แบบ A (ที่ใช้อยู่) เกาะ "ท่อนบน" PRightLeg1 / PLeftLeg1
+//        + กางเกง เลกกิ้ง กระโปรง ตรงเป๊ะ  (ชิ้นใหญ่ เห็นชัดสุด)
+//        + ตรงกับที่ vanilla ออกแบบไว้ทุกประการ -> เกราะแอดออนอื่นเข้าที่หมด
+//        - รองเท้าจะไม่งอตามเข่า เวลาย่อ/วิ่งจะเห็นรองเท้าหลุดจากเท้านิดหน่อย
+//
+//     แบบ B  เกาะ "ท่อนล่าง" PRightLeg2 / PLeftLeg2
+//        + รองเท้าติดเท้าเป๊ะทุกท่า
+//        - กางเกงจะแกว่งจากหัวเข่าแทนที่จะแกว่งจากสะโพก = หลุดออกจากตัวตอนก้าวขา
+//
+//  *** สลับไปแบบ B: คอมเมนต์สองบรรทัดล่างนี้ทิ้ง แล้วเปิดสองบรรทัดถัดไปแทน ***
+//  (pivot คงไว้ที่ [±1.9,12,0] เหมือนเดิมทั้งสองแบบ เพราะเป็นจุดที่โมเดลเกราะ
+//   ของ vanilla/แอดออนอื่นคิดมาแล้วว่าสะโพกอยู่ตรงนั้น ห้ามเปลี่ยนเป็น 6)
+// ---------------------------------------------------------------
+// แบบ A (ปิดอยู่ — กางเกงตรงเป๊ะ แต่รองเท้าไม่งอตามเข่า)
+// {"name":"rightLeg","parent":"PRightLeg1","pivot":[-1.9,12,0]},
+// {"name":"leftLeg","parent":"PLeftLeg1","pivot":[1.9,12,0]},
+
+// *** แบบ B — เปิดใช้อยู่ตอนนี้ (ตามที่สั่ง: รองเท้าฟิกกับ leg2) ***
+//  เกราะ/แอดออนที่ใช้ชื่อ leftLeg / rightLeg จะไปเกาะ "ท่อนล่าง" = งอตามเข่า
+//  รองเท้าติดเท้าเป๊ะทุกท่า ไม่หลุดตอนย่อ/วิ่ง/ปีน
+//
+//  ผลข้างเคียงที่ต้องยอม: กางเกง/กระโปรงชิ้นยาวที่ใช้ชื่อเดียวกันนี้
+//  จะแกว่งจากหัวเข่าแทนสะโพก -> ตอนก้าวขากว้าง ๆ จะเห็นหลุดออกจากตัว
+//  (bone เฉพาะกางเกงคือ leftLegging / leftPants ยังอยู่ที่ท่อนบนเหมือนเดิม
+//   แอดออนไหนใช้ชื่อพวกนั้นก็ยังตรงอยู่)
+//
+//  *** อยากกลับไปแบบ A: สลับคอมเมนต์สองก้อนนี้ ห้ามเปิดพร้อมกัน ***
+//  (ชื่อ bone ซ้ำในไฟล์เดียว = โมเดลโหลดไม่ผ่าน)
+{"name":"rightLeg","parent":"PRightLeg2","pivot":[-1.9,12,0]},
+{"name":"leftLeg","parent":"PLeftLeg2","pivot":[1.9,12,0]},
+
+{"name":"hat","parent":"PHead","pivot":[0,24,0]},{"name":"cape","parent":"PBody2","pivot":[0,24,3],"rotation":[0,180,0]},
+
+// ============ จุดแขวนชุดเกราะแบบละเอียด (ชื่อตามที่ vanilla ใช้จริง) ============
+//  ที่มาของชื่อชุดนี้: controller.render.player.third_person ของ vanilla
+//  ไล่ part_visibility ตามชื่อพวกนี้เป๊ะ ๆ (ดูของจริงได้ที่
+//  Addon general/Clothes/Clothes-Ex/RP/render_controllers/bunny_player.render_controllers.json)
+//
+//  *** ข่าวดี: vanilla แยก bone "รองเท้า" ออกจาก "กางเกง" มาให้แล้ว ***
+//     leftLegging / rightLegging = กางเกง -> แขวนที่ขาท่อนบน (PLeg1)
+//     leftBoot / rightBoot       = รองเท้า -> แขวนที่ขาท่อนล่าง (PLeg2) ตามที่สั่ง
+//     leftSock / rightSock       = ชั้นในของรองเท้า -> ท่อนล่างเหมือนกัน
+//  -> เวลาย่อหรือวิ่งแล้วเข่างอ รองเท้าจะงอตามเท้า ไม่ค้างอยู่ที่ต้นขาอีก
+//
+//  ส่วน leftLeg / rightLeg ที่อยู่ข้างบนยังเก็บไว้เหมือนเดิม เพราะแอดออนของคนอื่น
+//  หลายตัวเลือกเกาะชื่อนั้น (เช่น Addon general/Cat Boot) -> รองรับทั้งสองแบบ
+//
+//  ทุก bone ในบล็อกนี้ไม่มี cube ไม่มี rotation = ไม่มีอะไรถูกวาดเพิ่ม
+//  หน้าที่เดียวคือ "บอกตำแหน่ง" ให้ของที่มาเกาะวิ่งตามท่า Epic Fight
+// ==========================================================================
+// ---- หัว ----
+{"name":"helmet","parent":"PHead","pivot":[0,24,0]},  // หมวกเกราะ
+// ---- ลำตัว ----
+{"name":"bodyArmor","parent":"PBody2","pivot":[0,24,0]},  // เกราะอก
+{"name":"jacket","parent":"PBody2","pivot":[0,24,0]},  // เสื้อชั้นนอกของสกิน
+{"name":"belt","parent":"PWaist","pivot":[0,12,0]},  // เข็มขัด (รอยต่อเกราะอก-กางเกง)
+
+// ---------------- ถ้าเกราะอกดูหลุดจากเอวตอนบิดตัว ----------------
+//  ลำตัวของ Epic Fight แยกเป็นสองท่อน: PBody1 (เอว y12-18) + PBody2 (อก y17-24)
+//  แต่เกราะอกของ vanilla เป็นชิ้นเดียวยาว y12-24 -> เลือกได้ท่อนเดียวเหมือนขา
+//
+//     ท่อน "อก" PBody2 (ที่ใช้อยู่)  -> ช่วงอกตรงเป๊ะ ชายเกราะแกว่งตามการบิดอก
+//     ท่อน "เอว" PBody1             -> ชายเกราะติดเอวเป๊ะ ช่วงอกจะตามไม่ทันตอนบิดตัว
+//
+//  อยากลองท่อนเอว: คอมเมนต์สามบรรทัดบนทิ้ง แล้วเปิดสามบรรทัดล่างแทน
+//  (ห้ามเปิดพร้อมกัน ชื่อ bone ซ้ำในไฟล์เดียว = โมเดลโหลดไม่ผ่าน)
+//  หมายเหตุ: "body" บรรทัดที่ 36 ก็ต้องย้ายตามให้ตรงกันด้วย
+// {"name":"bodyArmor","parent":"PBody1","pivot":[0,24,0]},
+// {"name":"jacket","parent":"PBody1","pivot":[0,24,0]},
+// {"name":"belt","parent":"PWaist","pivot":[0,12,0]},
+// ---- แขน ----
+{"name":"rightArmArmor","parent":"PRightArm1","pivot":[-5,22,0]},  // เกราะแขนขวา
+{"name":"leftArmArmor","parent":"PLeftArm1","pivot":[5,22,0]},  // เกราะแขนซ้าย
+{"name":"rightSleeve","parent":"PRightArm1","pivot":[-5,22,0]},  // แขนเสื้อชั้นนอกของสกิน
+{"name":"leftSleeve","parent":"PLeftArm1","pivot":[5,22,0]},  // แขนเสื้อชั้นนอกของสกิน
+// ---- ขาท่อนบน: กางเกง ----
+{"name":"rightLegging","parent":"PRightLeg1","pivot":[-1.9,12,0]},  // กางเกงเกราะขวา
+{"name":"leftLegging","parent":"PLeftLeg1","pivot":[1.9,12,0]},  // กางเกงเกราะซ้าย
+{"name":"rightPants","parent":"PRightLeg1","pivot":[-1.9,12,0]},  // กางเกงชั้นนอกของสกิน
+{"name":"leftPants","parent":"PLeftLeg1","pivot":[1.9,12,0]},  // กางเกงชั้นนอกของสกิน
+// ---- ขาท่อนล่าง: รองเท้า (ตามที่สั่ง อยู่ใน Leg2 = ส่วนเท้า) ----
+{"name":"rightBoot","parent":"PRightLeg2","pivot":[-1.9,12,0]},  // รองเท้าขวา
+{"name":"leftBoot","parent":"PLeftLeg2","pivot":[1.9,12,0]},  // รองเท้าซ้าย
+{"name":"rightSock","parent":"PRightLeg2","pivot":[-1.9,12,0]},  // ถุงเท้าขวา (ชั้นในรองเท้า)
+{"name":"leftSock","parent":"PLeftLeg2","pivot":[1.9,12,0]}   // ถุงเท้าซ้าย (ชั้นในรองเท้า)
+]}]}

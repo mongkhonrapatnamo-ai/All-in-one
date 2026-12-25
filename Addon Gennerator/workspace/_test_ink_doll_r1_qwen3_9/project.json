@@ -1,0 +1,257 @@
+{
+ "name": "_test_ink_doll_r1_qwen3.",
+ "slug": "_test_ink_doll_r1_qwen3_9",
+ "category": "skill",
+ "created": 1790556983.2597718,
+ "updated": 1790557103.802367,
+ "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+ "files": [
+  {
+   "name": "ink_strike.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_strike.ogg: ไฟล์เสียง",
+   "note": "เสียงยิงหมึก",
+   "size": 132516
+  },
+  {
+   "name": "ink_blast.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_blast.ogg: ไฟล์เสียง",
+   "note": "เสียงระเบิดหมึก",
+   "size": 132964
+  },
+  {
+   "name": "ranka_shot.particle.json",
+   "role": "particle",
+   "kind": "particle",
+   "info": {
+    "identifier": "mb:ranka_shot",
+    "texture": "textures/particle/mb_ring",
+    "material": "particles_blend"
+   },
+   "summary": "ranka_shot.particle.json: พาร์ติเคิล mb:ranka_shot (รูป textures/particle/mb_ring)",
+   "note": "หางของลูกหมึก",
+   "size": 2169
+  },
+  {
+   "name": "mb_ring.png",
+   "role": "particle_texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     256,
+     256
+    ]
+   },
+   "summary": "mb_ring.png: รูป 256x256 px",
+   "note": "รูปของพาร์ติเคิล ranka_shot",
+   "size": 21117
+  }
+ ],
+ "spec": {
+  "pack_name": "Ink Skill Doll",
+  "summary": "ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัว",
+  "items": [
+   {
+    "id": "ink_skill_doll",
+    "name": "§0ตุ๊กตาสกิลหมึก",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "skills": [
+     "ink_piercing_shot",
+     "ink_blast_aoe"
+    ],
+    "use_cooldown": 0.5,
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "menu": null,
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [
+   {
+    "id": "ink_piercing_shot",
+    "name": "Ink Piercing Shot",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_strike"
+     },
+     {
+      "do": "projectile",
+      "speed": 2,
+      "range": 30,
+      "radius": 1,
+      "pierce": true,
+      "trail": "mb:ranka_shot",
+      "hit_players": false,
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 10,
+        "cause": "projectile"
+       }
+      ]
+     }
+    ],
+    "cooldown": 4,
+    "mana": 20,
+    "color": "§c"
+   },
+   {
+    "id": "ink_blast_aoe",
+    "name": "Ink Blast AOE",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_blast"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:large_explosion",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 6,
+      "points": 32
+     },
+     {
+      "do": "aoe",
+      "center": "self",
+      "radius": 6,
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 4,
+        "cause": "magic"
+       },
+       {
+        "do": "effect",
+        "effect": "blindness",
+        "seconds": 5,
+        "target": "target"
+       },
+       {
+        "do": "effect",
+        "effect": "poison",
+        "seconds": 5,
+        "level": 2,
+        "target": "target"
+       }
+      ]
+     }
+    ],
+    "cooldown": 10,
+    "mana": 40,
+    "color": "§6"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 2
+  },
+  "not_supported": [],
+  "namespace": "mb",
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1790556983.2750347,
+   "role": "user",
+   "text": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast"
+  },
+  {
+   "t": 1790557103.8023646,
+   "role": "ai",
+   "text": "แพ็ก: Ink Skill Doll  (ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัว)\n• §0ตุ๊กตาสกิลหมึก (ink_skill_doll) — ไอเทมสกิล · สกิล 2 อัน\n  ✦ สกิล Ink Piercing Shot: คูลดาวน์ 4 วิ, มานา 20 → sound → projectile ทะลุ(damage 10)\n  ✦ สกิล Ink Blast AOE: คูลดาวน์ 10 วิ, มานา 40 → sound → particle → aoe รัศมี6(damage 4, effect blindness 5วิ, effect poison 5วิ)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล ink_piercing_shot: damage_total=10, damage_calls=1, particles=15, sounds=1 ; สกิล ink_blast_aoe: damage_total=12, damage_calls=3, effects=6, particles=32, sounds=1 ; ไอเทม mb:ink_skill_doll: damage_total=22, damage_calls=4, effects=6, particles=47, sounds=4",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "ink_skill_doll: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:ink_skill_doll": {
+    "uses": 2,
+    "total": {
+     "damage_total": 22,
+     "damage_calls": 4,
+     "effects": 6,
+     "particles": 47,
+     "sounds": 4
+    }
+   }
+  },
+  "skills": {
+   "ink_piercing_shot": {
+    "damage_total": 10,
+    "damage_calls": 1,
+    "particles": 15,
+    "sounds": 1
+   },
+   "ink_blast_aoe": {
+    "damage_total": 12,
+    "damage_calls": 3,
+    "effects": 6,
+    "particles": 32,
+    "sounds": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 4,
+   "particles": 47,
+   "actionbar": 115,
+   "getEntities": 44,
+   "damage_calls": 4,
+   "damage_total": 22,
+   "effects": 6,
+   "effect:blindness": 3,
+   "effect:poison": 3
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 2 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "5ffb2786-c05f-41e3-8e42-5026ff734a81",
+  "uuid_bp_data": "e24ee360-dd81-4fde-960e-09d8e3e05b93",
+  "uuid_bp_script": "47b4aa18-1df1-40ca-938a-79954a6e43c4",
+  "uuid_rp": "34750e83-367c-4e99-ad35-d36d6cb3fbd5",
+  "uuid_rp_res": "ce6c2e77-72a4-4cea-9a21-8a366f6d04a7"
+ },
+ "changes": [],
+ "not_supported": []
+}

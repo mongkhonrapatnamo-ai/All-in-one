@@ -1,0 +1,238 @@
+{
+ "name": "_test_emote_wand_r1_qwen3.",
+ "slug": "_test_emote_wand_r1_qwen3_10",
+ "category": "animation",
+ "created": 1790557103.8113675,
+ "updated": 1790557442.155715,
+ "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+ "files": [
+  {
+   "name": "emotes.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.gen.wave",
+      "loop": false,
+      "length": 1.5,
+      "bones": [
+       "rightArm"
+      ],
+      "player_bones": [
+       "rightArm"
+      ]
+     },
+     {
+      "name": "animation.gen.bow",
+      "loop": false,
+      "length": 1.0,
+      "bones": [
+       "body",
+       "head"
+      ],
+      "player_bones": [
+       "body",
+       "head"
+      ]
+     }
+    ]
+   },
+   "summary": "emotes.animation.json: อนิเมชั่น animation.gen.wave (ครั้งเดียว, 1.5s; bones: rightArm); animation.gen.bow (ครั้งเดียว, 1.0s; bones: body, head)",
+   "note": "ท่าทางผู้เล่น โบกมือ + โค้ง",
+   "size": 1463
+  }
+ ],
+ "spec": {
+  "pack_name": "Gesture Staff",
+  "summary": "ไม้เท้าสำหรับเปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ โดยใช้ไฟล์ animation ที่อัปโหลดมา",
+  "items": [
+   {
+    "id": "gesture_staff",
+    "name": "§eไม้ท่าทาง",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "slot": null,
+    "damage": 0,
+    "durability": 0,
+    "glint": false,
+    "skills": [
+     "wave_emote",
+     "bow_emote"
+    ],
+    "use": [
+     {
+      "do": "open_menu",
+      "menu": "gesture_menu"
+     },
+     {
+      "do": "sound",
+      "id": "random.click"
+     }
+    ],
+    "use_cooldown": 0.5,
+    "on_hit": [],
+    "on_hit_cooldown": 0,
+    "while_held": [],
+    "while_worn": [],
+    "menu": "gesture_menu",
+    "animations": {},
+    "stack": 1,
+    "hold": "auto"
+   }
+  ],
+  "skills": [
+   {
+    "id": "wave_emote",
+    "name": "Wave",
+    "steps": [
+     {
+      "do": "animation",
+      "name": "animation.gen.wave"
+     },
+     {
+      "do": "sound",
+      "id": "random.orb"
+     }
+    ],
+    "cooldown": 2,
+    "mana": 0,
+    "color": "§c"
+   },
+   {
+    "id": "bow_emote",
+    "name": "Bow",
+    "steps": [
+     {
+      "do": "animation",
+      "name": "animation.gen.bow"
+     },
+     {
+      "do": "sound",
+      "id": "random.levelup"
+     }
+    ],
+    "cooldown": 2,
+    "mana": 0,
+    "color": "§6"
+   }
+  ],
+  "menus": [
+   {
+    "id": "gesture_menu",
+    "buttons": [
+     {
+      "text": "§eโบกมือ (Wave)",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.wave"
+       },
+       {
+        "do": "sound",
+        "id": "random.orb"
+       }
+      ]
+     },
+     {
+      "text": "§eโค้งคำนับ (Bow)",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.bow"
+       },
+       {
+        "do": "sound",
+        "id": "random.levelup"
+       }
+      ]
+     }
+    ],
+    "title": "§bเลือกท่าทาง",
+    "body": ""
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790557103.81808,
+   "role": "user",
+   "text": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้"
+  },
+  {
+   "t": 1790557442.155712,
+   "role": "ai",
+   "text": "แพ็ก: Gesture Staff  (ไม้เท้าสำหรับเปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ โดยใช้ไฟล์ animation ที่อัปโหลดมา)\n• §eไม้ท่าทาง (gesture_staff) — ไอเทมเมนู · สกิล 2 อัน · กดใช้: open_menu, sound\n  ✦ สกิล Wave: คูลดาวน์ 2 วิ → animation → sound\n  ✦ สกิล Bow: คูลดาวน์ 2 วิ → animation → sound\n  ☰ เมนู §bเลือกท่าทาง: §eโบกมือ (Wave), §eโค้งคำนับ (Bow)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล wave_emote: sounds=1, animations=1 ; สกิล bow_emote: sounds=1, animations=1 ; ไอเทม mb:gesture_staff: sounds=4, animations=2",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "gesture_staff: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:gesture_staff": {
+    "uses": 2,
+    "total": {
+     "sounds": 4,
+     "animations": 2
+    }
+   }
+  },
+  "skills": {
+   "wave_emote": {
+    "sounds": 1,
+    "animations": 1
+   },
+   "bow_emote": {
+    "sounds": 1,
+    "animations": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "animations": 2,
+   "sounds": 4,
+   "actionbar": 83
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 2 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "8af65d3d-f95e-43bd-a2c7-2eb57d0adda9",
+  "uuid_bp_data": "3d823e4e-2276-441b-9561-9300c7ab36a3",
+  "uuid_bp_script": "ed5d541b-6165-44a5-a06a-29f546e01ea8",
+  "uuid_rp": "f4ede07b-24f3-43f4-b569-80151963a49f",
+  "uuid_rp_res": "1b27f9b3-01e3-4300-8f82-6140fe07b063"
+ },
+ "changes": [],
+ "not_supported": []
+}

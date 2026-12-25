@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Help Menu Stick [BP]",
+    "description": "ไม้เมนูช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า, บัฟพลังโจมตี\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "f9286ed1-4f54-450a-a463-593003be8704",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "316ed84d-6d86-4a83-9c1e-dc2df8375be0",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "276e2025-2c23-4948-8443-6e2c2206d047",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "436d4b96-1805-4b05-9f56-27e575e041fc",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

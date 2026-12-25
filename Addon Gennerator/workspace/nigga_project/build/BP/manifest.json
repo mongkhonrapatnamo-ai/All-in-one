@@ -1,0 +1,66 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "DEMON SPEAR BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "f4798b8c-a942-4f5a-926b-6838225d0e87",
+    "version": [
+      1,
+      0,
+      22
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "WardenBlast Studios"
+    ],
+    "generated_with": {
+      "blockbench_entity_wizard": [
+        "1.8.3"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "version": [
+        1,
+        0,
+        22
+      ],
+      "uuid": "6038294e-e071-4961-ae6a-220a18ef8680",
+      "type": "data"
+    },
+    {
+      "description": "Demon Spear Gameplay Script",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "d57514f6-418a-46b8-b032-ae06de2fa9c6",
+      "version": [
+        1,
+        0,
+        22
+      ],
+      "entry": "scripts/demon_spear.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "05dcd36e-7b35-4ec1-bb18-96051a133d8f",
+      "version": [
+        1,
+        0,
+        21
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.14.0"
+    }
+  ]
+}

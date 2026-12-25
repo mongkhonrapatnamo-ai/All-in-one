@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bunny Barbell Power BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "87d921f6-a339-482a-a31e-e8e3f46d1a06",
+    "version": [
+      1,
+      0,
+      3
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "bd2cf0af-3eb8-4234-a0f6-7033fa4ef547",
+      "version": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "419d465f-9679-429f-a6ff-1900c6051aff",
+      "version": [
+        1,
+        0,
+        3
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "602584b3-98c6-4f32-88bd-6bc0d967b364",
+      "version": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

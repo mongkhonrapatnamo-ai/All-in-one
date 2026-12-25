@@ -1,0 +1,54 @@
+{
+  "name": "shieldcore-discord-bot",
+  "version": "2.0.0",
+  "description": "ระบบป้องกันเซิร์ฟเวอร์ Discord แบบครบวงจร พร้อมฟีเจอร์มากมาย",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "protection",
+    "anti-raid",
+    "anti-spam",
+    "shield"
+  ],
+  "author": "ShieldCore Development Team",
+  "license": "MIT",
+  "dependencies": {
+    "@discordjs/voice": "^0.16.1",
+    "@napi-rs/canvas": "^0.1.44",
+    "axios": "^1.6.5",
+    "discord.js": "^14.14.1",
+    "discord.js-selfbot-v13": "^3.7.1",
+    "dotenv": "^16.3.1",
+    "erela.js": "^2.4.0",
+    "jimp": "^1.6.0",
+    "kazagumo": "^3.4.0",
+    "kazagumo-spotify": "^2.1.1",
+    "libsodium-wrappers": "^0.7.13",
+    "node-fetch": "^3.3.2",
+    "opusscript": "^0.1.1",
+    "papaparse": "^5.4.1",
+    "shoukaku": "^4.2.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/shieldcore-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/shieldcore-bot/issues"
+  },
+  "homepage": "https://github.com/yourusername/shieldcore-bot#readme"
+}

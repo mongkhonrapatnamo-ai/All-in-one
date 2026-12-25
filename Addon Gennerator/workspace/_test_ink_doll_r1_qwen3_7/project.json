@@ -1,0 +1,76 @@
+{
+ "name": "_test_ink_doll_r1_qwen3.",
+ "slug": "_test_ink_doll_r1_qwen3_7",
+ "category": "skill",
+ "created": 1790555118.8093913,
+ "updated": 1790555164.5995672,
+ "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+ "files": [
+  {
+   "name": "ink_strike.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_strike.ogg: ไฟล์เสียง",
+   "note": "เสียงยิงหมึก",
+   "size": 132516
+  },
+  {
+   "name": "ink_blast.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_blast.ogg: ไฟล์เสียง",
+   "note": "เสียงระเบิดหมึก",
+   "size": 132964
+  },
+  {
+   "name": "ranka_shot.particle.json",
+   "role": "particle",
+   "kind": "particle",
+   "info": {
+    "identifier": "mb:ranka_shot",
+    "texture": "textures/particle/mb_ring",
+    "material": "particles_blend"
+   },
+   "summary": "ranka_shot.particle.json: พาร์ติเคิล mb:ranka_shot (รูป textures/particle/mb_ring)",
+   "note": "หางของลูกหมึก",
+   "size": 2169
+  },
+  {
+   "name": "mb_ring.png",
+   "role": "particle_texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     256,
+     256
+    ]
+   },
+   "summary": "mb_ring.png: รูป 256x256 px",
+   "note": "รูปของพาร์ติเคิล ranka_shot",
+   "size": 21117
+  }
+ ],
+ "spec": null,
+ "history": [
+  {
+   "t": 1790555118.8378675,
+   "role": "user",
+   "text": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast"
+  }
+ ],
+ "issues": [],
+ "warnings": [],
+ "playtest": null,
+ "status": "error",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "0b6bd01e-838a-4850-ab50-b9044380b630",
+  "uuid_bp_data": "6d39b90c-ef53-46c1-94ea-de2196cbdb95",
+  "uuid_bp_script": "a64a39b6-cae1-4516-a748-456f29679de3",
+  "uuid_rp": "ee697b43-6f73-42cd-80c6-4d117dd4441a",
+  "uuid_rp_res": "665dc256-3db6-4a9a-9b1c-ae380a1bff71"
+ },
+ "changes": []
+}

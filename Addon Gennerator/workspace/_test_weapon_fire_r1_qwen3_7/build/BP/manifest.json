@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fire Sword [BP]",
+    "description": "ดาบเพลิง ดาเมจ 10 ศัตรูติดไฟ 4 วินาที พร้อมเอฟเฟกต์พาร์ติเคิลและเสียง\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "0d1fde97-bb34-4cf8-96b4-fc3a030371b1",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9484c1b3-7fc6-4f1c-a2c5-86de05d9e1ac",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "4889e9bf-cdf6-4c1a-b981-93b5e2aac41e",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b80a888c-3261-414d-b296-97981296a08b",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

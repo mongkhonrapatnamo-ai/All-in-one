@@ -1,0 +1,241 @@
+{
+ "name": "_quick_emote",
+ "slug": "_quick_emote",
+ "category": "animation",
+ "created": 1792456826.6638281,
+ "updated": 1792456827.0741143,
+ "request": "",
+ "files": [
+  {
+   "name": "emotes.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.gen.wave",
+      "loop": false,
+      "length": 1.5,
+      "bones": [
+       "rightArm"
+      ],
+      "player_bones": [
+       "rightArm"
+      ]
+     },
+     {
+      "name": "animation.gen.bow",
+      "loop": false,
+      "length": 1.0,
+      "bones": [
+       "body",
+       "head"
+      ],
+      "player_bones": [
+       "body",
+       "head"
+      ]
+     }
+    ]
+   },
+   "summary": "emotes.animation.json: อนิเมชั่น animation.gen.wave (ครั้งเดียว, 1.5s; bones: rightArm); animation.gen.bow (ครั้งเดียว, 1.0s; bones: body, head)",
+   "note": "",
+   "size": 1463
+  }
+ ],
+ "spec": {
+  "pack_name": "_quick_emote",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "item_1",
+    "name": "ไม้ท่าทาง",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "menu": "item_1_menu",
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [
+   {
+    "id": "item_1_menu",
+    "title": "ไม้ท่าทาง",
+    "body": "",
+    "buttons": [
+     {
+      "text": "wave",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.wave"
+       }
+      ]
+     },
+     {
+      "text": "bow",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.bow"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1792456826.6733086,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1792456827.074112,
+   "role": "ai",
+   "text": "แพ็ก: _quick_emote  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• ไม้ท่าทาง (item_1) — ไอเทมเมนู\n  ☰ เมนู ไม้ท่าทาง: wave, bow"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:item_1: animations=2, forms=2",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [
+  "item_1: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:item_1": {
+    "uses": 2,
+    "total": {
+     "animations": 2,
+     "forms": 2
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "item_1_menu#0": {
+    "animations": 1,
+    "forms": 1
+   },
+   "item_1_menu#1": {
+    "animations": 1,
+    "forms": 1
+   }
+  },
+  "events": {},
+  "sets": {},
+  "timeline": {
+   "menu|item_1_menu#0": [
+    {
+     "t": 21,
+     "k": "animation",
+     "d": "animation.gen.wave",
+     "n": 1
+    }
+   ],
+   "menu|item_1_menu#1": [
+    {
+     "t": 21,
+     "k": "animation",
+     "d": "animation.gen.bow",
+     "n": 1
+    }
+   ]
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 2,
+   "animations": 2
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "6992eb6e-a2b5-4f1b-9a01-48892820f533",
+  "uuid_bp_data": "bcf58853-8b3e-409e-98d1-f955200aae5f",
+  "uuid_bp_script": "341663ec-a2b9-4890-b832-21fc8a51e144",
+  "uuid_rp": "5362b929-137f-4ae0-b87c-07131bc0da47",
+  "uuid_rp_res": "3e2020d4-1975-445f-88f3-8428b68605dc"
+ },
+ "quick": {
+  "pack_name": "_quick_emote",
+  "items": [
+   {
+    "name": "ไม้ท่าทาง",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "abilities": [],
+    "skills": [],
+    "buttons": [
+     {
+      "text": "wave",
+      "preset": "emote",
+      "params": {
+       "name": "animation.gen.wave"
+      }
+     },
+     {
+      "text": "bow",
+      "preset": "emote",
+      "params": {
+       "name": "animation.gen.bow"
+      }
+     }
+    ]
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  }
+ },
+ "not_supported": []
+}

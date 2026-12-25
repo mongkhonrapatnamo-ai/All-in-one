@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "_arena_models BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "82df6923-2d25-4408-9bb7-84c3eb158004",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fc6d404b-1d43-4106-8e84-9ac90551f972",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "286c0595-85f6-437f-bbf1-b559911d6063",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a38c70f9-55e8-4ea1-abb3-fff380360e9b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

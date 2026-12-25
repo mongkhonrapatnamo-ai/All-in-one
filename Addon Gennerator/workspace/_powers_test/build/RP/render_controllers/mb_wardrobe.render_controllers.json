@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mb_wd_outfit": {
+      "arrays": {
+        "geometries": {
+          "Array.outfit_geo": [
+            "Geometry.wd_empty",
+            "Geometry.wd_outfit_1"
+          ]
+        },
+        "textures": {
+          "Array.outfit_tex": [
+            "Texture.default",
+            "Texture.wd_outfit_1"
+          ]
+        }
+      },
+      "geometry": "Array.outfit_geo[q.property('mb:wd_outfit')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.outfit_tex[q.property('mb:wd_outfit')]"
+      ]
+    }
+  }
+}

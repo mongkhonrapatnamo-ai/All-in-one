@@ -1,0 +1,417 @@
+{
+ "name": "_quick_mix",
+ "slug": "_quick_mix",
+ "category": "misc",
+ "created": 1792456827.0847108,
+ "updated": 1792456827.6907685,
+ "request": "",
+ "files": [
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "",
+   "size": 414
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "",
+   "size": 585492
+  },
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "",
+   "size": 3816
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 197429
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  },
+  {
+   "name": "ink_blast.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_blast.ogg: ไฟล์เสียง",
+   "note": "",
+   "size": 132964
+  },
+  {
+   "name": "ink_strike.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_strike.ogg: ไฟล์เสียง",
+   "note": "",
+   "size": 132516
+  },
+  {
+   "name": "mb_ring.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     256,
+     256
+    ]
+   },
+   "summary": "mb_ring.png: รูป 256x256 px",
+   "note": "",
+   "size": 21117
+  },
+  {
+   "name": "ranka_shot.particle.json",
+   "role": "particle",
+   "kind": "particle",
+   "info": {
+    "identifier": "mb:ranka_shot",
+    "texture": "textures/particle/mb_ring",
+    "material": "particles_blend"
+   },
+   "summary": "ranka_shot.particle.json: พาร์ติเคิล mb:ranka_shot (รูป textures/particle/mb_ring)",
+   "note": "",
+   "size": 2169
+  }
+ ],
+ "spec": {
+  "pack_name": "_quick_mix",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "mysword",
+    "name": "Mysword",
+    "kind": "weapon",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "damage": 7,
+    "use": [],
+    "on_hit": [
+     {
+      "do": "fire",
+      "seconds": 5
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_flame_particle",
+      "at": "target",
+      "pattern": "sphere",
+      "radius": 0.8,
+      "points": 10
+     }
+    ],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    },
+    "on_hit_cooldown": 0,
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "slot": null
+   },
+   {
+    "id": "cat_shoe",
+    "name": "Cat Shoe",
+    "kind": "wearable",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "slot": "feet",
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1792456827.1381445,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1792456827.6907663,
+   "role": "ai",
+   "text": "แพ็ก: _quick_mix  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Mysword (mysword) — อาวุธ · ดาเมจ 7 · โมเดล mysword.geo.json · ตีโดนแล้ว: fire, particle\n• Cat Shoe (cat_shoe) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:cat_shoe: ไม่เกิดอะไร ; ไอเทม mb:mysword: particles=10, fire=1",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:cat_shoe": {
+    "uses": 1,
+    "total": {}
+   },
+   "mb:mysword": {
+    "uses": 1,
+    "on_hit": {
+     "particles": 10,
+     "fire": 1
+    },
+    "total": {
+     "particles": 10,
+     "fire": 1
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "events": {},
+  "sets": {},
+  "timeline": {
+   "mb:mysword|on_hit": [
+    {
+     "t": 0,
+     "k": "fire",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "particle",
+     "d": "basic_flame_particle",
+     "n": 10
+    }
+   ]
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "fire": 1,
+   "particles": 10
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 2 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "a98a2b9a-2f81-404d-a09d-85a0a3fb5953",
+  "uuid_bp_data": "7576f1b1-5b1c-4471-9f39-bcc7d9534893",
+  "uuid_bp_script": "ec3ae881-5064-4228-a681-c6745976aa1e",
+  "uuid_rp": "447c01f2-93e2-4097-9e2a-7eeb18c13385",
+  "uuid_rp_res": "087046e6-a5aa-49ba-aeff-91f1a7653e8e"
+ },
+ "quick": {
+  "pack_name": "_quick_mix",
+  "items": [
+   {
+    "name": "Mysword",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "abilities": [
+     {
+      "where": "on_hit",
+      "preset": "fire",
+      "params": {
+       "seconds": 5
+      }
+     }
+    ],
+    "skills": [],
+    "buttons": [],
+    "kind": "weapon",
+    "damage": 7,
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    }
+   },
+   {
+    "name": "Cat Shoe",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "abilities": [],
+    "skills": [],
+    "buttons": [],
+    "kind": "wearable",
+    "slot": "feet"
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  }
+ },
+ "not_supported": []
+}

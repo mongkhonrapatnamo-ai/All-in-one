@@ -1,0 +1,118 @@
+{
+ "name": "_test_weapon_fire_r1_qwen3.",
+ "slug": "_test_weapon_fire_r1_qwen3_5",
+ "category": "weapon",
+ "created": 1790528656.2979445,
+ "updated": 1790528656.3735616,
+ "request": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้",
+ "files": [
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "ไอคอนดาบ",
+   "size": 3816
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "โมเดลดาบ",
+   "size": 585492
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "ลายของโมเดลดาบ",
+   "size": 197429
+  },
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "ท่าถือดาบ บุคคลที่ 1 และ 3",
+   "size": 414
+  }
+ ],
+ "spec": null,
+ "history": [
+  {
+   "t": 1790528656.3735588,
+   "role": "user",
+   "text": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้"
+  }
+ ],
+ "issues": [],
+ "warnings": [],
+ "playtest": null,
+ "status": "working",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "fa49007b-a950-4bf6-aab7-0bd2f328830e",
+  "uuid_bp_data": "b4dac60b-fdf0-4b28-bf6b-41542888e2ec",
+  "uuid_bp_script": "9fa17217-cf9c-49f4-a8af-59139972857f",
+  "uuid_rp": "2ae07c99-2b78-4f47-afd8-ee1182195c01",
+  "uuid_rp_res": "e0f128d0-e536-41fb-a413-47184e05a194"
+ },
+ "changes": []
+}

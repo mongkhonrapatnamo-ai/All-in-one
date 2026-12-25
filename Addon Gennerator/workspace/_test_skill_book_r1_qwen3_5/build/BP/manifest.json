@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Thunder Skill Book [BP]",
+    "description": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: ยิงสายฟ้า, พายุรอบตัว (DoT enemies), อัลติฟ้าผ่าศัตรูทั้งหมด\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "45fa973f-6276-4acd-8329-997374595993",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2f808760-04fa-434c-ad2d-1e0f051f6fa0",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "a6a70273-042a-4849-851c-afe8f2a003cc",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6dc55c5b-b0cb-49d3-836b-4913010c3734",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

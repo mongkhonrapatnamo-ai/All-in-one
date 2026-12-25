@@ -1,0 +1,195 @@
+{
+ "name": "_test_emote_wand_r1_qwen3.",
+ "slug": "_test_emote_wand_r1_qwen3_7",
+ "category": "animation",
+ "created": 1790540050.1975715,
+ "updated": 1790540144.7438643,
+ "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+ "files": [
+  {
+   "name": "emotes.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.gen.wave",
+      "loop": false,
+      "length": 1.5,
+      "bones": [
+       "rightArm"
+      ],
+      "player_bones": [
+       "rightArm"
+      ]
+     },
+     {
+      "name": "animation.gen.bow",
+      "loop": false,
+      "length": 1.0,
+      "bones": [
+       "body",
+       "head"
+      ],
+      "player_bones": [
+       "body",
+       "head"
+      ]
+     }
+    ]
+   },
+   "summary": "emotes.animation.json: อนิเมชั่น animation.gen.wave (ครั้งเดียว, 1.5s; bones: rightArm); animation.gen.bow (ครั้งเดียว, 1.0s; bones: body, head)",
+   "note": "ท่าทางผู้เล่น โบกมือ + โค้ง",
+   "size": 1463
+  }
+ ],
+ "spec": {
+  "pack_name": "Gesture Stick",
+  "summary": "ไม้ท่าทาง กดใช้เปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ",
+  "items": [
+   {
+    "id": "gesture_stick",
+    "name": "§eไม้ท่าทาง",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "menu": "gesture_menu",
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [
+   {
+    "id": "gesture_menu",
+    "title": "§bเลือกท่าทาง",
+    "buttons": [
+     {
+      "text": "§fโบกมือ (Wave)",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.wave",
+        "blend_out": 0.2
+       },
+       {
+        "do": "sound",
+        "id": "random.pop",
+        "volume": 1,
+        "pitch": 1.2
+       }
+      ]
+     },
+     {
+      "text": "§fโค้งคำนับ (Bow)",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.bow",
+        "blend_out": 0.2
+       },
+       {
+        "do": "sound",
+        "id": "note.harp",
+        "volume": 1,
+        "pitch": 0.8
+       }
+      ]
+     }
+    ],
+    "body": ""
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790540050.2029333,
+   "role": "user",
+   "text": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้"
+  },
+  {
+   "t": 1790540144.743862,
+   "role": "ai",
+   "text": "แพ็ก: Gesture Stick  (ไม้ท่าทาง กดใช้เปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ)\n• §eไม้ท่าทาง (gesture_stick) — ไอเทมเมนู\n  ☰ เมนู §bเลือกท่าทาง: §fโบกมือ (Wave), §fโค้งคำนับ (Bow)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:gesture_stick: sounds=2, animations=2, forms=2",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "gesture_stick: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:gesture_stick": {
+    "uses": 2,
+    "total": {
+     "sounds": 2,
+     "animations": 2,
+     "forms": 2
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "gesture_menu#0": {
+    "sounds": 1,
+    "animations": 1,
+    "forms": 1
+   },
+   "gesture_menu#1": {
+    "sounds": 1,
+    "animations": 1,
+    "forms": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 2,
+   "animations": 2,
+   "sounds": 2
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "754157aa-ac14-4435-914b-f752dedf46f4",
+  "uuid_bp_data": "4c38fe0b-6f04-4bf0-9d69-81e1e0264a16",
+  "uuid_bp_script": "88a1b6e2-6d61-4803-a0ad-53885a54ccc0",
+  "uuid_rp": "1e61fa37-7c7d-45fb-b837-cef997d60e5e",
+  "uuid_rp_res": "2c09df0d-a11a-42ec-a839-b84499e27605"
+ },
+ "changes": [],
+ "not_supported": []
+}

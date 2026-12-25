@@ -1,0 +1,268 @@
+{
+ "name": "_test_ink_doll_r1_qwen3.",
+ "slug": "_test_ink_doll_r1_qwen3_4",
+ "category": "skill",
+ "created": 1790526136.4683232,
+ "updated": 1790526423.0011203,
+ "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+ "files": [
+  {
+   "name": "ink_strike.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_strike.ogg: ไฟล์เสียง",
+   "note": "เสียงยิงหมึก",
+   "size": 132516
+  },
+  {
+   "name": "ink_blast.ogg",
+   "role": "sound",
+   "kind": "sound",
+   "info": {},
+   "summary": "ink_blast.ogg: ไฟล์เสียง",
+   "note": "เสียงระเบิดหมึก",
+   "size": 132964
+  },
+  {
+   "name": "ranka_shot.particle.json",
+   "role": "particle",
+   "kind": "particle",
+   "info": {
+    "identifier": "mb:ranka_shot",
+    "texture": "textures/particle/mb_ring",
+    "material": "particles_blend"
+   },
+   "summary": "ranka_shot.particle.json: พาร์ติเคิล mb:ranka_shot (รูป textures/particle/mb_ring)",
+   "note": "หางของลูกหมึก",
+   "size": 2169
+  },
+  {
+   "name": "mb_ring.png",
+   "role": "particle_texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     256,
+     256
+    ]
+   },
+   "summary": "mb_ring.png: รูป 256x256 px",
+   "note": "รูปของพาร์ติเคิล ranka_shot",
+   "size": 21117
+  }
+ ],
+ "spec": {
+  "pack_name": "Ink Skill Doll",
+  "summary": "ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัว พร้อมไฟล์พาร์ติเคิลที่ถูกต้อง",
+  "items": [
+   {
+    "id": "ink_skill_doll",
+    "name": "§3ตุ๊กตาสกิลหมึก",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "skills": [
+     "ink_piercing_shot",
+     "ink_burst_aoe"
+    ],
+    "use_cooldown": 0.5,
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": []
+   }
+  ],
+  "skills": [
+   {
+    "id": "ink_piercing_shot",
+    "name": "Ink Piercing Shot",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_strike",
+      "volume": 1,
+      "pitch": 1.2
+     },
+     {
+      "do": "projectile",
+      "speed": 1.8,
+      "range": 40,
+      "radius": 0.6,
+      "pierce": true,
+      "trail": "mb:ranka_shot",
+      "hit_players": true,
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 10,
+        "cause": "magic"
+       },
+       {
+        "do": "particle",
+        "id": "mb:ranka_shot",
+        "at": "target",
+        "pattern": "ring",
+        "radius": 1.5,
+        "points": 8
+       }
+      ]
+     }
+    ],
+    "cooldown": 3,
+    "mana": 20,
+    "color": "§c"
+   },
+   {
+    "id": "ink_burst_aoe",
+    "name": "Ink Burst AOE",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mb.ink_blast",
+      "volume": 1.5,
+      "pitch": 0.8
+     },
+     {
+      "do": "particle",
+      "id": "mb:ranka_shot",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 6,
+      "points": 32
+     },
+     {
+      "do": "aoe",
+      "center": "self",
+      "radius": 6,
+      "range": 16,
+      "hit_players": true,
+      "limit": 32,
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 5,
+        "cause": "magic"
+       },
+       {
+        "do": "effect",
+        "effect": "blindness",
+        "seconds": 4,
+        "level": 1
+       },
+       {
+        "do": "effect",
+        "effect": "poison",
+        "seconds": 3,
+        "level": 2
+       }
+      ]
+     }
+    ],
+    "cooldown": 10,
+    "mana": 45,
+    "color": "§6"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 3
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790526136.484135,
+   "role": "user",
+   "text": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast"
+  },
+  {
+   "t": 1790526423.0011182,
+   "role": "ai",
+   "text": "แพ็ก: Ink Skill Doll  (ตุ๊กตาสกิลหมึก 2 สกิล: ยิงทะลุและระเบิดหมึกรอบตัว พร้อมไฟล์พาร์ติเคิลที่ถูกต้อง)\n• §3ตุ๊กตาสกิลหมึก (ink_skill_doll) — ไอเทมสกิล · สกิล 2 อัน\n  ✦ สกิล Ink Piercing Shot: คูลดาวน์ 3 วิ, มานา 20 → sound → projectile(damage 10, particle)\n  ✦ สกิล Ink Burst AOE: คูลดาวน์ 10 วิ, มานา 45 → sound → particle → aoe(damage 5, effect blindness, effect poison)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล ink_piercing_shot: damage_total=10, damage_calls=1, particles=30, sounds=1 ; สกิล ink_burst_aoe: damage_total=10, damage_calls=2, effects=4, particles=32, sounds=1 ; ไอเทม mb:ink_skill_doll: damage_total=20, damage_calls=3, effects=4, particles=62, sounds=4",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "ink_skill_doll: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:ink_skill_doll": {
+    "uses": 2,
+    "total": {
+     "damage_total": 20,
+     "damage_calls": 3,
+     "effects": 4,
+     "particles": 62,
+     "sounds": 4
+    }
+   }
+  },
+  "skills": {
+   "ink_piercing_shot": {
+    "damage_total": 10,
+    "damage_calls": 1,
+    "particles": 30,
+    "sounds": 1
+   },
+   "ink_burst_aoe": {
+    "damage_total": 10,
+    "damage_calls": 2,
+    "effects": 4,
+    "particles": 32,
+    "sounds": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 4,
+   "particles": 62,
+   "actionbar": 115,
+   "getEntities": 66,
+   "damage_calls": 3,
+   "damage_total": 20,
+   "effects": 4,
+   "effect:blindness": 2,
+   "effect:poison": 2
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 2 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "ab1a7beb-5b58-4281-a539-b6c528c6b811",
+  "uuid_bp_data": "f9cf0ba3-c0ed-4f66-9b19-34d5a8304211",
+  "uuid_bp_script": "40582e00-5ade-42f0-9246-d308c8dc1e3d",
+  "uuid_rp": "9796cdab-c9df-4f13-b035-b0c8799c9c3e",
+  "uuid_rp_res": "93806c3c-2b5f-4bb6-abac-8aca9461b97e"
+ },
+ "changes": [],
+ "not_supported": []
+}

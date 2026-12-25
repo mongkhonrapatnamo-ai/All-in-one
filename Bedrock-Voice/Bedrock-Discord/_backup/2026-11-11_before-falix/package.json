@@ -1,0 +1,14 @@
+{
+  "name": "bedrock-discord",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Moves Discord voice members to the channel named after their Minecraft Bedrock zone",
+  "type": "module",
+  "main": "bot/main.js",
+  "scripts": {
+    "start": "node bot/main.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,22 @@
+# Reinstall with: npm install
+node_modules/
+
+# Secrets (bot tokens, webhooks, private keys)
+.env
+.env.*
+!.env.example
+/Bedrock-Voice/Bedrock-Discord/config.env
+/Bedrock-Voice/Bedrock-Discord/_backup/config.env.*
+/Bedrock-Voice/Bedrock-Discord/_backup/*/config.env
+/Bedrock-Voice/Bedrock-Web/data/tailscale.key
+/Bot Discord/token id/
+/Bot Discord/Test/main.py
+/Bot Discord/bot/bot/วิธีติดตั้ง.md
+/Bot Discord/bot/bot/MoonVeil-Bunny/วิธีติดตั้ง.md
+/Bot Discord/ซาเนะ (extract.me)/ซาเนะ/index.js
+
+# Zips that contain a real .env
+/Bot Discord/ซาเนะ (extract.me).zip
+/Bot Discord/bot/bot/MoonVeil-Bunny.zip
+/Bot Discord/bot/bot/Moonveil-bunny-v2.zip
+/Bot Discord/bot/bot/สำรอง/Moonveil-bunny-v2.zip

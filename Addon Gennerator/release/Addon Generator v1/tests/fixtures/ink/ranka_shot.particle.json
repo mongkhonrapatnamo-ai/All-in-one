@@ -1,0 +1,85 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "mb:ranka_shot",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/mb_ring"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 8
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_disc": {
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "radius": "0.1+variable.grow*0.5",
+        "plane_normal": [
+          "variable.dir_x",
+          "variable.dir_y",
+          "variable.dir_z"
+        ],
+        "direction": [
+          "variable.dir_x",
+          "variable.dir_y",
+          "variable.dir_z"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.7
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0,360)",
+        "rotation_rate": 500
+      },
+      "minecraft:particle_initial_speed": 8,
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 2.5
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.12+variable.grow+variable.particle_age*2.4",
+          "0.12+variable.grow+variable.particle_age*2.4"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 40,
+          "texture_height": 40,
+          "flipbook": {
+            "base_UV": [
+              0,
+              0
+            ],
+            "size_UV": [
+              40,
+              40
+            ],
+            "step_UV": [
+              0,
+              0
+            ],
+            "max_frame": 8,
+            "stretch_to_lifetime": true
+          }
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "variable.particle_random_1",
+          "gradient": {
+            "0.0": "#FF242424",
+            "1.0": "#FF000000"
+          }
+        }
+      }
+    }
+  }
+}

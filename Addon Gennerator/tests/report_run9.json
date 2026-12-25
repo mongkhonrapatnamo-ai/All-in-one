@@ -1,0 +1,799 @@
+{
+ "finished": "2026-09-28 08:35",
+ "total": 16,
+ "passed": 15,
+ "runs": [
+  {
+   "id": "weapon_fire",
+   "request": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้",
+   "project": "_test_weapon_fire_r1_qwen3_15",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "มีอาวุธ 1 ชิ้น",
+     "ok": true
+    },
+    {
+     "name": "ชื่อใช้คำของผู้ใช้ (ดาบเพลิง)",
+     "ok": true
+    },
+    {
+     "name": "ดาเมจ 10",
+     "ok": true
+    },
+    {
+     "name": "ฟันแล้วติดไฟ (on_hit มี fire)",
+     "ok": true
+    },
+    {
+     "name": "ใช้ไฟล์โมเดล/ไอคอน/เท็กซ์เจอร์",
+     "ok": true
+    },
+    {
+     "name": "ผูกท่าถือจากไฟล์อนิเมชัน",
+     "ok": true
+    },
+    {
+     "name": "มี attachable",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ฟันแล้วไฟติดจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 76,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 1,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "skill_book",
+   "request": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ",
+   "project": "_test_skill_book_r1_qwen3_14",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ไอเทมสกิล 1 ชิ้น",
+     "ok": true
+    },
+    {
+     "name": "มี 3 สกิล",
+     "ok": true
+    },
+    {
+     "name": "เปิดมานา",
+     "ok": true
+    },
+    {
+     "name": "สกิล1 เป็นลูกยิง",
+     "ok": true
+    },
+    {
+     "name": "มีฟ้าผ่า",
+     "ok": true
+    },
+    {
+     "name": "อัลติคูลดาวน์ 30",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ทุกสกิลทำดาเมจจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 386,
+   "planner_calls": 3,
+   "reviewer_calls": 3,
+   "spec_errors": [],
+   "review_rounds": 2,
+   "presets_used": 1,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "cat_boots",
+   "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+   "project": "_test_cat_boots_r1_qwen3_11",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ของสวมใส่ที่เท้า",
+     "ok": true
+    },
+    {
+     "name": "ชื่อใช้คำของผู้ใช้ (รองเท้าแมว)",
+     "ok": true
+    },
+    {
+     "name": "ใส่แล้ว speed",
+     "ok": true
+    },
+    {
+     "name": "ใส่แล้ว jump_boost",
+     "ok": true
+    },
+    {
+     "name": "speed ระดับ 2",
+     "ok": true
+    },
+    {
+     "name": "attachable แบบเกราะ",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ใส่แล้วได้เอฟเฟกต์",
+     "ok": true
+    }
+   ],
+   "seconds": 92,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 2,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "menu_tools",
+   "request": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ",
+   "project": "_test_menu_tools_r1_qwen3_11",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ไอเทมเมนู",
+     "ok": true
+    },
+    {
+     "name": "เมนู 3 ปุ่ม",
+     "ok": true
+    },
+    {
+     "name": "มีฮีล",
+     "ok": true
+    },
+    {
+     "name": "มีวาร์ป 8",
+     "ok": true
+    },
+    {
+     "name": "มี strength",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ทุกปุ่มทำงาน",
+     "ok": true
+    }
+   ],
+   "seconds": 134,
+   "planner_calls": 2,
+   "reviewer_calls": 1,
+   "spec_errors": [
+    5
+   ],
+   "review_rounds": 0,
+   "presets_used": 4,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "ink_doll",
+   "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+   "project": "_test_ink_doll_r1_qwen3_9",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "2 สกิล",
+     "ok": true
+    },
+    {
+     "name": "ใช้เสียง mb.ink_strike",
+     "ok": true
+    },
+    {
+     "name": "ใช้เสียง mb.ink_blast",
+     "ok": true
+    },
+    {
+     "name": "หางลูกยิงเป็น mb:ranka_shot",
+     "ok": true
+    },
+    {
+     "name": "ลูกยิงทะลุ",
+     "ok": true
+    },
+    {
+     "name": "ตาบอด+พิษ",
+     "ok": true
+    },
+    {
+     "name": "ไฟล์เสียงลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "รูปพาร์ติเคิลลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ทุกสกิลโดนศัตรู",
+     "ok": true
+    }
+   ],
+   "seconds": 121,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "emote_wand",
+   "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+   "project": "_test_emote_wand_r1_qwen3_10",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ใช้ animation.gen.wave",
+     "ok": true
+    },
+    {
+     "name": "ใช้ animation.gen.bow",
+     "ok": true
+    },
+    {
+     "name": "ไฟล์อนิเมชันลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: เล่นท่าจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 338,
+   "planner_calls": 4,
+   "reviewer_calls": 3,
+   "spec_errors": [
+    2
+   ],
+   "review_rounds": 2,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "wardrobe",
+   "request": "ตู้เสื้อผ้า มีหมวดทรงผม 2 แบบ: ผมกระต่าย (bunny_head) กับ ผมกระต่ายสีเข้ม (ใช้โมเดลเดียวกันแต่เท็กซ์เจอร์ bunny_head_dark) ใช้ไอคอน bunny_head_icon กับทั้งสองแบบ",
+   "project": "_test_wardrobe_r1_qwen3_9",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "มีหมวดตู้เสื้อผ้า",
+     "ok": true
+    },
+    {
+     "name": "2 แบบ",
+     "ok": true
+    },
+    {
+     "name": "ใช้เท็กซ์เจอร์สองแบบ",
+     "ok": true
+    },
+    {
+     "name": "มีไอเทมเปิดตู้",
+     "ok": true
+    },
+    {
+     "name": "สร้าง player.json + property",
+     "ok": true
+    },
+    {
+     "name": "render controller ตู้",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: เปิดตู้ได้",
+     "ok": true
+    }
+   ],
+   "seconds": 219,
+   "planner_calls": 3,
+   "reviewer_calls": 2,
+   "spec_errors": [
+    1
+   ],
+   "review_rounds": 1,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "edit_book",
+   "request": "แก้: สกิล1 ดาเมจเป็น 15 และเพิ่มสกิลที่ 4 เป็นวาร์ปไปข้างหน้า 10 บล็อก คูลดาวน์ 8 วิ",
+   "project": "_test_skill_book_r1_qwen3_14_edit",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "มี 4 สกิล",
+     "ok": true
+    },
+    {
+     "name": "สกิลเดิมยังอยู่ (ฟ้าผ่า)",
+     "ok": true
+    },
+    {
+     "name": "ดาเมจ 15 ในสกิล1",
+     "ok": true
+    },
+    {
+     "name": "มีวาร์ป 10",
+     "ok": true
+    },
+    {
+     "name": "ไอเทมมี 4 สกิล",
+     "ok": true
+    }
+   ],
+   "seconds": 316,
+   "planner_calls": 3,
+   "reviewer_calls": 2,
+   "spec_errors": [
+    3
+   ],
+   "review_rounds": 1,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "weapon_fire",
+   "request": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้",
+   "project": "_test_weapon_fire_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "มีอาวุธ 1 ชิ้น",
+     "ok": true
+    },
+    {
+     "name": "ชื่อใช้คำของผู้ใช้ (ดาบเพลิง)",
+     "ok": true
+    },
+    {
+     "name": "ดาเมจ 10",
+     "ok": true
+    },
+    {
+     "name": "ฟันแล้วติดไฟ (on_hit มี fire)",
+     "ok": true
+    },
+    {
+     "name": "ใช้ไฟล์โมเดล/ไอคอน/เท็กซ์เจอร์",
+     "ok": true
+    },
+    {
+     "name": "ผูกท่าถือจากไฟล์อนิเมชัน",
+     "ok": true
+    },
+    {
+     "name": "มี attachable",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ฟันแล้วไฟติดจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 74,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 1,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "skill_book",
+   "request": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ",
+   "project": "_test_skill_book_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ไอเทมสกิล 1 ชิ้น",
+     "ok": true
+    },
+    {
+     "name": "มี 3 สกิล",
+     "ok": true
+    },
+    {
+     "name": "เปิดมานา",
+     "ok": true
+    },
+    {
+     "name": "สกิล1 เป็นลูกยิง",
+     "ok": true
+    },
+    {
+     "name": "มีฟ้าผ่า",
+     "ok": true
+    },
+    {
+     "name": "อัลติคูลดาวน์ 30",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ทุกสกิลทำดาเมจจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 395,
+   "planner_calls": 3,
+   "reviewer_calls": 3,
+   "spec_errors": [],
+   "review_rounds": 2,
+   "presets_used": 3,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "cat_boots",
+   "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+   "project": "_test_cat_boots_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ของสวมใส่ที่เท้า",
+     "ok": true
+    },
+    {
+     "name": "ชื่อใช้คำของผู้ใช้ (รองเท้าแมว)",
+     "ok": true
+    },
+    {
+     "name": "ใส่แล้ว speed",
+     "ok": true
+    },
+    {
+     "name": "ใส่แล้ว jump_boost",
+     "ok": true
+    },
+    {
+     "name": "speed ระดับ 2",
+     "ok": true
+    },
+    {
+     "name": "attachable แบบเกราะ",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ใส่แล้วได้เอฟเฟกต์",
+     "ok": true
+    }
+   ],
+   "seconds": 92,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 2,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "menu_tools",
+   "request": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ",
+   "project": "_test_menu_tools_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ไอเทมเมนู",
+     "ok": true
+    },
+    {
+     "name": "เมนู 3 ปุ่ม",
+     "ok": true
+    },
+    {
+     "name": "มีฮีล",
+     "ok": true
+    },
+    {
+     "name": "มีวาร์ป 8",
+     "ok": true
+    },
+    {
+     "name": "มี strength",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ทุกปุ่มทำงาน",
+     "ok": true
+    }
+   ],
+   "seconds": 98,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "ink_doll",
+   "request": "ตุ๊กตาสกิลหมึก 2 สกิล: สกิล1 ยิงหมึกทะลุหลายตัว ดาเมจ 10 ใช้เสียง ink_strike และพาร์ติเคิล ranka_shot เป็นหางลูกยิง, สกิล2 ระเบิดหมึกรอบตัว ทำให้ศัตรูตาบอดกับติดพิษ ใช้เสียง ink_blast",
+   "project": "_test_ink_doll_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "2 สกิล",
+     "ok": true
+    },
+    {
+     "name": "ใช้เสียง mb.ink_strike",
+     "ok": true
+    },
+    {
+     "name": "ใช้เสียง mb.ink_blast",
+     "ok": true
+    },
+    {
+     "name": "หางลูกยิงเป็น mb:ranka_shot",
+     "ok": true
+    },
+    {
+     "name": "ลูกยิงทะลุ",
+     "ok": true
+    },
+    {
+     "name": "ตาบอด+พิษ",
+     "ok": true
+    },
+    {
+     "name": "ไฟล์เสียงลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "รูปพาร์ติเคิลลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: ทุกสกิลโดนศัตรู",
+     "ok": true
+    }
+   ],
+   "seconds": 439,
+   "planner_calls": 4,
+   "reviewer_calls": 3,
+   "spec_errors": [
+    1
+   ],
+   "review_rounds": 2,
+   "presets_used": 2,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "emote_wand",
+   "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+   "project": "_test_emote_wand_r1_ornith",
+   "pass": false,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": false
+    },
+    {
+     "name": "ใช้ animation.gen.wave",
+     "ok": false
+    },
+    {
+     "name": "ใช้ animation.gen.bow",
+     "ok": false
+    },
+    {
+     "name": "ไฟล์อนิเมชันลงแพ็ก",
+     "ok": false
+    },
+    {
+     "name": "ตัวจำลอง: เล่นท่าจริง",
+     "ok": false
+    }
+   ],
+   "seconds": 47,
+   "planner_calls": 2,
+   "reviewer_calls": 0,
+   "spec_errors": [
+    1
+   ],
+   "review_rounds": 0,
+   "presets_used": 0,
+   "error": "นักวางแผนตอบ JSON ไม่ได้ และยังไม่มีสเปกที่ผ่าน",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "wardrobe",
+   "request": "ตู้เสื้อผ้า มีหมวดทรงผม 2 แบบ: ผมกระต่าย (bunny_head) กับ ผมกระต่ายสีเข้ม (ใช้โมเดลเดียวกันแต่เท็กซ์เจอร์ bunny_head_dark) ใช้ไอคอน bunny_head_icon กับทั้งสองแบบ",
+   "project": "_test_wardrobe_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "มีหมวดตู้เสื้อผ้า",
+     "ok": true
+    },
+    {
+     "name": "2 แบบ",
+     "ok": true
+    },
+    {
+     "name": "ใช้เท็กซ์เจอร์สองแบบ",
+     "ok": true
+    },
+    {
+     "name": "มีไอเทมเปิดตู้",
+     "ok": true
+    },
+    {
+     "name": "สร้าง player.json + property",
+     "ok": true
+    },
+    {
+     "name": "render controller ตู้",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: เปิดตู้ได้",
+     "ok": true
+    }
+   ],
+   "seconds": 95,
+   "planner_calls": 4,
+   "reviewer_calls": 1,
+   "spec_errors": [
+    1,
+    1,
+    1
+   ],
+   "review_rounds": 0,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  },
+  {
+   "id": "edit_book",
+   "request": "แก้: สกิล1 ดาเมจเป็น 15 และเพิ่มสกิลที่ 4 เป็นวาร์ปไปข้างหน้า 10 บล็อก คูลดาวน์ 8 วิ",
+   "project": "_test_skill_book_r1_ornith_edit",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "มี 4 สกิล",
+     "ok": true
+    },
+    {
+     "name": "สกิลเดิมยังอยู่ (ฟ้าผ่า)",
+     "ok": true
+    },
+    {
+     "name": "ดาเมจ 15 ในสกิล1",
+     "ok": true
+    },
+    {
+     "name": "มีวาร์ป 10",
+     "ok": true
+    },
+    {
+     "name": "ไอเทมมี 4 สกิล",
+     "ok": true
+    }
+   ],
+   "seconds": 128,
+   "planner_calls": 1,
+   "reviewer_calls": 1,
+   "spec_errors": [],
+   "review_rounds": 0,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  }
+ ]
+}

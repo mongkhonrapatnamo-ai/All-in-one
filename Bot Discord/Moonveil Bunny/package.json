@@ -1,0 +1,22 @@
+{
+  "name": "moonveil-bunny",
+  "version": "2.7.7",
+  "description": "Moonveil bunny - Discord shop, top-up and commission bot",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --env-file=tests/test.env --test tests/vault.test.js tests/storage.test.js tests/unseal.test.js tests/adminLock.test.js tests/pricing.test.js tests/money.test.js tests/syslog.test.js tests/i18n.test.js tests/perms.test.js tests/console.test.js tests/storefront.test.js tests/dm.test.js tests/buttons.test.js tests/gate.test.js tests/features.test.js tests/guilds.test.js tests/upgrade.test.js tests/routing.test.js tests/texts.test.js tests/core.test.js tests/panel.test.js tests/rooms.test.js tests/categories.test.js tests/forum.test.js tests/run.test.js tests/update.test.js",
+    "setup": "node tools/setup-security.js",
+    "unseal": "node tools/unseal.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@riiixch/tmw-voucher": "^1.1.0",
+    "discord.js": "^14.27.0",
+    "dotenv": "^16.4.7"
+  }
+}

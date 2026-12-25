@@ -1,0 +1,24 @@
+{
+  "port": 1560,
+  "ollama": "http://127.0.0.1:11434",
+  "planner": "qwen3.6:35b-a3b",
+  "reviewer": "ornith:35b",
+  "num_ctx": 16384,
+  "keep_alive": "15m",
+  "review_rounds": 2,
+  "fix_rounds": 3,
+  "allow_web": true,
+  "examples_root": "E:\\Project moon",
+  "namespace": "mb",
+  "author": "Moonveil bunny",
+  "script_server": "2.7.0",
+  "script_ui": "2.0.0",
+  "min_engine": [
+    1,
+    21,
+    80
+  ],
+  "item_format": "1.21.120",
+  "strict_schema": false,
+  "pack_description": "Moonveil bunny"
+}

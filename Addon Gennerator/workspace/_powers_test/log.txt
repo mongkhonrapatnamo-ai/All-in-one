@@ -1,0 +1,32 @@
+2026-10-20 08:08:36 [status] ⚙ ระบบ: working
+2026-10-20 08:08:36 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_test_blade.png
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/items/test_blade.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_test_helmet.png
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/items/test_helmet.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_item_3.png
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/items/item_3.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_outfit_1.geo.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_outfit_1.png
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_outfit_1_icon.png
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/entities/player.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/entity/player.entity.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/render_controllers/mb_wardrobe.render_controllers.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-10-20 08:08:36 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-10-20 08:08:36 [warn] 🔨 ช่างสร้าง: test_blade: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว
+2026-10-20 08:08:36 [warn] 🔨 ช่างสร้าง: test_helmet: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว
+2026-10-20 08:08:36 [warn] 🔨 ช่างสร้าง: item_3: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว
+2026-10-20 08:08:36 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า Bunny Head: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)
+2026-10-20 08:08:36 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน
+2026-10-20 08:08:36 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 19 ไฟล์
+2026-10-20 08:08:36 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-10-20 08:08:36 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:item_3: sounds=1, forms=3, properties_set=1 ; ไอเทม mb:test_blade: damage_total=26, damage_calls=8, heals=1, effects=11, particles=43, sounds=2, knockback=2, impulse=6, teleports=1, spawnEntity=6, explosions=1, fire=4, animations=1, commands=4, blocks_set=15, titles=1, messages=1, items_given=2, durability_used=6 ; ไอเทม mb:test_helmet: effects=3
+2026-10-20 08:08:36 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: _powers_test.mcaddon  (สำเนาอยู่ใน out\)
+2026-10-20 08:08:36 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-10-20 08:08:36 [status] ⚙ ระบบ: ok

@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Thunder Magic Book [BP]",
+    "description": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: ยิงฟ้า, พายุรอบตัว (DoT), และอัลติฟาดทุกศัตรูในรัศมีใหญ่\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "3e5097b1-9d78-4443-ba70-a8ec4ae1c173",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "51dfdb84-2e5b-44aa-8ce9-85184e042da8",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "af583e54-75cd-4e3d-acec-d4eac4f1efef",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0aa8011f-39fa-4ad5-a023-89eb76ac5c09",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

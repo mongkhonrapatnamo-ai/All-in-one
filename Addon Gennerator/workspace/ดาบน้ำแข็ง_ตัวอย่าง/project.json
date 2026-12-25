@@ -1,0 +1,293 @@
+{
+ "name": "ดาบน้ำแข็ง (ตัวอย่าง)",
+ "slug": "ดาบน้ำแข็ง_ตัวอย่าง",
+ "category": "weapon",
+ "created": 1790516979.1834676,
+ "updated": 1790764840.5955555,
+ "request": "",
+ "files": [
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "",
+   "size": 414
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "",
+   "size": 585492
+  },
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "",
+   "size": 3816
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "ลายโมเดลดาบ",
+   "size": 197429
+  }
+ ],
+ "spec": {
+  "pack_name": "Ice Sword",
+  "summary": "ดาบน้ำแข็ง ตัวอย่างที่สร้างจากสเปกโดยไม่ใช้ AI",
+  "items": [
+   {
+    "id": "ice_sword",
+    "name": "§bดาบน้ำแข็ง",
+    "kind": "weapon",
+    "damage": 9,
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    },
+    "on_hit": [
+     {
+      "do": "effect",
+      "effect": "slowness",
+      "target": "target",
+      "seconds": 3,
+      "level": 2
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:snowflake_particle",
+      "at": "target",
+      "pattern": "sphere",
+      "radius": 1
+     }
+    ],
+    "skills": [
+     "frost_wave"
+    ],
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "while_held": [],
+    "while_worn": []
+   }
+  ],
+  "skills": [
+   {
+    "id": "frost_wave",
+    "name": "Frost Wave",
+    "thai": "คลื่นน้ำแข็ง",
+    "cooldown": 6,
+    "steps": [
+     {
+      "do": "sound",
+      "id": "random.glass"
+     },
+     {
+      "do": "beam",
+      "range": 10,
+      "particle": "minecraft:snowflake_particle",
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 6,
+        "cause": "freezing"
+       },
+       {
+        "do": "effect",
+        "effect": "slowness",
+        "target": "target",
+        "seconds": 4,
+        "level": 3
+       }
+      ]
+     }
+    ],
+    "color": "§c",
+    "mana": 0
+   }
+  ],
+  "namespace": "mb",
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "research": [],
+  "not_supported": []
+ },
+ "history": [
+  {
+   "t": 1790516979.4439712,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1790516979.8911693,
+   "role": "ai",
+   "text": "แพ็ก: Ice Sword  (ดาบน้ำแข็ง ตัวอย่างที่สร้างจากสเปกโดยไม่ใช้ AI)\n• §bดาบน้ำแข็ง (ice_sword) — อาวุธ · ดาเมจ 9 · โมเดล mysword.geo.json · สกิล 1 อัน · ตีโดน: effect, particle\n  ✦ สกิล Frost Wave / คลื่นน้ำแข็ง: คูลดาวน์ 6 วิ → sound → beam(damage 6, effect slowness)"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล frost_wave: damage_total=12, damage_calls=2, effects=2, particles=20, sounds=1 ; ไอเทม mb:ice_sword: damage_total=12, damage_calls=2, effects=3, particles=44, sounds=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:ice_sword": {
+    "uses": 1,
+    "on_hit": {
+     "effects": 1,
+     "particles": 24
+    },
+    "total": {
+     "damage_total": 12,
+     "damage_calls": 2,
+     "effects": 3,
+     "particles": 44,
+     "sounds": 1
+    }
+   }
+  },
+  "skills": {
+   "frost_wave": {
+    "damage_total": 12,
+    "damage_calls": 2,
+    "effects": 2,
+    "particles": 20,
+    "sounds": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 1,
+   "particles": 44,
+   "getEntities": 1,
+   "damage_calls": 2,
+   "damage_total": 12,
+   "effects": 3,
+   "effect:slowness": 3,
+   "actionbar": 41
+  },
+  "commands": [],
+  "log": [
+   "[warn] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 1 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "62a9ebf8-12ae-4bc9-a0d4-6f6ecd59f056",
+  "uuid_bp_data": "5051a117-95bd-4f6c-9e6c-4624efbf8aa3",
+  "uuid_bp_script": "b737a372-800c-48e6-bbbe-6c42196b636e",
+  "uuid_rp": "a7bc6477-0cef-469d-9cb4-cb697c99fe84",
+  "uuid_rp_res": "68167779-8f7d-4cf0-9bd9-1b114453d716"
+ },
+ "not_supported": [],
+ "manual": [],
+ "deleted": [],
+ "quick": {
+  "pack_name": "ดาบน้ำแข็ง (ตัวอย่าง)",
+  "items": [
+   {
+    "name": "Mysword",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "abilities": [],
+    "skills": [],
+    "buttons": [],
+    "kind": "weapon",
+    "damage": 7,
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    }
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "_auto": true
+ }
+}

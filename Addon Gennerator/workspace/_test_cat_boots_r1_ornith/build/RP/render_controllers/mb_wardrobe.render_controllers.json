@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mb_wd_cat_shoe": {
+      "arrays": {
+        "geometries": {
+          "Array.cat_shoe_geo": [
+            "Geometry.wd_empty",
+            "Geometry.wd_cat_shoe_1"
+          ]
+        },
+        "textures": {
+          "Array.cat_shoe_tex": [
+            "Texture.default",
+            "Texture.wd_cat_shoe_1"
+          ]
+        }
+      },
+      "geometry": "Array.cat_shoe_geo[q.property('mb:wd_cat_shoe')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.cat_shoe_tex[q.property('mb:wd_cat_shoe')]"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.arena_golem": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.glow"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[q.property('arena:glow')]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "antenna": "q.property('arena:glow')"
+        }
+      ]
+    }
+  }
+}

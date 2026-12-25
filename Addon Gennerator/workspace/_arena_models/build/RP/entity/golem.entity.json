@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "arena:golem",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/golem",
+        "glow": "textures/entity/golem_glow"
+      },
+      "geometry": {
+        "default": "geometry.arena_golem"
+      },
+      "render_controllers": [
+        "controller.render.arena_golem"
+      ],
+      "animations": {
+        "move": "controller.animation.arena_golem.move",
+        "walk": "animation.golem.walk",
+        "idle": "animation.golem.idle",
+        "look": "animation.golem.look"
+      },
+      "particle_effects": {
+        "spark": "arena:spark"
+      },
+      "scripts": {
+        "initialize": [
+          "v.spin = 0;"
+        ],
+        "pre_animation": [
+          "v.spin = v.spin + q.delta_time * 0;",
+          "v.sway = math.sin(q.life_time * 120) * 6;"
+        ],
+        "animate": [
+          "move",
+          "look"
+        ],
+        "scale": "1.0"
+      }
+    }
+  }
+}

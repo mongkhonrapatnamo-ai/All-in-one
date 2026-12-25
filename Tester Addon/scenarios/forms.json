@@ -1,0 +1,31 @@
+{
+  "name": "ทดสอบฟอร์ม UI",
+  "description": "เปิดเมนู → เข้าหน้าตั้งค่า → กรอก ModalFormData → ตรวจว่าค่าถูกบันทึกลง dynamic property",
+  "autoRespondForms": false,
+  "players": [{ "name": "Alex", "gameMode": "creative" }],
+  "steps": [
+    { "wait": 3 },
+
+    { "comment": "คิวคำตอบไว้ล่วงหน้า 2 ฟอร์ม: เลือกปุ่ม 'ตั้งค่า' แล้วกรอกฟอร์ม",
+      "action": "queueFormAnswer", "player": "Alex", "selection": 2 },
+    { "action": "queueFormAnswer", "player": "Alex", "formValues": [true, 7, "อเล็กซ์"] },
+
+    { "action": "chat", "player": "Alex", "message": "!menu", "settle": 10 },
+
+    { "comment": "ยกเลิกฟอร์มดูว่าสคริปต์จัดการ canceled ถูกไหม",
+      "action": "queueFormAnswer", "player": "Alex", "canceled": true },
+    { "action": "chat", "player": "Alex", "message": "!menu", "settle": 10 },
+
+    { "action": "chat", "player": "Alex", "message": "!heal", "settle": 3 }
+  ],
+  "duration": 40,
+  "expect": {
+    "noErrors": true,
+    "logContains": [
+      "บันทึกแล้ว: welcome=true power=7 ชื่อเล่น=อเล็กซ์",
+      "ปิดเมนู (UserClosed)",
+      "ฟื้นฟูพลังชีวิตแล้ว"
+    ],
+    "maxHandlerErrors": 0
+  }
+}

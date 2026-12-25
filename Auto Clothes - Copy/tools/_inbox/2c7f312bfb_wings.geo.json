@@ -1,0 +1,14 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {"identifier": "geometry.test_wings", "texture_width": 64, "texture_height": 64},
+      "bones": [
+        {"name": "wing_root", "pivot": [0, 20, 2]},
+        {"name": "head", "parent": "wing_root", "pivot": [0, 24, 0], "cubes": [{"origin": [-1, 24, 2], "size": [2, 2, 2], "uv": [0, 0]}]},
+        {"name": "wing_l", "parent": "wing_root", "pivot": [1, 20, 2], "cubes": [{"origin": [1, 14, 2], "size": [8, 12, 1], "uv": [0, 0]}]},
+        {"name": "wing_r", "parent": "wing_root", "pivot": [-1, 20, 2], "cubes": [{"origin": [-9, 14, 2], "size": [8, 12, 1], "uv": [0, 0]}]}
+      ]
+    }
+  ]
+}

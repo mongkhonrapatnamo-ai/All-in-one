@@ -1,0 +1,290 @@
+{
+ "name": "_quick_wardrobe",
+ "slug": "_quick_wardrobe",
+ "category": "wardrobe",
+ "created": 1792456826.1892068,
+ "updated": 1792456826.6599877,
+ "request": "",
+ "files": [
+  {
+   "name": "bunny_head.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mb_player_body",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "PRoot",
+       "PWaist",
+       "PBody1",
+       "PBody2",
+       "PRightArm1",
+       "PRightArm2",
+       "bone3",
+       "PLeftArm1",
+       "PLeftArm2",
+       "PRightLeg1",
+       "PRightLeg2",
+       "PLeftLeg1",
+       "PLeftLeg2",
+       "PHead"
+      ],
+      "bone_count": 14,
+      "roots": [
+       "PRoot"
+      ],
+      "cubes": 22,
+      "poly_mesh": false,
+      "attach_guess": "hand_or_unknown"
+     }
+    ]
+   },
+   "summary": "bunny_head.geo.json: โมเดล geometry.mb_player_body (tex 64x64, 14 bones: PRoot, PWaist, PBody1, PBody2, PRightArm1, PRightArm2, bone3, PLeftArm1, PLeftArm2, PRightLeg1, PRightLeg2, PLeftLeg1...; น่าจะติดที่ hand_or_unknown)",
+   "note": "",
+   "size": 7378
+  },
+  {
+   "name": "bunny_head.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "bunny_head.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 109589
+  },
+  {
+   "name": "bunny_head_dark.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "bunny_head_dark.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 67870
+  },
+  {
+   "name": "bunny_head_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     66,
+     140
+    ]
+   },
+   "summary": "bunny_head_icon.png: รูป 66x140 px",
+   "note": "",
+   "size": 16035
+  }
+ ],
+ "spec": {
+  "pack_name": "_quick_wardrobe",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "item_1",
+    "name": "ตู้เสื้อผ้า",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "wardrobe": true,
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "wardrobe": {
+   "title": "ตู้เสื้อผ้า",
+   "categories": [
+    {
+     "id": "outfit",
+     "name": "ชุด",
+     "attach": "body",
+     "options": [
+      {
+       "name": "Bunny Head",
+       "model": "bunny_head.geo.json",
+       "texture": "bunny_head.png",
+       "icon": "bunny_head_icon.png"
+      }
+     ]
+    }
+   ]
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1792456826.2112691,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1792456826.659986,
+   "role": "ai",
+   "text": "แพ็ก: _quick_wardrobe  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• ตู้เสื้อผ้า (item_1) — ไอเทมเมนู\n  👗 ตู้เสื้อผ้า หมวด ชุด (ติดที่ body): Bunny Head"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:item_1: sounds=1, forms=3, properties_set=1",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [
+  "item_1: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "ตู้เสื้อผ้า Bunny Head: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)",
+  "ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:item_1": {
+    "uses": 1,
+    "total": {
+     "sounds": 1,
+     "forms": 3,
+     "properties_set": 1
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "wardrobe:outfit": {
+    "sounds": 1,
+    "forms": 3,
+    "properties_set": 1,
+    "worn": 1
+   }
+  },
+  "events": {},
+  "sets": {},
+  "timeline": {
+   "menu|wardrobe:outfit": [
+    {
+     "t": 20,
+     "k": "property",
+     "d": "mb:wd_outfit=1",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "sound",
+     "d": "armor.equip_leather",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "actionbar",
+     "d": "ใส่ Bunny Head แล้ว",
+     "n": 1
+    }
+   ]
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 3,
+   "properties_set": 1,
+   "sounds": 1,
+   "actionbar": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "88cf56a1-d35d-4b85-9409-ffb15a298f55",
+  "uuid_bp_data": "e0d5b7ad-d709-486d-8819-035b670f40d8",
+  "uuid_bp_script": "50081ffb-e160-41b9-a969-83a754f8abe6",
+  "uuid_rp": "7e777945-d27b-491b-a538-a4512842d1b0",
+  "uuid_rp_res": "e0d41481-5a9f-4a88-b848-7227621d201f"
+ },
+ "quick": {
+  "pack_name": "_quick_wardrobe",
+  "items": [
+   {
+    "name": "ตู้เสื้อผ้า",
+    "kind": "menu",
+    "wardrobe": true,
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "abilities": [],
+    "skills": [],
+    "buttons": []
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "wardrobe": {
+   "title": "ตู้เสื้อผ้า",
+   "categories": [
+    {
+     "id": "outfit",
+     "name": "ชุด",
+     "options": [
+      {
+       "name": "Bunny Head",
+       "model": "bunny_head.geo.json",
+       "texture": "bunny_head.png",
+       "icon": "bunny_head_icon.png"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "not_supported": []
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สนามทดลอง</title>
+  <link rel="stylesheet" href="arena.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "/vendor/three/three.module.js",
+      "@minecraft/server": "/mock/server.mjs",
+      "@minecraft/server-ui": "/mock/server-ui.mjs"
+    } }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud">
+    <div id="crosshair"></div>
+    <div id="labels"></div>
+    <div id="title"><div id="title-main"></div><div id="title-sub"></div></div>
+    <div id="hint"></div>
+    <div id="itemname"></div>
+    <div id="actionbar"></div>
+    <div id="chat"></div>
+    <div id="effects"></div>
+    <div id="toasts"></div>
+    <div id="bottom">
+      <div class="row"><div id="hearts"></div><div id="armor"></div></div>
+      <div id="hotbar"></div>
+    </div>
+    <div id="fade"></div>
+  </div>
+
+  <div id="topbar">
+    <b id="pack-name">🎮 สนามทดลอง</b>
+    <button id="btn-panel" title="แผงข้อมูล (Tab)">☰ แผง <span id="prob-badge" class="badge"></span></button>
+    <button id="btn-restart" title="โหลดสคริปต์ใหม่ทั้งหมด (R ตอนหยุดเกม)">↻ เริ่มใหม่</button>
+    <span id="banner"></span>
+  </div>
+
+  <aside id="side">
+    <div class="tabs">
+      <button data-tab="log" class="on">บันทึก</button>
+      <button data-tab="prob">ปัญหา</button>
+      <button data-tab="items">ไอเทม</button>
+      <button data-tab="set">ตั้งค่า</button>
+    </div>
+    <div class="pane on" id="pane-log"><div class="hint">สิ่งที่สคริปต์ทำ (เหมือน ContentLog + ไทม์ไลน์) — ล่าสุดอยู่ล่าง</div><div id="log-list" class="list"></div></div>
+    <div class="pane" id="pane-prob"><div class="hint">error / warning ของสคริปต์ขณะเล่น — ในเกมจริงจะขึ้นใน ContentLog</div><div id="prob-list" class="list"></div></div>
+    <div class="pane" id="pane-items"><div class="hint">คลิกไอเทม = ใส่ในช่องที่เลือกอยู่ · ไอเทมใส่ได้กด E ตอนถือ</div><div id="item-list"></div></div>
+    <div class="pane" id="pane-set">
+      <label>ซอมบี้ <select id="set-mob"><option value="dummy">หุ่นนิ่ง (ไม่ตีกลับ)</option><option value="fight">เดินตาม + ตีกลับ</option></select></label>
+      <label><input type="checkbox" id="set-respawn"> มอบตายแล้วเกิดใหม่เอง (3 วิ)</label>
+      <label><input type="checkbox" id="set-god"> ผู้เล่นอมตะ (ไม่ลดเลือด)</label>
+      <label><input type="checkbox" id="set-sound"> เปิดเสียง</label>
+      <label><input type="checkbox" id="set-labels"> โชว์ชื่อเสียงที่เล่น (🔊)</label>
+      <label>ความไวเมาส์ <input type="range" id="set-sens" min="0.03" max="0.5" step="0.01"></label>
+      <label>มุมมอง (FOV) <input type="range" id="set-fov" min="50" max="110" step="1"></label>
+      <div class="btns">
+        <button id="act-zombie">+ ซอมบี้ข้างหน้า</button>
+        <button id="act-clear">ลบมอบทั้งหมด</button>
+        <button id="act-heal">เลือดเต็ม</button>
+        <button id="act-noeff">ล้างเอฟเฟกต์</button>
+      </div>
+      <div class="hint">พิมพ์คำสั่งได้ในแชท (T หรือ /): /give /summon /effect /kill /tp และคำสั่งที่แพ็กลงทะเบียนเอง</div>
+    </div>
+  </aside>
+
+  <div id="overlay" class="on">
+    <div class="card">
+      <h1 id="ov-title">🎮 สนามทดลอง</h1>
+      <div id="ov-status">กำลังเตรียม…</div>
+      <div id="ov-play" class="play hidden">คลิกเพื่อเล่น</div>
+      <table class="keys">
+        <tr><td><kbd>W A S D</kbd></td><td>เดิน · กด W สองครั้ง หรือ <kbd>C</kbd> = วิ่ง</td></tr>
+        <tr><td><kbd>Space</kbd> / <kbd>Shift</kbd></td><td>กระโดด / ย่อ</td></tr>
+        <tr><td>คลิกซ้าย</td><td>ตี (ระยะ 3 บล็อก)</td></tr>
+        <tr><td>คลิกขวา</td><td>ใช้ไอเทม · กดค้าง = ชาร์จ</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>9</kbd> / ล้อเมาส์</td><td>เลือกช่อง</td></tr>
+        <tr><td><kbd>E</kbd></td><td>ใส่ไอเทมที่ถือ (หมวก/เสื้อ/ขา/รองเท้า) · มือว่าง = ถอด</td></tr>
+        <tr><td><kbd>T</kbd> / <kbd>/</kbd></td><td>แชท / คำสั่ง</td></tr>
+        <tr><td><kbd>V</kbd> หรือ <kbd>F5</kbd></td><td>สลับมุมกล้อง</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>แผงข้อมูล (บันทึก ปัญหา ไอเทม ตั้งค่า)</td></tr>
+        <tr><td><kbd>Esc</kbd> แล้ว <kbd>R</kbd></td><td>หยุดเกม / เริ่มใหม่ (โหลดสคริปต์ล่าสุด)</td></tr>
+      </table>
+      <div class="note">เกมจำลอง: สคริปต์ของแพ็กรันจริงบน @minecraft/server จำลอง — โมเดล/อนิเมชันจากแพ็กยังไม่วาด (เฟสถัดไป) ผลในเกมจริงยังต้องลองในเกมอีกที</div>
+    </div>
+  </div>
+
+  <div id="dead"><div class="card"><h1>คุณตาย!</h1><div id="dead-by"></div><button id="dead-btn">เกิดใหม่</button></div></div>
+
+  <div id="form"><div class="card">
+    <div class="fhead"><div id="form-title"></div><button id="form-x" title="ปิด (Esc)">✕</button></div>
+    <div id="form-body"></div>
+  </div></div>
+
+  <div id="chatbox"><input id="chat-input" autocomplete="off" spellcheck="false" placeholder="พิมพ์ข้อความ หรือ /คำสั่ง แล้ว Enter (Esc = ปิด)"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+{
+ "name": "_test_skill_book_r1_qwen3.",
+ "slug": "_test_skill_book_r1_qwen3_5_edit",
+ "category": "skill",
+ "created": 1790525473.7000248,
+ "updated": 1790526868.9707737,
+ "request": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Thunder Skill Book",
+  "summary": "หนังสือเวทสายฟ้า 4 สกิล ใช้มานา: ยิงสายฟ้า, พายุรอบตัว (DoT enemies), อัลติฟ้าผ่าศัตรูทั้งหมด, วาร์ปไปข้างหน้า",
+  "items": [
+   {
+    "id": "thunder_skill_book",
+    "name": "§6หนังสือเวทสายฟ้า",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "skills": [
+     "bolt_shot",
+     "storm_burst",
+     "ultimate_strike",
+     "thunder_dash"
+    ],
+    "use_cooldown": 1,
+    "damage_overrides": {},
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": []
+   }
+  ],
+  "skills": [
+   {
+    "id": "bolt_shot",
+    "name": "สายฟ้าฟาด",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder",
+      "volume": 0.8,
+      "pitch": 1.2
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "ring",
+      "radius": 1
+     },
+     {
+      "do": "projectile",
+      "speed": 2,
+      "range": 30,
+      "trail": "minecraft:electric_spark_particle",
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 15,
+        "cause": "lightning"
+       },
+       {
+        "do": "lightning",
+        "at": "target"
+       }
+      ]
+     }
+    ],
+    "cooldown": 4,
+    "mana": 20,
+    "color": "§c"
+   },
+   {
+    "id": "storm_burst",
+    "name": "พายุสายฟ้า",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder",
+      "volume": 1
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 6,
+      "points": 20
+     },
+     {
+      "do": "dot",
+      "damage_per_second": 5,
+      "seconds": 5,
+      "center": "self",
+      "radius": 6,
+      "cause": "lightning",
+      "target": "enemies"
+     }
+    ],
+    "cooldown": 10,
+    "mana": 40,
+    "color": "§6"
+   },
+   {
+    "id": "ultimate_strike",
+    "name": "อัลติเมตสายฟ้า",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.lightning.impact",
+      "volume": 1.5
+     },
+     {
+      "do": "shake",
+      "intensity": 0.8,
+      "seconds": 1
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 12,
+      "points": 40
+     },
+     {
+      "do": "delay",
+      "ticks": 10,
+      "steps": [
+       {
+        "do": "aoe",
+        "center": "origin",
+        "radius": 12,
+        "on_each": [
+         {
+          "do": "damage",
+          "amount": 20,
+          "cause": "lightning"
+         },
+         {
+          "do": "lightning",
+          "at": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cooldown": 30,
+    "mana": 100,
+    "color": "§e"
+   },
+   {
+    "id": "thunder_dash",
+    "name": "วาร์ปสายฟ้า",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "mob.endermen.portal",
+      "volume": 1,
+      "pitch": 1.5
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_portal_particle",
+      "at": "self",
+      "pattern": "ring",
+      "radius": 2
+     },
+     {
+      "do": "blink",
+      "distance": 10
+     }
+    ],
+    "cooldown": 8,
+    "mana": 15,
+    "color": "§a"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 200,
+   "regen": 5
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790525473.7083,
+   "role": "user",
+   "text": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ"
+  },
+  {
+   "t": 1790525834.9236293,
+   "role": "ai",
+   "text": "แพ็ก: Thunder Skill Book  (หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: ยิงสายฟ้า, พายุรอบตัว (DoT enemies), อัลติฟ้าผ่าศัตรูทั้งหมด)\n• §6หนังสือเวทสายฟ้า (thunder_skill_book) — ไอเทมสกิล · สกิล 3 อัน\n  ✦ สกิล สายฟ้าฟาด: คูลดาวน์ 4 วิ, มานา 20 → sound → particle → projectile(damage 8, lightning)\n  ✦ สกิล พายุสายฟ้า: คูลดาวน์ 10 วิ, มานา 40 → sound → particle → dot\n  ✦ สกิล อัลติเมตสายฟ้า: คูลดาวน์ 30 วิ, มานา 100 → sound → shake → particle → delay(aoe(damage 20, lightning))"
+  },
+  {
+   "t": 1790526735.9333186,
+   "role": "user",
+   "text": "แก้: สกิล1 ดาเมจเป็น 15 และเพิ่มสกิลที่ 4 เป็นวาร์ปไปข้างหน้า 10 บล็อก คูลดาวน์ 8 วิ"
+  },
+  {
+   "t": 1790526868.9707718,
+   "role": "ai",
+   "text": "แพ็ก: Thunder Skill Book  (หนังสือเวทสายฟ้า 4 สกิล ใช้มานา: ยิงสายฟ้า, พายุรอบตัว (DoT enemies), อัลติฟ้าผ่าศัตรูทั้งหมด, วาร์ปไปข้างหน้า)\n• §6หนังสือเวทสายฟ้า (thunder_skill_book) — ไอเทมสกิล · สกิล 4 อัน\n  ✦ สกิล สายฟ้าฟาด: คูลดาวน์ 4 วิ, มานา 20 → sound → particle → projectile(damage 15, lightning)\n  ✦ สกิล พายุสายฟ้า: คูลดาวน์ 10 วิ, มานา 40 → sound → particle → dot\n  ✦ สกิล อัลติเมตสายฟ้า: คูลดาวน์ 30 วิ, มานา 100 → sound → shake → particle → delay(aoe(damage 20, lightning))\n  ✦ สกิล วาร์ปสายฟ้า: คูลดาวน์ 8 วิ, มานา 15 → sound → particle → blink"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล bolt_shot: damage_total=15, damage_calls=1, particles=18, sounds=1, spawnEntity=1 ; สกิล storm_burst: damage_total=50, damage_calls=10, particles=20, sounds=1 ; สกิล ultimate_strike: damage_total=60, damage_calls=3, particles=40, sounds=1, spawnEntity=3, commands=1 ; สกิล thunder_dash: particles=16, sounds=1, teleports=1 ; ไอเทม mb:thunder_skill_book: damage_total=125, damage_calls=14, particles=94, sounds=8, teleports=1, spawnEntity=4, commands=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "thunder_skill_book: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:thunder_skill_book": {
+    "uses": 4,
+    "total": {
+     "damage_total": 125,
+     "damage_calls": 14,
+     "particles": 94,
+     "sounds": 8,
+     "teleports": 1,
+     "spawnEntity": 4,
+     "commands": 1
+    }
+   }
+  },
+  "skills": {
+   "bolt_shot": {
+    "damage_total": 15,
+    "damage_calls": 1,
+    "particles": 18,
+    "sounds": 1,
+    "spawnEntity": 1
+   },
+   "storm_burst": {
+    "damage_total": 50,
+    "damage_calls": 10,
+    "particles": 20,
+    "sounds": 1
+   },
+   "ultimate_strike": {
+    "damage_total": 60,
+    "damage_calls": 3,
+    "particles": 40,
+    "sounds": 1,
+    "spawnEntity": 3,
+    "commands": 1
+   },
+   "thunder_dash": {
+    "particles": 16,
+    "sounds": 1,
+    "teleports": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "sounds": 8,
+   "particles": 94,
+   "actionbar": 347,
+   "getEntities": 6,
+   "damage_calls": 14,
+   "damage_total": 125,
+   "spawnEntity": 4,
+   "spawn:minecraft:lightning_bolt": 4,
+   "kills": 4,
+   "commands": 1,
+   "teleports": 1
+  },
+  "commands": [
+   "camerashake add @s 0.8 1 positional"
+  ],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 4 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 2,
+ "meta": {
+  "uuid_bp": "45fa973f-6276-4acd-8329-997374595993",
+  "uuid_bp_data": "2f808760-04fa-434c-ad2d-1e0f051f6fa0",
+  "uuid_bp_script": "a6a70273-042a-4849-851c-afe8f2a003cc",
+  "uuid_rp": "6dc55c5b-b0cb-49d3-836b-4913010c3734",
+  "uuid_rp_res": "00efa79b-c201-4dff-aa80-1650111a16e4"
+ },
+ "changes": [
+  "แก้: สกิล1 ดาเมจเป็น 15 และเพิ่มสกิลที่ 4 เป็นวาร์ปไปข้างหน้า 10 บล็อก คูลดาวน์ 8 วิ"
+ ],
+ "not_supported": []
+}

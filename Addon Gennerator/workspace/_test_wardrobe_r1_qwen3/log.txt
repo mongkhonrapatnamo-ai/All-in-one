@@ -1,0 +1,181 @@
+2026-09-27 20:25:41 [status] ⚙ ระบบ: working
+2026-09-27 20:25:41 [step] 🧠 นักวางแผน: นักวางแผนเริ่มออกแบบ
+2026-09-27 20:25:41 [say] 🧠 นักวางแผน: กำลังคิดสเปก…
+2026-09-27 20:26:08 [info] 🧠 นักวางแผน: qwen3.6:35b-a3b: 468 tok ใน 27.4 วิ (48 tok/s)
+2026-09-27 20:26:08 [ok] ✅ ตัวตรวจกฎ: สเปกผ่านตัวตรวจกฎ
+2026-09-27 20:26:08 [say] 🧠 นักวางแผน: สเปกที่ออกแบบ:
+แพ็ก: Bunny Wardrobe  (ตู้เสื้อผ้าสำหรับเปลี่ยนทรงผมกระต่าย 2 แบบ (ปกติและสีเข้ม) โดยใช้โมเดลเดียวกันแต่ต่างเท็กซ์เจอร์)
+• §dตู้เสื้อผ้ากระต่าย (wardrobe_opener) — ไอเทมเมนู
+  👗 ตู้เสื้อผ้า หมวด §eทรงผมกระต่าย (ติดที่ head): §fผมกระต่ายปกติ, §0ผมกระต่ายสีเข้ม
+2026-09-27 20:26:08 [step] 🔍 ผู้ตรวจ: ผู้ตรวจอ่านสเปกเทียบกับคำขอ
+2026-09-27 20:26:38 [info] 🔍 ผู้ตรวจ: ornith:35b: 25 tok ใน 29.8 วิ (36 tok/s, โหลดโมเดล 19 วิ)
+2026-09-27 20:26:38 [say] 🔍 ผู้ตรวจ: ผ่าน ✓ (คะแนน None/10)
+2026-09-27 20:26:38 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_wardrobe_opener.png
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/items/wardrobe_opener.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_1.geo.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1.png
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1_icon.png
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_2.geo.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2.png
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2_icon.png
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/entities/player.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/entity/player.entity.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/render_controllers/mb_wardrobe.render_controllers.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-27 20:26:38 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-27 20:26:38 [warn] 🔨 ช่างสร้าง: wardrobe_opener: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว
+2026-09-27 20:26:38 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §fผมกระต่ายปกติ: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกกับ 'head' ให้ (ตำแหน่งอาจต้องปรับ)
+2026-09-27 20:26:38 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §0ผมกระต่ายสีเข้ม: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกกับ 'head' ให้ (ตำแหน่งอาจต้องปรับ)
+2026-09-27 20:26:38 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน
+2026-09-27 20:26:38 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-27 20:26:38 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-27 20:27:03 [error] ✅ ตัวตรวจกฎ: BP/scripts: ตัวจำลองเกมรันไม่จบ: rror+1284
+ 3: 00007FF692773617 v8::Function::NewInstance+423
+ 4: 00007FF692573E57 X509_STORE_CTX_get_cert_crl+54423
+ 5: 00007FF692577B64 X509_STORE_CTX_get_cert_crl+70052
+ 6: 00007FF692586ACC v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 7: 00007FF69258630B v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 8: 00007FF693E93BAD node::AsyncResource::CallbackScope::CallbackScope+2124541
+ 9: 00007FF692571920 X509_STORE_CTX_get_cert_crl+44896
+10: 00007FF6925F5709 v8::Unlocker::~Unlocker+9273
+11: 00007FF692168F48 v8::CodeEvent::GetFunctionName+131144
+12: 000000937C8F75FA 
+
+2026-09-27 20:27:03 [say] ✅ ตัวตรวจกฎ: ทดลองเล่นแล้วเจอปัญหา ส่งกลับให้นักวางแผนแก้
+2026-09-27 20:27:03 [say] 🧠 นักวางแผน: กำลังคิดสเปก…
+2026-09-27 20:27:56 [info] 🧠 นักวางแผน: qwen3.6:35b-a3b: 485 tok ใน 53.0 วิ (49 tok/s, โหลดโมเดล 21 วิ)
+2026-09-27 20:27:56 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_wardrobe_opener.png
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/items/wardrobe_opener.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_1.geo.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1.png
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1_icon.png
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_2.geo.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2.png
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2_icon.png
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/entities/player.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/entity/player.entity.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/render_controllers/mb_wardrobe.render_controllers.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-27 20:27:56 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-27 20:27:56 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §fผมกระต่ายปกติ: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกกับ 'head' ให้ (ตำแหน่งอาจต้องปรับ)
+2026-09-27 20:27:56 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §0ผมกระต่ายสีเข้ม: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกกับ 'head' ให้ (ตำแหน่งอาจต้องปรับ)
+2026-09-27 20:27:56 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน
+2026-09-27 20:27:56 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-27 20:27:56 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-27 20:28:21 [error] ✅ ตัวตรวจกฎ: BP/scripts: ตัวจำลองเกมรันไม่จบ: rror+1284
+ 3: 00007FF692773617 v8::Function::NewInstance+423
+ 4: 00007FF692573E57 X509_STORE_CTX_get_cert_crl+54423
+ 5: 00007FF692577B64 X509_STORE_CTX_get_cert_crl+70052
+ 6: 00007FF692586ACC v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 7: 00007FF69258630B v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 8: 00007FF693E93BAD node::AsyncResource::CallbackScope::CallbackScope+2124541
+ 9: 00007FF692571920 X509_STORE_CTX_get_cert_crl+44896
+10: 00007FF6925F5709 v8::Unlocker::~Unlocker+9273
+11: 00007FF692168BA2 v8::CodeEvent::GetFunctionName+130210
+12: 00000080265F75FA 
+
+2026-09-27 20:28:21 [say] ✅ ตัวตรวจกฎ: ทดลองเล่นแล้วเจอปัญหา ส่งกลับให้นักวางแผนแก้
+2026-09-27 20:28:21 [say] 🧠 นักวางแผน: กำลังคิดสเปก…
+2026-09-27 20:28:35 [info] 🧠 นักวางแผน: qwen3.6:35b-a3b: 377 tok ใน 13.4 วิ (46 tok/s)
+2026-09-27 20:28:35 [warn] ✅ ตัวตรวจกฎ: แก้แล้วสเปกยังผิด ใช้ของเดิม
+2026-09-27 20:28:35 [error] ⚙ ระบบ: สร้างเสร็จแต่ยังมี error ใช้เวลา 174 วิ (นักวางแผน 3 ครั้ง, ผู้ตรวจ 1 ครั้ง)
+2026-09-27 20:28:35 [status] ⚙ ระบบ: error
+2026-09-27 20:34:06 [status] ⚙ ระบบ: working
+2026-09-27 20:34:06 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_wardrobe_opener.png
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/items/wardrobe_opener.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_1.geo.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1.png
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1_icon.png
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_2.geo.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2.png
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2_icon.png
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/entities/player.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/entity/player.entity.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/render_controllers/mb_wardrobe.render_controllers.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-27 20:34:06 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-27 20:34:06 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §fผมกระต่ายปกติ: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกกับ 'head' ให้ (ตำแหน่งอาจต้องปรับ)
+2026-09-27 20:34:06 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §0ผมกระต่ายสีเข้ม: โมเดลไม่มี bone ของตัวผู้เล่น — ผูกกับ 'head' ให้ (ตำแหน่งอาจต้องปรับ)
+2026-09-27 20:34:06 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน
+2026-09-27 20:34:06 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-27 20:34:06 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-27 20:34:07 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:wardrobe_opener: sounds=1, forms=3, properties_set=1
+2026-09-27 20:34:07 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: _test_wardrobe_r1_qwen3.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-27 20:34:07 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-27 20:34:07 [status] ⚙ ระบบ: ok
+2026-09-27 20:34:40 [status] ⚙ ระบบ: working
+2026-09-27 20:34:40 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_wardrobe_opener.png
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/items/wardrobe_opener.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_1.geo.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1.png
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1_icon.png
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_2.geo.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2.png
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2_icon.png
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/entities/player.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/entity/player.entity.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/render_controllers/mb_wardrobe.render_controllers.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-27 20:34:40 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-27 20:34:40 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §fผมกระต่ายปกติ: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)
+2026-09-27 20:34:40 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §0ผมกระต่ายสีเข้ม: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)
+2026-09-27 20:34:40 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน
+2026-09-27 20:34:40 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-27 20:34:40 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-27 20:34:40 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:wardrobe_opener: sounds=1, forms=3, properties_set=1
+2026-09-27 20:34:40 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: _test_wardrobe_r1_qwen3.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-27 20:34:40 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-27 20:34:40 [status] ⚙ ระบบ: ok
+2026-09-27 20:49:00 [status] ⚙ ระบบ: working
+2026-09-27 20:49:00 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_wardrobe_opener.png
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/items/wardrobe_opener.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_1.geo.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1.png
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_1_icon.png
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_wd_bunny_hair_2.geo.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2.png
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/wd/wd_bunny_hair_2_icon.png
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/entities/player.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/entity/player.entity.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/render_controllers/mb_wardrobe.render_controllers.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-27 20:49:00 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-27 20:49:00 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §fผมกระต่ายปกติ: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)
+2026-09-27 20:49:00 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้า §0ผมกระต่ายสีเข้ม: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)
+2026-09-27 20:49:00 [warn] 🔨 ช่างสร้าง: ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน
+2026-09-27 20:49:00 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 18 ไฟล์
+2026-09-27 20:49:00 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-27 20:49:00 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: ไอเทม mb:wardrobe_opener: sounds=1, forms=3, properties_set=1
+2026-09-27 20:49:00 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: _test_wardrobe_r1_qwen3.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-27 20:49:00 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-27 20:49:00 [status] ⚙ ระบบ: ok

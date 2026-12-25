@@ -1,0 +1,296 @@
+{
+ "name": "_test_skill_book_r1_ornith",
+ "slug": "_test_skill_book_r1_ornith",
+ "category": "skill",
+ "created": 1790558051.5681317,
+ "updated": 1790558446.5808218,
+ "request": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Lightning Grimoire",
+  "summary": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา ยิงลูกสายฟ้า, พายุสายฟ้ารอบตัว, อัลติฟ้าผ่าทุกตัวในรัศมี 12",
+  "items": [
+   {
+    "id": "lightning_grimoire",
+    "name": "§6หนังสือเวทสายฟ้า",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "skills": [
+     "bolt_shot",
+     "storm_circle",
+     "thunder_ultimate"
+    ],
+    "use_cooldown": 0,
+    "on_hit": [
+     {
+      "do": "chance",
+      "percent": 50,
+      "steps": [
+       {
+        "do": "lightning",
+        "at": "target"
+       }
+      ]
+     }
+    ],
+    "on_hit_cooldown": 0,
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "while_held": [],
+    "while_worn": [],
+    "menu": null,
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [
+   {
+    "id": "bolt_shot",
+    "name": "Bolt Shot",
+    "steps": [
+     {
+      "do": "projectile",
+      "speed": 3,
+      "range": 20,
+      "radius": 1.2,
+      "pierce": false,
+      "steer": 0,
+      "gravity": 0,
+      "trail": "minecraft:electric_spark_particle",
+      "hit_players": true,
+      "on_hit": [
+       {
+        "do": "lightning",
+        "at": "target"
+       },
+       {
+        "do": "damage",
+        "target": "target",
+        "amount": 8,
+        "cause": "lightning"
+       }
+      ]
+     },
+     {
+      "do": "sound",
+      "id": "mob.guardian.attack_loop"
+     }
+    ],
+    "color": "§c",
+    "cooldown": 5,
+    "mana": 20
+   },
+   {
+    "id": "storm_circle",
+    "name": "Storm Circle",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "ring",
+      "radius": 6
+     },
+     {
+      "do": "repeat",
+      "times": 5,
+      "interval": 20,
+      "steps": [
+       {
+        "do": "aoe",
+        "center": "self",
+        "radius": 6,
+        "on_each": [
+         {
+          "do": "damage",
+          "amount": 5,
+          "cause": "lightning"
+         }
+        ]
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:electric_spark_particle",
+        "at": "self",
+        "pattern": "sphere",
+        "radius": 6
+       }
+      ]
+     }
+    ],
+    "color": "§6",
+    "cooldown": 5,
+    "mana": 30
+   },
+   {
+    "id": "thunder_ultimate",
+    "name": "Thunder Ultimate",
+    "steps": [
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:electric_spark_particle",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 12
+     },
+     {
+      "do": "delay",
+      "ticks": 10,
+      "steps": [
+       {
+        "do": "aoe",
+        "center": "self",
+        "radius": 12,
+        "on_each": [
+         {
+          "do": "damage",
+          "amount": 20,
+          "cause": "lightning"
+         },
+         {
+          "do": "chance",
+          "percent": 100,
+          "steps": [
+           {
+            "do": "lightning",
+            "at": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:huge_explosion_emitter",
+      "at": "self",
+      "pattern": "sphere",
+      "radius": 12
+     }
+    ],
+    "color": "§e",
+    "cooldown": 30,
+    "mana": 50
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 3
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790558051.5724034,
+   "role": "user",
+   "text": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ"
+  },
+  {
+   "t": 1790558446.5808108,
+   "role": "ai",
+   "text": "แพ็ก: Lightning Grimoire  (หนังสือเวทสายฟ้า 3 สกิล ใช้มานา ยิงลูกสายฟ้า, พายุสายฟ้ารอบตัว, อัลติฟ้าผ่าทุกตัวในรัศมี 12)\n• §6หนังสือเวทสายฟ้า (lightning_grimoire) — ไอเทมสกิล · สกิล 3 อัน · ตีโดน: chance\n  ✦ สกิล Bolt Shot: คูลดาวน์ 5 วิ, มานา 20 → projectile(lightning, damage 8) → sound\n  ✦ สกิล Storm Circle: คูลดาวน์ 5 วิ, มานา 30 → sound → particle → repeat 5ครั้ง ทุก1วิ รวม5วิ(aoe รัศมี6(damage 5), particle)\n  ✦ สกิล Thunder Ultimate: คูลดาวน์ 30 วิ, มานา 50 → sound → particle → delay รอ0.5วิ(aoe รัศมี12(damage 20, chance)) → particle"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล bolt_shot: damage_total=8, damage_calls=1, particles=1, sounds=1, spawnEntity=1 ; สกิล storm_circle: damage_total=75, damage_calls=15, particles=136, sounds=1 ; สกิล thunder_ultimate: damage_total=80, damage_calls=4, particles=48, sounds=1, spawnEntity=4 ; ไอเทม mb:lightning_grimoire: damage_total=163, damage_calls=20, particles=185, sounds=6, spawnEntity=6",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "lightning_grimoire: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:lightning_grimoire": {
+    "uses": 3,
+    "on_hit": {
+     "spawnEntity": 1
+    },
+    "total": {
+     "damage_total": 163,
+     "damage_calls": 20,
+     "particles": 185,
+     "sounds": 6,
+     "spawnEntity": 6
+    }
+   }
+  },
+  "skills": {
+   "bolt_shot": {
+    "damage_total": 8,
+    "damage_calls": 1,
+    "particles": 1,
+    "sounds": 1,
+    "spawnEntity": 1
+   },
+   "storm_circle": {
+    "damage_total": 75,
+    "damage_calls": 15,
+    "particles": 136,
+    "sounds": 1
+   },
+   "thunder_ultimate": {
+    "damage_total": 80,
+    "damage_calls": 4,
+    "particles": 48,
+    "sounds": 1,
+    "spawnEntity": 4
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "particles": 185,
+   "sounds": 6,
+   "actionbar": 263,
+   "getEntities": 7,
+   "spawnEntity": 6,
+   "spawn:minecraft:lightning_bolt": 6,
+   "damage_calls": 20,
+   "damage_total": 163,
+   "kills": 5
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 3 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "a86123ff-a22f-492c-b3eb-0cf422928f30",
+  "uuid_bp_data": "62680804-8c1d-4217-94a7-be60f9154c53",
+  "uuid_bp_script": "f70d8345-12aa-4e4a-ac1d-73a8d1745de2",
+  "uuid_rp": "7f497505-919d-4307-b194-6f39fec183a7",
+  "uuid_rp_res": "b61d3c12-f36d-4334-b1c8-732df7954683"
+ },
+ "changes": [],
+ "not_supported": []
+}

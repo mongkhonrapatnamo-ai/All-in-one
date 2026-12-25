@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cat Shoes [BP]",
+    "description": "รองเท้าแมวใส่ที่เท้า ให้เอฟเฟกต์วิ่งเร็วระดับ 2 และกระโดดสูงระดับ 2 ตลอดเวลา\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "97af56ce-8040-4f2f-8222-d9769b073dba",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d2b67b51-e32b-43d0-86a6-b8dd05c95a32",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "78f693ef-f520-4126-8ec5-6cc67c52ca05",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e783a2d5-f869-4fb9-a84d-a114d1c09187",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

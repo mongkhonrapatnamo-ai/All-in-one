@@ -1,0 +1,222 @@
+{
+ "name": "_test_weapon_fire_r1_qwen3.",
+ "slug": "_test_weapon_fire_r1_qwen3",
+ "category": "weapon",
+ "created": 1790525375.9673321,
+ "updated": 1790525473.6932895,
+ "request": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้",
+ "files": [
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "ไอคอนดาบ",
+   "size": 3816
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "โมเดลดาบ",
+   "size": 585492
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "ลายของโมเดลดาบ",
+   "size": 197429
+  },
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "ท่าถือดาบ บุคคลที่ 1 และ 3",
+   "size": 414
+  }
+ ],
+ "spec": {
+  "pack_name": "Fire Sword",
+  "summary": "ดาบเพลิง ดาเมจ 10 ฆ่าแล้วติดไฟ 4 วินาที พร้อมเอฟเฟกต์พาร์ติเคิลและเสียง",
+  "items": [
+   {
+    "id": "fire_sword",
+    "name": "§cดาบเพลิง",
+    "kind": "weapon",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "damage": 10,
+    "durability": 1000,
+    "on_hit": [
+     {
+      "do": "fire",
+      "seconds": 4,
+      "target": "target"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:mobflame_single",
+      "at": "target",
+      "pattern": "point",
+      "radius": 1.5,
+      "points": 20
+     },
+     {
+      "do": "sound",
+      "id": "random.fizz",
+      "at": "target",
+      "volume": 0.8,
+      "pitch": 1.2
+     }
+    ],
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    },
+    "stack": 1,
+    "hold": "auto",
+    "use": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790525376.0215034,
+   "role": "user",
+   "text": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้"
+  },
+  {
+   "t": 1790525473.6932871,
+   "role": "ai",
+   "text": "แพ็ก: Fire Sword  (ดาบเพลิง ดาเมจ 10 ฆ่าแล้วติดไฟ 4 วินาที พร้อมเอฟเฟกต์พาร์ติเคิลและเสียง)\n• §cดาบเพลิง (fire_sword) — อาวุธ · ดาเมจ 10 · โมเดล mysword.geo.json · ตีโดน: fire, particle, sound"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:fire_sword: particles=1, sounds=1, fire=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:fire_sword": {
+    "uses": 1,
+    "on_hit": {
+     "particles": 1,
+     "sounds": 1,
+     "fire": 1
+    },
+    "total": {
+     "particles": 1,
+     "sounds": 1,
+     "fire": 1
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "fire": 1,
+   "particles": 1,
+   "sounds": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "a95f42c2-7906-4772-9c03-bd729cbeb4c7",
+  "uuid_bp_data": "25b0ac79-4491-4c3b-8f3f-29d184d48fb1",
+  "uuid_bp_script": "67e3ae07-95fb-411b-bcfd-6ffe22293e88",
+  "uuid_rp": "e04774e2-b124-4f6e-b92d-deef8f0eb807",
+  "uuid_rp_res": "ef6ac385-cb16-437a-8f65-2229d3198767"
+ },
+ "changes": [],
+ "not_supported": []
+}

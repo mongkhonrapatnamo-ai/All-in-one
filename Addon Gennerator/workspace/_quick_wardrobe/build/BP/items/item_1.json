@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:item_1",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mb_item_1",
+      "minecraft:display_name": {
+        "value": "ตู้เสื้อผ้า"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:allow_off_hand": true
+    }
+  }
+}

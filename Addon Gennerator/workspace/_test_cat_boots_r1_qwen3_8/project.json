@@ -1,0 +1,239 @@
+{
+ "name": "_test_cat_boots_r1_qwen3.",
+ "slug": "_test_cat_boots_r1_qwen3_8",
+ "category": "wearable",
+ "created": 1790554820.344492,
+ "updated": 1790554924.6763852,
+ "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+ "files": [
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": {
+  "pack_name": "Cat Shoes",
+  "summary": "รองเท้าแมวใส่แล้ววิ่งเร็วและกระโดดสูง",
+  "items": [
+   {
+    "id": "cat_shoes",
+    "name": "§fรองเท้าแมว",
+    "kind": "wearable",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "slot": "feet",
+    "durability": 100,
+    "while_worn": [
+     {
+      "do": "effect",
+      "effect": "speed",
+      "target": "self",
+      "seconds": 2,
+      "level": 2
+     },
+     {
+      "do": "effect",
+      "effect": "jump_boost",
+      "target": "self",
+      "seconds": 2,
+      "level": 2
+     }
+    ],
+    "stack": 1,
+    "damage": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "skills": []
+   },
+   {
+    "id": "wardrobe",
+    "name": "§bตู้เสื้อผ้า",
+    "kind": "menu",
+    "wardrobe": true,
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "none",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "wardrobe": {
+   "title": "§bตู้เสื้อผ้า",
+   "categories": [
+    {
+     "id": "shoes",
+     "name": "รองเท้า",
+     "attach": "body",
+     "options": [
+      {
+       "name": "รองเท้าแมว",
+       "model": "cat_shoe.geo.json",
+       "texture": "cat_shoe_texture.png",
+       "icon": "cat_shoe_icon.png"
+      }
+     ]
+    }
+   ]
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790554820.371474,
+   "role": "user",
+   "text": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้"
+  },
+  {
+   "t": 1790554924.676383,
+   "role": "ai",
+   "text": "แพ็ก: Cat Shoes  (รองเท้าแมวใส่แล้ววิ่งเร็วและกระโดดสูง)\n• §fรองเท้าแมว (cat_shoes) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect, effect\n• §bตู้เสื้อผ้า (wardrobe) — ไอเทมเมนู\n  👗 ตู้เสื้อผ้า หมวด รองเท้า (ติดที่ body): รองเท้าแมว"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:cat_shoes: effects=6 ; ไอเทม mb:wardrobe: sounds=1, forms=3, properties_set=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "wardrobe: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:cat_shoes": {
+    "uses": 1,
+    "while_worn": {
+     "effects": 6
+    },
+    "total": {
+     "effects": 6
+    }
+   },
+   "mb:wardrobe": {
+    "uses": 1,
+    "total": {
+     "sounds": 1,
+     "forms": 3,
+     "properties_set": 1
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "wardrobe:shoes": {
+    "sounds": 1,
+    "forms": 3,
+    "properties_set": 1,
+    "worn": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "effects": 6,
+   "effect:speed": 3,
+   "effect:jump_boost": 3,
+   "forms": 3,
+   "properties_set": 1,
+   "sounds": 1,
+   "actionbar": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 2 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "810c4af4-cb9e-4021-8225-b975dfae1310",
+  "uuid_bp_data": "6509b76f-1800-4a64-abde-90213d91e208",
+  "uuid_bp_script": "a1c46663-7401-4309-a8c2-72c6ed21ee99",
+  "uuid_rp": "33630b39-f190-428d-a44d-d1b0c746c5c5",
+  "uuid_rp_res": "0b545a6b-2330-4275-b220-92b672d4b057"
+ },
+ "changes": [],
+ "not_supported": []
+}

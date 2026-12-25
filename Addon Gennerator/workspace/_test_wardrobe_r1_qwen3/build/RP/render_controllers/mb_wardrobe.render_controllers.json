@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mb_wd_bunny_hair": {
+      "arrays": {
+        "geometries": {
+          "Array.bunny_hair_geo": [
+            "Geometry.wd_empty",
+            "Geometry.wd_bunny_hair_1",
+            "Geometry.wd_bunny_hair_2"
+          ]
+        },
+        "textures": {
+          "Array.bunny_hair_tex": [
+            "Texture.default",
+            "Texture.wd_bunny_hair_1",
+            "Texture.wd_bunny_hair_2"
+          ]
+        }
+      },
+      "geometry": "Array.bunny_hair_geo[q.property('mb:wd_bunny_hair')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.bunny_hair_tex[q.property('mb:wd_bunny_hair')]"
+      ]
+    }
+  }
+}

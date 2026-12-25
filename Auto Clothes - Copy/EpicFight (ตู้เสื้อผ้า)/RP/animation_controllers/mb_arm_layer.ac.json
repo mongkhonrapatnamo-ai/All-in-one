@@ -1,0 +1,180 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    // ================================================================
+    //  ท่ากางโล่ + ท่ากิน — "เลเยอร์เฉพาะแขน" ไม่ใช่ state ของทั้งตัว
+    //
+    //  เดิมเป็น state ใน mb_player_body (shield_hold / shield_end) ซึ่งกินทั้งตัว
+    //  -> คลิปมือเปล่าคีย์แค่ PLeftArm1/2 ลำตัวกับขาเลย "ไม่มีอนิเมชั่นไหนคุมเลย"
+    //     ตกกลับ bind pose ยืนแข็ง  ส่วนชุด Global คีย์ทั้งตัวก็ล็อกขาไว้เดินไม่ได้
+    //
+    //  ตัวนี้ถูกเรียกจาก mb_root "หลัง" c.mb_body -> ทับท่าที่ตัวนั้นวางไว้แล้ว
+    //  คลิปที่ใช้เป็นฉบับตัดเหลือเฉพาะแขน + ติดธง override_previous_animation
+    //  (สร้างด้วย tools/build_shield_layer.js — export คลิปโล่ใหม่ต้องรันใหม่)
+    //  -> แขนเป็นท่าโล่ ส่วนลำตัว/ขา ยังเดิน วิ่ง ย่อ กระโดด ตามปกติทุกอย่าง
+    //
+    //  ================= แยก 4 ท่า =================
+    //    _l = โล่อยู่มือซ้าย (ช่อง offhand)   _r = โล่อยู่มือขวา (mainhand)
+    //    _n = ชุดมือเปล่า                     _g = ชุดถืออาวุธ (v.mb_armed >= 0.5)
+    //  ข้างไหนกางคิดไว้แล้วใน pre_animation (v.mb_block_l / v.mb_block_r)
+    //  ถือสองข้าง = มือซ้ายชนะ
+    //
+    //  *** ทุก state มีคลิปเดียวน้ำหนัก 1.0 เสมอ ***
+    //  เพราะ override_previous_animation ล้าง bone กลับ bind pose ก่อนทับ
+    //  ถ้าใส่สองคลิปแล้วหารน้ำหนักกัน ตัวหลังจะล้างของตัวแรกทิ้ง = แขนครึ่งท่า
+    //  เลยแยกเป็น state ละชุดแทน — เปลี่ยนข้าง/เปลี่ยนชุดกลางคันก็เด้งผ่าน "off"
+    //  แล้วเข้า state ใหม่ในเฟรมเดียวกัน (ตัวคุมท่าไล่ transition ต่อกันได้ในเฟรมเดียว)
+    // ================================================================
+    "controller.animation.mb_arm_layer": {
+      // state เปล่าคั่นเหมือนตัวคุมท่าตัวอื่นในแพ็ก (Bedrock ไม่รัน on_entry ของ initial_state)
+      "initial_state": "init",
+      "states": {
+
+        "init": {
+          "transitions": [
+            { "off": "1.0" }
+          ]
+        },
+
+        // ไม่ได้กางโล่ = ไม่มีคลิปในลิสต์เลย -> ไม่มีการ override แขน
+        // ตัวนี้ทำหน้าที่แยกทางอย่างเดียว (ไม่มีอนิเมชั่นของตัวเอง)
+        "off": {
+          "transitions": [
+            { "hold_g_l": "v.mb_block_l && v.mb_armed >= 0.5" },
+            { "hold_n_l": "v.mb_block_l" },
+            { "hold_g_r": "v.mb_block_r && v.mb_armed >= 0.5" },
+            { "hold_n_r": "v.mb_block_r" },
+            { "spyglass": "v.mb_spyglass" },
+            { "eat": "v.mb_eat" }
+          ]
+        },
+
+        // ---------- กล้องส่องทางไกล (13 ก.ย.) ----------
+        //  คลิปคีย์แค่แขนขวา + หัว อยู่แล้ว -> เป็นเลเยอร์ได้ตรง ๆ เดินไปส่องไปได้
+        //  ปล่อยปุ่ม -> เล่นท่าเอากล้องลง 0.6 วิ แล้วค่อยเลิก
+        "spyglass": {
+          "animations": [
+            { "mb.spyglass": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "spyglass_end": "!v.mb_spyglass" }
+          ]
+        },
+
+        "spyglass_end": {
+          "animations": [
+            { "mb.spyglass_end": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "off": "v.mb_spyglass || q.life_time - v.mb_sh >= 0.6" }
+          ]
+        },
+
+        // ---------- กิน/ดื่ม (13 ก.ย.) ----------
+        //  ย้ายออกจาก state ทั้งตัวใน mb_player_body มาเป็นเลเยอร์แขนเหมือนโล่
+        //  -> เดินไปกินไปได้ ขาไม่ค้าง (เมื่อก่อนคลิปคีย์แค่แขนกับหัว
+        //     พอเป็น state ทั้งตัว ลำตัว/ขา เลยไม่มีใครคุม ตกกลับ bind pose)
+        //  คลิปยาว 2.3 วิ hold_on_last_frame -> ค้างท่าจนเลิกกดใช้
+        "eat": {
+          "animations": [
+            { "mb.eat_arm": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "off": "!v.mb_eat" }
+          ]
+        },
+
+        // ---------- โล่มือซ้าย ----------
+        "hold_n_l": {
+          "animations": [
+            { "mb.shield_n_l": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "end_n_l": "!v.mb_block" },
+            { "off": "!v.mb_block_l || v.mb_armed >= 0.5" }
+          ]
+        },
+
+        "hold_g_l": {
+          "animations": [
+            { "mb.shield_g_l": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "end_g_l": "!v.mb_block" },
+            { "off": "!v.mb_block_l || v.mb_armed < 0.5" }
+          ]
+        },
+
+        // ---------- โล่มือขวา ----------
+        "hold_n_r": {
+          "animations": [
+            { "mb.shield_n_r": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "end_n_r": "!v.mb_block" },
+            { "off": "!v.mb_block_r || v.mb_armed >= 0.5" }
+          ]
+        },
+
+        "hold_g_r": {
+          "animations": [
+            { "mb.shield_g_r": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "end_g_r": "!v.mb_block" },
+            { "off": "!v.mb_block_r || v.mb_armed < 0.5" }
+          ]
+        },
+
+        // ---------- เอาโล่ลง (0.2917 วิ) ----------
+        // กางใหม่ระหว่างทาง -> เด้งกลับ "off" ให้มันเลือกข้าง/ชุดใหม่เองในเฟรมเดียวกัน
+        "end_n_l": {
+          "animations": [
+            { "mb.shield_end_n_l": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917" }
+          ]
+        },
+
+        "end_g_l": {
+          "animations": [
+            { "mb.shield_end_g_l": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917" }
+          ]
+        },
+
+        "end_n_r": {
+          "animations": [
+            { "mb.shield_end_n_r": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917" }
+          ]
+        },
+
+        "end_g_r": {
+          "animations": [
+            { "mb.shield_end_g_r": "1.0" }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            { "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917" }
+          ]
+        }
+      }
+    }
+  }
+}

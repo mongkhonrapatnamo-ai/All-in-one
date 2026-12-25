@@ -1,0 +1,27 @@
+2026-09-27 20:49:39 [info] ⚙ ระบบ: รับไฟล์ mysword.animation.json → เดาว่าเป็น อนิเมชั่น (mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone))
+2026-09-27 20:49:39 [info] ⚙ ระบบ: รับไฟล์ mysword.geo.json → เดาว่าเป็น โมเดล (.geo.json) (mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand))
+2026-09-27 20:49:39 [info] ⚙ ระบบ: รับไฟล์ mysword_icon.png → เดาว่าเป็น ไอคอนไอเทม (รูปในช่องกระเป๋า) (mysword_icon.png: รูป 64x64 px)
+2026-09-27 20:49:39 [info] ⚙ ระบบ: รับไฟล์ mysword_texture.png → เดาว่าเป็น เท็กซ์เจอร์ของโมเดล (mysword_texture.png: รูป 1024x1024 px)
+2026-09-27 20:49:39 [status] ⚙ ระบบ: working
+2026-09-27 20:49:39 [step] 🔨 ช่างสร้าง: สร้างไฟล์แอดออน
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/animations/mysword_animation.json
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/textures/items/mb_ice_sword.png
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน BP/items/ice_sword.json
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/models/entity/mb_ice_sword.geo.json
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/textures/mb/ice_sword.png
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/attachables/mb_ice_sword.attachable.json
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/textures/item_texture.json
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_core.js
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/gen/gen_fx.js
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/pack_data.js
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน BP/scripts/main.js
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน BP/manifest.json
+2026-09-27 20:49:39 [file] 🔨 ช่างสร้าง: เขียน RP/manifest.json
+2026-09-27 20:49:39 [ok] 🔨 ช่างสร้าง: เขียนไฟล์ 13 ไฟล์
+2026-09-27 20:49:39 [step] ✅ ตัวตรวจกฎ: ตรวจแพ็ก (schema ทางการ + กฎ + ทดลองเล่นในตัวจำลอง)
+2026-09-27 20:49:39 [info] ✅ ตัวตรวจกฎ: BP/scripts (ทดลองเล่น): ผลทดลองกด: สกิล frost_wave: damage_total=12, damage_calls=2, effects=2, particles=20, sounds=1 ; ไอเทม mb:ice_sword: damage_total=12, damage_calls=2, effects=3, particles=44, sounds=1
+2026-09-27 20:49:39 [ok] 🔨 ช่างสร้าง: 📦 พร้อมนำเข้าเกม: ดาบน_ำแข_ง_ต_วอย_าง.mcaddon  (สำเนาอยู่ใน out\)
+2026-09-27 20:49:39 [ok] ⚙ ระบบ: เสร็จแล้ว ✓ ใช้เวลา 0 วิ (นักวางแผน 0 ครั้ง, ผู้ตรวจ 0 ครั้ง)
+2026-09-27 20:49:39 [status] ⚙ ระบบ: ok
+2026-09-27 20:49:39 [status] ⚙ ระบบ: idle
+2026-09-30 17:40:40 [info] ⚙ ระบบ: จัดไฟล์อัตโนมัติ: ได้ 1 ไอเทม

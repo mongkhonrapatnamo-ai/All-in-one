@@ -1,0 +1,182 @@
+{
+ "name": "_test_weapon_fire_r2_ornith",
+ "slug": "_test_weapon_fire_r2_ornith",
+ "category": "weapon",
+ "created": 1790521480.404181,
+ "updated": 1790521542.7111585,
+ "request": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้",
+ "files": [
+  {
+   "name": "mysword_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     64,
+     64
+    ]
+   },
+   "summary": "mysword_icon.png: รูป 64x64 px",
+   "note": "ไอคอนดาบ",
+   "size": 3816
+  },
+  {
+   "name": "mysword.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mysword",
+      "texture_width": 256,
+      "texture_height": 256,
+      "bones": [
+       "rightArm",
+       "rightItem",
+       "bone"
+      ],
+      "bone_count": 3,
+      "roots": [
+       "rightArm"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "hand"
+     }
+    ]
+   },
+   "summary": "mysword.geo.json: โมเดล geometry.mysword (tex 256x256, 3 bones: rightArm, rightItem, bone; น่าจะติดที่ hand)",
+   "note": "โมเดลดาบ",
+   "size": 585492
+  },
+  {
+   "name": "mysword_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "mysword_texture.png: รูป 1024x1024 px",
+   "note": "ลายของโมเดลดาบ",
+   "size": 197429
+  },
+  {
+   "name": "mysword.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.mysword.hold_first_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     },
+     {
+      "name": "animation.mysword.hold_third_person",
+      "loop": true,
+      "length": null,
+      "bones": [
+       "bone"
+      ],
+      "player_bones": []
+     }
+    ]
+   },
+   "summary": "mysword.animation.json: อนิเมชั่น animation.mysword.hold_first_person (วน; bones: bone); animation.mysword.hold_third_person (วน; bones: bone)",
+   "note": "ท่าถือดาบ บุคคลที่ 1 และ 3",
+   "size": 414
+  }
+ ],
+ "spec": {
+  "pack_name": "Sword of Flame",
+  "summary": "ดาบเพลิง ดาเมจ 10 ฟันโดนติดไฟ 4 วินาที พร้อมพาร์ติเคิลไฟ",
+  "items": [
+   {
+    "id": "flame_sword",
+    "name": "ดาบเพลิง",
+    "kind": "weapon",
+    "icon": "mysword_icon.png",
+    "model": "mysword.geo.json",
+    "texture": "mysword_texture.png",
+    "damage": 10,
+    "durability": 1000,
+    "animations": {
+     "third_person": "animation.mysword.hold_third_person",
+     "first_person": "animation.mysword.hold_first_person"
+    },
+    "on_hit_cooldown_seconds": 0.5,
+    "on_hit_steps": [
+     {
+      "do": "fire",
+      "seconds": 4,
+      "target": "target"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_flame_particle",
+      "at": "target",
+      "pattern": "sphere",
+      "radius": 1.5,
+      "points": 12
+     },
+     {
+      "do": "sound",
+      "id": "fire.ignite",
+      "at": "target",
+      "volume": 0.8
+     }
+    ],
+    "stack": 1,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790521480.449051,
+   "role": "user",
+   "text": "ดาบเพลิง ดาเมจ 10 ฟันโดนแล้วศัตรูติดไฟ 4 วิ มีพาร์ติเคิลไฟตรงที่ฟัน ใช้โมเดล ไอคอน เท็กซ์เจอร์ และท่าถือตามไฟล์ที่ให้"
+  },
+  {
+   "t": 1790521542.7111561,
+   "role": "ai",
+   "text": "แพ็ก: Sword of Flame  (ดาบเพลิง ดาเมจ 10 ฟันโดนติดไฟ 4 วินาที พร้อมพาร์ติเคิลไฟ)\n• ดาบเพลิง (flame_sword) — อาวุธ · ดาเมจ 10 · โมเดล mysword.geo.json"
+  }
+ ],
+ "issues": [],
+ "warnings": [],
+ "playtest": null,
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "24a2a76b-7698-4666-9404-bca5b7ef873e",
+  "uuid_bp_data": "ec3f9c19-d57b-4785-9b7c-465a333a7c14",
+  "uuid_bp_script": "8c86cc6f-9992-4c62-a7df-0511eba63762",
+  "uuid_rp": "b6f36ade-a6b5-45be-b754-d6bd0e57c1f9",
+  "uuid_rp_res": "1902e665-22b1-43ed-b17b-c049a2089af0"
+ },
+ "changes": [],
+ "not_supported": []
+}

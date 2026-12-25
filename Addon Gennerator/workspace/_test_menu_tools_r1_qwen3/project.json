@@ -1,0 +1,219 @@
+{
+ "name": "_test_menu_tools_r1_qwen3.",
+ "slug": "_test_menu_tools_r1_qwen3",
+ "category": "menu",
+ "created": 1790515010.4952607,
+ "updated": 1790515072.9831557,
+ "request": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Helpful Menu Stick",
+  "summary": "ไม้ค้ำช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีลตัวเอง 10 เลือด, วาร์ปไปข้างหน้า 8 บล็อก, และเพิ่มพลังโจมตี 30 วินาที",
+  "items": [
+   {
+    "id": "help_stick",
+    "name": "§bไม้ค้ำช่วยเหลือ",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "menu": "help_menu",
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [
+   {
+    "id": "help_menu",
+    "buttons": [
+     {
+      "text": "§aฮีล 10 เลือด",
+      "steps": [
+       {
+        "do": "heal",
+        "amount": 20,
+        "target": "self"
+       },
+       {
+        "do": "effect",
+        "effect": "regeneration",
+        "seconds": 3,
+        "level": 1,
+        "target": "self"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:heart_particle",
+        "at": "self",
+        "pattern": "sphere",
+        "radius": 2,
+        "points": 10
+       },
+       {
+        "do": "sound",
+        "id": "random.levelup",
+        "volume": 0.8
+       }
+      ]
+     },
+     {
+      "text": "§eวาร์ปไปข้างหน้า",
+      "steps": [
+       {
+        "do": "blink",
+        "distance": 8
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:basic_portal_particle",
+        "at": "self",
+        "pattern": "ring",
+        "radius": 1,
+        "points": 20
+       },
+       {
+        "do": "sound",
+        "id": "mob.endermen.portal",
+        "volume": 0.5
+       }
+      ]
+     },
+     {
+      "text": "§cบัฟพลังโจมตี",
+      "steps": [
+       {
+        "do": "effect",
+        "effect": "strength",
+        "seconds": 30,
+        "level": 1,
+        "target": "self"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:critical_hit_emitter",
+        "at": "self",
+        "pattern": "sphere",
+        "radius": 2.5,
+        "points": 30
+       },
+       {
+        "do": "sound",
+        "id": "mob.blaze.shoot",
+        "volume": 1.2
+       }
+      ]
+     }
+    ],
+    "title": "§bเมนูช่วยเหลือ",
+    "body": ""
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "namespace": "mb",
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1790515010.5019476,
+   "role": "user",
+   "text": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ"
+  },
+  {
+   "t": 1790515072.9831538,
+   "role": "ai",
+   "text": "แพ็ก: Helpful Menu Stick  (ไม้ค้ำช่วยเหลือ เปิดเมนู 3 ปุ่ม: ฮีลตัวเอง 10 เลือด, วาร์ปไปข้างหน้า 8 บล็อก, และเพิ่มพลังโจมตี 30 วินาที)\n• §bไม้ค้ำช่วยเหลือ (help_stick) — ไอเทมเมนู\n  ☰ เมนู §bเมนูช่วยเหลือ: §aฮีล 10 เลือด, §eวาร์ปไปข้างหน้า, §cบัฟพลังโจมตี"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:help_stick: heals=1, effects=2, particles=60, sounds=3, teleports=1, forms=3",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "help_stick: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:help_stick": {
+    "uses": 3,
+    "total": {
+     "heals": 1,
+     "effects": 2,
+     "particles": 60,
+     "sounds": 3,
+     "teleports": 1,
+     "forms": 3
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "help_menu#0": {
+    "heals": 1,
+    "effects": 1,
+    "particles": 10,
+    "sounds": 1,
+    "forms": 1
+   },
+   "help_menu#1": {
+    "particles": 20,
+    "sounds": 1,
+    "teleports": 1,
+    "forms": 1
+   },
+   "help_menu#2": {
+    "effects": 1,
+    "particles": 30,
+    "sounds": 1,
+    "forms": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 3,
+   "heals": 1,
+   "effects": 2,
+   "effect:regeneration": 1,
+   "particles": 60,
+   "sounds": 3,
+   "teleports": 1,
+   "effect:strength": 1
+  },
+  "commands": [],
+  "log": [
+   "[warn] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "5e9db8af-5c89-403a-acb7-db2a38ee91ad",
+  "uuid_bp_data": "732155c1-93e4-4d08-b4e0-5edf3c117686",
+  "uuid_bp_script": "f594c912-a157-4451-8bd1-9e7a1fed243d",
+  "uuid_rp": "f9a592e3-098d-4840-9488-77957971f2f6",
+  "uuid_rp_res": "86780a61-bed9-4358-b1cc-295217c77530"
+ },
+ "not_supported": []
+}

@@ -1,0 +1,20 @@
+﻿
+=== qwen3.6:35b-a3b ===
+  think=False format=none   | prompt    81 tok   37.0 t/s | out  124 tok  48.1 t/s | thinking     0 ch |  27.2s | JSON OK
+     {   "format_version": "1.21.120",   "minecraft:item": {     "description": {       "identifier": "mb:moon_blade",       "category": "equipment"     },     "components": {       "max_stack_size": 1,       "hand_equipped": true,       "allow_off_hand": true,       "damage": 14,       "tag": {         
+  think=False format=schema | prompt    81 tok  922.0 t/s | out  124 tok  49.2 t/s | thinking     0 ch |   2.7s | JSON OK
+     {   "format_version": "1.21.120",   "minecraft:item": {     "description": {       "identifier": "mb:moon_blade",       "category": "equipment"     },     "components": {       "max_stack_size": 1,       "hand_equipped": true,       "allow_off_hand": true,       "damage": 14,       "tag": {         
+  think=True  format=schema | prompt    79 tok  806.1 t/s | out   85 tok  40.9 t/s | thinking   269 ch |   2.2s | JSON FAIL
+     ''
+  think=False format=schema | prompt  2009 tok  239.7 t/s | out   57 tok  48.2 t/s | thinking     0 ch |   9.6s | JSON OK
+     {"format_version":"1.21.120","minecraft:item":{"description":{"identifier":"mb:moon_blade","name":"Moon Blade"},"components":{"minecraft:max_stack_size":1,"minecraft:hand_equipped":true,"minecraft:allow_off_hand":true}}}
+
+=== ornith:35b ===
+  think=False format=none   | prompt   139 tok  101.1 t/s | out  215 tok  37.3 t/s | thinking     0 ch |  27.7s | JSON OK
+     ```json {   "format_version": "1.21.120",   "minecraft:item": {     "description": {       "identifier": "mb:moon_blade",       "category": "Equipment"     },     "components": {       "minecraft:icon": "moon_blade",       "minecraft:display_name": {         "value": "Moon Blade"       },       "min
+  think=False format=schema | prompt   139 tok 1251.7 t/s | out  147 tok  37.7 t/s | thinking     0 ch |   4.1s | JSON OK
+     {   "format_version": "1.21.120",   "minecraft:item": {     "description": {       "identifier": "mb:moon_blade",       "category": "Equipment"     },     "components": {       "minecraft:max_stack_size": 1,       "minecraft:hand_equipped": true,       "minecraft:off_hand_equipped": true,       "min
+  think=True  format=schema | prompt   137 tok 1519.9 t/s | out   94 tok  37.0 t/s | thinking   301 ch |   2.7s | JSON FAIL
+     ''
+  think=False format=schema | prompt  2067 tok  297.1 t/s | out   66 tok  37.4 t/s | thinking     0 ch |   8.8s | JSON OK
+     {"format_version":"1.21.120","minecraft:item":{"description":{"identifier":"mb:moon_blade","name":"Moon Blade"},"components":{"minecraft:max_stack_size":1,"minecraft:hand_equipped":true,"minecraft:can_use_in_offhand":true,"minecraft:damage":14}}}

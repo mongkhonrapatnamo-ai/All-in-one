@@ -1,0 +1,1687 @@
+{
+ "name": "_powers_test",
+ "slug": "_powers_test",
+ "category": "wardrobe",
+ "created": 1792458516.2445953,
+ "updated": 1792458516.7356784,
+ "request": "",
+ "files": [
+  {
+   "name": "bunny_head.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.mb_player_body",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "PRoot",
+       "PWaist",
+       "PBody1",
+       "PBody2",
+       "PRightArm1",
+       "PRightArm2",
+       "bone3",
+       "PLeftArm1",
+       "PLeftArm2",
+       "PRightLeg1",
+       "PRightLeg2",
+       "PLeftLeg1",
+       "PLeftLeg2",
+       "PHead"
+      ],
+      "bone_count": 14,
+      "roots": [
+       "PRoot"
+      ],
+      "cubes": 22,
+      "poly_mesh": false,
+      "attach_guess": "hand_or_unknown"
+     }
+    ]
+   },
+   "summary": "bunny_head.geo.json: โมเดล geometry.mb_player_body (tex 64x64, 14 bones: PRoot, PWaist, PBody1, PBody2, PRightArm1, PRightArm2, bone3, PLeftArm1, PLeftArm2, PRightLeg1, PRightLeg2, PLeftLeg1...; น่าจะติดที่ hand_or_unknown)",
+   "note": "",
+   "size": 7378
+  },
+  {
+   "name": "bunny_head.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "bunny_head.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 109589
+  },
+  {
+   "name": "bunny_head_dark.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "bunny_head_dark.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 67870
+  },
+  {
+   "name": "bunny_head_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     66,
+     140
+    ]
+   },
+   "summary": "bunny_head_icon.png: รูป 66x140 px",
+   "note": "",
+   "size": 16035
+  }
+ ],
+ "spec": {
+  "pack_name": "Powers Test",
+  "summary": "สร้างจากแบบฟอร์ม (ไม่ใช้ AI)",
+  "namespace": "mb",
+  "items": [
+   {
+    "id": "test_blade",
+    "name": "Test Blade",
+    "kind": "weapon",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "damage": 6,
+    "use": [
+     {
+      "do": "sound",
+      "id": "mob.blaze.shoot"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:basic_flame_particle",
+      "pattern": "ring",
+      "radius": 1.5
+     },
+     {
+      "do": "projectile",
+      "speed": 1.2,
+      "range": 16,
+      "trail": "minecraft:endrod",
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 6
+       },
+       {
+        "do": "effect",
+        "effect": "slowness",
+        "target": "target",
+        "seconds": 3
+       },
+       {
+        "do": "knockback",
+        "target": "target"
+       }
+      ],
+      "on_end": [
+       {
+        "do": "explosion",
+        "at": "pos",
+        "power": 1
+       }
+      ]
+     },
+     {
+      "do": "shake"
+     },
+     {
+      "do": "title",
+      "text": "ยิง!"
+     },
+     {
+      "do": "actionbar",
+      "text": "ยิงแล้ว"
+     },
+     {
+      "do": "message",
+      "text": "ok"
+     }
+    ],
+    "on_hit": [
+     {
+      "do": "counter",
+      "name": "hits",
+      "op": "add",
+      "value": 1,
+      "reset_after": 3,
+      "show": true
+     },
+     {
+      "do": "if",
+      "check": "counter_at_least",
+      "counter": "hits",
+      "value": 2,
+      "steps": [
+       {
+        "do": "dot",
+        "damage_per_second": 1,
+        "target": "target",
+        "seconds": 2
+       },
+       {
+        "do": "fire",
+        "target": "target"
+       },
+       {
+        "do": "launch",
+        "target": "target"
+       }
+      ],
+      "else": [
+       {
+        "do": "pull",
+        "target": "target"
+       }
+      ]
+     },
+     {
+      "do": "chance",
+      "percent": 100,
+      "steps": [
+       {
+        "do": "lightning",
+        "at": "target"
+       }
+      ]
+     }
+    ],
+    "charge": [
+     {
+      "do": "beam",
+      "range": 12,
+      "particle": "minecraft:endrod",
+      "on_each": [
+       {
+        "do": "damage",
+        "amount": 5
+       }
+      ]
+     },
+     {
+      "do": "aoe",
+      "radius": 5,
+      "on_each": [
+       {
+        "do": "effect",
+        "effect": "weakness",
+        "target": "target",
+        "seconds": 3
+       }
+      ]
+     },
+     {
+      "do": "sequence",
+      "gap": 0.25,
+      "steps": [
+       {
+        "do": "particle",
+        "id": "minecraft:endrod"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:heart_particle"
+       }
+      ]
+     }
+    ],
+    "while_held": [
+     {
+      "do": "cooldown",
+      "seconds": 2,
+      "steps": [
+       {
+        "do": "mana",
+        "amount": 5
+       },
+       {
+        "do": "if",
+        "check": "day",
+        "steps": [
+         {
+          "do": "effect",
+          "effect": "speed",
+          "seconds": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "while_worn": [],
+    "on_kill": [
+     {
+      "do": "give_item",
+      "item": "minecraft:diamond",
+      "count": 2
+     },
+     {
+      "do": "summon",
+      "entity": "minecraft:wolf",
+      "seconds": 5
+     }
+    ],
+    "on_hurt": [
+     {
+      "do": "shield",
+      "amount": 4
+     },
+     {
+      "do": "damage",
+      "target": "target",
+      "amount": 2,
+      "cause": "thorns"
+     }
+    ],
+    "on_jump": [
+     {
+      "do": "dash",
+      "strength": 1
+     },
+     {
+      "do": "use_durability",
+      "amount": 3
+     }
+    ],
+    "on_sneak": [
+     {
+      "do": "blink",
+      "distance": 4
+     },
+     {
+      "do": "place_blocks",
+      "block": "minecraft:glass",
+      "shape": "wall"
+     },
+     {
+      "do": "command",
+      "command": "say sneak"
+     }
+    ],
+    "low_hp": [
+     {
+      "do": "heal",
+      "amount": 6
+     },
+     {
+      "do": "fog",
+      "id": "minecraft:fog_hell",
+      "seconds": 2
+     },
+     {
+      "do": "animation",
+      "name": "animation.player.attack.positions"
+     },
+     {
+      "do": "repeat",
+      "times": 2,
+      "interval": 10,
+      "while_holding": true,
+      "steps": [
+       {
+        "do": "effect",
+        "effect": "regeneration",
+        "seconds": 2
+       }
+      ]
+     },
+     {
+      "do": "delay",
+      "ticks": 10,
+      "steps": [
+       {
+        "do": "effect",
+        "effect": "resistance",
+        "seconds": 2
+       }
+      ]
+     },
+     {
+      "do": "cooldown",
+      "seconds": 5,
+      "steps": [
+       {
+        "do": "shield",
+        "amount": 2
+       }
+      ]
+     }
+    ],
+    "skills": [],
+    "durability": 200,
+    "use_cooldown": 1,
+    "on_hit_cooldown": 0,
+    "charge_cooldown": 0,
+    "charge_full": 1,
+    "charge_min": 0.2,
+    "charge_animation": "spear",
+    "charge_slow": 0.5,
+    "on_kill_cooldown": 0,
+    "on_hurt_cooldown": 1,
+    "on_jump_cooldown": 0,
+    "on_sneak_cooldown": 1,
+    "low_hp_cooldown": 20,
+    "low_hp_percent": 40,
+    "stack": 1,
+    "hold": "auto",
+    "menu": null,
+    "slot": null,
+    "animations": {}
+   },
+   {
+    "id": "test_helmet",
+    "name": "Test Helmet",
+    "kind": "wearable",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [
+     {
+      "do": "effect",
+      "effect": "night_vision",
+      "seconds": 12
+     }
+    ],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "slot": "head",
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "animations": {}
+   },
+   {
+    "id": "item_3",
+    "name": "ตู้เสื้อผ้า",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "damage": 0,
+    "use": [],
+    "on_hit": [],
+    "charge": [],
+    "while_held": [],
+    "while_worn": [],
+    "on_kill": [],
+    "on_hurt": [],
+    "on_jump": [],
+    "on_sneak": [],
+    "low_hp": [],
+    "skills": [],
+    "wardrobe": true,
+    "stack": 1,
+    "durability": 0,
+    "hold": "auto",
+    "menu": null,
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "not_supported": [],
+  "events": [
+   {
+    "when": "join",
+    "steps": [
+     {
+      "do": "wardrobe_set",
+      "category": "outfit",
+      "option": 1
+     },
+     {
+      "do": "open_wardrobe"
+     }
+    ]
+   },
+   {
+    "when": "every",
+    "steps": [
+     {
+      "do": "heal",
+      "target": "allies",
+      "radius": 5,
+      "amount": 1
+     }
+    ],
+    "seconds": 3
+   }
+  ],
+  "sets": [
+   {
+    "name": "ชุดทดสอบ",
+    "items": [
+     "test_blade",
+     "test_helmet"
+    ],
+    "steps": [
+     {
+      "do": "effect",
+      "effect": "strength",
+      "target": "self",
+      "seconds": 2,
+      "level": 1
+     }
+    ]
+   }
+  ],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 2
+  },
+  "wardrobe": {
+   "title": "ตู้เสื้อผ้า",
+   "categories": [
+    {
+     "id": "outfit",
+     "name": "ชุด",
+     "attach": "body",
+     "options": [
+      {
+       "name": "Bunny Head",
+       "model": "bunny_head.geo.json",
+       "texture": "bunny_head.png",
+       "icon": "bunny_head_icon.png"
+      }
+     ]
+    }
+   ]
+  },
+  "research": []
+ },
+ "history": [
+  {
+   "t": 1792458516.2999334,
+   "role": "user",
+   "text": "(สร้างใหม่จากสเปกเดิม)"
+  },
+  {
+   "t": 1792458516.735676,
+   "role": "ai",
+   "text": "แพ็ก: Powers Test  (สร้างจากแบบฟอร์ม (ไม่ใช้ AI))\n• Test Blade (test_blade) — อาวุธ · ดาเมจ 6 · กดใช้แล้ว: sound, particle, projectile(damage 6, effect slowness 3วิ, knockback, explosion), shake, title, actionbar, message · ตีโดนแล้ว: counter hits 1, if counter_at_least 2(dot, fire, launch, pull), chance(lightning) · กดค้างชาร์จแล้วปล่อย: beam(damage 5), aoe รัศมี5(effect weakness 3วิ), sequence ห่างขั้นละ0.25วิ(particle, particle) · ถือไว้: cooldown ทุก2วิ(mana  5, if day(effect speed 2วิ)) · ฆ่าศัตรูได้แล้ว: give_item minecraft:diamond 2, summon · ตัวเองโดนตีแล้ว: shield, damage 2 · กดกระโดดแล้ว: dash, use_durability · กดย่อแล้ว: blink, place_blocks, command · เลือดต่ำกว่า 40%: heal, fog, animation, repeat 2ครั้ง ทุก0.5วิ รวม1วิ(effect regeneration 2วิ), delay รอ0.5วิ(effect resistance 2วิ), cooldown ทุก5วิ(shield)\n• Test Helmet (test_helmet) — ของสวมใส่ · ใส่ที่ head · ใส่ไว้: effect night_vision 12วิ\n• ตู้เสื้อผ้า (item_3) — ไอเทมเมนู\n  👗 ตู้เสื้อผ้า หมวด ชุด (ติดที่ body): Bunny Head\n  ⏱ เข้าเกมครั้งแรก → wardrobe_set → open_wardrobe\n  ⏱ ทุก 3 วิ → heal รัศมี5\n  🛡 เซ็ต ชุดทดสอบ (ใส่ครบ test_blade, test_helmet) → effect strength 2วิ"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:item_3: sounds=1, forms=3, properties_set=1 ; ไอเทม mb:test_blade: damage_total=26, damage_calls=8, heals=1, effects=11, particles=43, sounds=2, knockback=2, impulse=6, teleports=1, spawnEntity=6, explosions=1, fire=4, animations=1, commands=4, blocks_set=15, titles=1, messages=1, items_given=2, durability_used=6 ; ไอเทม mb:test_helmet: effects=3",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [
+  "test_blade: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "test_helmet: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "item_3: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว",
+  "ตู้เสื้อผ้า Bunny Head: โมเดลใช้โครง Epic Fight (P*) — แปลงชื่อ bone เป็นโครงผู้เล่นปกติให้แล้ว (ท่าเดิน/ท่าถือของเกมจะขยับได้)",
+  "ตู้เสื้อผ้าแก้ไฟล์ player — ถ้าเปิดคู่กับแอดออนอื่นที่แก้ player ด้วย (เช่น Epic Fight) ตัวที่อยู่บนสุดจะชนะ ต้องรวมไฟล์กันก่อน"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:item_3": {
+    "uses": 1,
+    "total": {
+     "sounds": 1,
+     "forms": 3,
+     "properties_set": 1
+    }
+   },
+   "mb:test_blade": {
+    "uses": 1,
+    "use": {
+     "damage_total": 6,
+     "damage_calls": 1,
+     "effects": 1,
+     "particles": 17,
+     "sounds": 1,
+     "impulse": 1,
+     "explosions": 1,
+     "commands": 1,
+     "titles": 1,
+     "messages": 1
+    },
+    "on_hit": {
+     "damage_total": 3,
+     "damage_calls": 3,
+     "impulse": 5,
+     "spawnEntity": 5,
+     "fire": 4,
+     "hits": 5
+    },
+    "charge": {
+     "damage_total": 15,
+     "damage_calls": 3,
+     "effects": 3,
+     "particles": 26,
+     "sounds": 1
+    },
+    "on_kill": {
+     "spawnEntity": 1,
+     "items_given": 2
+    },
+    "on_hurt": {
+     "damage_total": 2,
+     "damage_calls": 1,
+     "effects": 1
+    },
+    "on_jump": {
+     "knockback": 2,
+     "durability_used": 6
+    },
+    "on_sneak": {
+     "teleports": 1,
+     "commands": 1,
+     "blocks_set": 15
+    },
+    "low_hp": {
+     "heals": 1,
+     "effects": 4,
+     "animations": 1,
+     "commands": 1
+    },
+    "while_held": {
+     "effects": 2,
+     "commands": 1
+    },
+    "total": {
+     "damage_total": 26,
+     "damage_calls": 8,
+     "heals": 1,
+     "effects": 11,
+     "particles": 43,
+     "sounds": 2,
+     "knockback": 2,
+     "impulse": 6,
+     "teleports": 1,
+     "spawnEntity": 6,
+     "explosions": 1,
+     "fire": 4,
+     "animations": 1,
+     "commands": 4,
+     "blocks_set": 15,
+     "titles": 1,
+     "messages": 1,
+     "items_given": 2,
+     "durability_used": 6
+    }
+   },
+   "mb:test_helmet": {
+    "uses": 1,
+    "while_worn": {
+     "effects": 3
+    },
+    "total": {
+     "effects": 3
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "wardrobe:outfit": {
+    "sounds": 1,
+    "forms": 3,
+    "properties_set": 1,
+    "worn": 1
+   }
+  },
+  "events": {
+   "0": {
+    "sounds": 3,
+    "forms": 5,
+    "properties_set": 3
+   },
+   "1": {
+    "heals": 4
+   }
+  },
+  "sets": {
+   "0": {
+    "effects": 2
+   }
+  },
+  "timeline": {
+   "menu|wardrobe:outfit": [
+    {
+     "t": 20,
+     "k": "property",
+     "d": "mb:wd_outfit=1",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "sound",
+     "d": "armor.equip_leather",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "actionbar",
+     "d": "ใส่ Bunny Head แล้ว",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|use": [
+    {
+     "t": 0,
+     "k": "sound",
+     "d": "mob.blaze.shoot",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "particle",
+     "d": "basic_flame_particle",
+     "n": 16
+    },
+    {
+     "t": 0,
+     "k": "particle",
+     "d": "endrod",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "command",
+     "d": "camerashake add @s 0.3 0.6 positional",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "title",
+     "d": "ยิง!",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "actionbar",
+     "d": "ยิงแล้ว",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "message",
+     "d": "ok",
+     "n": 1
+    },
+    {
+     "t": 1,
+     "k": "damage",
+     "d": "skeleton",
+     "n": 6
+    },
+    {
+     "t": 1,
+     "k": "effect",
+     "d": "slowness → skeleton",
+     "n": 1
+    },
+    {
+     "t": 1,
+     "k": "push",
+     "d": "skeleton",
+     "n": 1
+    },
+    {
+     "t": 1,
+     "k": "explosion",
+     "d": "",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|on_hit": [
+    {
+     "t": 0,
+     "k": "actionbar",
+     "d": "hits 1",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "push",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "spawn",
+     "d": "lightning_bolt",
+     "n": 1
+    },
+    {
+     "t": 10,
+     "k": "actionbar",
+     "d": "hits 2",
+     "n": 1
+    },
+    {
+     "t": 10,
+     "k": "fire",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 10,
+     "k": "push",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 10,
+     "k": "spawn",
+     "d": "lightning_bolt",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "actionbar",
+     "d": "hits 3",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "fire",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "push",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 20,
+     "k": "spawn",
+     "d": "lightning_bolt",
+     "n": 1
+    },
+    {
+     "t": 30,
+     "k": "damage",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 30,
+     "k": "actionbar",
+     "d": "hits 4",
+     "n": 1
+    },
+    {
+     "t": 30,
+     "k": "fire",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 30,
+     "k": "push",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 30,
+     "k": "spawn",
+     "d": "lightning_bolt",
+     "n": 1
+    },
+    {
+     "t": 40,
+     "k": "actionbar",
+     "d": "hits 5",
+     "n": 1
+    },
+    {
+     "t": 40,
+     "k": "fire",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 40,
+     "k": "push",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 40,
+     "k": "spawn",
+     "d": "lightning_bolt",
+     "n": 1
+    },
+    {
+     "t": 50,
+     "k": "damage",
+     "d": "zombie",
+     "n": 1
+    },
+    {
+     "t": 70,
+     "k": "damage",
+     "d": "zombie",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|charge": [
+    {
+     "t": 2,
+     "k": "actionbar",
+     "d": "ชาร์จ ██████████ 10%",
+     "n": 1
+    },
+    {
+     "t": 6,
+     "k": "actionbar",
+     "d": "ชาร์จ ██████████ 30%",
+     "n": 1
+    },
+    {
+     "t": 10,
+     "k": "actionbar",
+     "d": "ชาร์จ ██████████ 50%",
+     "n": 1
+    },
+    {
+     "t": 14,
+     "k": "actionbar",
+     "d": "ชาร์จ ██████████ 70%",
+     "n": 1
+    },
+    {
+     "t": 18,
+     "k": "actionbar",
+     "d": "ชาร์จ ██████████ 90%",
+     "n": 1
+    },
+    {
+     "t": 22,
+     "k": "actionbar",
+     "d": "ชาร์จเต็ม! ปล่อยได้เลย",
+     "n": 1
+    },
+    {
+     "t": 22,
+     "k": "sound",
+     "d": "random.orb",
+     "n": 1
+    },
+    {
+     "t": 22,
+     "k": "particle",
+     "d": "endrod",
+     "n": 25
+    },
+    {
+     "t": 22,
+     "k": "damage",
+     "d": "zombie",
+     "n": 5
+    },
+    {
+     "t": 22,
+     "k": "damage",
+     "d": "cow",
+     "n": 5
+    },
+    {
+     "t": 22,
+     "k": "damage",
+     "d": "skeleton",
+     "n": 5
+    },
+    {
+     "t": 22,
+     "k": "effect",
+     "d": "weakness → player",
+     "n": 1
+    },
+    {
+     "t": 22,
+     "k": "effect",
+     "d": "weakness → zombie",
+     "n": 1
+    },
+    {
+     "t": 22,
+     "k": "effect",
+     "d": "weakness → skeleton",
+     "n": 1
+    },
+    {
+     "t": 27,
+     "k": "particle",
+     "d": "heart_particle",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|on_kill": [
+    {
+     "t": 0,
+     "k": "give",
+     "d": "diamond",
+     "n": 2
+    },
+    {
+     "t": 0,
+     "k": "spawn",
+     "d": "wolf",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|on_hurt": [
+    {
+     "t": 0,
+     "k": "effect",
+     "d": "absorption → player",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "damage",
+     "d": "skeleton",
+     "n": 2
+    }
+   ],
+   "mb:test_blade|on_jump": [
+    {
+     "t": 0,
+     "k": "push",
+     "d": "player",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "durability",
+     "d": "mb:test_blade",
+     "n": 3
+    },
+    {
+     "t": 5,
+     "k": "push",
+     "d": "player",
+     "n": 1
+    },
+    {
+     "t": 5,
+     "k": "durability",
+     "d": "mb:test_blade",
+     "n": 3
+    }
+   ],
+   "mb:test_blade|on_sneak": [
+    {
+     "t": 0,
+     "k": "teleport",
+     "d": "player",
+     "n": 1
+    },
+    {
+     "t": 0,
+     "k": "block",
+     "d": "glass",
+     "n": 15
+    },
+    {
+     "t": 0,
+     "k": "command",
+     "d": "say sneak",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|low_hp": [
+    {
+     "t": 18,
+     "k": "heal",
+     "d": "player",
+     "n": 6
+    },
+    {
+     "t": 18,
+     "k": "command",
+     "d": "fog @s push minecraft:fog_hell gen_fog_780",
+     "n": 1
+    },
+    {
+     "t": 18,
+     "k": "animation",
+     "d": "animation.player.attack.positions",
+     "n": 1
+    },
+    {
+     "t": 18,
+     "k": "effect",
+     "d": "absorption → player",
+     "n": 1
+    },
+    {
+     "t": 28,
+     "k": "effect",
+     "d": "regeneration → player",
+     "n": 1
+    },
+    {
+     "t": 28,
+     "k": "effect",
+     "d": "resistance → player",
+     "n": 1
+    },
+    {
+     "t": 38,
+     "k": "effect",
+     "d": "regeneration → player",
+     "n": 1
+    }
+   ],
+   "mb:test_blade|while_held": [
+    {
+     "t": 13,
+     "k": "actionbar",
+     "d": "+5 มานา  ██████████ 100/100",
+     "n": 1
+    },
+    {
+     "t": 13,
+     "k": "effect",
+     "d": "speed → player",
+     "n": 1
+    },
+    {
+     "t": 13,
+     "k": "command",
+     "d": "fog @s remove gen_fog_780",
+     "n": 1
+    },
+    {
+     "t": 53,
+     "k": "effect",
+     "d": "speed → player",
+     "n": 1
+    }
+   ],
+   "mb:test_helmet|while_worn": [
+    {
+     "t": 13,
+     "k": "effect",
+     "d": "night_vision → player",
+     "n": 1
+    },
+    {
+     "t": 33,
+     "k": "effect",
+     "d": "night_vision → player",
+     "n": 1
+    },
+    {
+     "t": 53,
+     "k": "effect",
+     "d": "night_vision → player",
+     "n": 1
+    }
+   ],
+   "event|0": [
+    {
+     "t": 40,
+     "k": "property",
+     "d": "mb:wd_outfit=1",
+     "n": 1
+    },
+    {
+     "t": 40,
+     "k": "sound",
+     "d": "armor.equip_leather",
+     "n": 1
+    },
+    {
+     "t": 40,
+     "k": "actionbar",
+     "d": "ใส่ Bunny Head แล้ว",
+     "n": 1
+    },
+    {
+     "t": 80,
+     "k": "property",
+     "d": "mb:wd_outfit=0",
+     "n": 2
+    },
+    {
+     "t": 80,
+     "k": "sound",
+     "d": "armor.equip_leather",
+     "n": 2
+    },
+    {
+     "t": 80,
+     "k": "actionbar",
+     "d": "ถอดชุดแล้ว",
+     "n": 1
+    }
+   ],
+   "event|1": [
+    {
+     "t": 13,
+     "k": "heal",
+     "d": "player",
+     "n": 2
+    },
+    {
+     "t": 73,
+     "k": "heal",
+     "d": "player",
+     "n": 2
+    }
+   ],
+   "set|0": [
+    {
+     "t": 8,
+     "k": "effect",
+     "d": "strength → player",
+     "n": 1
+    },
+    {
+     "t": 28,
+     "k": "effect",
+     "d": "strength → player",
+     "n": 1
+    }
+   ]
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.entityDie": 1,
+   "subscribe:world.afterEvents.entityHurt": 1,
+   "subscribe:world.afterEvents.playerButtonInput": 1,
+   "subscribe:world.afterEvents.itemStartUse": 1,
+   "subscribe:world.afterEvents.itemReleaseUse": 1,
+   "subscribe:world.afterEvents.itemStopUse": 1,
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 8,
+   "properties_set": 4,
+   "sounds": 6,
+   "actionbar": 18,
+   "particles": 43,
+   "commands": 4,
+   "titles": 1,
+   "messages": 1,
+   "getEntities": 7,
+   "damage_calls": 8,
+   "damage_total": 26,
+   "effects": 16,
+   "effect:slowness": 1,
+   "impulse": 6,
+   "explosions": 1,
+   "spawnEntity": 6,
+   "spawn:minecraft:lightning_bolt": 5,
+   "fire": 4,
+   "effect:weakness": 3,
+   "items_given": 2,
+   "spawn:minecraft:wolf": 1,
+   "effect:absorption": 2,
+   "removed": 1,
+   "knockback": 2,
+   "durability_used": 6,
+   "teleports": 1,
+   "blocks_set": 15,
+   "heals": 5,
+   "animations": 1,
+   "effect:regeneration": 2,
+   "effect:resistance": 1,
+   "effect:speed": 2,
+   "effect:night_vision": 3,
+   "effect:strength": 2
+  },
+  "commands": [
+   "camerashake add @s 0.3 0.6 positional",
+   "say sneak",
+   "fog @s push minecraft:fog_hell gen_fog_780",
+   "fog @s remove gen_fog_780"
+  ],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 3 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "5797874f-a6de-417b-aa54-eb3965edf9f6",
+  "uuid_bp_data": "9b75123a-d741-4991-9f2c-be9ee252b7c3",
+  "uuid_bp_script": "a5d86d76-5c16-44f8-b835-63ba4b8e9d55",
+  "uuid_rp": "021a6d0a-3f69-4c71-b382-034578384527",
+  "uuid_rp_res": "e59407d1-75b0-42d7-b699-f8f307744d8f"
+ },
+ "quick": {
+  "pack_name": "Powers Test",
+  "items": [
+   {
+    "name": "Test Blade",
+    "kind": "weapon",
+    "damage": 6,
+    "durability": 200,
+    "abilities": [
+     {
+      "where": "use",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "sound",
+        "id": "mob.blaze.shoot"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:basic_flame_particle",
+        "pattern": "ring",
+        "radius": 1.5
+       },
+       {
+        "do": "projectile",
+        "speed": 1.2,
+        "range": 16,
+        "trail": "minecraft:endrod",
+        "on_hit": [
+         {
+          "do": "damage",
+          "amount": 6
+         },
+         {
+          "do": "effect",
+          "effect": "slowness",
+          "target": "target",
+          "seconds": 3
+         },
+         {
+          "do": "knockback",
+          "target": "target"
+         }
+        ],
+        "on_end": [
+         {
+          "do": "explosion",
+          "at": "pos",
+          "power": 1
+         }
+        ]
+       },
+       {
+        "do": "shake"
+       },
+       {
+        "do": "title",
+        "text": "ยิง!"
+       },
+       {
+        "do": "actionbar",
+        "text": "ยิงแล้ว"
+       },
+       {
+        "do": "message",
+        "text": "ok"
+       }
+      ],
+      "cooldown": 1
+     },
+     {
+      "where": "on_hit",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "counter",
+        "name": "hits",
+        "op": "add",
+        "value": 1,
+        "reset_after": 3,
+        "show": true
+       },
+       {
+        "do": "if",
+        "check": "counter_at_least",
+        "counter": "hits",
+        "value": 2,
+        "steps": [
+         {
+          "do": "dot",
+          "damage_per_second": 1,
+          "target": "target",
+          "seconds": 2
+         },
+         {
+          "do": "fire",
+          "target": "target"
+         },
+         {
+          "do": "launch",
+          "target": "target"
+         }
+        ],
+        "else": [
+         {
+          "do": "pull",
+          "target": "target"
+         }
+        ]
+       },
+       {
+        "do": "chance",
+        "percent": 100,
+        "steps": [
+         {
+          "do": "lightning",
+          "at": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "where": "charge",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "beam",
+        "range": 12,
+        "particle": "minecraft:endrod",
+        "on_each": [
+         {
+          "do": "damage",
+          "amount": 5
+         }
+        ]
+       },
+       {
+        "do": "aoe",
+        "radius": 5,
+        "on_each": [
+         {
+          "do": "effect",
+          "effect": "weakness",
+          "target": "target",
+          "seconds": 3
+         }
+        ]
+       },
+       {
+        "do": "sequence",
+        "gap": 0.25,
+        "steps": [
+         {
+          "do": "particle",
+          "id": "minecraft:endrod"
+         },
+         {
+          "do": "particle",
+          "id": "minecraft:heart_particle"
+         }
+        ]
+       }
+      ],
+      "charge_full": 1.0,
+      "anim": "spear"
+     },
+     {
+      "where": "while_held",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "mana",
+        "amount": 5
+       },
+       {
+        "do": "if",
+        "check": "day",
+        "steps": [
+         {
+          "do": "effect",
+          "effect": "speed",
+          "seconds": 2
+         }
+        ]
+       }
+      ],
+      "every": 2
+     },
+     {
+      "where": "on_kill",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "give_item",
+        "item": "minecraft:diamond",
+        "count": 2
+       },
+       {
+        "do": "summon",
+        "entity": "minecraft:wolf",
+        "seconds": 5
+       }
+      ]
+     },
+     {
+      "where": "on_hurt",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "shield",
+        "amount": 4
+       },
+       {
+        "do": "damage",
+        "target": "target",
+        "amount": 2,
+        "cause": "thorns"
+       }
+      ]
+     },
+     {
+      "where": "on_jump",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "dash",
+        "strength": 1
+       },
+       {
+        "do": "use_durability",
+        "amount": 3
+       }
+      ],
+      "cooldown": 0
+     },
+     {
+      "where": "on_sneak",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "blink",
+        "distance": 4
+       },
+       {
+        "do": "place_blocks",
+        "block": "minecraft:glass",
+        "shape": "wall"
+       },
+       {
+        "do": "command",
+        "command": "say sneak"
+       }
+      ]
+     },
+     {
+      "where": "low_hp",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "heal",
+        "amount": 6
+       },
+       {
+        "do": "fog",
+        "id": "minecraft:fog_hell",
+        "seconds": 2
+       },
+       {
+        "do": "animation",
+        "name": "animation.player.attack.positions"
+       },
+       {
+        "do": "repeat",
+        "times": 2,
+        "interval": 10,
+        "while_holding": true,
+        "steps": [
+         {
+          "do": "effect",
+          "effect": "regeneration",
+          "seconds": 2
+         }
+        ]
+       },
+       {
+        "do": "delay",
+        "ticks": 10,
+        "steps": [
+         {
+          "do": "effect",
+          "effect": "resistance",
+          "seconds": 2
+         }
+        ]
+       },
+       {
+        "do": "cooldown",
+        "seconds": 5,
+        "steps": [
+         {
+          "do": "shield",
+          "amount": 2
+         }
+        ]
+       }
+      ],
+      "percent": 40
+     }
+    ]
+   },
+   {
+    "name": "Test Helmet",
+    "kind": "wearable",
+    "slot": "head",
+    "abilities": [
+     {
+      "where": "while_worn",
+      "preset": "__custom",
+      "steps": [
+       {
+        "do": "effect",
+        "effect": "night_vision",
+        "seconds": 12
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ตู้เสื้อผ้า",
+    "kind": "menu",
+    "wardrobe": true,
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "abilities": [],
+    "skills": [],
+    "buttons": []
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  },
+  "wardrobe": {
+   "title": "ตู้เสื้อผ้า",
+   "categories": [
+    {
+     "id": "outfit",
+     "name": "ชุด",
+     "options": [
+      {
+       "name": "Bunny Head",
+       "model": "bunny_head.geo.json",
+       "texture": "bunny_head.png",
+       "icon": "bunny_head_icon.png"
+      }
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "where": "",
+    "preset": "__custom",
+    "steps": [
+     {
+      "do": "wardrobe_set",
+      "category": "outfit",
+      "option": 1
+     },
+     {
+      "do": "open_wardrobe"
+     }
+    ],
+    "when": "join"
+   },
+   {
+    "when": "every",
+    "seconds": 3,
+    "preset": "aura_heal"
+   }
+  ],
+  "sets": [
+   {
+    "name": "ชุดทดสอบ",
+    "items": [
+     0,
+     1
+    ],
+    "preset": "strength"
+   }
+  ]
+ },
+ "not_supported": []
+}

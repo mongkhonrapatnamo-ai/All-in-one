@@ -1,0 +1,207 @@
+{
+ "name": "_test_menu_tools_r1_ornith",
+ "slug": "_test_menu_tools_r1_ornith",
+ "category": "menu",
+ "created": 1790558538.8889232,
+ "updated": 1790558636.3575227,
+ "request": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Help Menu Staff",
+  "summary": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี 30 วิ",
+  "items": [
+   {
+    "id": "help_menu_staff",
+    "name": "ไม้เมนูช่วยเหลือ",
+    "kind": "menu",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "menu": "help_menu",
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": [],
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [
+   {
+    "id": "help_menu",
+    "buttons": [
+     {
+      "text": "ฮีล 10",
+      "steps": [
+       {
+        "do": "heal",
+        "amount": 10,
+        "target": "self"
+       },
+       {
+        "do": "sound",
+        "id": "random.levelup"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:heart_particle",
+        "at": "self",
+        "pattern": "point",
+        "radius": 1
+       }
+      ]
+     },
+     {
+      "text": "วาร์ปไปข้างหน้า 8 บล็อก",
+      "steps": [
+       {
+        "do": "blink",
+        "distance": 8
+       },
+       {
+        "do": "sound",
+        "id": "mob.endermen.portal"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:basic_portal_particle",
+        "at": "self",
+        "pattern": "ring",
+        "radius": 2
+       }
+      ]
+     },
+     {
+      "text": "บัฟพลังโจมตี 30 วิ",
+      "steps": [
+       {
+        "do": "effect",
+        "effect": "strength",
+        "seconds": 30,
+        "level": 2,
+        "target": "self"
+       },
+       {
+        "do": "sound",
+        "id": "mob.blaze.shoot"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:basic_flame_particle",
+        "at": "self",
+        "pattern": "sphere",
+        "radius": 2
+       }
+      ]
+     }
+    ],
+    "title": "help_menu",
+    "body": ""
+   }
+  ],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790558538.8953516,
+   "role": "user",
+   "text": "ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี (strength) 30 วิ"
+  },
+  {
+   "t": 1790558636.3575206,
+   "role": "ai",
+   "text": "แพ็ก: Help Menu Staff  (ไม้เมนูช่วยเหลือ กดแล้วเปิดเมนู 3 ปุ่ม: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี 30 วิ)\n• ไม้เมนูช่วยเหลือ (help_menu_staff) — ไอเทมเมนู\n  ☰ เมนู help_menu: ฮีล 10, วาร์ปไปข้างหน้า 8 บล็อก, บัฟพลังโจมตี 30 วิ"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:help_menu_staff: heals=1, effects=1, particles=41, sounds=3, teleports=1, forms=3",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "help_menu_staff: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:help_menu_staff": {
+    "uses": 3,
+    "total": {
+     "heals": 1,
+     "effects": 1,
+     "particles": 41,
+     "sounds": 3,
+     "teleports": 1,
+     "forms": 3
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "help_menu#0": {
+    "heals": 1,
+    "particles": 1,
+    "sounds": 1,
+    "forms": 1
+   },
+   "help_menu#1": {
+    "particles": 16,
+    "sounds": 1,
+    "teleports": 1,
+    "forms": 1
+   },
+   "help_menu#2": {
+    "effects": 1,
+    "particles": 24,
+    "sounds": 1,
+    "forms": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 3,
+   "heals": 1,
+   "sounds": 3,
+   "particles": 41,
+   "teleports": 1,
+   "effects": 1,
+   "effect:strength": 1
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "5fc24bcb-429e-4c0d-9097-ed99ab941ea7",
+  "uuid_bp_data": "e35e79d7-90f4-41ca-82af-8a8caf106b0b",
+  "uuid_bp_script": "aaca0ac0-5984-4310-99f7-e16a6c25dbbd",
+  "uuid_rp": "018380a1-e407-47d0-bdc8-6fefb2587575",
+  "uuid_rp_res": "04ad8dca-5480-4b15-aeff-ef1c87bab5fe"
+ },
+ "changes": [],
+ "not_supported": []
+}

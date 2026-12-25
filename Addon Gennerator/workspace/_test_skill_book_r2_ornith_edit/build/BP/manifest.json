@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Skill Doll [BP]",
+    "description": "ตุ๊กตาเวทมนตร์สายฟ้า 4 สกิล สกิล 1 ดาเมจ 15 สกิล 4 วาร์ป 10 บล็อก คูลดาวน์ 8 วิ\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "6659fe98-b9bf-446e-8c1c-cf0f5636cbf9",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2f025e49-1f89-4155-a26a-164544f31393",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "abeebbda-bd81-4c3e-b04e-015f63b60348",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4368cfd7-046d-41bd-b832-ec7f99c1c8be",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

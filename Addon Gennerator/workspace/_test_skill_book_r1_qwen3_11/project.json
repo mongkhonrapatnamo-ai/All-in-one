@@ -1,0 +1,269 @@
+{
+ "name": "_test_skill_book_r1_qwen3.",
+ "slug": "_test_skill_book_r1_qwen3_11",
+ "category": "skill",
+ "created": 1790554412.3216205,
+ "updated": 1790554820.3265774,
+ "request": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ",
+ "files": [],
+ "spec": {
+  "pack_name": "Thunder Spell Book",
+  "summary": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: ยิงลูกสายฟ้า, พายุรอบตัว, อัลติฟ้าผ่าทุกตัวในรัศมี",
+  "items": [
+   {
+    "id": "thunder_spell_book",
+    "name": "§6หนังสือเวทสายฟ้า",
+    "kind": "skill",
+    "icon": null,
+    "model": null,
+    "texture": null,
+    "slot": null,
+    "damage": 0,
+    "durability": 0,
+    "glint": true,
+    "skills": [
+     "thunder_bolt",
+     "storm_circle",
+     "ultimate_strike"
+    ],
+    "use": [],
+    "use_cooldown": 0,
+    "on_hit": [],
+    "on_hit_cooldown": 0,
+    "while_held": [],
+    "while_worn": [],
+    "stack": 1,
+    "hold": "auto"
+   }
+  ],
+  "skills": [
+   {
+    "id": "thunder_bolt",
+    "name": "Thunder Bolt",
+    "steps": [
+     {
+      "do": "projectile",
+      "speed": 2,
+      "range": 30,
+      "radius": 1.5,
+      "trail": "minecraft:electric_spark_particle",
+      "on_hit": [
+       {
+        "do": "damage",
+        "amount": 8,
+        "cause": "lightning"
+       },
+       {
+        "do": "particle",
+        "id": "minecraft:electric_spark_particle",
+        "at": "pos",
+        "pattern": "ring",
+        "radius": 2,
+        "points": 16
+       },
+       {
+        "do": "sound",
+        "id": "ambient.weather.lightning.impact"
+       }
+      ]
+     }
+    ],
+    "cooldown": 3,
+    "mana": 15,
+    "color": "§c"
+   },
+   {
+    "id": "storm_circle",
+    "name": "Storm Circle",
+    "steps": [
+     {
+      "do": "repeat",
+      "times": 25,
+      "interval": 20,
+      "steps": [
+       {
+        "do": "aoe",
+        "center": "self",
+        "radius": 6,
+        "limit": 32,
+        "on_each": [
+         {
+          "do": "damage",
+          "amount": 5,
+          "cause": "lightning"
+         },
+         {
+          "do": "particle",
+          "id": "minecraft:electric_spark_particle",
+          "at": "target",
+          "pattern": "point",
+          "radius": 1,
+          "points": 8
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "do": "sound",
+      "id": "ambient.weather.thunder"
+     }
+    ],
+    "cooldown": 10,
+    "mana": 30,
+    "color": "§6"
+   },
+   {
+    "id": "ultimate_strike",
+    "name": "Ultimate Strike",
+    "steps": [
+     {
+      "do": "delay",
+      "ticks": 20,
+      "steps": [
+       {
+        "do": "aoe",
+        "center": "self",
+        "radius": 12,
+        "limit": 64,
+        "on_each": [
+         {
+          "do": "damage",
+          "amount": 20,
+          "cause": "lightning"
+         },
+         {
+          "do": "particle",
+          "id": "minecraft:electric_spark_particle",
+          "at": "target",
+          "pattern": "ring",
+          "radius": 2,
+          "points": 16
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "do": "sound",
+      "id": "ambient.weather.lightning.impact"
+     },
+     {
+      "do": "shake",
+      "intensity": 0.5,
+      "seconds": 1
+     }
+    ],
+    "cooldown": 30,
+    "mana": 60,
+    "color": "§e"
+   }
+  ],
+  "menus": [],
+  "mana": {
+   "enabled": true,
+   "max": 100,
+   "regen": 2
+  },
+  "not_supported": [
+   "ไม่มีไฟล์ไอคอนหรือโมเดล"
+  ],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790554412.3266516,
+   "role": "user",
+   "text": "หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: สกิล1 ยิงลูกสายฟ้าไปข้างหน้าดาเมจ 8 ฟ้าผ่าตรงที่โดน, สกิล2 พายุสายฟ้ารอบตัวรัศมี 6 ทำดาเมจทุกวินาที 5 วิ, สกิล3 อัลติ ฟ้าผ่าศัตรูทุกตัวในรัศมี 12 ดาเมจ 20 คูลดาวน์ 30 วิ"
+  },
+  {
+   "t": 1790554820.3265746,
+   "role": "ai",
+   "text": "แพ็ก: Thunder Spell Book  (หนังสือเวทสายฟ้า 3 สกิล ใช้มานา: ยิงลูกสายฟ้า, พายุรอบตัว, อัลติฟ้าผ่าทุกตัวในรัศมี)\n• §6หนังสือเวทสายฟ้า (thunder_spell_book) — ไอเทมสกิล · สกิล 3 อัน\n  ✦ สกิล Thunder Bolt: คูลดาวน์ 3 วิ, มานา 15 → projectile(damage 8, particle, sound)\n  ✦ สกิล Storm Circle: คูลดาวน์ 10 วิ, มานา 30 → repeat(aoe(damage 5, particle)) → sound\n  ✦ สกิล Ultimate Strike: คูลดาวน์ 30 วิ, มานา 60 → delay(aoe(damage 20, particle)) → sound → shake"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: สกิล thunder_bolt: damage_total=8, damage_calls=1, particles=17, sounds=1 ; สกิล storm_circle: damage_total=120, damage_calls=24, particles=24, sounds=1 ; สกิล ultimate_strike: damage_total=80, damage_calls=4, particles=64, sounds=1, commands=1 ; ไอเทม mb:thunder_spell_book: damage_total=463, damage_calls=80, particles=156, sounds=6, commands=1",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "thunder_spell_book: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:thunder_spell_book": {
+    "uses": 3,
+    "total": {
+     "damage_total": 463,
+     "damage_calls": 80,
+     "particles": 156,
+     "sounds": 6,
+     "commands": 1
+    }
+   }
+  },
+  "skills": {
+   "thunder_bolt": {
+    "damage_total": 8,
+    "damage_calls": 1,
+    "particles": 17,
+    "sounds": 1
+   },
+   "storm_circle": {
+    "damage_total": 120,
+    "damage_calls": 24,
+    "particles": 24,
+    "sounds": 1
+   },
+   "ultimate_strike": {
+    "damage_total": 80,
+    "damage_calls": 4,
+    "particles": 64,
+    "sounds": 1,
+    "commands": 1
+   }
+  },
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "particles": 156,
+   "actionbar": 275,
+   "getEntities": 27,
+   "damage_calls": 80,
+   "damage_total": 463,
+   "sounds": 6,
+   "kills": 15,
+   "commands": 1
+  },
+  "commands": [
+   "camerashake add @s 0.5 1 positional"
+  ],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 3 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "d4fdf665-ff85-41d4-afd7-9cbba32a6da6",
+  "uuid_bp_data": "02ba1408-1f63-4b20-9759-abd4cc083f2d",
+  "uuid_bp_script": "a58fac1f-5e95-4c9f-a55d-5dd7badc2cf1",
+  "uuid_rp": "e7b24e29-1fc1-4707-87e7-e1acf4db07fb",
+  "uuid_rp_res": "39d55e95-d3e9-4fc7-a98c-b445283b464d"
+ },
+ "changes": [],
+ "not_supported": [
+  "ไม่มีไฟล์ไอคอนหรือโมเดล"
+ ]
+}

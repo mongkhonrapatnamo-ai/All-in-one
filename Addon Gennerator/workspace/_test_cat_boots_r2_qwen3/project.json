@@ -1,0 +1,192 @@
+{
+ "name": "_test_cat_boots_r2_qwen3.",
+ "slug": "_test_cat_boots_r2_qwen3",
+ "category": "wearable",
+ "created": 1790520378.1154928,
+ "updated": 1790520542.162336,
+ "request": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้",
+ "files": [
+  {
+   "name": "cat_shoe_icon.png",
+   "role": "icon",
+   "kind": "image",
+   "info": {
+    "size": [
+     16,
+     16
+    ]
+   },
+   "summary": "cat_shoe_icon.png: รูป 16x16 px",
+   "note": "",
+   "size": 233
+  },
+  {
+   "name": "cat_shoe.geo.json",
+   "role": "model",
+   "kind": "geometry",
+   "info": {
+    "geometries": [
+     {
+      "identifier": "geometry.cat_shoe",
+      "texture_width": 64,
+      "texture_height": 64,
+      "bones": [
+       "leftLeg",
+       "bone3",
+       "rightLeg",
+       "bone5"
+      ],
+      "bone_count": 4,
+      "roots": [
+       "leftLeg",
+       "rightLeg"
+      ],
+      "cubes": 0,
+      "poly_mesh": true,
+      "attach_guess": "feet_or_legs"
+     }
+    ]
+   },
+   "summary": "cat_shoe.geo.json: โมเดล geometry.cat_shoe (tex 64x64, 4 bones: leftLeg, bone3, rightLeg, bone5; น่าจะติดที่ feet_or_legs)",
+   "note": "",
+   "size": 773924
+  },
+  {
+   "name": "cat_shoe_texture.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "cat_shoe_texture.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 124640
+  }
+ ],
+ "spec": {
+  "pack_name": "Cat Shoes",
+  "summary": "รองเท้าแมวใส่ที่เท้า วิ่งเร็วระดับ 2 กระโดดสูงขึ้น มีเอฟเฟกต์พาร์ติเคิลเมื่อเดิน",
+  "items": [
+   {
+    "id": "cat_shoes",
+    "name": "§eรองเท้าแมว",
+    "kind": "wearable",
+    "icon": "cat_shoe_icon.png",
+    "model": "cat_shoe.geo.json",
+    "texture": "cat_shoe_texture.png",
+    "slot": "feet",
+    "durability": 10000,
+    "while_worn": [
+     {
+      "do": "effect",
+      "effect": "speed",
+      "seconds": 600,
+      "level": 2,
+      "target": "self"
+     },
+     {
+      "do": "effect",
+      "effect": "jump_boost",
+      "seconds": 600,
+      "level": 3,
+      "target": "self"
+     },
+     {
+      "do": "particle",
+      "id": "minecraft:heart_particle",
+      "at": "self",
+      "pattern": "ring",
+      "radius": 1,
+      "points": 8
+     }
+    ],
+    "stack": 1,
+    "damage": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "skills": []
+   }
+  ],
+  "skills": [],
+  "menus": [],
+  "mana": {
+   "enabled": false,
+   "max": 10,
+   "regen": 0
+  },
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb"
+ },
+ "history": [
+  {
+   "t": 1790520378.150049,
+   "role": "user",
+   "text": "รองเท้าแมว ใส่ที่เท้า ใส่แล้ววิ่งเร็วขึ้นระดับ 2 และกระโดดสูงขึ้น ใช้โมเดลกับไอคอนที่ให้"
+  },
+  {
+   "t": 1790520542.1623342,
+   "role": "ai",
+   "text": "แพ็ก: Cat Shoes  (รองเท้าแมวใส่ที่เท้า วิ่งเร็วระดับ 2 กระโดดสูงขึ้น มีเอฟเฟกต์พาร์ติเคิลเมื่อเดิน)\n• §eรองเท้าแมว (cat_shoes) — ของสวมใส่ · ใส่ที่ feet · โมเดล cat_shoe.geo.json · ใส่ไว้: effect, effect, particle"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:cat_shoes: effects=6, particles=24",
+   "fix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:cat_shoes": {
+    "uses": 1,
+    "while_worn": {
+     "effects": 6,
+     "particles": 24
+    },
+    "total": {
+     "effects": 6,
+     "particles": 24
+    }
+   }
+  },
+  "skills": {},
+  "menus": {},
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "effects": 6,
+   "effect:speed": 3,
+   "effect:jump_boost": 3,
+   "particles": 24
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 0"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "43ac9a0a-db8c-41e0-8ba0-e020f77e0030",
+  "uuid_bp_data": "3f499443-0de1-44ca-b9c2-8795b98209f0",
+  "uuid_bp_script": "2b8e16ef-40be-432a-a7f0-39472530ffd0",
+  "uuid_rp": "28ae58ca-4b9c-4e16-98e4-ac5b17e602bb",
+  "uuid_rp_res": "8451b8b2-90a3-43b0-9d2a-998b04ec8704"
+ },
+ "changes": [],
+ "not_supported": []
+}

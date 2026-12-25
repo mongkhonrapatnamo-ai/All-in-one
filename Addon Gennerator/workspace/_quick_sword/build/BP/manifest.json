@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "_quick_sword BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "0fa18cdc-448f-4b6d-b722-7fee50c4ac4e",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "c70693c5-bdf0-4376-83d0-672c551df354",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "1b2c51b3-2a3f-41b6-8d86-d392222f1b39",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f72d1ab1-acdb-4d79-83e6-dba492db8752",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

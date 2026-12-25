@@ -1,0 +1,83 @@
+{
+ "finished": "2026-09-28 08:52",
+ "total": 2,
+ "passed": 2,
+ "runs": [
+  {
+   "id": "emote_wand",
+   "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+   "project": "_test_emote_wand_r1_qwen3_12",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ใช้ animation.gen.wave",
+     "ok": true
+    },
+    {
+     "name": "ใช้ animation.gen.bow",
+     "ok": true
+    },
+    {
+     "name": "ไฟล์อนิเมชันลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: เล่นท่าจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 313,
+   "planner_calls": 3,
+   "reviewer_calls": 3,
+   "spec_errors": [],
+   "review_rounds": 2,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "qwen3.6:35b-a3b",
+   "reviewer": "ornith:35b"
+  },
+  {
+   "id": "emote_wand",
+   "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+   "project": "_test_emote_wand_r1_ornith",
+   "pass": true,
+   "checks": [
+    {
+     "name": "แพ็กผ่านตัวตรวจ (0 error)",
+     "ok": true
+    },
+    {
+     "name": "ใช้ animation.gen.wave",
+     "ok": true
+    },
+    {
+     "name": "ใช้ animation.gen.bow",
+     "ok": true
+    },
+    {
+     "name": "ไฟล์อนิเมชันลงแพ็ก",
+     "ok": true
+    },
+    {
+     "name": "ตัวจำลอง: เล่นท่าจริง",
+     "ok": true
+    }
+   ],
+   "seconds": 299,
+   "planner_calls": 3,
+   "reviewer_calls": 3,
+   "spec_errors": [],
+   "review_rounds": 2,
+   "presets_used": 0,
+   "error": "",
+   "round": 1,
+   "planner": "ornith:35b",
+   "reviewer": "qwen3.6:35b-a3b"
+  }
+ ]
+}

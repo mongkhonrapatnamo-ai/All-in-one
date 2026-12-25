@@ -1,0 +1,62 @@
+{
+ "name": "Sleepy",
+ "slug": "Sleepy",
+ "category": "misc",
+ "created": 1790775481.6967542,
+ "updated": 1792133919.9264092,
+ "request": "",
+ "files": [
+  {
+   "name": "saki_512.png",
+   "role": "texture",
+   "kind": "image",
+   "info": {
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "summary": "saki_512.png: รูป 1024x1024 px",
+   "note": "",
+   "size": 34693
+  }
+ ],
+ "spec": null,
+ "history": [],
+ "issues": [],
+ "warnings": [],
+ "playtest": null,
+ "status": "new",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "2f023f79-8cdb-45b3-afd0-0899841d9bf0",
+  "uuid_bp_data": "57707307-9b06-48ab-ada9-ddacc42d5c0b",
+  "uuid_bp_script": "37501a8b-b040-46d3-9639-4fbb88b7169a",
+  "uuid_rp": "d00f6f31-ddbf-4d6f-b164-e0871de60a24",
+  "uuid_rp_res": "c7bdd54a-74f0-487a-a2a0-37bf1395b32b"
+ },
+ "mode": "code",
+ "manual": [
+  "BP/manifest.json",
+  "BP/pack_icon.png",
+  "RP/manifest.json",
+  "RP/pack_icon.png",
+  "RP/attachables/saki_512.json",
+  "BP/items/bunny_1.item.json"
+ ],
+ "imported": {
+  "packs": {
+   "BP": "E:\\Project moon\\Addon general\\Sleepy\\BP",
+   "RP": "E:\\Project moon\\Addon general\\Sleepy\\RP"
+  },
+  "skipped": [],
+  "at": 1790775481.74295
+ },
+ "deleted": [
+  "RP/textures/entity",
+  "RP/textures/items",
+  "RP/textures",
+  "RP/models",
+  "RP/animations"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ice Sword [BP]",
+    "description": "ดาบน้ำแข็ง ตัวอย่างที่สร้างจากสเปกโดยไม่ใช้ AI\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "62a9ebf8-12ae-4bc9-a0d4-6f6ecd59f056",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5051a117-95bd-4f6c-9e6c-4624efbf8aa3",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "b737a372-800c-48e6-bbbe-6c42196b636e",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a7bc6477-0cef-469d-9cb4-cb697c99fe84",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

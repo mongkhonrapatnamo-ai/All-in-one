@@ -1,0 +1,181 @@
+{
+ "name": "_test_emote_wand_r1_ornith",
+ "slug": "_test_emote_wand_r1_ornith",
+ "category": "animation",
+ "created": 1790560038.7057269,
+ "updated": 1790560337.2174323,
+ "request": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้",
+ "files": [
+  {
+   "name": "emotes.animation.json",
+   "role": "animation",
+   "kind": "animation",
+   "info": {
+    "animations": [
+     {
+      "name": "animation.gen.wave",
+      "loop": false,
+      "length": 1.5,
+      "bones": [
+       "rightArm"
+      ],
+      "player_bones": [
+       "rightArm"
+      ]
+     },
+     {
+      "name": "animation.gen.bow",
+      "loop": false,
+      "length": 1.0,
+      "bones": [
+       "body",
+       "head"
+      ],
+      "player_bones": [
+       "body",
+       "head"
+      ]
+     }
+    ]
+   },
+   "summary": "emotes.animation.json: อนิเมชั่น animation.gen.wave (ครั้งเดียว, 1.5s; bones: rightArm); animation.gen.bow (ครั้งเดียว, 1.0s; bones: body, head)",
+   "note": "ท่าทางผู้เล่น โบกมือ + โค้ง",
+   "size": 1463
+  }
+ ],
+ "spec": {
+  "pack_name": "Emote Staff",
+  "summary": "ไม้ท่าทาง กดเพื่อเปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ",
+  "items": [
+   {
+    "id": "emote_staff",
+    "name": "ไม้ท่าทาง",
+    "kind": "menu",
+    "icon": null,
+    "menu": "emote_menu",
+    "stack": 1,
+    "damage": 0,
+    "durability": 0,
+    "hold": "auto",
+    "use": [],
+    "on_hit": [],
+    "while_held": [],
+    "while_worn": [],
+    "skills": [],
+    "model": null,
+    "texture": null,
+    "slot": null,
+    "animations": {}
+   }
+  ],
+  "skills": [],
+  "menus": [
+   {
+    "id": "emote_menu",
+    "buttons": [
+     {
+      "text": "โบกมือ",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.wave",
+        "target": "self"
+       }
+      ]
+     },
+     {
+      "text": "โค้งคำนับ",
+      "steps": [
+       {
+        "do": "animation",
+        "name": "animation.gen.bow",
+        "target": "self"
+       }
+      ]
+     }
+    ],
+    "title": "emote_menu",
+    "body": ""
+   }
+  ],
+  "not_supported": [],
+  "research": [],
+  "namespace": "mb",
+  "mana": {
+   "enabled": false,
+   "max": 100,
+   "regen": 2
+  }
+ },
+ "history": [
+  {
+   "t": 1790560038.7145023,
+   "role": "user",
+   "text": "ไม้ท่าทาง กดแล้วเปิดเมนูเลือกท่า: โบกมือ (animation.gen.wave) กับ โค้งคำนับ (animation.gen.bow) ใช้ไฟล์อนิเมชันที่ให้"
+  },
+  {
+   "t": 1790560337.2174199,
+   "role": "ai",
+   "text": "แพ็ก: Emote Staff  (ไม้ท่าทาง กดเพื่อเปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ)\n• ไม้ท่าทาง (emote_staff) — ไอเทมเมนู\n  ☰ เมนู emote_menu: โบกมือ, โค้งคำนับ"
+  }
+ ],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ไอเทม mb:emote_staff: animations=2, forms=2",
+   "fix": ""
+  }
+ ],
+ "warnings": [
+  "emote_staff: ไม่มีไฟล์ไอคอน ทำไอคอนชั่วคราวให้แล้ว"
+ ],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {
+   "mb:emote_staff": {
+    "uses": 2,
+    "total": {
+     "animations": 2,
+     "forms": 2
+    }
+   }
+  },
+  "skills": {},
+  "menus": {
+   "emote_menu#0": {
+    "animations": 1,
+    "forms": 1
+   },
+   "emote_menu#1": {
+    "animations": 1,
+    "forms": 1
+   }
+  },
+  "stats": {
+   "subscribe:world.afterEvents.itemUse": 1,
+   "subscribe:world.afterEvents.playerInteractWithBlock": 1,
+   "subscribe:world.afterEvents.entityHitEntity": 1,
+   "subscribe:world.afterEvents.playerLeave": 1,
+   "forms": 2,
+   "animations": 2
+  },
+  "commands": [],
+  "log": [
+   "[log] [mb] Addon Generator runtime พร้อม: ไอเทม 1 · สกิล 0 · เมนู 1"
+  ]
+ },
+ "status": "ok",
+ "build": 1,
+ "meta": {
+  "uuid_bp": "743058e7-194a-4f25-9627-89f2a6a5a070",
+  "uuid_bp_data": "a5b3ca19-c68a-4ab8-a8d1-9b17a533780c",
+  "uuid_bp_script": "91f468c0-74fd-4c6e-addc-73a4a417c11f",
+  "uuid_rp": "2c245c8b-4bba-4440-bd89-5d4c4e0b2b04",
+  "uuid_rp_res": "ad2141dc-c1fc-49bf-979e-37aa8259fe6e"
+ },
+ "changes": [],
+ "not_supported": []
+}

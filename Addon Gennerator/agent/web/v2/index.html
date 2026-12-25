@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addon Studio v2</title>
+<link rel="stylesheet" href="ide.css">
+</head>
+<body>
+<div id="app">
+  <!-- แถบบน -->
+  <header id="titlebar">
+    <div class="brand">🐰 <b>Addon Studio</b> <span class="ver">v2</span></div>
+    <button id="tb-project" class="tb-btn" title="สลับ / สร้าง / เปิดโปรเจกต์">📁 <span id="tb-project-name">ยังไม่ได้เปิดโปรเจกต์</span> ▾</button>
+    <button id="tb-search" class="tb-search" title="ค้นหาไฟล์ (Ctrl+P) · คำสั่ง (Ctrl+Shift+P)">🔍 ค้นหาไฟล์หรือพิมพ์ &gt; เพื่อสั่งงาน <kbd>Ctrl+P</kbd></button>
+    <div class="grow"></div>
+    <button id="tb-build" class="tb-btn primary" title="สร้าง + ตรวจ + ทดลองในเกมจำลอง (F5)">▶ สร้าง + ทดสอบ</button>
+    <button id="tb-arena" class="tb-btn" title="สนามทดลอง: เล่นแอดออนนี้ในเกมจำลอง 3 มิติ (สคริปต์รันจริง) — F6">🎮 ทดลองเล่น</button>
+    <button id="tb-live" class="tb-btn" title="ตามดู AI เขียนสด ๆ (คลิกขวา = ประวัติ / เปิดแท็บ)">👁 ตามดู AI</button>
+    <button id="tb-ai" class="tb-btn" title="AI ช่วยเขียน (Ctrl+L)">🤖 AI</button>
+    <a class="tb-btn ed-switch" href="/v1/" title="หน้าแบบเดิม (v1)">v1</a>
+  </header>
+
+  <div id="main">
+    <!-- แถบไอคอนซ้าย -->
+    <nav id="activity">
+      <button data-view="explorer" title="ไฟล์ (Ctrl+Shift+E)" class="active">📁</button>
+      <button data-view="search" title="ค้นหาในไฟล์ (Ctrl+Shift+F)">🔍</button>
+      <button data-view="create" title="สร้าง: ฟอร์มไม่ใช้ AI · ให้ AI ออกแบบ · เทมเพลต">🧩</button>
+      <button data-view="build" title="สร้าง ทดสอบ ส่งเข้าเกม">🎮</button>
+      <button data-view="extensions" title="ส่วนเสริม (เปิด/ปิดฟังก์ชัน)">🧰</button>
+      <div class="grow"></div>
+      <button data-view="settings" title="ตั้งค่า (Ctrl+,)">⚙</button>
+    </nav>
+
+    <!-- แผงข้าง -->
+    <aside id="sidebar"><div id="side-body"></div></aside>
+    <div class="gutter v" data-resize="sidebar"></div>
+
+    <!-- ตรงกลาง -->
+    <section id="center">
+      <div id="tabs"></div>
+      <div id="editor-wrap">
+        <div id="editor"></div>
+        <div id="viewer" class="hidden"></div>
+      </div>
+      <div class="gutter h" data-resize="panel"></div>
+      <div id="panel">
+        <div id="panel-tabs">
+          <button data-panel="problems" class="active">ปัญหา <span id="pb-count" class="badge"></span></button>
+          <button data-panel="output">OUTPUT</button>
+          <button data-panel="sim">🎮 เกมจำลอง</button>
+          <div class="grow"></div>
+          <button id="panel-clear" class="icon" title="ล้าง">🧹</button>
+          <button id="panel-close" class="icon" title="ซ่อน (Ctrl+J)">✕</button>
+        </div>
+        <div id="panel-body"></div>
+      </div>
+    </section>
+
+    <div class="gutter v" data-resize="right"></div>
+    <aside id="right" class="hidden"></aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="sb-project" class="sb-item">—</span>
+    <span id="sb-problems" class="sb-item click" title="ปัญหา">⛔ 0 ⚠ 0</span>
+    <span id="sb-live" class="sb-item click" title="ซิงก์เข้าเกม">⚪ Live ปิด</span>
+    <span id="sb-busy" class="sb-item"></span>
+    <div class="grow"></div>
+    <span id="sb-schema" class="sb-item"></span>
+    <span id="sb-pos" class="sb-item"></span>
+    <span id="sb-indent" class="sb-item">Spaces: 2</span>
+    <span class="sb-item">UTF-8</span>
+    <span id="sb-lang" class="sb-item"></span>
+    <span id="sb-ai" class="sb-item click" title="AI ช่วยเขียน เปิด/ปิด">🤖 ปิด</span>
+    <span id="sb-ollama" class="sb-item"></span>
+  </footer>
+</div>
+
+<div id="palette" class="hidden"><input id="palette-input" spellcheck="false" autocomplete="off"><div id="palette-list"></div></div>
+<div id="menu" class="hidden"></div>
+<div id="modal" class="hidden"><div class="modal-box"><div id="modal-title"></div><div id="modal-body"></div><div id="modal-buttons"></div></div></div>
+<div id="toast" class="hidden"></div>
+<input id="file-pick" type="file" multiple hidden>
+<input id="folder-pick" type="file" webkitdirectory multiple hidden>
+
+<script src="/vendor/monaco/vs/loader.js"></script>
+<script src="js/base.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/intellisense.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/explorer.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/live.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

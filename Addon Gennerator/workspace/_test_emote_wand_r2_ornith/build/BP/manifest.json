@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Emote Stick [BP]",
+    "description": "ไม้ท่าทางกดเปิดเมนูเลือกท่าทาง โบกมือและโค้งคำนับ\n§7สร้างด้วย Addon Generator · Moonveil Bunny",
+    "uuid": "45203637-8555-40f4-a1d2-e89eedba16b3",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7ed3bbbc-a3fa-4ddd-8342-a3a00e9def9f",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "e8cd3a9c-2330-47ad-99d7-3aecdc04c8a6",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "60ef3db6-26c4-4d76-8fe0-f5daf649041a",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ],
+    "generated_with": {
+      "addon_generator": [
+        "1.0.0"
+      ]
+    }
+  }
+}

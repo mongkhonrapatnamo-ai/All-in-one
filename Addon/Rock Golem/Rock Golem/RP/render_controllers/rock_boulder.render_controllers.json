@@ -1,0 +1,20 @@
+{
+	"format_version": "1.10.0",
+	"render_controllers": {
+		"controller.render.rock_boulder": {
+			"arrays": {
+				"textures": {
+					"Array.textures": [
+						"Texture.stone",
+						"Texture.dirt",
+						"Texture.wood",
+						"Texture.tnt"
+					]
+				}
+			},
+			"geometry": "Geometry.default",
+			"materials": [{ "*": "Material.default" }],
+			"textures": ["Array.textures[q.variant]"]
+		}
+	}
+}

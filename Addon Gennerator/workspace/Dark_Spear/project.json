@@ -1,0 +1,67 @@
+{
+ "name": "Dark Spear",
+ "slug": "Dark_Spear",
+ "category": "misc",
+ "created": 1790766295.1880748,
+ "updated": 1790766329.4451156,
+ "request": "",
+ "files": [],
+ "spec": null,
+ "history": [],
+ "issues": [
+  {
+   "level": "info",
+   "file": "BP/scripts (ทดลองเล่น)",
+   "msg": "ผลทดลองกด: ",
+   "fix": "",
+   "autofix": ""
+  }
+ ],
+ "warnings": [],
+ "playtest": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "items": {},
+  "skills": {},
+  "menus": {},
+  "events": {},
+  "sets": {},
+  "timeline": {},
+  "stats": {
+   "subscribe:world.afterEvents.playerSpawn": 1,
+   "messages": 1
+  },
+  "commands": [],
+  "log": []
+ },
+ "status": "ok",
+ "build": 0,
+ "meta": {
+  "uuid_bp": "381e475a-36f9-4583-9d2a-2c24e0a1a9ec",
+  "uuid_bp_data": "39aa456a-b749-41fe-99b3-42580c6a558e",
+  "uuid_bp_script": "b26ef427-897a-4f8b-a5ec-032bf94e6116",
+  "uuid_rp": "e7e9968d-45d1-4c78-83d0-e7eac0d47110",
+  "uuid_rp_res": "d380c347-1582-4532-a4ef-3c942f5b01bf"
+ },
+ "deleted": [],
+ "manual": [
+  "BP/manifest.json",
+  "BP/pack_icon.png",
+  "BP/scripts/main.js",
+  "RP/manifest.json",
+  "RP/pack_icon.png",
+  "RP/texts/languages.json",
+  "RP/texts/th_TH.lang",
+  "RP/textures/item_texture.json"
+ ],
+ "mode": "code",
+ "imported": {
+  "packs": {
+   "BP": "scaffold",
+   "RP": "scaffold"
+  },
+  "skipped": [],
+  "at": 1790766295.2036045
+ }
+}

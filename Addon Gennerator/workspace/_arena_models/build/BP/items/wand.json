@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "arena:wand"
+    },
+    "components": {
+      "minecraft:icon": "arena_wand",
+      "minecraft:display_name": {
+        "value": "Anim Wand"
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 0.2
+      }
+    }
+  }
+}
