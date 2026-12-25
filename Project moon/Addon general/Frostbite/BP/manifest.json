@@ -1,0 +1,26 @@
+{
+    "format_version": 2,
+    "header": {
+        "description": "§f§lThe §r§b§l§oFrostbite §r§f§l§o[§r§b§l§oB§r§b§l§oP§r§f§l§o]",
+        "name": "Moonveil bunny BP",
+        "uuid": "4f1837b0-8f92-11ee-b962-0242ac120002",
+        "version":[1, 0, 0],
+        "min_engine_version": [1, 20, 0]
+    },
+    "modules": [
+        {
+            "description": "Script Module",
+            "type": "script",
+            "language": "javascript",
+            "uuid": "5a2745d0-8f92-11ee-b962-0242ac120002",
+            "version": [1, 0, 0],
+            "entry": "scripts/main.js"
+        }
+    ],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": "1.10.0"
+        }
+    ]
+}

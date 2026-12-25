@@ -1,0 +1,29 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.player.cape": {
+			"loop": true,
+			"bones": {
+				"part1": {
+					"rotation": [
+						"query.cape_flap_amount * (math.cos(query.modified_distance_moved * 7) * 15)",
+						0,
+						"query.modified_move_speed * math.sin(query.head_y_rotation(0) - query.body_y_rotation) * 14"
+					]
+				},
+				"part2": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 7) * 15",
+						0,
+						"query.modified_move_speed * math.sin(query.head_y_rotation(0) - query.body_y_rotation) * 14"
+					]
+				},
+				"cape": {
+					"rotation": ["math.lerp(0, 50, query.cape_flap_amount) - 0", 0, 0],
+					"position": [0, 0, 0],
+					"scale": 1
+				}
+			}
+		}
+	}
+}

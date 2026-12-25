@@ -1,0 +1,53 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.dragonfly_wings",
+				"texture_width": 32,
+				"texture_height": 104,
+				"visible_bounds_width": 7,
+				"visible_bounds_height": 6,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 18, 0]
+				},
+				{
+					"name": "leftWingA",
+					"parent": "body",
+					"pivot": [0, 17, 2],
+					"cubes": [
+						{"origin": [-32, -12, 2], "size": [32, 52, 0], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "leftWingB",
+					"parent": "body",
+					"pivot": [0, 13, 2],
+					"cubes": [
+						{"origin": [-32, -12, 2], "size": [32, 52, 0], "uv": [0, 52]}
+					]
+				},
+				{
+					"name": "rightWingA",
+					"parent": "body",
+					"pivot": [0, 17, 2],
+					"cubes": [
+						{"origin": [0, -12, 2], "size": [32, 52, 0], "uv": [0, 0], "mirror": true}
+					]
+				},
+				{
+					"name": "rightWingB",
+					"parent": "body",
+					"pivot": [0, 13, 2],
+					"cubes": [
+						{"origin": [0, -12, 2], "size": [32, 52, 0], "uv": [0, 52], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}

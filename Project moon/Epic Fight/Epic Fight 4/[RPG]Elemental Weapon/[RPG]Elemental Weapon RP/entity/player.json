@@ -1,0 +1,707 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "minecraft:player",
+            "materials": {
+                "default": "entity_alphatest",
+                "cape": "entity_alphatest",
+                "animated": "player_animated",
+                "spectator": "player_spectator"
+            },
+            "textures": {
+                "default": "textures/entity/steve",
+                "silit": "textures/entity/attachable/gretons",
+                "cape": "textures/entity/cape_invisible",
+                "none": "textures/items/none"
+            },
+            "geometry": {
+                "default": "geometry.humanoid.custom",
+                "cape": "geometry.cape",
+                "heng": "geometry.magma",
+                "ueng": "geometry.ice",
+                "plagueng": "geometry.plaguevo",
+                "darkeng": "geometry.darkness",
+                "crimeng": "geometry.crimson",
+                "eartheng": "geometry.earth",
+                "leafeng": "geometry.leaf",
+                "graveng": "geometry.grav",
+                "muneng": "geometry.mun",
+                "grimoeng": "geometry.grimoir2",
+                "blufeng": "geometry.bluf",
+                "loghteng": "geometry.loght",
+                "thundereng": "geometry.thunder",
+                "apieng": "geometry.api",
+                "trideng": "geometry.trid",
+                "greteng": "geometry.gret",
+                "greton": "geometry.gretons",
+                "souleng": "geometry.soul",
+                "smokeng": "geometry.smoke",
+                "shadoeng": "geometry.shado",
+                "thorneng": "geometry.thorn",
+                "sakuraeng": "geometry.sakura"
+            },
+            "sound_effects": {
+                "fireslash": "items.fireslash",
+                "zdevslash2": "items.zdevslash2",
+                "summon1": "items.summon1",
+                "puri": "items.puri",
+                "ultisoul1": "items.ultisoul1",
+                "iownyou": "items.iownyou",
+                "zdevslash3": "items.zdevslash3",
+                "whip1": "items.whip1",
+                "whip2": "items.whip2",
+                "whip3": "items.whip3",
+                "whip4": "items.whip4"
+            },
+            "particle_effects": {
+                "leafslash1": "rex:leafslash2",
+                "leafslash2": "rex:leafslash1",
+                "gretna": "rex:gretna",
+                "srimasuk": "rex:srimasuk",
+                "outcryimpa": "rex:outcryimpa",
+                "srikeluar": "rex:srikeluar",
+                "demonping": "rex:demonping",
+                "haha": "rex:haha",
+                "srimasuka": "rex:srimasuka",
+                "grettaja": "rex:grettaja",
+                "devislas": "rex:devislas",
+                "gretnas": "rex:gretnas",
+                "gravslash1": "rex:gravslash2",
+                "gravslash2": "rex:gravslash1",
+                "devislash1s": "rex:devislash1s",
+                "devislash2s": "rex:devislash2s",
+                "waterslash1": "rex:waterslash1",
+                "devisl": "rex:devisl",
+                "devisla": "rex:devisla",
+                "grettaj": "rex:grettaj",
+                "grettaj1": "rex:grettaj1",
+                "devisl1": "rex:devisl1",
+                "soullight": "rex:soullight",
+                "soullight1": "rex:soullight1",
+                "soulserap": "rex:soulserap",
+                "crostemb": "rex:crostemb",
+                "crostembb": "rex:crostembb",
+                "asep": "rex:asep",
+                "crostemb1": "rex:crostemb1",
+                "idlegret": "rex:idlegret",
+                "devislash11": "rex:devislash11",
+                "devislash22": "rex:devislash22",
+                "devislash111": "rex:devislash222",
+                "devislged": "rex:devislged",
+                "outcryaws": "rex:outcryaws",
+                "devislash1": "rex:devislash2",
+                "devislash2": "rex:devislash1",
+                "devislashatas": "rex:devislashatas",
+                "devislash222": "rex:devislash111",
+                "outcryimpas": "rex:outcryimpas",
+                "gretledasap": "rex:gretledasap",
+                "waterslash2": "rex:waterslash2",
+                "bubsl": "rex:bubsl",
+                "watersl": "rex:watersl",
+                "holyslash1": "rex:holyslash2",
+                "holyslash2": "rex:holyslash1",
+                "windsl": "rex:windsl",
+                "gravsl": "rex:gravsl",
+                "blu": "rex:blu",
+                "crimtaj": "rex:crimtaj",
+                "crimtaj1": "rex:crimtaj1",
+                "impas3": "rex:impas3",
+                "semburbiru": "rex:semburbiru",
+                "moonslash11": "rex:moonslash22",
+                "moonslash22": "rex:moonslash11",
+                "crimsl": "rex:crimsl",
+                "loghtsl": "rex:loghtsl",
+                "moonsl": "rex:moonsl",
+                "juju": "rex:juju",
+                "magmasl": "rex:magmasl",
+                "magmaslash1": "rex:magmaslash2",
+                "magmaslash2": "rex:magmaslash1",
+                "darknslash1": "rex:darknslash1",
+                "darknslash2": "rex:darknslash2",
+                "earthslash1": "rex:earthslash1",
+                "earthslash2": "rex:earthslash2",
+                "darknslashg1": "rex:darknslashg1",
+                "watranaik": "rex:watranaik",
+                "watranaik1": "rex:watranaik1",
+                "watra": "rex:watra",
+                "watras": "rex:watras",
+                "sund": "rex:sund",
+                "wataw": "rex:wataw",
+                "bubsl1": "rex:bubsl1",
+                "watersl1": "rex:watersl1",
+                "splat": "rex:splat",
+                "darknslashg2": "rex:darknslashg2",
+                "lavamungil": "rex:lavamungil",
+                "garap": "rex:garap",
+                "lavaserap": "rex:lavaserap",
+                "apisll": "rex:apisll",
+                "icear": "rex:icear",
+                "icecr": "rex:icecr",
+                "red": "rex:red",
+                "poisl": "rex:poisl",
+                "poislash1": "rex:poislash1",
+                "poislash2": "rex:poislash2",
+                "segel": "rex:segel",
+                "sunduk": "rex:sunduks",
+                "sunduk1": "rex:sunduks1",
+                "atasegel": "rex:atasegel",
+                "evoslash1": "rex:thunderslash2",
+                "evoslash2": "rex:thunderslash1",
+                "crimslash1": "rex:crimslash1",
+                "crimslash2": "rex:crimslash2",
+                "apisl": "rex:apisl",
+                "sunduksa": "rex:sunduksa",
+                "apiledakcil": "rex:apiledakcil",
+                "kirin": "rex:kirin",
+                "apislash1": "rex:apislash1",
+                "apislash2": "rex:apislash2",
+                "cidori": "rex:cidori",
+                "akuma": "rex:akuma",
+                "shadoslash1": "rex:shadoslash2",
+                "shadoslash2": "rex:shadoslash1",
+                "shadosl": "rex:shadosl",
+                "shadotitik": "rex:crow",
+                "shadosund": "rex:shadosund",
+                "shadocahaya": "rex:shadocahaya",
+                "shadocahayaledak": "rex:shadocahayaledak",
+                "hithorn": "rex:hithorn",
+                "hithos": "rex:hithos",
+                "sundshado": "rex:sunduksa",
+                "thorna": "rex:thorna",
+                "vineshota": "rex:vineshota",
+                "hithorns": "rex:hithorns",
+                "crowledmini": "rex:crowledmini"
+            },
+            "scripts": {
+                "scale": "0.9375",
+                "initialize": [
+                    "variable.is_holding_right = 0.0;",
+                    "variable.is_blinking = 0.0;",
+                    "variable.last_blink_time = 0.0;",
+                    "variable.hand_bob = 0.0;",
+                    "variable.melee_spear_java_to_bedrock_scale = 40.0;"
+                ],
+                "pre_animation": [
+                    "variable.helmet_layer_visible = !query.has_head_gear;",
+                    "variable.leg_layer_visible = 1.0;",
+                    "variable.boot_layer_visible = 1.0;",
+                    "variable.chest_layer_visible = 1.0;",
+                    "variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 10.0;",
+                    "variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+                    "variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+                    "variable.first_person_item_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+                    "variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
+                    "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
+                    "variable.item_use_duration = query.main_hand_item_use_duration > 0.0 ? (query.main_hand_item_max_duration - (query.main_hand_item_use_duration - query.frame_alpha + 1.0)) : 0.0;",
+                    "variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;",
+                    "variable.riding_y_offset = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'minecraft:strider') ? -3.0 : 0.0;",
+                    "variable.melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
+                    "variable.tp_melee_spear_base_arm_rotation_x = (query.is_swimming || query.is_gliding) ? (-115.0 - query.target_x_rotation) : (query.is_crawling ? -115.0 : -30.0);",
+                    "t.melee_spear_use_finish_raise_tick = variable.melee_spear_equipped ? query.kinetic_weapon_delay : 0.0;",
+                    "t.melee_spear_use_start_sway_tick = variable.melee_spear_equipped ? t.melee_spear_use_finish_raise_tick + query.kinetic_weapon_dismount_duration : 0.0;",
+                    "t.melee_spear_use_start_lower_tick = variable.melee_spear_equipped ? t.melee_spear_use_finish_raise_tick + query.kinetic_weapon_knockback_duration : 0.0;",
+                    "t.melee_spear_use_finish_lower_tick = variable.melee_spear_equipped ? t.melee_spear_use_finish_raise_tick + query.kinetic_weapon_damage_duration : 0.0;",
+                    "t.melee_spear_use_raise_progress = math.clamp(math.inverse_lerp(0.0, t.melee_spear_use_finish_raise_tick, variable.item_use_duration), 0.0, 1.0);",
+                    "t.melee_spear_use_raise_progress_start = math.clamp(math.inverse_lerp(0.0, 0.5, t.melee_spear_use_raise_progress), 0.0, 1.0);",
+                    "t.melee_spear_use_raise_progress_middle = math.clamp(math.inverse_lerp(0.5, 0.8, t.melee_spear_use_raise_progress), 0.0, 1.0);",
+                    "t.melee_spear_use_raise_progress_end = math.clamp(math.inverse_lerp(0.8, 1.0, t.melee_spear_use_raise_progress), 0.0, 1.0);",
+                    "t.melee_spear_use_sway_progress = math.clamp(math.inverse_lerp(t.melee_spear_use_start_sway_tick, t.melee_spear_use_start_lower_tick, variable.item_use_duration), 0.0, 1.0);",
+                    "t.melee_spear_use_lower_progress = math.ease_out_cubic(0.0, 1.0, math.ease_in_out_elastic(0.0, 1.0, math.clamp(math.inverse_lerp(t.melee_spear_use_start_lower_tick, t.melee_spear_use_finish_lower_tick - 5, variable.item_use_duration), 0.0, 1.0)));",
+                    "t.melee_spear_use_raise_back_progress = math.clamp(math.inverse_lerp(t.melee_spear_use_finish_lower_tick - 5.0, t.melee_spear_use_finish_lower_tick, variable.item_use_duration), 0.0, 1.0);",
+                    "t.melee_spear_use_sway_intensity = math.ease_out_circ(0.0, 2.0, t.melee_spear_use_sway_progress) + math.ease_in_circ(0.0, -2.0, t.melee_spear_use_raise_back_progress);",
+                    "t.melee_spear_use_sway_scale_slow = math.sin(variable.item_use_duration * 19.0) * t.melee_spear_use_sway_intensity;",
+                    "t.melee_spear_use_sway_scale_fast = math.sin(variable.item_use_duration * 30.0) * t.melee_spear_use_sway_intensity;",
+                    "variable.fp_melee_spear_use_item_position_x = (t.melee_spear_use_raise_progress_start * 0.05 + t.melee_spear_use_raise_progress_end * -0.05 + t.melee_spear_use_sway_scale_slow * 0.005) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.fp_melee_spear_use_item_position_y = (t.melee_spear_use_raise_progress_start * -0.075 + t.melee_spear_use_raise_progress_middle * 0.075 + t.melee_spear_use_sway_scale_fast * 0.01) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.fp_melee_spear_use_item_position_z = (t.melee_spear_use_raise_progress_start * 0.05 + t.melee_spear_use_raise_progress_end * -0.05 + t.melee_spear_use_sway_scale_slow * 0.005) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.fp_melee_spear_use_item_rotation_y = t.melee_spear_use_raise_progress * 20.0 + t.melee_spear_use_lower_progress * 20.0 + t.melee_spear_use_sway_scale_slow * 0.5 + t.melee_spear_use_raise_back_progress * -40.0;",
+                    "variable.fp_melee_spear_use_item_rotation_z = math.ease_in_out_back(0.0, -60.0, t.melee_spear_use_raise_progress) + t.melee_spear_use_lower_progress * -25.0 + t.melee_spear_use_raise_back_progress * 85.0 + t.melee_spear_use_sway_scale_fast * 0.5;",
+                    "variable.fp_melee_spear_use_attachable_rotation_z = math.clamp(math.inverse_lerp(0.5, 0.55, t.melee_spear_use_raise_progress), 0.0, 1.0) * -50.0 + t.melee_spear_use_sway_progress * 90.0 + t.melee_spear_use_raise_back_progress * -40.0;",
+                    "variable.tp_melee_spear_use_arm_rotation_x = t.melee_spear_use_raise_progress_start * -40.0 + t.melee_spear_use_raise_progress_middle * 30.0 + t.melee_spear_use_raise_progress_end * -20.0 + t.melee_spear_use_lower_progress * 20.0 + t.melee_spear_use_raise_back_progress * 10.0;",
+                    "variable.tp_melee_spear_use_arm_rotation_x = variable.tp_melee_spear_use_arm_rotation_x + t.melee_spear_use_sway_scale_slow * 0.6;",
+                    "variable.tp_melee_spear_use_arm_rotation_y = t.melee_spear_use_sway_scale_fast * 1.0;",
+                    "variable.tp_melee_spear_use_arm_rotation_z = t.melee_spear_use_sway_scale_slow * 0.5;",
+                    "variable.tp_melee_spear_use_item_rotation_x = t.melee_spear_use_raise_progress * 60.0 + t.melee_spear_use_raise_back_progress * -60.0;",
+                    "variable.tp_melee_spear_use_attachable_rotation_z = t.melee_spear_use_raise_progress * 90.0 + t.melee_spear_use_sway_progress * -90.0;",
+                    "t.melee_spear_attack_duration_ratio = 1.0 / query.base_swing_duration;",
+                    "t.melee_spear_attack_raise_end = 0.05 * t.melee_spear_attack_duration_ratio;",
+                    "t.melee_spear_attack_thrust_end = 0.2 * t.melee_spear_attack_duration_ratio;",
+                    "t.melee_spear_attack_recover_start = 1.0 - (0.6 * t.melee_spear_attack_duration_ratio);",
+                    "t.melee_spear_attack_raise_progress = math.clamp(math.inverse_lerp(0.0, t.melee_spear_attack_raise_end, variable.attack_time), 0.0, 1.0);",
+                    "t.melee_spear_attack_thrust_progress = math.clamp(math.inverse_lerp(t.melee_spear_attack_raise_end, t.melee_spear_attack_thrust_end, variable.attack_time), 0.0, 1.0);",
+                    "t.melee_spear_attack_recover_progress = math.clamp(math.inverse_lerp(t.melee_spear_attack_recover_start, 1.0, variable.attack_time), 0.0, 1.0);",
+                    "t.melee_spear_attack_raise_scale = math.ease_in_out_sine(0.0, 1.0, t.melee_spear_attack_raise_progress);",
+                    "t.melee_spear_attack_thrust_scale = math.ease_in_quad(0.0, 1.0, t.melee_spear_attack_thrust_progress);",
+                    "t.melee_spear_attack_recover_scale = math.ease_in_out_expo(0.0, 1.0, t.melee_spear_attack_recover_progress);",
+                    "variable.fp_melee_spear_attack_item_position_x = (t.melee_spear_attack_raise_scale * 0.1 + t.melee_spear_attack_thrust_scale * -0.1) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.fp_melee_spear_attack_item_position_y = (t.melee_spear_attack_raise_scale * -0.075 + t.melee_spear_attack_recover_scale * 0.075) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.fp_melee_spear_attack_item_position_z = (t.melee_spear_attack_raise_scale * 0.65 + t.melee_spear_attack_thrust_scale * -0.65) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.fp_melee_spear_attack_item_rotation_y = t.melee_spear_attack_raise_scale * 20.0 + t.melee_spear_attack_recover_scale * -20.0;",
+                    "variable.fp_melee_spear_attack_item_rotation_z = t.melee_spear_attack_raise_scale * -60.0 + t.melee_spear_attack_recover_scale * 60.0;",
+                    "variable.fp_melee_spear_attack_attachable_rotation_z = t.melee_spear_attack_raise_scale * 40.0 + t.melee_spear_attack_recover_scale * -40.0;",
+                    "variable.tp_melee_spear_attack_arm_rotation_x = t.melee_spear_attack_raise_scale * 90.0 + t.melee_spear_attack_thrust_scale * -120.0 + t.melee_spear_attack_recover_scale * 30.0;",
+                    "variable.tp_melee_spear_attack_item_rotation_x = t.melee_spear_attack_thrust_scale * 60.0 + t.melee_spear_attack_recover_scale * -60.0;",
+                    "variable.tp_melee_spear_attack_attachable_position_z = (t.melee_spear_attack_thrust_scale * -0.15 + t.melee_spear_attack_recover_scale * 0.15) * variable.melee_spear_java_to_bedrock_scale;",
+                    "variable.blufeng = query.get_equipped_item_name('main_hand') == 'bluf';",
+                    "variable.muneng = query.get_equipped_item_name('main_hand') == 'mun';",
+                    "variable.loghteng = query.get_equipped_item_name('main_hand') == 'loght';",
+                    "variable.grimoeng = query.get_equipped_item_name('main_hand') == 'grimo';",
+                    "variable.leafeng = query.get_equipped_item_name('main_hand') == 'leaf';",
+                    "variable.graveng = query.get_equipped_item_name('main_hand') == 'grav';",
+                    "variable.heng = query.get_equipped_item_name('main_hand') == 'magmar';",
+                    "variable.ueng = query.get_equipped_item_name('main_hand') == 'ice';",
+                    "variable.plagueng = query.get_equipped_item_name('main_hand') == 'plaguevo';",
+                    "variable.darkeng = query.get_equipped_item_name('main_hand') == 'darkn';",
+                    "variable.thundereng = query.get_equipped_item_name('main_hand') == 'thunder';",
+                    "variable.eartheng = query.get_equipped_item_name('main_hand') == 'earth';",
+                    "variable.crimeng = query.get_equipped_item_name('main_hand') == 'crim';",
+                    "variable.apieng = query.get_equipped_item_name('main_hand') == 'api';",
+                    "variable.trideng = query.get_equipped_item_name('main_hand') == 'trid';",
+                    "variable.greton = query.get_equipped_item_name('main_hand') == 'greton';",
+                    "variable.greteng = query.get_equipped_item_name('main_hand') == 'gret';",
+                    "variable.smokeng = query.get_equipped_item_name('main_hand') == 'smoke';",
+                    "variable.souleng = query.get_equipped_item_name('main_hand') == 'soul';",
+                    "variable.shadoeng = query.get_equipped_item_name('main_hand') == 'shado';",
+                    "variable.thorneng = query.get_equipped_item_name('main_hand') == 'thorn';",
+                    "variable.sakuraeng = query.get_equipped_item_name('main_hand') == 'sakura';"
+                ],
+                "animate": [
+                    {
+                        "crim": "variable.crimeng && variable.is_first_person"
+                    },
+                    {
+                        "bluf": "variable.blufeng && variable.is_first_person"
+                    },
+                    {
+                        "leaf": "variable.leafeng && variable.is_first_person"
+                    },
+                    {
+                        "grav": "variable.graveng && variable.is_first_person"
+                    },
+                    {
+                        "loght": "variable.loghteng && variable.is_first_person"
+                    },
+                    {
+                        "grimo": "variable.grimoeng && variable.is_first_person"
+                    },
+                    {
+                        "mun": "variable.muneng && variable.is_first_person"
+                    },
+                    {
+                        "plaguevo": "variable.plagueng && variable.is_first_person"
+                    },
+                    {
+                        "darkn": "variable.darkeng && variable.is_first_person"
+                    },
+                    {
+                        "earth": "variable.eartheng && variable.is_first_person"
+                    },
+                    {
+                        "magma": "variable.heng && variable.is_first_person"
+                    },
+                    {
+                        "api": "variable.apieng && variable.is_first_person"
+                    },
+                    {
+                        "trid": "variable.trideng && variable.is_first_person"
+                    },
+                    {
+                        "gret": "variable.greteng && variable.is_first_person"
+                    },
+                    {
+                        "smoke": "variable.smokeng && variable.is_first_person"
+                    },
+                    {
+                        "greton": "variable.greton && variable.is_first_person"
+                    },
+                    {
+                        "soul": "variable.souleng && variable.is_first_person"
+                    },
+                    {
+                        "shado": "variable.shadoeng && variable.is_first_person"
+                    },
+                    {
+                        "thorn": "variable.thorneng && variable.is_first_person"
+                    },
+                    {
+                        "tridtpp": "variable.trideng && variable.is_third_person"
+                    },
+                    {
+                        "gretac": "variable.greteng && !variable.is_first_person"
+                    },
+                    {
+                        "thunderac": "variable.thundereng && !variable.is_first_person"
+                    },
+                    {
+                        "crimac": "variable.crimeng && !variable.is_first_person"
+                    },
+                    {
+                        "leafac": "variable.leafeng && !variable.is_first_person"
+                    },
+                    {
+                        "gretonac": "variable.greton && !variable.is_first_person"
+                    },
+                    {
+                        "smokeac": "variable.smokeng && !variable.is_first_person"
+                    },
+                    {
+                        "apiac": "variable.apieng && !variable.is_first_person"
+                    },
+                    {
+                        "blufac": "variable.blufeng && !variable.is_first_person"
+                    },
+                    {
+                        "earthac": "variable.eartheng && !variable.is_first_person"
+                    },
+                    {
+                        "munac": "variable.muneng && !variable.is_first_person"
+                    },
+                    {
+                        "tridac": "variable.trideng && !variable.is_first_person"
+                    },
+                    {
+                        "darknessac": "variable.darkeng && !variable.is_first_person"
+                    },
+                    {
+                        "gravac": "variable.graveng && !variable.is_first_person"
+                    },
+                    {
+                        "loghtac": "variable.loghteng && !variable.is_first_person"
+                    },
+                    {
+                        "plaguevoac": "variable.plagueng && !variable.is_first_person"
+                    },
+                    {
+                        "magmaac": "variable.heng && !variable.is_first_person"
+                    },
+                    {
+                        "iceac": "variable.ueng && !variable.is_first_person"
+                    },
+                    {
+                        "soulac": "variable.souleng && !variable.is_first_person"
+                    },
+                    {
+                        "shadoac": "variable.shadoeng && !variable.is_first_person"
+                    },
+                    {
+                        "thornac": "variable.thorneng && !variable.is_first_person"
+                    },
+                    {
+                        "sakuraac": "variable.sakuraeng && !variable.is_first_person"
+                    },
+                    {
+                        "root": "(1.0)"
+                    }
+                ],
+                "variables": {
+                    "variable.fp_melee_spear_use_attachable_rotation_z": "public",
+                    "variable.tp_melee_spear_use_attachable_rotation_z": "public",
+                    "variable.fp_melee_spear_attack_attachable_rotation_z": "public",
+                    "variable.tp_melee_spear_attack_attachable_position_z": "public",
+                    "variable.attack_time": "public",
+                    "variable.item_use_normalized": "public"
+                },
+                "should_update_effects_offscreen": "1.0"
+            },
+            "animations": {
+                "root": "controller.animation.player.root",
+                "base_controller": "controller.animation.player.base",
+                "hudplayer": "controller.animation.player.hudplayer",
+                "humanoid_base_pose": "animation.humanoid.base_pose",
+                "look_at_target": "controller.animation.humanoid.look_at_target",
+                "look_at_target_ui": "animation.player.look_at_target.ui",
+                "look_at_target_default": "animation.humanoid.look_at_target.default",
+                "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+                "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+                "look_at_target_inverted": "animation.player.look_at_target.inverted",
+                "cape": "animation.player.cape",
+                "move.arms": "animation.player.move.arms",
+                "move.legs": "animation.player.move.legs",
+                "swimming": "animation.player.swim",
+                "swimming.no_right_arm": "animation.player.swim.no_right_arm",
+                "swimming.legs": "animation.player.swim.legs",
+                "riding.root": "animation.player.riding.root",
+                "riding.arms": "animation.player.riding.arms",
+                "riding.legs": "animation.player.riding.legs",
+                "holding": "animation.player.holding",
+                "holding_heavy_core": "animation.player.holding_heavy_core",
+                "brandish_spear": "animation.humanoid.brandish_spear",
+                "charging": "animation.humanoid.charging",
+                "attack.positions": "animation.player.attack.positions",
+                "attack.rotations": "animation.player.attack.rotations",
+                "sneaking": "animation.player.sneaking",
+                "bob": "animation.player.bob",
+                "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+                "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+                "use_item_progress": "animation.humanoid.use_item_progress",
+                "skeleton_attack": "animation.skeleton.attack",
+                "sleeping": "animation.player.sleeping",
+                "first_person_base_pose": "animation.player.first_person.base_pose",
+                "first_person_empty_hand": "animation.player.first_person.empty_hand",
+                "first_person_swap_item": "animation.player.first_person.swap_item",
+                "first_person_attack_controller": "controller.animation.player.first_person_attack",
+                "first_person_attack_rotation": "animation.player.first_person.attack_rotation",
+                "first_person_attack_rotation_item": "animation.player.first_person.attack_rotation_item",
+                "first_person_vr_attack_rotation": "animation.player.first_person.vr_attack_rotation",
+                "first_person_walk": "animation.player.first_person.walk",
+                "first_person_map_controller": "controller.animation.player.first_person_map",
+                "first_person_map_hold": "animation.player.first_person.map_hold",
+                "first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
+                "first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
+                "first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
+                "first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
+                "first_person_crossbow_hold": "animation.player.first_person.crossbow_hold",
+                "first_person_breathing_bob": "animation.player.first_person.breathing_bob",
+                "third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+                "third_person_bow_equipped": "animation.player.bow_equipped",
+                "first_person_melee_spear_use": "animation.player.first_person.melee_spear_use",
+                "first_person_melee_spear_hold": "animation.player.first_person.melee_spear_hold",
+                "first_person_melee_spear_attack": "animation.player.first_person.melee_spear_attack",
+                "first_person_melee_spear_controller": "controller.animation.player.first_person_melee_spear",
+                "third_person_melee_spear_use": "animation.humanoid.melee_spear_use",
+                "third_person_melee_spear_hold": "animation.humanoid.melee_spear_hold",
+                "third_person_melee_spear_attack": "animation.player.melee_spear_attack",
+                "third_person_melee_spear_controller": "controller.animation.player.melee_spear",
+                "crossbow_hold": "animation.player.crossbow_hold",
+                "crossbow_controller": "controller.animation.player.crossbow",
+                "shield_block_main_hand": "animation.player.shield_block_main_hand",
+                "shield_block_off_hand": "animation.player.shield_block_off_hand",
+                "blink": "controller.animation.persona.blink",
+                "fishing_rod": "animation.humanoid.fishing_rod",
+                "holding_spyglass": "animation.humanoid.holding_spyglass",
+                "first_person_shield_block": "animation.player.first_person.shield_block",
+                "tooting_goat_horn": "animation.humanoid.tooting_goat_horn",
+                "holding_brush": "animation.humanoid.holding_brush",
+                "brushing": "animation.humanoid.brushing",
+                "crawling": "animation.player.crawl",
+                "crawling.no_right_arm": "animation.player.crawl.no_right_arm",
+                "crim": "animation.crimson.fpp",
+                "magma": "animation.magma.fpp",
+                "plaguevo": "animation.plaguevo.fpp",
+                "darkn": "animation.darkness.fpp",
+                "earth": "animation.earth.fpp",
+                "api": "animation.api.fpp",
+                "gret": "animation.gret.fpp",
+                "greton": "animation.greton.fpp",
+                "trid": "animation.trid.fpp",
+                "leaf": "animation.leaf.fpp",
+                "grav": "animation.grav.fpp",
+                "smoke": "animation.smoke.fpp",
+                "loght": "animation.loght.fpp",
+                "mun": "animation.mun.fpp",
+                "grimo": "animation.grimoir.fpp",
+                "bluf": "animation.bluf.fpp",
+                "soul": "animation.soul.fpp",
+                "shado": "animation.shado.fpp",
+                "thorn": "animation.thorn.fpp",
+                "tridtpp": "animation.trid.tpp",
+                "gretontpp": "animation.gretons.tpp",
+                "thunderac": "controller.animation.thunderac",
+                "crimac": "controller.animation.crimac",
+                "gretac": "controller.animation.gretac",
+                "gretonac": "controller.animation.gretac",
+                "smokeac": "controller.animation.smokeac",
+                "apiac": "controller.animation.apiac",
+                "leafac": "controller.animation.leafac",
+                "blufac": "controller.animation.blufac",
+                "earthac": "controller.animation.earthac",
+                "munac": "controller.animation.munac",
+                "tridac": "controller.animation.tridac",
+                "loghtac": "controller.animation.loghtac",
+                "magmaac": "controller.animation.magmaac",
+                "gravac": "controller.animation.gravac",
+                "iceac": "controller.animation.iceac",
+                "soulac": "controller.animation.soulac",
+                "shadoac": "controller.animation.shadoac",
+                "thornac": "controller.animation.thornac",
+                "sakuraac": "controller.animation.sakuraac",
+                "plaguevoac": "controller.animation.plaguevoac",
+                "darknessac": "controller.animation.darknessac",
+                "gret_walk": "animation.gret.walk",
+                "gret_sneak": "animation.gret.sneak",
+                "gret_sneak_walk": "animation.gret.sneak_walk",
+                "gret_run": "animation.gret.run",
+                "gret_idle": "animation.gret.idle",
+                "thunder_walk": "animation.thunder.walk",
+                "thunder_sneak": "animation.thunder.sneak",
+                "thunder_sneak_walk": "animation.thunder.sneak_walk",
+                "thunder_run": "animation.thunder.run",
+                "thunder_idle": "animation.thunder.idle",
+                "crim_walk": "animation.crimson.walk",
+                "crim_sneak": "animation.crimson.sneak",
+                "crim_sneak_walk": "animation.crimson.sneak_walk",
+                "crim_run": "animation.crimson.run",
+                "crim_idle": "animation.crimson.idle",
+                "leaf_walk": "animation.leaf.walk",
+                "leaf_sneak": "animation.leaf.sneak",
+                "leaf_sneak_walk": "animation.leaf_sneak_walk",
+                "leaf_run": "animation.leaf.run",
+                "leaf_idle": "animation.leaf.idle",
+                "smoke_walk": "animation.smoke.walk",
+                "smoke_sneak": "animation.smoke.sneak",
+                "smoke_sneak_walk": "animation.smoke.sneak_walk",
+                "smoke_run": "animation.smoke.run",
+                "smoke_idle": "animation.smoke.idle",
+                "api_walk": "animation.api.walk",
+                "api_sneak": "animation.api.sneak",
+                "api_sneak_walk": "animation.api.sneak_walk",
+                "api_run": "animation.api.run",
+                "api_idle": "animation.api.idle",
+                "bluf_walk": "animation.bluf.walk",
+                "bluf_sneak": "animation.bluf.sneak",
+                "bluf_sneak_walk": "animation.bluf.sneak_walk",
+                "bluf_run": "animation.bluf.run",
+                "bluf_idle": "animation.bluf.idle",
+                "earth_walk": "animation.earth.walk",
+                "earth_sneak": "animation.earth.sneak",
+                "earth_sneak_walk": "animation.earth.sneak_walk",
+                "earth_run": "animation.earth.run",
+                "earth_idle": "animation.earth.idle",
+                "magma_walk": "animation.magma.walk",
+                "magma_sneak": "animation.magma.sneak",
+                "magma_sneak_walk": "animation.magma.sneak_walk",
+                "magma_run": "animation.magma.run",
+                "magma_idle": "animation.magma.idle",
+                "ice_walk": "animation.ice.walk",
+                "ice_sneak": "animation.ice.sneak",
+                "ice_sneak_walk": "animation.ice.sneak_walk",
+                "ice_run": "animation.ice.run",
+                "ice_idle": "animation.ice.idle",
+                "grav_walk": "animation.grav.walk",
+                "grav_sneak": "animation.grav.sneak",
+                "grav_sneak_walk": "animation.grav.sneak_walk",
+                "grav_run": "animation.grav.run",
+                "grav_idle": "animation.grav.idle",
+                "plaguevo_walk": "animation.plaguevo.walk",
+                "plaguevo_sneak": "animation.plaguevo.sneak",
+                "plaguevo_sneak_walk": "animation.plaguevo.sneak_walk",
+                "plaguevo_run": "animation.plaguevo.run",
+                "plaguevo_idle": "animation.plaguevo.idle",
+                "loght_walk": "animation.loght.walk",
+                "loght_sneak": "animation.loght.sneak",
+                "loght_sneak_walk": "animation.loght.sneak_walk",
+                "loght_run": "animation.loght.run",
+                "loght_idle": "animation.loght.idle",
+                "trid_walk": "animation.trid.walk",
+                "trid_sneak": "animation.trid.sneak",
+                "trid_sneak_walk": "animation.trid.sneak_walk",
+                "trid_run": "animation.trid.run",
+                "trid_idle": "animation.trid.idle",
+                "mun_walk": "animation.mun.walk",
+                "mun_sneak": "animation.mun.sneak",
+                "mun_sneak_walk": "animation.mun.sneak_walk",
+                "mun_run": "animation.mun.pelari",
+                "mun_idle": "animation.mun.idle",
+                "darkness_walk": "animation.darkness.walk",
+                "darkness_sneak": "animation.darkness.sneak",
+                "darkness_sneak_walk": "animation.darkness.sneak_walk",
+                "darkness_run": "animation.darkness.run",
+                "darkness_idle": "animation.darkness.idle",
+                "soul_sneak": "animation.soul.sneak",
+                "soul_sneak_walk": "animation.soul.sneak_walk",
+                "soul_idle": "animation.soul.idle",
+                "shado_walk": "animation.shado.walk",
+                "shado_sneak": "animation.shado.sneak",
+                "shado_sneak_walk": "animation.shado.sneak_walk",
+                "shado_run": "animation.shado.run",
+                "shado_idle": "animation.shado.idle",
+                "thorn_walk": "animation.thorn.walk",
+                "thorn_sneak": "animation.thorn.sneak",
+                "thorn_sneak_walk": "animation.thorn.sneak_walk",
+                "thorn_run": "animation.thorn.run",
+                "thorn_idle": "animation.thorn.idle",
+                "sakura_walk": "animation.sakura.walk",
+                "sakura_sneak": "animation.sakura.sneak",
+                "sakura_sneak_walk": "animation.sakura.sneak_walk",
+                "sakura_run": "animation.sakura.run",
+                "sakura_idle": "animation.sakura.idle",
+                "crawling.legs": "animation.player.crawl.legs"
+            },
+            "render_controllers": [
+                {
+                    "controller.render.heng": "variable.heng"
+                },
+                {
+                    "controller.render.ueng": "variable.ueng"
+                },
+                {
+                    "controller.render.leafeng": "variable.leafeng"
+                },
+                {
+                    "controller.render.darkeng": "variable.darkeng"
+                },
+                {
+                    "controller.render.graveng": "variable.graveng"
+                },
+                {
+                    "controller.render.loghteng": "variable.loghteng"
+                },
+                {
+                    "controller.render.grimoeng": "variable.grimoeng"
+                },
+                {
+                    "controller.render.thundereng": "variable.thundereng"
+                },
+                {
+                    "controller.render.muneng": "variable.muneng"
+                },
+                {
+                    "controller.render.blufeng": "variable.blufeng"
+                },
+                {
+                    "controller.render.eartheng": "variable.eartheng"
+                },
+                {
+                    "controller.render.plagueng": "variable.plagueng"
+                },
+                {
+                    "controller.render.crimeng": "variable.crimeng"
+                },
+                {
+                    "controller.render.apieng": "variable.apieng"
+                },
+                {
+                    "controller.render.trideng": "variable.trideng"
+                },
+                {
+                    "controller.render.greteng": "variable.greteng"
+                },
+                {
+                    "controller.render.greton": "variable.greton"
+                },
+                {
+                    "controller.render.smokeng": "variable.smokeng"
+                },
+                {
+                    "controller.render.souleng": "variable.souleng"
+                },
+                {
+                    "controller.render.shadoeng": "variable.shadoeng"
+                },
+                {
+                    "controller.render.thorneng": "variable.thorneng"
+                },
+                {
+                    "controller.render.sakuraeng": "variable.sakuraeng"
+                },
+                {
+                    "controller.render.player.first_person_spectator": "variable.is_first_person && query.is_spectator"
+                },
+                {
+                    "controller.render.player.third_person_spectator": "!variable.is_first_person && !variable.map_face_icon && query.is_spectator"
+                },
+                {
+                    "controller.render.player.first_person": "variable.is_first_person && !query.is_spectator"
+                },
+                {
+                    "controller.render.player.third_person": "!variable.is_first_person && !variable.map_face_icon && !query.is_spectator"
+                },
+                {
+                    "controller.render.player.map": "variable.map_face_icon"
+                }
+            ],
+            "enable_attachables": true
+        }
+    }
+}

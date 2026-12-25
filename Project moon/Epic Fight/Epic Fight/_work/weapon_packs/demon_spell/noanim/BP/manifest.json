@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - DEMON Spell No Animation [BP]",
+    "description": "DEMON Spell อย่างเดียว ไม่มีอนิเมชั่น (สกิลจากสคริปต์ล้วน) — ใช้คู่ตู้เสื้อผ้า Clothes ได้",
+    "uuid": "066cb808-7bef-4655-9325-85d2d08ff8f6",
+    "version": [
+      1,
+      0,
+      216
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f521bae5-24c5-4a76-8956-7edce99755e6",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "82e83348-e82c-44a6-bd1b-748e6788e779",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "สกิลของ DEMON Spell (ไม่มีอนิเมชั่น)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

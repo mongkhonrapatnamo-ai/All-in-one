@@ -1,0 +1,52 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.axe-epicfight.axe-f-main-hand": {
+			"loop": true,
+			"bones": {
+				"axe-offhand": {
+					"scale": 0
+				},
+				"axe-main": {
+					"rotation": [-6.8835, 60.3953, -51.9651],
+					"position": [7.55347, 9.35292, 6.71929]
+				}
+			}
+		},
+		"animation.axe-epicfight.axe-t-main-hand": {
+			"loop": true,
+			"bones": {
+				"axe-offhand": {
+					"scale": 0
+				},
+				"axe-main": {
+					"scale": 1
+				}
+			}
+		},
+		"animation.axe-epicfight.axe-f-off-hand": {
+			"loop": true,
+			"bones": {
+				"axe-offhand": {
+					"scale": 0
+				},
+				"axe-main": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.axe-epicfight.axe-t-off-hand": {
+			"loop": true,
+			"bones": {
+				"axe-offhand": {
+					"rotation": [0, 0, -7.5],
+					"position": [1, 1, 0],
+					"scale": 1
+				},
+				"axe-main": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

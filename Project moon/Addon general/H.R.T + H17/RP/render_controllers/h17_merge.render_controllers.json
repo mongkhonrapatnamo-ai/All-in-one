@@ -1,0 +1,91 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.h17_bend_arms": {
+      "arrays": {
+        "textures": {
+          "Array.h17_arms": [
+            "Texture.h17_h1_tg5bvs",
+            "Texture.h17_h4_485b6j",
+            "Texture.h17_h6_b7z0mz",
+            "Texture.h17_h7_lf5lsw",
+            "Texture.h17_h3_zfeyke"
+          ]
+        }
+      },
+      "geometry": "variable.h17_wide ? Geometry.h17_bend_wide : Geometry.h17_bend_slim",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.h17_arms[variable.h17_arm]"
+      ]
+    },
+    "controller.render.starstore.skin.hrt": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "textures": [
+        "texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "raUpperSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "raUpperWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "raBottomSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "raBottomWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "rsUpperSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "rsUpperWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "rsBottomSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "rsBottomWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "laUpperSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "laUpperWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "laBottomSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "laBottomWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "lsUpperSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "lsUpperWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "lsBottomSlim": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        },
+        {
+          "lsBottomWide": "!query.equipped_item_any_tag('slot.weapon.mainhand', 'mb:hrt_violin_playing', 'mb:hrt_violin_ending')"
+        }
+      ]
+    }
+  }
+}

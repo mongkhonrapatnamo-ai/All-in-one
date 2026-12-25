@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_cfbbb8d8"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " E ",
+      "BED",
+      "ECE"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:beacon",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:soul_torch",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_sword",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:diamond_block",
+        "data": 0
+      },
+      "E": {
+        "item": "element:blufire",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:bluf",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.loki.idle_first_person": {
+			"loop": true,
+			"animation_length": 2.0,
+			"bones": {
+				"rapier": {
+					"rotation": {
+						"0.0": [
+							-7.5,
+							-5.0,
+							0.0
+						],
+						"1.0": [
+							-7.5,
+							-5.0,
+							0.0
+						],
+						"2.0": [
+							-7.5,
+							-5.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-2.0,
+							0.0,
+							-1.0
+						],
+						"1.0": [
+							-2.0,
+							0.4,
+							-1.0
+						],
+						"2.0": [
+							-2.0,
+							0.0,
+							-1.0
+						]
+					}
+				}
+			}
+		},
+		"animation.loki.attack_first_person": {
+			"loop": false,
+			"animation_length": 0.35,
+			"override_previous_animation": true,
+			"bones": {
+				"rapier": {
+					"rotation": {
+						"0.0": [
+							-7.5,
+							-5.0,
+							0.0
+						],
+						"0.06": [
+							-7.5,
+							-5.0,
+							0.0
+						],
+						"0.15": [
+							-7.5,
+							-5.0,
+							0.0
+						],
+						"0.35": [
+							-7.5,
+							-5.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-2.0,
+							0.0,
+							-1.0
+						],
+						"0.06": [
+							-2.13,
+							-0.196,
+							0.482
+						],
+						"0.15": [
+							-1.568,
+							0.653,
+							-5.938
+						],
+						"0.35": [
+							-2.0,
+							0.0,
+							-1.0
+						]
+					}
+				}
+			}
+		},
+		"animation.loki.hide_first_person": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"rapier": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

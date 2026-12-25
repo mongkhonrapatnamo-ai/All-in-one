@@ -1,0 +1,40 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "moon:rapier",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"default": "textures/attachables/moon_rapier",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.moon_rapier"
+			},
+			"animations": {
+				"idle_first_person": "animation.moon_rapier.idle_first_person",
+				"idle_third_person": "animation.moon_rapier.idle_third_person",
+				"attack_first_person": "animation.moon_rapier.attack_first_person",
+				"attack_third_person": "animation.moon_rapier.attack_third_person",
+				"attack_controller": "controller.animation.moon_rapier.attack"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"idle_first_person": "c.is_first_person"
+					},
+					{
+						"idle_third_person": "!c.is_first_person"
+					},
+					"attack_controller"
+				]
+			},
+			"render_controllers": [
+				"controller.render.item_default"
+			]
+		}
+	}
+}

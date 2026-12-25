@@ -1,0 +1,32 @@
+{
+  "_readme": [
+    "ทะเบียนกลาง - ปกติแก้ผ่านหน้า UI (WardrobeManager) ไม่ต้องแก้มือ",
+    "geometry = null แปลว่าเป็นสกินทั้งตัว, มีค่า = โมเดลสวมทับที่ต้องคู่กับ texture นั้น"
+  ],
+  "categories": [
+    {
+      "id": "clothes",
+      "name": "§0§lชุด (Outfit)",
+      "channel": "variant",
+      "icon": "textures/ui/bunny/none",
+      "noneName": "§4§lไม่ใส่ (None)",
+      "items": []
+    },
+    {
+      "id": "head",
+      "name": "§0§lทรงผม (Hairstyle)",
+      "channel": "mark_variant",
+      "icon": "textures/ui/bunny/none",
+      "noneName": "§4§lไม่ใส่ (None)",
+      "items": []
+    },
+    {
+      "id": "band",
+      "name": "§0§lเครื่องประดับ (Accessory)",
+      "channel": "skin_id",
+      "icon": "textures/ui/bunny/none",
+      "noneName": "§4§lไม่ใส่ (None)",
+      "items": []
+    }
+  ]
+}

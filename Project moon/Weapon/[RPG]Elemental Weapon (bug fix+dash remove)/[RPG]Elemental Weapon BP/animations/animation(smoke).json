@@ -1,0 +1,123 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.smoke": {
+      "animation_length": 1.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add fss",
+          "/playanimation @s animation.smoke.tembak",
+          "/playsound items.smoke_awal @a[r=30]"
+        ],
+        "0.5": [
+          "/summon rex:arros ^^1.5^ facing ^^^1000",
+          "/particle rex:smokete"
+        ],
+        "1.3": [
+          "/tag @s remove fss"
+        ]
+      }
+    },
+    "animation.item.smoke1": {
+      "animation_length": 3.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+						"/execute as @s at @s run scriptevent no:forward5",
+          "/title @s actionbar §lSmoke Dash",
+          "/playsound items.mju @a[r=30]",
+          "/tag @s add kabur",
+          "/effect @e[r=8,tag=!,tag=!kabur] slowness 2 1 true",
+          "/effect @s speed 4 6 true",
+          "/effect @s invisibility 4 1 true",
+          "/effect @e[tag=!kabur,r=5] darkness 2 3 true",
+          "/particle rex:smokimpactz",
+          "/particle rex:smoketesa",
+          "/playanimation @s animation.ice.mju"
+        ],
+        "3.2": [
+          "/tag @s remove kabur",
+          "/effect @s speed 0 0 true",
+          "/effect @s invisibility 0 0 true"
+        ],
+        "3.25": [
+          "/scoreboard players set @s cd_smoke_klikjump 60"
+        ]
+      }
+    },
+    "animation.item.smoke2": {
+      "animation_length": 3.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playsound items.pinix @a[r=30]",
+          "/title @s actionbar §lSkeletal Phoenix",
+          "/particle rex:smokete",
+          "/execute as @s at @s anchored feet run summon rex:pinil ^^3^3 facing ^^^1000",
+          "/tag @s add telek"
+        ],
+        "3.4": [
+          "/tag @s remove telek"
+        ],
+        "3.45": [
+          "/scoreboard players set @s cd_smoke_shiftklik 200"
+        ]
+      }
+    },
+    "animation.item.smoke3": {
+      "animation_length": 1.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add cloning",
+          "/title @s actionbar §lReverse Clone"
+        ],
+        "0.4": [
+          "/summon rex:cloning ~~~ facing ^^^1000",
+          "/playanimation @s animation.smoke.back_dash",
+          "/particle rex:smoktp",
+						"/execute as @s at @s run scriptevent no:backward14",
+          "/playsound items.jalan @a[r=30]"
+        ],
+        "1.0": [
+          "/tag @s remove cloning"
+        ],
+        "1.4": [
+          "/scoreboard players set @s cd_smoke_shiftjump 240"
+        ]
+      }
+    },
+    "animation.item.smoke4": {
+      "animation_length": 11.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §lInfinite Shot",
+          "/playsound items.smoke_ulti_awal @a[r=39]",
+          "/playsound items.smoke_ulti_awal @s",
+          "/effect @s speed 12 8 true",
+          "/tag @s add kiss"
+        ],
+        "0.1": [
+          "/playanimation @s animation.smoke.ultimate",
+          "/tag @s add nyoy"
+        ],
+        "6.8": [
+          "/summon rex:arrowbwh ~~25~ facing ^^^1000",
+          "/tag @s remove nyoy",
+          "/effect @s speed 0 0 true",
+          "/particle rex:smoktp",
+          "/particle rex:smokete",
+          "/execute as @s at @s run scriptevent no:backward8"
+        ],
+        "11.0": [
+          "/tag @s remove kiss"
+        ],
+        "11.4": [
+          "/scoreboard players set @s cd_smoke_ulti 600"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "product_type": "addon",
+    "authors": [
+      "se7endays.studio"
+    ]
+  },
+  "header": {
+    "name": "Revival Add-On by S7D",
+    "description": "Revive your friends — crafted by S7D.",
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ],
+    "uuid": "abae12ef-49a0-4a69-9eb5-d6904183b0d3",
+    "pack_scope": "world",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "capabilities": [
+    "pbr"
+  ],
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "aba36074-5536-4a47-b27e-d254c1208be5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "aba65969-1e4f-4347-99d8-f66b3d3a5789",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

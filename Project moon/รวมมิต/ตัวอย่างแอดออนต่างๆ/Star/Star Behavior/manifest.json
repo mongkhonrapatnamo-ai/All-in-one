@@ -1,0 +1,30 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Star",
+		"description": "Star Behavior Pack",
+		"uuid": "8c91e75f-37b8-1325-64e2-caa2ae0f7fc0",
+		"version": [1, 0, 0],
+		"min_engine_version": [1, 20, 0]
+	},
+	"metadata": {
+		"authors": ["Wa"],
+		"generated_with": {
+			"blockbench_item_wizard": ["1.2.4"]
+		}
+	},
+	"modules": [
+		{
+			"description": "Behavior",
+			"version": [1, 0, 0],
+			"uuid": "375be97a-a2d4-9f2e-63b5-00865d446bc8",
+			"type": "data"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "8360bbe3-6bde-451c-07a1-6dd541b325f9",
+			"version": [1, 0, 0]
+		}
+	]
+}

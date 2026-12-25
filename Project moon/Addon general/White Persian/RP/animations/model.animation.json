@@ -1,0 +1,41 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.bunny_barabellzzz.sneak": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.9583,
+			"bones": {
+				"bone3": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.9583": [0, 90, -97.5]
+					}
+				},
+				"bone": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.9583": [0, -90, 97.5]
+					}
+				}
+			}
+		},
+		"animation.bunny_barabellzzz.unsneak": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.9583,
+			"bones": {
+				"bone3": {
+					"rotation": {
+						"0.0": [0, 90, -97.5],
+						"0.5": [0, 0, 0]
+					}
+				},
+				"bone": {
+					"rotation": {
+						"0.0": [0, -90, 97.5],
+						"0.5": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

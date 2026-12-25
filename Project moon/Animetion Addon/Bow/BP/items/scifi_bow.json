@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:scifi_bow",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.bow"
+      }
+    },
+    "components": {
+      "minecraft:icon": "scifi_bow",
+      "minecraft:display_name": {
+        "value": "Sci-Fi Bow"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:allow_off_hand": true,
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:tags": {
+        "tags": [
+          "mb:scifi_bow"
+        ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3600,
+        "movement_modifier": 0.35
+      },
+      "minecraft:shooter": {
+        "ammunition": [
+          {
+            "item": "mb:scifi_bolt_ammo",
+            "use_offhand": false,
+            "search_inventory": false,
+            "use_in_creative": false
+          }
+        ],
+        "scale_power_by_draw_duration": true
+      }
+    }
+  }
+}

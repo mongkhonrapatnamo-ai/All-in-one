@@ -1,0 +1,99 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:gretduar",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/sand"
+			}
+		},
+		"curves": {
+			"v.sand_move": {
+				"type": "bezier",
+				"input": "v.particle_lifetime",
+				"horizontal_range": 1,
+				"nodes": [0, 1, 1, 0]
+			}
+		},
+		"events": {
+			"event": {
+				"particle_effect": {
+					"effect": "rex:gretpjg",
+					"type": "emitter"
+				}
+			},
+			"event1": {
+				"particle_effect": {
+					"effect": "rex:ledakgrets",
+					"type": "emitter"
+				}
+			},
+			"event2": {
+				"particle_effect": {
+					"effect": "rex:ledakgretss",
+					"type": "emitter"
+				}
+			},
+			"event3": {
+				"particle_effect": {
+					"effect": "rex:gretpjgg",
+					"type": "emitter"
+				}
+			},
+			"event4": {
+				"particle_effect": {
+					"effect": "rex:retakredsa",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 100,
+				"max_particles": 1000
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 6
+			},
+			"minecraft:emitter_lifetime_events": {
+				"creation_event": ["event", "event1", "event2", "event3", "event4"],
+				"timeline": {
+					"0.00": "event2",
+					"1.00": "event2",
+					"2.00": "event2",
+					"3.00": "event2",
+					"4.00": "event2",
+					"5.00": "event2"
+				}
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, "math.random(0,4)", 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1.4
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(-180, 180)",
+				"rotation_rate": 10
+			},
+			"minecraft:particle_initial_speed": 0.2,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [100, 3],
+				"facing_camera_mode": "lookat_direction"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age",
+					"gradient": {
+						"0.0": "#ADAA001F",
+						"0.69": "#FF2B000E",
+						"1.06": "#A328000B",
+						"1.4": "#00400000"
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,61 @@
+{
+  "namespace": "bunny",
+  "menu_title": "ตู้เสื้อผ้า (Wardrobe)",
+  "categories": [
+    {
+      "id": "head",
+      "name": "§0§lทรงผม (Hairstyle)",
+      "kind": "overlay",
+      "slot": "mark_variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "head",
+          "name": "§5§lก",
+          "texture": "textures/entity/head_skin/head",
+          "model": "geometry.mb_player_body",
+          "icon": "textures/ui/bunny/head"
+        }
+      ]
+    },
+    {
+      "id": "band",
+      "name": "§0§lที่คาดผม (Headband)",
+      "kind": "overlay",
+      "slot": "skin_id",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": []
+    }
+  ],
+  "models": {
+    "geometry.mb_player_body": {
+      "file": "models/entity/head.geo.json",
+      "textures": [
+        "textures/entity/head_skin/head"
+      ],
+      "locked": false
+    }
+  },
+  "textures": {
+    "textures/entity/clothes_skin/dinosaur": {
+      "kind": "entity",
+      "source": "C:\\Users\\mongk\\Downloads\\bunny_dinosaur.png"
+    },
+    "textures/entity/clothes_skin/n": {
+      "kind": "entity",
+      "source": "D:\\Project moon\\Addon general\\Clothes\\Clothes-Ex\\RP\\textures\\entity\\clothes_skin\\clothe2.png"
+    },
+    "textures/entity/clothes_skin/h": {
+      "kind": "entity",
+      "source": "C:\\Users\\mongk\\Downloads\\bunny_dinosaur.png"
+    },
+    "textures/entity/head_skin/head": {
+      "kind": "entity",
+      "source": "C:\\Users\\mongk\\Downloads\\IMG_06wq3_1.png"
+    }
+  }
+}

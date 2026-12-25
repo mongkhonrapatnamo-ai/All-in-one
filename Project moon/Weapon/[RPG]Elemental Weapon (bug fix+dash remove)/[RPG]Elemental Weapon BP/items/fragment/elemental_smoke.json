@@ -1,0 +1,22 @@
+{
+    "format_version": "1.20.50",
+    "minecraft:item": {
+        "description": {
+            "identifier": "element:smoked",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:max_stack_size": 1,
+            "minecraft:icon": {
+                "texture": "elemental_smoked"
+            },
+            "minecraft:display_name": {
+                "value": "§d§lSmoke Fragment"
+            },
+            "minecraft:allow_off_hand": false,
+            "minecraft:should_despawn": true
+        }
+    }
+}

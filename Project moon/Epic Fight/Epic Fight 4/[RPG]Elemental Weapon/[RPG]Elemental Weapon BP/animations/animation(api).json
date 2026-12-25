@@ -1,0 +1,159 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.item.api": {
+            "animation_length": 2,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add gha",
+                    "/title @s actionbar §l§6Double Slash",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playanimation @s animation.api.attack5"
+                ],
+                "0.4": [
+                    "/particle rex:lavakeh",
+                    "/damage @e[r=7,tag=!gha,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] 10 fire entity @s",
+                    "/execute at @e[r=7,tag=!gha,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] run setblock ~ ~ ~ minecraft:fire",
+                    "/particle rex:tipaka"
+                ],
+                "1.0": [
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "1.8": [
+                    "/tag @s remove gha"
+                ],
+                "1.9": [
+                    "/scoreboard players set @s cd_api_hold 160"
+                ]
+            }
+        },
+        "animation.item.api1": {
+            "animation_length": 1.2,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add saf",
+                    "/playsound items.flamda @a[r=40]",
+                    "/title @s actionbar §l§6Flaming Dash",
+                    "/scoreboard players set @s antiattack 3",
+                    "/particle rex:lavakeh",
+                    "/particle rex:apiledakcil",
+                    "/execute as @s at @s run scriptevent no:forward8"
+                ],
+                "1.0": [
+                    "/tag @s remove saf",
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "1.1": [
+                    "/scoreboard players set @s cd_api_klikjump 60"
+                ]
+            }
+        },
+        "animation.item.api2": {
+            "animation_length": 5.7,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add nji",
+                    "/title @s actionbar §l§6Fire Trail",
+                    "/particle rex:apiledakcil",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playsound items.flamoraw @a[r=40]"
+                ],
+                "0.5": [
+                    "/effect @s speed 6 6 true",
+                    "/tag @s add ilang",
+                    "/particle rex:filame"
+                ],
+                "5.5": [
+                    "/particle rex:apiledak",
+                    "/playsound items.flamor1 @a[r=30]",
+                    "/effect @s speed 0 0",
+                    "/scoreboard players set @s antiattack 0",
+                    "/damage @e[r=7,tag=!nji,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] 10 fire entity @s",
+                    "/execute at @e[r=7,tag=!nji,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] run setblock ~ ~ ~ minecraft:fire",
+                    "/particle rex:tipaka",
+                    "/tag @s remove ilang"
+                ],
+                "5.6": [
+                    "/scoreboard players set @s cd_api_shiftklik 200"
+                ]
+            }
+        },
+        "animation.item.api3": {
+            "animation_length": 3.6,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add tagu",
+                    "/title @s actionbar §l§6Flame Torpedo",
+                    "/playsound items.flamto @a[r=40]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playanimation @s animation.magma.skill2"
+                ],
+                "0.2": [
+                    "/damage @e[tag=!tagu,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,r=12] 14 fire entity @s",
+                    "/execute at @e[tag=!tagu,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,r=12] run setblock ~ ~ ~ minecraft:fire",
+                    "/particle rex:tajamlas",
+                    "/effect @e[tag=!tagu,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,r=12] levitation 1 20 true",
+                    "/particle rex:apinyebar",
+                    "/execute as @s at @s run scriptevent no:up5"
+                ],
+                "0.4": [
+                    "/scoreboard players set @s antiattack 0",
+                    "/effect @s slow_falling 5 1 true",
+                    "/effect @e[tag=tagu,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,r=12] levitation 0 0",
+                    "/effect @s resistance 5 5 true"
+                ],
+                "3.4": [
+                    "/tag @s remove tagu"
+                ],
+                "3.5": [
+                    "/scoreboard players set @s cd_api_shiftjump 300"
+                ]
+            }
+        },
+        "animation.item.api4": {
+            "animation_length": 23.8,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/particle rex:sri",
+                    "/playsound items.duar @a[r=30]",
+                    "/tag @s add ultfire",
+                    "/particle rex:apinaik1",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playanimation @s animation.flame.skill5",
+                    "/summon rex:ultfire ^^10^30 facing ^^^1000",
+                    "/title @s actionbar §l§6Infernal Firestorm"
+                ],
+                "0.1": [
+                    "/inputpermission set @s movement disabled"
+                ],
+                "2.5": [
+                    "/particle rex:ultapi^^2^3"
+                ],
+                "3.5": [
+                    "/execute at @e[type=rex:ultfire] run particle rex:zeni ~~~",
+                    "/particle rex:apiledakcil",
+                    "/camerashake add @s 0.3 0.5 positional"
+                ],
+                "4.5": [
+                    "/tag @e[type=rex:ultfire] add dmk",
+                    "/camerashake add @s 0.3 0.5 positional",
+                    "/inputpermission set @s movement enabled",
+                    "/execute at @e[type=rex:ultfire] run tag @e[r=30,tag=!ultfire] add kobongdiri"
+                ],
+                "23.6": [
+                    "/tag @s remove ultfire",
+                    "/scoreboard players set @s antiattack 0",
+                    "/tag @e remove kobongdiri"
+                ],
+                "23.7": [
+                    "/scoreboard players set @s cd_api_ulti 700"
+                ]
+            }
+        }
+    }
+}

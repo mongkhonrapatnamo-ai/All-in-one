@@ -1,0 +1,25 @@
+{
+	"format_version": "1.20.80",
+	"minecraft:item": {
+		"description": {
+			"identifier": "mb:hrt_11_violin",
+			"menu_category": {
+				"category": "equipment"	
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "hrt_violin"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "H.R.T 11 Violin"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:hand_equipped": true,
+			"minecraft:allow_off_hand": true,
+			"minecraft:can_destroy_in_creative": false
+		}
+	}
+}

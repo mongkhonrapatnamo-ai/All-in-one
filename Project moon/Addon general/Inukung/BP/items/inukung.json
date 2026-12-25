@@ -1,0 +1,25 @@
+{
+	"format_version": "1.20.80",
+	"minecraft:item": {
+		"description": {
+			"identifier": "mb:inukung",
+			"menu_category": {
+				"category": "equipment",
+				"group": "itemGroup.name.boots"
+			}
+		},
+		"components": {
+			"minecraft:icon": "inukung_icon",
+			"minecraft:display_name": {
+				"value": "Inukung"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:can_destroy_in_creative": false,
+			"minecraft:allow_off_hand": true,
+			"minecraft:hand_equipped": false,
+			"minecraft:wearable": {
+				"slot": "slot.armor.feet"
+			}
+		}
+	}
+}

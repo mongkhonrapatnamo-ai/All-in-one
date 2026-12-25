@@ -1,0 +1,11 @@
+summon lore:dark ~~~
+summon lore:crimson ~~~
+summon lore:plague ~~~
+summon lore:katana ~~~
+summon lore:double ~~~
+summon lore:tri ~~~
+summon lore:smok ~~~
+summon lore:staff ~~~
+summon lore:zeus ~~~
+summon lore:devil ~~~
+summon lore:flame ~~~

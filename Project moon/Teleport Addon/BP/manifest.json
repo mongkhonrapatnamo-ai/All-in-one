@@ -1,0 +1,41 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "§5§lTeleport§r §7by §r§l§§ofMoonveil §r§l§d§oBunny [BP]",
+        "description": "§7Teleport\n§8Created by §dMoonveil Bunny",
+        "uuid": "d5b42736-9fb2-4fd5-b5be-59072174dd23",
+        "version": [1, 0, 0],
+        "min_engine_version": [1, 21, 0]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "0692d2a5-c4c4-4fc2-9ce4-b5a10e9d969f",
+            "version": [1, 0, 0]
+        },
+        {
+            "type": "script",
+            "language": "javascript",
+            "entry": "scripts/main.js",
+            "uuid": "ab45f5c3-7deb-4a8a-ab7f-e3c47d071aa6",
+            "version": [1, 0, 0]
+        }
+    ],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": "1.13.0"
+        },
+        {
+            "module_name": "@minecraft/server-ui",
+            "version": "1.2.0"
+        },
+        {
+            "uuid": "2008102d-ed07-485f-83bd-384efa5ea05d",
+            "version": [1, 0, 0]
+        }
+    ],
+    "metadata": {
+        "authors": ["Moonveil Bunny"]
+    }
+}

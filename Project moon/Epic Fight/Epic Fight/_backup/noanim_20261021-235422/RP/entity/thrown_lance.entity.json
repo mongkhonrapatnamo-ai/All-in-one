@@ -1,0 +1,29 @@
+// สร้างโดย tools/build_lance_throw.py — หอก Lance ตอนบิน — หมุนตามทิศแบบ animation.arrow.move ของเกม
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mb:thrown_lance",
+      "geometry": {
+        "default": "geometry.mb_thrown_lance"
+      },
+      "animations": {
+        "fly": "animation.mb.projectile_fly"
+      },
+      "scripts": {
+        "animate": [
+          "fly"
+        ]
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/attachables/lance"
+      },
+      "render_controllers": [
+        "controller.render.mb_projectile"
+      ]
+    }
+  }
+}

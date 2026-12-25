@@ -1,0 +1,41 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:vow_crosses",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/shield/vow_crosses_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 7,
+				"max_particles": 8
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 10
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1.35
+			},
+			"minecraft:particle_motion_parametric": {
+				"relative_position": ["math.cos(math.floor(variable.particle_random_1 * 8) * 45) * 10.0", "2.35 + math.sin(variable.particle_age * 95 + variable.particle_random_2 * 360) * 0.16", "math.sin(math.floor(variable.particle_random_1 * 8) * 45) * 10.0"]
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [1.6, 2.4],
+				"facing_camera_mode": "lookat_y",
+				"uv": {
+					"texture_width": 64,
+					"texture_height": 96,
+					"uv": [0, 0],
+					"uv_size": [64, 96]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": ["(v.particle_age / v.particle_lifetime >= 1.00) ? 1.000 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.780, 1.000, (v.particle_age / v.particle_lifetime - 0.00) / 1.00) : 0.780)", "(v.particle_age / v.particle_lifetime >= 1.00) ? 1.000 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.000, 1.000, (v.particle_age / v.particle_lifetime - 0.00) / 1.00) : 0.000)", "(v.particle_age / v.particle_lifetime >= 1.00) ? 1.000 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.000, 1.000, (v.particle_age / v.particle_lifetime - 0.00) / 1.00) : 0.000)", 1]
+			}
+		}
+	}
+}

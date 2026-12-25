@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rubina:rv",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.helmet"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rubina_rv",
+      "minecraft:display_name": {
+        "value": "RV"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor",
+          "rubina:hide_head"
+        ]
+      }
+    }
+  }
+}

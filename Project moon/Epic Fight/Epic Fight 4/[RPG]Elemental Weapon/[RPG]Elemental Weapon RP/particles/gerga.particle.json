@@ -1,0 +1,46 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:gerga",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/18"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 3
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, "Math.random(1.05, 1.075)", 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation_rate": 233
+			},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [8, 8],
+				"facing_camera_mode": "emitter_transform_xz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age",
+					"gradient": {
+						"0.0": "#00A9FF83",
+						"0.17": "#FFD2FFBB",
+						"0.41": "#FF2CEF0D",
+						"0.75": "#0094FF9D"
+					}
+				}
+			}
+		}
+	}
+}

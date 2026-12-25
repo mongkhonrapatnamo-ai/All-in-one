@@ -1,0 +1,34 @@
+{
+  // แพตเทิร์นเดียวกับ mb_onimaru_kunitsuna.json
+  //   โหมดต่อสู้ -> วาด geometry.mb_empty = ซ่อนของในมือ
+  //                 เพราะหอกถูกวาดอยู่ในโมเดลตัวละครแล้ว (geometry.mb_player_spear)
+  //   โหมดปกติ  -> วาดโมเดลหอกเป็นไอเทมในมือตามปกติ
+  //
+  // v.mb_normal_mode อ่านข้าม scope ไม่ได้ในบางบริบท เลยใส่ค่าสำรอง ?? 0.0
+  // ขั้ว 0 = โหมดต่อสู้ ซึ่งเป็นพฤติกรรมที่ปลอดภัยกว่า (ซ่อนไว้ ดีกว่าโผล่ซ้อนสองอัน)
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:spear",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mb_empty",
+        "spear": "textures/entity/epicfight_spear"
+      },
+      "geometry": {
+        "default": "geometry.mb_empty",
+        "spear": "geometry.mb_spear_item"
+      },
+      "render_controllers": [
+        {
+          "controller.render.mb_default": "!(v.mb_normal_mode ?? 0.0)"
+        },
+        {
+          "controller.render.mb_spear_item": "(v.mb_normal_mode ?? 0.0)"
+        }
+      ]
+    }
+  }
+}

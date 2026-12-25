@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Sci-Fi Bow [BP]",
+    "description": "Epic Fight + Sci-Fi Bow อย่างเดียว (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "66bafc33-e716-4e02-8420-8d7382e02c9a",
+    "version": [
+      1,
+      0,
+      70
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "350f787e-c124-4ddb-8851-566a375f4587",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "cfdf5cae-5950-4cbf-b370-d870825a0e8c",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

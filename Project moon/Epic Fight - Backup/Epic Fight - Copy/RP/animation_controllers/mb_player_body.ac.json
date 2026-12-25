@@ -1,0 +1,375 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    // ================================================================
+    //  ท่าทางทั้งตัวของผู้เล่น มุมมองที่ 3 — ทำงาน "ตลอดเวลา" ไม่ใช่เฉพาะตอนถือดาบ
+    //
+    //  ชุด 1 = ดาบชักออกจากฝัก   (Stand-Sword-1 ฯลฯ)
+    //  ชุด 2 = ดาบอยู่ในฝัก      (Stand-Sword-2 ฯลฯ)  <- ค่าเริ่มต้น
+    //
+    //  ตอนไม่ได้ถือ mb:onimaru_kunitsuna: v.mb_drawn/v.mb_blend = 0 เสมอ
+    //  -> ค้างอยู่ชุด 2 ทุกสถานะ ส่วนดาบไม่ถูกวาดเลย (render controller ปิดให้)
+    //
+    // ================================================================
+    //  กฎเดียวของทั้งไฟล์ (ให้ลื่นแบบ Epic Fight ฝั่ง Java)
+    // ================================================================
+    //  1) ท่าเชื่อม (Start / End / Stand-Crouch / Crouch-Stand) ใช้เฉพาะตอน
+    //     "หยุด -> เริ่มเคลื่อนที่" หรือ "เคลื่อนที่ -> หยุด" ในท่ายืนแบบเดียวกันเท่านั้น
+    //
+    //  2) อะไรที่เปลี่ยน "ระหว่างที่ตัวยังเคลื่อนที่อยู่" ให้กระโดดลงลูปปลายทางตรง ๆ
+    //     เดิน<->วิ่ง, เดิน/วิ่ง->ย่อเดิน, ย่อเดิน->เดิน/วิ่ง
+    //     ห้ามวิ่งผ่านท่าเชื่อม เพราะท่าเชื่อมมันเริ่ม/จบที่ท่ายืนนิ่ง
+    //     -> ตัวจะสะดุดกลับไปท่ายืนก่อนแล้วค่อยออกตัวใหม่ = หน่วง
+    //
+    //  3) *** ทุก transition แทรกได้ทันที ไม่มีการล็อกรอให้อนิเมชั่นเล่นจบ ***
+    //     ความนุ่มมาจาก blend_transition ไม่ได้มาจากการบังคับให้ดูจนจบ
+    //     ท่าย่อ/ลุกเปลี่ยนความสูงตัว 4 หน่วย เลยตั้ง blend ไว้สูงกว่าชาวบ้าน (0.25)
+    //     เพื่อกลบการยืด-ยุบ ส่วนตัวเลขเวลาใน transition เหลือไว้แค่กรณี
+    //     "เล่นจนจบเองโดยไม่มีใครมาขัด" เท่านั้น
+    //
+    //  การจับเวลา: state ที่เล่นครั้งเดียวจะ stamp เวลาไว้ใน v.mb_st ตอน on_entry
+    //  แล้วไปต่อเมื่อ q.life_time - v.mb_st >= <ความยาวอนิเมชั่น>
+    //  (จงใจไม่ใช้ q.all_animations_finished — Titanfall ไม่ได้ใช้เลยสักที่)
+    //
+    //  ความยาวจริง: walk/run start+end 0.3 | crouch_in 0.3 | crouch_out 0.5
+    //               crouch_walk start+end 0.5 | draw/sheathe 0.5 (เร่ง 1.8x จาก 0.9)
+    // ================================================================
+    "controller.animation.mb_player_body": {
+      "initial_state": "stand",
+      "states": {
+
+        // ======================== ตี (มือเปล่า) ========================
+        //  บัคเดิม: ไม่มี state นี้ -> ตอนตี Bedrock เล่นท่ายืน/เดิน (hold_on_last_frame)
+        //  ทับกับท่าตี แล้วท่ายืน override ชนะ -> แขนค้าง
+        //  แถมท่าตีของวานิลลาสั่งโบน leftArm/rightArm ซึ่งโมเดลนี้ไม่มี
+        //
+        //  แก้ตามแพตเทิร์น state machine: แยกเป็น state เล่นทีละอนิเมชั่น
+        //  v.attack_time == 0.0 && q.anim_time >= 0.6
+        //    -> กักไว้จนคลิปเล่นจบก่อน ไม่งั้น attack_time กลับเป็น 0 ใน ~0.3 วิ แล้วตัดกลางคัน
+        //
+        //  v.mb_empty_hand: ทำเฉพาะตอนมือเปล่า ถือของอยู่ไม่ต้องยุ่ง
+        "attack": {
+          "animations": [ "mb.attack" ],
+          "blend_transition": 0.08,
+          "transitions": [
+            { "jump": "v.attack_time == 0.0 && q.anim_time >= 0.6 && v.mb_air" },
+            { "crouch_in": "v.attack_time == 0.0 && q.anim_time >= 0.6 && v.mb_sneak" },
+            { "run_start": "v.attack_time == 0.0 && q.anim_time >= 0.6 && v.mb_run" },
+            { "walk_start": "v.attack_time == 0.0 && q.anim_time >= 0.6 && v.mb_walk" },
+            { "stand_drawn": "v.attack_time == 0.0 && q.anim_time >= 0.6 && v.mb_drawn" },
+            { "stand": "v.attack_time == 0.0 && q.anim_time >= 0.6" }
+          ]
+        },
+
+        // ======================== ยืน ========================
+        "stand": {
+          "animations": [ "mb.stand_2" ],
+          "blend_transition": 0.2,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_draw": "v.mb_drawn" }
+          ]
+        },
+
+        // ชักดาบออกจากฝัก (Stand-Sword-2-1 คลิปยาว 0.9 เร่ง 1.8 เท่า -> จบใน 0.5)
+        "stand_draw": {
+          "animations": [ "mb.draw" ],
+          "blend_transition": 0.1,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_sheathe": "!v.mb_drawn" },
+            { "stand_drawn": "q.life_time - v.mb_st >= 0.5" }
+          ]
+        },
+
+        "stand_drawn": {
+          "animations": [ "mb.stand_1" ],
+          "blend_transition": 0.2,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_sheathe": "!v.mb_drawn" }
+          ]
+        },
+
+        // เก็บดาบเข้าฝัก (Stand-Sword-1-2 คลิปยาว 0.9 เร่ง 1.8 เท่า -> จบใน 0.5)
+        // ยิงหลังไม่ตี 4 วิ
+        "stand_sheathe": {
+          "animations": [ "mb.sheathe" ],
+          "blend_transition": 0.1,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_draw": "v.mb_drawn" },
+            { "stand": "q.life_time - v.mb_st >= 0.5" }
+          ]
+        },
+
+        // ======================== เดิน ========================
+        // หมายเหตุลำดับ: v.mb_walk / v.mb_run มีเงื่อนไข !v.mb_sneak อยู่ในตัวแล้ว
+        // เพราะงั้นพอกดย่อ ทั้ง !v.mb_walk และ v.mb_sneak เป็นจริงพร้อมกัน
+        // -> ต้องเช็กสาขาย่อ "ก่อน" walk_end เสมอ ไม่งั้นจะไปโผล่ท่าหยุดเดินแทน
+        "walk_start": {
+          "animations": [
+            { "mb.walk_start_1": "v.mb_blend" },
+            { "mb.walk_start_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.15,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run": "v.mb_run" },
+            { "walk_end": "!v.mb_walk" },
+            { "walk": "q.life_time - v.mb_st >= 0.3" }
+          ]
+        },
+
+        "walk": {
+          "animations": [
+            { "mb.walk_1": "v.mb_blend" },
+            { "mb.walk_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            // กดย่อทั้งที่ยังเดินอยู่ -> ลงลูปย่อเดินทันที ไม่ต้องผ่าน Stand-Crouch
+            { "crouch_walk": "v.mb_sneak_walk" },
+            // กดย่อแล้วหยุดพร้อมกัน -> ค่อยเล่นท่าย่อลงเต็ม ๆ
+            { "crouch_in": "v.mb_sneak" },
+            { "run": "v.mb_run" },
+            { "walk_end": "!v.mb_walk" }
+          ]
+        },
+
+        "walk_end": {
+          "animations": [
+            { "mb.walk_end_1": "v.mb_blend" },
+            { "mb.walk_end_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.15,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_drawn": "q.life_time - v.mb_st >= 0.3 && v.mb_drawn" },
+            { "stand": "q.life_time - v.mb_st >= 0.3" }
+          ]
+        },
+
+        // ======================== วิ่ง ========================
+        // mb.run_start_2 / mb.run_end_2 ถูกสลับไว้แล้วใน player.entity.json
+        "run_start": {
+          "animations": [
+            { "mb.run_start_1": "v.mb_blend" },
+            { "mb.run_start_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.15,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_in": "v.mb_sneak" },
+            { "walk": "v.mb_walk" },
+            { "run_end": "!v.mb_run" },
+            { "run": "q.life_time - v.mb_st >= 0.3" }
+          ]
+        },
+
+        "run": {
+          "animations": [
+            { "mb.run_1": "v.mb_blend" },
+            { "mb.run_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_in": "v.mb_sneak" },
+            { "walk": "v.mb_walk" },
+            { "run_end": "!v.mb_run" }
+          ]
+        },
+
+        "run_end": {
+          "animations": [
+            { "mb.run_end_1": "v.mb_blend" },
+            { "mb.run_end_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.15,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_in": "v.mb_sneak" },
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_drawn": "q.life_time - v.mb_st >= 0.3 && v.mb_drawn" },
+            { "stand": "q.life_time - v.mb_st >= 0.3" }
+          ]
+        },
+
+        // ======================== ย่อ ========================
+        //  blend 0.25 ทุกตัวในสาขานี้ เพราะย่อ/ลุกเปลี่ยนความสูงตัว 4 หน่วย
+        //  ถ้าเบลนด์สั้นกว่านี้จะเห็นตัวกระตุกขึ้นลงตอนแทรกกลางท่า
+
+        // ย่อลง — ใช้เฉพาะตอน "ยืนนิ่งอยู่แล้วกดย่อ" เท่านั้น (Stand-Crouch 0.3)
+        "crouch_in": {
+          "animations": [
+            { "mb.crouch_in_1": "v.mb_blend" },
+            { "mb.crouch_in_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.25,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            // ขยับปุ๊บลงลูปย่อเดินทันที ไม่ต้องดูท่าย่อลงจนจบ
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_out": "!v.mb_sneak" },
+            { "crouch": "q.life_time - v.mb_st >= 0.3" }
+          ]
+        },
+
+        // ย่อนิ่ง (Crouch-* เป็นท่าค้าง ไม่มีคีย์เฟรม)
+        "crouch": {
+          "animations": [
+            { "mb.crouch_1": "v.mb_blend" },
+            { "mb.crouch_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            // ออกตัวจากท่าย่อนิ่ง = กรณีเดียวที่ได้เห็นท่าออกตัวย่อเดินเต็ม ๆ
+            { "crouch_walk_start": "v.mb_sneak_walk" },
+            { "crouch_out": "!v.mb_sneak" }
+          ]
+        },
+
+        // ---------------- ย่อเดิน ----------------
+        // mb.crouch_walk_start_* / _end_* ถูกสลับไว้แล้วใน player.entity.json
+        // (ไฟล์ชื่อ Crouch-Walk-End-* คือท่าออกตัว / Crouch-Walk-Start-* คือท่าหยุด)
+        "crouch_walk_start": {
+          "animations": [
+            { "mb.crouch_walk_start_1": "v.mb_blend" },
+            { "mb.crouch_walk_start_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.2,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "run": "v.mb_run" },
+            { "walk": "v.mb_walk" },
+            { "crouch_out": "!v.mb_sneak" },
+            { "crouch_walk_end": "!v.mb_sneak_walk" },
+            { "crouch_walk": "q.life_time - v.mb_st >= 0.5" }
+          ]
+        },
+
+        "crouch_walk": {
+          "animations": [
+            { "mb.crouch_walk_1": "v.mb_blend" },
+            { "mb.crouch_walk_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            // ปล่อยย่อทั้งที่ยังวิ่ง/เดินอยู่ -> เข้าลูปวิ่ง/เดินทันที
+            // (ไม่ผ่าน Crouch-Stand + Run-Start ที่รวมกันแล้วหน่วงเป็นวิ)
+            // ตัวลุกขึ้นด้วยการเบลนด์ 0.25 วิ แทน
+            { "run": "v.mb_run" },
+            { "walk": "v.mb_walk" },
+            { "crouch_out": "!v.mb_sneak" },
+            { "crouch_walk_end": "!v.mb_sneak_walk" }
+          ]
+        },
+
+        "crouch_walk_end": {
+          "animations": [
+            { "mb.crouch_walk_end_1": "v.mb_blend" },
+            { "mb.crouch_walk_end_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.2,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "run": "v.mb_run" },
+            { "walk": "v.mb_walk" },
+            { "crouch_out": "!v.mb_sneak" },
+            { "crouch_walk_start": "v.mb_sneak_walk" },
+            { "crouch": "q.life_time - v.mb_st >= 0.5" }
+          ]
+        },
+
+        // ลุก — ใช้เฉพาะตอน "ย่ออยู่กับที่แล้วปล่อยย่อ" (Crouch-Stand 0.5)
+        "crouch_out": {
+          "animations": [
+            { "mb.crouch_out_1": "v.mb_blend" },
+            { "mb.crouch_out_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.25,
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "jump": "v.mb_air" },
+            { "crouch_walk": "v.mb_sneak_walk" },
+            { "crouch_in": "v.mb_sneak" },
+            // ลุกแล้ววิ่ง/เดินต่อทันที ไม่ต้องรอ Crouch-Stand เล่นจบ
+            { "run_start": "v.mb_run" },
+            { "walk_start": "v.mb_walk" },
+            { "stand_drawn": "q.life_time - v.mb_st >= 0.5 && v.mb_drawn" },
+            { "stand": "q.life_time - v.mb_st >= 0.5" }
+          ]
+        },
+
+        // ==================== กระโดด / ลอยตัว ====================
+        "jump": {
+          "animations": [
+            { "mb.jump_1": "v.mb_blend" },
+            { "mb.jump_2": "1.0 - v.mb_blend" }
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            { "attack": "v.attack_time > 0.0" },
+            { "crouch_walk": "!v.mb_air && v.mb_sneak_walk" },
+            { "crouch_in": "!v.mb_air && v.mb_sneak" },
+            { "run_start": "!v.mb_air && v.mb_run" },
+            { "walk_start": "!v.mb_air && v.mb_walk" },
+            { "stand_drawn": "!v.mb_air && v.mb_drawn" },
+            { "stand": "!v.mb_air" }
+          ]
+        }
+      }
+    }
+  }
+}

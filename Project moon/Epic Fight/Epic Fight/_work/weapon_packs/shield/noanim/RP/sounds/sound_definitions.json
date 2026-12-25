@@ -1,0 +1,53 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "mb.na.sh_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/shield_s1_cut400",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.sh_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/shield_s2_cut650",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.sh_boom": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/shield_s3_boom",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.sh_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/shield_s3",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

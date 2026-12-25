@@ -1,0 +1,97 @@
+﻿สารบัญไฟล์ — Epic Fight (แพ็กหลัก EpicFight - YKatana - Scythe)   19 ต.ค. 2026
+
+ในโฟลเดอร์นี้เป็น 'ทางลัด' ชี้ไปที่ไฟล์จริง — ไฟล์จริงไม่ได้ย้าย
+  (rig ต้องอยู่ข้าง ๆ โฟลเดอร์ RP เพราะ Blockbench อ้างไฟล์ท่าแบบ RP/animations/... + tools ชี้ path ตรง ๆ ย้ายแล้ว Save All / tools พัง)
+  ดับเบิลคลิกทางลัด = เปิดไฟล์จริง แก้แล้วเซฟลงที่เดิมตามปกติ
+
+[1 อนิเมชั่น - rig ทำท่า (เปิดใน Blockbench แล้ว Save All)]
+  - ธนู Pink Bow:  EpicFight - YKatana - Scythe\bow-model.bbmodel
+        ท่าง้าง/ยิง/สกิล/เดิน ธนู -> RP/animations/Bow-*.animation.json
+  - คาตานะ Yume:  EpicFight - YKatana - Scythe\ykatana-model.bbmodel
+        ท่าคาตานะ Yume -> YKatana-*.animation.json + Skill
+  - เคียว Yume Shirokane:  EpicFight - YKatana - Scythe\scythe-model.bbmodel
+        ท่าเคียว -> Scythe-*.animation.json
+  - ดาบ Gothic:  EpicFight - YKatana - Scythe\gothic-model.bbmodel
+        ท่าดาบ Gothic -> Gothic-*.animation.json + Skill
+  - เคียวกีตาร์:  EpicFight - YKatana - Scythe\guitar-model.bbmodel
+        ท่าเคียวกีตาร์ -> Guitar-*.animation.json + Skill
+  - หอก Lance:  EpicFight - YKatana - Scythe\lance-model.bbmodel
+        ท่าหอก Lance -> Lance-*.animation.json
+  - Reigirisu:  EpicFight - YKatana - Scythe\reigirisu-model.bbmodel
+        ท่า Reigirisu -> Reigirisu-*.animation.json
+  - โล่ Aegis:  EpicFight - YKatana - Scythe\shield-model.bbmodel
+        ท่าโล่ -> Shield-*.animation.json + Skill
+  - (ระวัง) หอก Dark Spear - Save All ลงแพ็ก backup:  spear-model.bbmodel
+        path ท่ายังชี้ EpicFight - Dark Spear (backup) — ดึงลงแพ็กด้วย tools/spear_sync.py
+  - (ระวัง) ขวาน - Save All ลงแพ็ก backup:  axe-model.bbmodel
+        path ท่ายังชี้ EpicFight - Dark Spear (backup) — ดึงลงแพ็กด้วย tools/rig_sync.py
+  - ไฟล์ท่าทั้งหมดในแพ็ก (RP animations):  EpicFight - YKatana - Scythe\RP\animations
+        ไฟล์ .animation.json ที่เกมใช้จริง
+
+[2 โมเดลอาวุธ - ต้นฉบับ (bbmodel ที่ส่งมา)]
+  - ธนู - ต้นฉบับล่าสุด (แก้อันนี้):  bow + prompt\subncx_layers (1) - ต้นฉบับ.bbmodel
+        แก้แล้ว: python tools/bow_mirror_fix.py -> python tools/build_bow.py
+  - ธนู - sec1 สะท้อนแล้ว (เครื่องมือสร้าง ไม่ต้องแก้):  bow + prompt\bow-fixed.bbmodel
+        สร้างจากต้นฉบับ — build_bow อ่านอันนี้
+  - คาตานะ Yume:  yume + prompt\nolin_kdz - Converted.bbmodel
+        ต้นทางโมเดลคาตานะ Yume
+  - เคียว Yume Shirokane:  E:\Project moon\Addon general\Yume Shirokane\m_mamoji.bbmodel
+        ต้นทางโมเดลเคียว (อ่านอย่างเดียว)
+  - เคียวกีตาร์ (Guitasyckle):  weapons5 + prompt\2\drive-download-20261008T150015Z-1-001\Guitasyckle-1.bbmodel
+  - ดาบ Gothic (โฟลเดอร์ - ไฟล์ Gothic sword):  weapons5 + prompt\3\drive-download-20261008T143612Z-1-001
+        ชื่อไฟล์มีอีโมจิ ทางลัดชี้ไฟล์ตรงไม่ได้ จึงชี้โฟลเดอร์
+  - โล่ Aegis (heycwhd):  weapons5 + prompt\4\drive-download-20261008T143312Z-1-001\heycwhd.bbmodel
+  - หอก Lance (หอกครับ):  weapons5 + prompt\5\หอกครับ.bbmodel
+  - Reigirisu (แอดออนต้นทาง):  weapons5 + prompt\1\Reigirisu
+        โฟลเดอร์ BP/RP ต้นทาง
+  - หอก Dark Spear (ต้นทาง):  E:\Project moon\Addon general\Demon Spear
+        ต้นทางโมเดล/ลาย/ไอคอนหอก (อ่านอย่างเดียว)
+  - โจทย์ดาบ (skill + prompt):  skill + prompt\phat64941.bbmodel
+        มากับ ดาบ.docx
+
+[3 โมเดลไอเท็ม - ในเกม (ถือ สะพายหลัง ไอคอน)]
+  - rig สะพายหลัง (offhand-back):  EpicFight - YKatana - Scythe\offhand-back.bbmodel
+        ตำแหน่งอาวุธตอนสะพายหลัง — แปลงด้วย .bat ในโฟลเดอร์แพ็ก
+  - โมเดลตัวคนถืออาวุธ (models entity):  EpicFight - YKatana - Scythe\RP\models\entity
+        mb_player_<อาวุธ>.geo.json = สร้างโดย tools (อย่าแก้มือ)
+  - ไอเท็มที่ถือ-สะพาย (attachables):  EpicFight - YKatana - Scythe\RP\attachables
+        mb_<อาวุธ>.json + mb_item_* (ของทั่วไป)
+  - ลายอาวุธ (textures attachables):  EpicFight - YKatana - Scythe\RP\textures\attachables
+  - ไอคอนไอเท็ม (textures items):  EpicFight - YKatana - Scythe\RP\textures\items
+
+[4 particle - เสียง - โจทย์สกิล]
+  - ธนู - particle สกิล+ยิงปกติ (zip):  bow + prompt\สกิล particle (ผู้ใช้) - สกิล-20261018T220106Z-1-001.zip
+        Bows1 ระเบิดสกิล1 / Bows2 สกิล2 / Bows3 ยิงปกติ — ใส่ด้วย tools/patch_bow_fx.py
+  - particle ในแพ็ก (RP particles):  EpicFight - YKatana - Scythe\RP\particles
+  - เสียงในแพ็ก (RP sounds):  EpicFight - YKatana - Scythe\RP\sounds
+  - โจทย์ Yume (yume + prompt):  yume + prompt
+        zip particle / docx / เสียง
+  - โจทย์อาวุธ 5 ชิ้น (weapons5 + prompt):  weapons5 + prompt
+        1 Reigirisu / 2 กีตาร์ / 3 Gothic / 4 โล่ / 5 Lance
+  - โจทย์ดาบ-หอกม่วง (skill + prompt):  skill + prompt
+  - เสียงต้นทาง (Sound):  Sound
+
+[5 แพ็ก - ส่งเข้าเกม]
+  - EpicFight - YKatana - Scythe (mcaddon):  EpicFight - YKatana - Scythe\EpicFight - YKatana - Scythe.mcaddon
+        ไฟล์ import เข้าเกม
+  - BP (สคริปต์ ไอเท็ม):  EpicFight - YKatana - Scythe\BP
+  - RP (ท่า โมเดล ลาย):  EpicFight - YKatana - Scythe\RP
+  - Dark Spear หอกม่วง (แพ็กแยก):  EpicFight - Dark Spear (หอกม่วง)
+        Animation / No Animation
+
+[6 ไม่ใช้แล้ว - backup (อย่าเปิดทำงานต่อ)]
+  - rig เคียว รุ่น 4 ต.ค. (ชี้ backup):  scythe-model.bbmodel
+        ของใหม่อยู่ในโฟลเดอร์แพ็ก
+  - rig คาตานะ Yume รุ่น 4 ต.ค.:  ykatana-model.bbmodel
+        ของใหม่อยู่ในโฟลเดอร์แพ็ก
+  - rig เคียว ในแพ็ก Yume Shirokane:  EpicFight - Yume Shirokane (เคียว)\scythe-model.bbmodel
+        แพ็กเคียวแยก
+  - แพ็ก Dark Spear (backup 5 ต.ค.):  EpicFight - Dark Spear
+        ไม่แตะแล้ว
+  - ธนู ต้นฉบับ 18 ต.ค.:  bow + prompt\subncx_layers (1) - ต้นฉบับ 18 ต.ค..bbmodel
+        รุ่นเก่า
+  - ธนู ต้นฉบับ 19 ต.ค. 01-51:  bow + prompt\subncx_layers (1) - ต้นฉบับ 19 ต.ค. 01-51.bbmodel
+        รุ่นเก่า (ก่อนแยกสาย)
+  - ธนู bow-fixed 18 ต.ค.:  bow + prompt\bow-fixed 18 ต.ค..bbmodel
+        รุ่นเก่า
+  - สำรองก่อนแก้ทุกครั้ง (_backup):  _backup

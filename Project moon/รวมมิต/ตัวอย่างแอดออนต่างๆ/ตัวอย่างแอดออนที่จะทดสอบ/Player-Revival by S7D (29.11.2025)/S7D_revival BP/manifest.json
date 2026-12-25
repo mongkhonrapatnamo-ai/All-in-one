@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "product_type": "addon",
+    "authors": [
+      "se7endays.studio"
+    ]
+  },
+  "header": {
+    "name": "Revival Add-On by S7D",
+    "description": "Revive your friends — crafted by S7D.",
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ],
+    "uuid": "aba65969-1e4f-4347-99d8-f66b3d3a5789",
+    "pack_scope": "world",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "abaf6b74-3b43-410b-a816-ef6c868c6d74",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "aba1bad7-6687-4e5a-808b-cde74d77f570",
+      "entry": "scripts/PK6AKStbBjgsSK/HBLzCZgQnG59b4/bNC2CLBqPU7Px1/utmczALtEa4jt1.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "abae12ef-49a0-4a69-9eb5-d6904183b0d3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.2.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

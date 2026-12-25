@@ -1,0 +1,31 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "rex:tridet"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "BBH",
+            " TB",
+            "B B"
+        ],
+        "key": {
+            "H": {
+                "item": "minecraft:heart_of_the_sea"
+            },
+            "T": {
+                "item": "minecraft:trident"
+            },
+            "B": {
+                "item": "element:water"
+            }
+        },
+        "result": {
+            "item": "rex:trid",
+            "count": 1
+        }
+    }
+}

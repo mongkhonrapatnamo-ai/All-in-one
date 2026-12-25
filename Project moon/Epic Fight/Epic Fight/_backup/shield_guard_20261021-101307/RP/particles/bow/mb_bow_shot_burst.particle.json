@@ -1,0 +1,70 @@
+// สร้างโดย tools/build_bow.py — particle ของธนู (mb_bow_shot_burst)
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "mb:bow_shot_burst",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/bow/mb_bow_streak"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.mag = math.sqrt(v.dir_x * v.dir_x + v.dir_y * v.dir_y + v.dir_z * v.dir_z); v.fx = v.mag > 0.01 ? v.dir_x / v.mag : 0.0; v.fy = v.mag > 0.01 ? v.dir_y / v.mag : 0.0; v.fz = v.mag > 0.01 ? v.dir_z / v.mag : 1.0;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 26
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          "(v.particle_random_1 - 0.5) * 0.3",
+          "(v.particle_random_2 - 0.5) * 0.3",
+          "(v.particle_random_3 - 0.5) * 0.3"
+        ],
+        "direction": [
+          "v.fx + (v.particle_random_2 - 0.5) * 0.45",
+          "v.fy + (v.particle_random_3 - 0.5) * 0.45",
+          "v.fz + (v.particle_random_1 - 0.5) * 0.45"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.2, 0.38)"
+      },
+      "minecraft:particle_initial_speed": "math.random(9, 20)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 6
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.45 + v.particle_random_4 * 0.8",
+          "0.05 + v.particle_random_4 * 0.04"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "uv": {
+          "texture_width": 64,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            64,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "math.lerp(1.0, 1.0, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(1.0, 0.55, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(1.0, 0.85, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(1.0, 0.0, (v.particle_age / v.particle_lifetime))"
+        ]
+      }
+    }
+  }
+}

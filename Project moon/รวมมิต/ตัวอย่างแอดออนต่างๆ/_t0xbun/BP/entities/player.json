@@ -1,0 +1,122 @@
+{
+	"format_version": "1.16.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "minecraft:player",
+			"is_spawnable": false,
+			"is_summonable": false,
+			"is_experimental": false
+		},
+		"component_groups": {
+			"minecraft:steve": {
+				"minecraft:variant": { "value": 0 }
+			},
+			"mb:pink_skin": {
+				"minecraft:variant": { "value": 30 },
+				"minecraft:type_family": {
+					"family": ["pink_skin", "morph"]
+				},
+				"minecraft:scale": { "value": 1 }
+			},
+			"mb:swim_hitbox": {
+				"minecraft:collision_box": { "width": 0.6, "height": 0.6 }
+			}
+		},
+		"components": {
+			"minecraft:experience_reward": {
+				"on_death": "Math.Min(query.player_level * 7, 100)"
+			},
+			"minecraft:is_hidden_when_invisible": {},
+			"minecraft:loot": {
+				"table": "loot_tables/empty.json"
+			},
+			"minecraft:can_climb": {},
+			"minecraft:movement": { "value": 0.1 },
+			"minecraft:player.saturation": { "value": 20 },
+			"minecraft:player.exhaustion": { "value": 0, "max": 4 },
+			"minecraft:player.level": { "value": 0, "max": 24791 },
+			"minecraft:player.experience": { "value": 0, "max": 1 },
+			"minecraft:breathable": {
+				"total_supply": 15,
+				"suffocate_time": -1,
+				"inhale_time": 3.75,
+				"generates_bubbles": false
+			},
+			"minecraft:nameable": {
+				"always_show": true,
+				"allow_name_tag_renaming": false
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": true
+			},
+			"minecraft:insomnia": { "days_until_insomnia": 3 },
+			"minecraft:scaffolding_climber": {},
+			"minecraft:environment_sensor": {
+				"triggers": [
+					{
+						"filters": {
+							"all_of": [
+								{ "test": "has_equipment", "subject": "self", "domain": "head", "value": "mb:pink_custom_skin" }
+							]
+						},
+						"event": "mb:transform_pink_skin"
+					},
+					{
+						"filters": {
+							"all_of": [
+								{ "test": "has_equipment", "subject": "self", "domain": "head", "operator": "!=", "value": "mb:pink_custom_skin" }
+							]
+						},
+						"event": "minecraft:base_player"
+					},
+					{
+						"filters": {
+							"all_of": [
+								{ "test": "is_swimming", "subject": "self", "value": true }
+							]
+						},
+						"event": "mb:enter_swim"
+					},
+					{
+						"filters": {
+							"all_of": [
+								{ "test": "is_swimming", "subject": "self", "value": false }
+							]
+						},
+						"event": "mb:exit_swim"
+					}
+				]
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"on_damage": {
+							"filters": {
+								"all_of": [{ "test": "has_damage", "value": "fatal" }]
+							},
+							"event": "minecraft:base_player"
+						}
+					}
+				]
+			}
+		},
+		"events": {
+			"minecraft:base_player": {
+				"add": { "component_groups": ["minecraft:steve"] },
+				"remove": { "component_groups": ["mb:pink_skin"] }
+			},
+			"mb:transform_pink_skin": {
+				"add": { "component_groups": ["mb:pink_skin"] },
+				"remove": { "component_groups": ["minecraft:steve"] }
+			},
+			"mb:enter_swim": {
+				"add": { "component_groups": ["mb:swim_hitbox"] }
+			},
+			"mb:exit_swim": {
+				"remove": { "component_groups": ["mb:swim_hitbox"] }
+			}
+		}
+	}
+}

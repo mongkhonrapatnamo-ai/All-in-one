@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "starstore:skin_h5_revcl6",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/starstore_skin/h5_revcl6"
+      },
+      "geometry": {
+        "head": "geometry.starstore.skin.head"
+      },
+      "render_controllers": [
+        "controller.render.starstore.skin.head"
+      ]
+    }
+  }
+}

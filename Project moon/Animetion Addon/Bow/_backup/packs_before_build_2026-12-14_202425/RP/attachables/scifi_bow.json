@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:scifi_bow",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/scifi_bow",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.scifi_bow"
+      },
+      "animations": {
+        "first_person_hold": "animation.scifi_bow.first_person_hold",
+        "first_person_draw": "animation.scifi_bow.first_person_draw",
+        "pull": "animation.scifi_bow.pull",
+        "back": "animation.scifi_bow.back",
+        "hide": "animation.scifi_bow.hide",
+        "no_bolt": "animation.scifi_bow.no_bolt",
+        "third_person_hold": "animation.scifi_bow.third_person_hold",
+        "third_person_draw": "animation.scifi_bow.third_person_draw",
+        "controller": "controller.animation.scifi_bow.item"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.scifi_bow_mode = c.item_slot == 'off_hand' ? (c.is_first_person ? 4 : 3) : (c.is_first_person ? (q.main_hand_item_use_duration > 0.0 ? 2 : 1) : (q.main_hand_item_use_duration > 0.0 ? 6 : 5));"
+        ],
+        "animate": [
+          "controller"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

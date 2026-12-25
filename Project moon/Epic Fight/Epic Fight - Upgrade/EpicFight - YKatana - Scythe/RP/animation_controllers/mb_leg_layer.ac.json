@@ -1,0 +1,40 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// เลเยอร์เฉพาะขา: นั่งเรือ/รถราง (ท่อนบนเล่นท่าตามปกติ)
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_leg_layer": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "off": "1.0"
+            }
+          ]
+        },
+        "off": {
+          "transitions": [
+            {
+              "sit": "v.mb_sit"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "sit": {
+          "animations": [
+            {
+              "mb.sit": "1.0"
+            }
+          ],
+          "transitions": [
+            {
+              "off": "!v.mb_sit"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - All Weapons No Animation [BP]",
+    "description": "Epic Fight อาวุธครบทุกชิ้น ไม่มีอนิเมชั่น (สกิลจากสคริปต์ล้วน) — ใช้คู่ตู้เสื้อผ้า Clothes ได้",
+    "uuid": "5d17933b-efcd-4ac5-a122-66216a637824",
+    "version": [
+      1,
+      0,
+      216
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6c42da88-2d09-445b-81bc-ed34d996d0f6",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "761be91e-75d2-42b3-8b72-800f2ef30ad9",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "สกิล Epic Fight อาวุธครบทุกชิ้น (ไม่มีอนิเมชั่น)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

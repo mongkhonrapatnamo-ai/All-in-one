@@ -1,0 +1,140 @@
+/**
+ * (upgrade 12 Nov) COMBAT FEEL — every tunable of BP/scripts/upgrade/* lives in this one object.
+ *   feedback.js  hit spark / flash / debris + hit sounds + light shake + hit-stop
+ *   gauge.js     energy gauge 0-100 + action bar (merged with lore.js) + ultimate gate (core.js)
+ *   skillfeel.js charge sound / aura while casting / ultimate flash
+ *   dodge.js     sprint + tap sneak = dodge
+ * Times are in TICKS unless the name says "Seconds" (20 ticks = 1 s).
+ * SOUND VOLUME: the mb.u.* definitions in RP/sounds/sound_definitions.json already carry the real loudness
+ * (0.3-0.5) and their pitch variants; the "volume" here only MULTIPLIES it -> keep it <= 1.0 (never add gain).
+ */
+export const CFG = {
+    // ------------------------------------------------------------------ weapons
+    /** Colour per weapon (0-1) -> Molang variable.cr / cg / cb of the mb_u:* particles.
+     *  Taken from each weapon's own particle palette (literal tints where the particle files have them:
+     *  bow #FF4FA6, gothic 0.961/0.78/0.922, yume katana 0/0.6/1; the rest are baked into textures ->
+     *  matched by eye to the texture / lore colour). Any item listed here counts as an "Epic Fight weapon". */
+    WEAPON_COLOR: {
+        "mb:axe": [1.0, 0.78, 0.25],                // star axe: gold
+        "mb:onimaru_kunitsuna": [0.45, 0.85, 1.0],  // katana: cyan-white slash
+        "mb:dagger": [0.62, 0.45, 0.95],            // shadow daggers: violet
+        "mb:dark_spear": [0.66, 0.30, 1.0],         // dark spear: purple lightning
+        "mb:yume_katana": [0.20, 0.65, 1.0],        // yume katana: moon blue
+        "mb:yume_shirokane": [0.85, 0.90, 1.0],
+        "mb:reigirisu": [0.85, 0.90, 1.0],
+        "mb:guitasyckle": [0.80, 0.60, 1.0],        // guitar scythe: white-purple wind
+        "mb:gothic_sword": [0.96, 0.78, 0.92],      // gothic: pale pink
+        "mb:aegis_shield": [0.50, 0.85, 1.0],       // aegis: light blue
+        "mb:lance": [1.0, 1.0, 1.0],
+        "mb:bow": [1.0, 0.31, 0.65],                // sci-fi bow: pink
+    },
+    DEFAULT_COLOR: [1.0, 1.0, 1.0],
+
+    // ------------------------------------------------------------------ 1. hit feedback
+    HIT: {
+        ENABLED: true,
+        PARTICLES: ["mb_u:hit_spark", "mb_u:hit_flash", "mb_u:hit_debris"],
+        /** debris only on heavy / crit (fewer particles on phones) */
+        DEBRIS_ONLY_HEAVY: false,
+        /** where the burst spawns: fraction of the target's height, pulled this many blocks towards the attacker */
+        BODY_HEIGHT: 0.6,
+        TOWARD_ATTACKER: 0.45,
+        SOUND: {
+            light: { id: "mb.u.hit_light", volume: 1.0 },
+            heavy: { id: "mb.u.hit_heavy", volume: 1.0 },
+            crit: { id: "mb.u.hit_crit", volume: 1.0 },
+            skill: { id: "mb.u.hit_heavy", volume: 0.7 },
+        },
+        PITCH_JITTER: 0,                    // extra +- random pitch (0: the sound definitions already vary the pitch)
+        /** camera shake [intensity, seconds] — null = none (light hits never shake) */
+        SHAKE: { light: null, heavy: [0.05, 0.10], crit: [0.08, 0.14], skill: [0.04, 0.08] },
+        SHAKE_EVERY: 8,                     // per attacker: at most one shake per N ticks
+        /** rate limits */
+        MELEE_EVERY: 2,                     // per target: melee feedback at most once per N ticks
+        SKILL_EVERY: 4,                     // per target: skill-hit feedback at most once per N ticks
+        MAX_PER_TICK: 6,                    // global cap of feedback bursts per tick (all players together)
+        SOUND_EVERY: 2,                     // per attacker: at most one hit sound per N ticks
+        /** a melee hit further away than this is treated as a skill hit (skills that damage without util.hit) */
+        MELEE_MAX_DIST: 7,
+        /** fallback combo counter for weapons combo.js does not count: Nth landed hit in a row = heavy */
+        CHAIN_HEAVY_AT: 3,
+        CHAIN_WINDOW: 30,
+    },
+    HITSTOP: {
+        ENABLED: true,
+        /** ticks the target hangs in place (0 = none) */
+        TICKS: { light: 2, heavy: 3, crit: 3, skill: 2 },
+        /** per target: no new hit-stop for N ticks after one started (multi-hit skills must not pin a mob) */
+        EVERY: 8,
+        /** players are never frozen by default (their movement is client-side; it only feels like lag) */
+        PLAYERS: false,
+        /** cap of the knockback speed given back at release (blocks / tick) */
+        MAX_RELEASE_SPEED: 3.0,
+    },
+
+    // ------------------------------------------------------------------ 2. energy gauge
+    GAUGE: {
+        ENABLED: true,
+        /** "bypass"  full gauge = the ultimate (skill 3) can be cast although it is on cooldown; the gauge is consumed
+         *  "require" the ultimate needs a full gauge (and its cooldown); consumed on cast
+         *  "display" gauge is shown only */
+        MODE: "bypass",
+        MAX: 100,
+        GAIN: { light: 6, heavy: 10, crit: 10, skill: 3 },
+        SKILL_GAIN_EVERY: 4,                // per player: at most one skill-hit gain per N ticks
+        /** no skill-hit gain for this long after an ultimate starts (its own hits must not refill the gauge) */
+        ULT_GAIN_LOCK: 120,
+        DECAY_AFTER: 160,                   // 8 s without dealing damage ...
+        DECAY_PER_SECOND: 5,                // ... then -5 / s
+        DECAY_WHEN_FULL: true,              // false = a full gauge waits until it is used
+        RESET_ON_DEATH: true,
+        /** bypass mode: true = the bypassed cast also restarts the cooldown / false = running cooldown is left alone */
+        BYPASS_RESETS_COOLDOWN: false,
+        /** which skill is the "ultimate": id matches this (axe3, katana3, ...) unless defineSkill sets ultimate: true/false */
+        ULT_ID: /3$/,
+        PROPERTY: "mb:u_gauge",             // dynamic property on the player
+        SAVE_EVERY: 20,                     // write the dynamic property at most once per N ticks
+        FULL_SOUND: { id: "mb.u.gauge_full", volume: 1.0 },
+        FULL_PARTICLE: "mb_u:skill_aura",
+        /** action bar */
+        BAR_EVERY: 5,                       // must match the lore.js interval (5)
+        ICON: "⚡",                     // ⚡ — change if a device shows a box
+        SHOW_WHEN_EMPTY: true,
+    },
+
+    // ------------------------------------------------------------------ 3. skill feel
+    SKILL: {
+        ENABLED: true,
+        CHARGE_SOUND: { id: "mb.u.skill_charge", volume: 0.9 },   // x definition 0.35 = ~0.32 (layers on the skill's own sound)
+        AURA_PARTICLE: "mb_u:skill_aura",
+        AURA_EVERY: 5,
+        ULT_SOUND: { id: "mb.u.ult", volume: 0.9 },
+        ULT_TITLE: "mbu_flash",             // /title @s title mbu_flash  (RP/ui shows the manga flash)
+        /** /title @s times <in> <stay> <out> before the flash (vanilla fade-in would hide it), then /title @s reset
+         *  after ULT_TITLE_RESET ticks so other titles (demon_spell ...) keep their own timing */
+        ULT_TITLE_TIMES: [0, 12, 4],
+        ULT_TITLE_RESET: 30,
+        /** /camera @s fade time <in> <hold> <out> color r g b  — null = no fade */
+        ULT_FADE: { in: 0.05, hold: 0.08, out: 0.3, color: [255, 255, 255] },
+        /** skills that drive the camera themselves (def.camera): skip the fade so the two never fight */
+        FADE_WITH_SKILL_CAMERA: false,
+    },
+
+    // ------------------------------------------------------------------ 4. dodge
+    DODGE: {
+        ENABLED: true,
+        REQUIRE_WEAPON: true,               // only while holding an Epic Fight weapon
+        TAP_MAX: 6,                         // sneak must be released within N ticks
+        SPRINT_GRACE: 4,                    // "was sprinting" up to N ticks before the sneak press still counts
+        DISTANCE: 3.5,                      // blocks
+        DASH_TICKS: 5,                      // 0.25 s
+        /** "teleport" = exact distance (same as util.dash) / "impulse" = one knockback push (smoother, distance varies) */
+        MODE: "teleport",
+        IMPULSE: 1.6,
+        IFRAME: 8,                          // 0.4 s invulnerability (tag mbs_guard -> damage_sensor in player.json)
+        COOLDOWN: 24,                       // 1.2 s
+        SOUND: { id: "mb.u.dodge", volume: 1.0 },
+        GHOST_PARTICLE: "mb_u:dodge_ghost",  // spawned at the FEET; it spawns mb_u:dodge_dust itself
+        GHOST_EVERY: 2,
+    },
+};

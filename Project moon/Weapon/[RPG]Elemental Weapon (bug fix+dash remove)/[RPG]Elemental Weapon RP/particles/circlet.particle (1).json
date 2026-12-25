@@ -1,0 +1,57 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:circlet",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/circlelight"
+			}
+		},
+		"events": {
+			"event": {
+				"particle_effect": {
+					"effect": "rex:soulfire",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_looping": {
+				"active_time": 10
+			},
+			"minecraft:emitter_lifetime_events": {
+				"creation_event": ["event", "event1"]
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 0.2, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 16
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": 1,
+				"rotation_rate": 30
+			},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [80, 80],
+				"facing_camera_mode": "emitter_transform_xz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.0": "#FFF6F498",
+						"0.69": "#FFF5F9A1",
+						"0.77": "#FFFFF7A6"
+					}
+				}
+			}
+		}
+	}
+}

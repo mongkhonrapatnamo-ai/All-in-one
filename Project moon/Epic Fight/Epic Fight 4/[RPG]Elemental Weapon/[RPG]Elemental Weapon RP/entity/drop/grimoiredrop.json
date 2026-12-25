@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "drp:grimo",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "default": "textures/entity/attachable/grimo"
+      },
+      "geometry": {
+        "default": "geometry.grimoirdrop"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

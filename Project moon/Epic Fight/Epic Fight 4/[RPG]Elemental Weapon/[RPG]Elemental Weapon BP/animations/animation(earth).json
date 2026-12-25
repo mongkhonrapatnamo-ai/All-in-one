@@ -1,0 +1,189 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.earth": {
+      "animation_length": 2.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add mua",
+          "/playsound items.batuna @a[r=30]",
+          "/title @s actionbar §l§n Rock Impact",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:sandsu",
+          "/playanimation @s animation.earth.attack4"
+        ],
+        "0.2": [
+          "/tag @e[r=9,tag=!mua,family=!damage,type=!item,type=!armor_stand,type=!xp_orb] add lay",
+          "/execute at @e[tag=lay] run summon rex:tanahti ~~~",
+          "/effect @e[tag=lay] levitation 1 38 true",
+          "/particle rex:sanduar",
+          "/particle rex:sandimpas",
+          "/particle rex:retaktn",
+          "/particle rex:retaksana",
+          "/particle rex:sandsar",
+          "/particle rex:sands"
+        ],
+        "0.5": [
+          "/effect @e[tag=lay] levitation 0 0 true"
+        ],
+        "1.0": [
+          "/playanimation @s animation.earth.attack2",
+          "/particle rex:sandsu"
+        ],
+        "1.2": [
+          "/tp @s @e[tag=lay,c=1]",
+          "/playsound items.1pun @a[r=30]",
+          "/tag @e[r=1,family=!damage,tag=!mua,tag=lay] add pay",
+          "/effect @s resistance 2 3 true",
+          "/summon rex:mango ~~~ facing ^^^1000",
+          "/particle rex:sanduar",
+          "/particle rex:sandimpas",
+          "/particle rex:sandimpas",
+          "/particle rex:sandimpas",
+          "/summon rex:bb ^^^ facing ^^^1000"
+        ],
+        "2.3": [
+          "/tag @s remove mua",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "2.35": [
+          "/tag @e remove lay",
+           "/tag @e remove pay",
+          "/scoreboard players set @s cd_earth_hold 200"
+        ]
+      }
+    },
+    "animation.item.earth1": {
+      "animation_length": 4.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §l§nEarth Slam",
+          "/scoreboard players set @s antiattack 3",
+           "/playsound items.jalan @a[r=30]",
+          "/particle rex:sand",
+          "/particle rex:sandsu"
+        ],
+        "0.1": [
+          "/playanimation @s animation.earth.upper"
+        ],
+        "0.3": [
+          "/tag @s add toka",
+          "/execute as @s at @s run scriptevent no:up2n5"
+        ],
+         "0.5": [
+          "/effect @s levitation 0 0 true",
+          "/effect @s resistance 3 5 true"
+        ],
+        "4.01": [
+          "/scoreboard players set @s antiattack 0",
+          "/tag @s remove toka"
+        ],
+        "4.2": [
+          "/scoreboard players set @s cd_earth_klikjump 120"
+        ]
+      }
+    },
+    "animation.item.earth3": {
+      "animation_length": 3.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playsound items.sebelumcliff @a[r=30]",
+          "/title @s actionbar §l§nCliff Crash",
+          "/scoreboard players set @s antiattack 3",
+          "/playanimation @s animation.darkness.garp",
+          "/summon rex:tana ~~~ facing ^^^1000",
+          "/particle rex:sanduar",
+          "/tag @s add gugu"
+        ],
+        "0.25": [
+          "/particle rex:sanduar",
+          "/particle rex:sandsu",
+          "/summon rex:knockb ^^^1 facing ^^^1000"
+        ],
+        "1.63": [
+          "/execute at @e[type=rex:tana,c=1] run particle rex:sanduarb",
+          "/execute at @e[type=rex:tana,c=1] run particle rex:retaksana",
+          "/playsound items.cliff @a[r=30]",
+          "/execute at @e[type=rex:tana,c=1] run particle rex:sandimpasa",
+          "/execute at @e[type=rex:tana,c=1] run particle rex:sandse",
+          "/execute at @e[type=rex:tana,c=1] run particle rex:sandimpas",
+          "/execute at @e[type=rex:tana,c=1] run damage @e[r=9,tag=!gugu,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s"
+        ],
+        "3.4": [
+          "/tag @s remove gugu",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "3.45": [
+          "/scoreboard players set @s cd_earth_shiftjump 220"
+        ]
+      }
+    },
+    "animation.item.earth2": {
+      "animation_length": 7.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add vga",
+          "/scoreboard players set @s antiattack 3",
+          "/title @s actionbar §l§nEarth Wall"
+        ],
+        "0.75": [
+          "/particle rex:sanduar ~~~",
+          "/particle rex:sanduar ~~~",
+          "/particle rex:sands ~~~",
+          "/particle rex:retaksan ~~~",
+          "/playsound items.impas @a[r=30]",
+          "/playsound items.jalan @a[r=30]",
+          "/scoreboard players set @s antiattack 0",
+          "/summon rex:wall ~~~ facing ^^^1000"
+        ],
+        "6.0": [
+          "/effect @s resistance 0 0 true"
+        ],
+        "7.4": [
+          "/tag @s remove vga"
+        ],
+        "7.45": [
+          "/scoreboard players set @s cd_earth_shiftklik 140"
+        ]
+      }
+    },
+    "animation.item.earth4": {
+      "animation_length": 35.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §l§nSummon:Earth Golem",
+          "/scoreboard players set @s antiattack 3",
+          "/tag @s add ghuu",
+          "/summon rex:golew",
+          "/playsound items.impas @a[r=30]",
+          "/playsound items.jalan @a[r=30]"
+        ],
+         "0.1": [
+          "/inputpermission set @s movement disabled"
+         ],
+        "3.25":[
+          "/execute at @e [type=rex:golew,c=1] run particle rex:sanduarb",
+          "/execute at @e [type=rex:golew,c=1] run particle rex:sandimpasa",
+          "/execute at @e [type=rex:golew,c=1] run particle rex:retaksana",
+          "/playsound items.impas @a[r=30]",
+          "/playsound items.1imp @a[r=30]",
+          "/execute at @e [type=rex:golew,c=1] run summon rex:golem ~~~ facing ^^^1000",
+          "/inputpermission set @s movement enabled",
+          "/scoreboard players set @s antiattack 0",
+          "/playsound items.growl @a[r=30]"
+        ],
+        "34.5": [
+          "/tag @s remove ghuu"
+        ],
+        "34.8": [
+          "/scoreboard players set @s cd_earth_ulti 600"
+        ]
+      }
+    }
+  }
+}

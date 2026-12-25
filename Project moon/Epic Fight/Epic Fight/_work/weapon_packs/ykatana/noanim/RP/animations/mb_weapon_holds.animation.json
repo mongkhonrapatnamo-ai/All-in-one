@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.katana_off_hide": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        },
+        "katana-main__katana_main_body_1": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.katana_invis": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        },
+        "katana-main__katana_main_body_1": {
+          "scale": 0
+        },
+        "katana-offhand-body": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

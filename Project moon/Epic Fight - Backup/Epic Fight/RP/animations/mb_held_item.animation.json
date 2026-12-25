@@ -1,0 +1,23 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.mb.held_item_fp": {
+			"loop": true,
+			"bones": {
+				"rightitem": {
+					"rotation": [180, 0, -180],
+					"position": [0.5, 2.5, -13.5]
+				}
+			}
+		},
+		"animation.mb.held_item_tp": {
+			"loop": true,
+			"bones": {
+				"rightitem": {
+					"rotation": [0, 0, -180],
+					"position": [0.5, 1.5, -26.5]
+				}
+			}
+		}
+	}
+}

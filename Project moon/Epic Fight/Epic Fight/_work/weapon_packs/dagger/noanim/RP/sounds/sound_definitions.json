@@ -1,0 +1,41 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "mb.dagger1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/dagger1",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.dagger2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/dagger2",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.dagger3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/dagger3",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

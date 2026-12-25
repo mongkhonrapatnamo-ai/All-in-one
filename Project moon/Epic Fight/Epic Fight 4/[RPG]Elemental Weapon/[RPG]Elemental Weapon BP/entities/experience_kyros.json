@@ -1,0 +1,108 @@
+{
+  "format_version": "1.11.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "rex:exp_kyros",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "vanish": {
+        "minecraft:transformation": {
+          "into": "custom:vanish",
+          "drop_equipment": false,
+          "delay": {
+            "value": 0.5
+          }
+        }
+			}
+		},
+    "components": {
+      "minecraft:scale": {
+        "value": 1
+      },
+      "minecraft:timer": {
+        "looping": false,
+        "time": 0.1,
+        "time_down_event": {
+          "event": "vanish"
+        }
+      },
+      "minecraft:despawn": {
+				"remove_child_entities": true,
+				"filters": {
+					"all_of": [
+						{
+							"test": "is_family",
+							"subject": "self",
+							"value": "vanish"
+						}
+					]
+				}
+			},
+      "minecraft:type_family": {
+        "family": [ "damage" ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.1,
+        "height": 0.1
+      },
+      "minecraft:health": {
+        "value": 999,
+        "max": 999
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": { "test": "in_lava", "subject": "self", "operator": "==", "value": true },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 100
+      },
+      "minecraft:loot": {
+        "table": ""
+      },
+      "minecraft:nameable": {
+      },
+      "minecraft:persistent": {
+      },
+       "minecraft:experience_reward": {
+        "on_death": "2500"
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "queue_command":{
+          "command":[
+          ]
+        }
+      },
+      "vanish": {
+        "queue_command":{
+          "command":[
+              "kill @s"
+          ]
+        },
+				"add": {
+					"component_groups": [
+						"vanish"
+					]
+				}
+			}
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Dark Spear [BP]",
+    "description": "Epic Fight + Dark Spear (ต้นแบบ) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "825003d3-7515-4eba-9a8d-82a03cf6e6dc",
+    "version": [
+      1,
+      0,
+      61
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5ddf0d57-47e8-462b-b329-ae59e4c8b5f1",
+      "version": [
+        1,
+        0,
+        61
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "d5fc4169-4da4-4085-b028-c27a28a61387",
+      "version": [
+        1,
+        0,
+        61
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

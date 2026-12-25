@@ -1,0 +1,45 @@
+// สร้างโดย tools/patch_bow_fx.py — particle ของผู้ใช้ (zip สกิล) ตอนยิงธนู
+// fx_bow_shot = ยิงปกติ (เลเยอร์แขน end_bw_shot) / fx_skill_29 = สกิล 2 ตอนปล่อยลูก (mb_fx) — สกิล 1 ระเบิด = bow.js
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.fx_bow_shot": {
+      "animation_length": 0.05,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "bow_s3_streaks",
+            "locator": "mb_bw_shot"
+          },
+          {
+            "effect": "bow_s3_puff",
+            "locator": "mb_bw_shot"
+          },
+          {
+            "effect": "bow_s3_ring",
+            "locator": "mb_bw_shot"
+          }
+        ]
+      }
+    },
+    "animation.mb.fx_skill_29": {
+      "animation_length": 0.85,
+      "particle_effects": {
+        "0.45": [
+          {
+            "effect": "bow_s2_bolts",
+            "locator": "mb_bw_s2"
+          },
+          {
+            "effect": "bow_s2_glow",
+            "locator": "mb_bw_s2"
+          },
+          {
+            "effect": "bow_s2_sparks",
+            "locator": "mb_bw_s2"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - All Weapons [BP]",
+    "description": "Epic Fight อาวุธครบทุกชิ้น (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "a9b5e19e-7f63-4cca-b4cb-f6706fee35de",
+    "version": [
+      1,
+      0,
+      70
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "949d43d0-324f-4f75-83f7-7f94b8017dfd",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "5f3a7537-5d98-4bad-8787-7906a106bbf7",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

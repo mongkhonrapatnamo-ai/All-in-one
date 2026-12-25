@@ -1,0 +1,27 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.hrt_violin_bend_arms": {
+			"geometry": "Geometry.hrt_bend_arms",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			]
+		},
+		"controller.render.hrt_violin_bend_props": {
+			"geometry": "Geometry.hrt_bend_props",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.hrt_violin"
+			]
+		}
+	}
+}

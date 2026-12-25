@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Yume Shirokane [BP]",
+    "description": "Epic Fight + Yume Shirokane อย่างเดียว (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "ae503802-d833-4828-8555-5bb27c06760e",
+    "version": [
+      1,
+      0,
+      70
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e6038adf-1021-4d0b-8984-fe8dda24bfc7",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "aa36f535-fe43-415a-beec-6c8098611707",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

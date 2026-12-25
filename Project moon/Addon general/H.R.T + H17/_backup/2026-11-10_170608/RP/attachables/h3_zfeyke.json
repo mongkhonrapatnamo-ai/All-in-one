@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "starstore:skin_h3_zfeyke",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/starstore_skin/h3_zfeyke"
+      },
+      "geometry": {
+        "head": "geometry.starstore.skin.head",
+        "default": "geometry.starstore.skin.arms.slim.nohead"
+      },
+      "render_controllers": [
+        "controller.render.starstore.skin.head",
+        "controller.render.starstore.skin.h17hrt"
+      ]
+    }
+  }
+}

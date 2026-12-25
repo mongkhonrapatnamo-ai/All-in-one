@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "starstore:skin_h6_b7z0mz",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/starstore_skin/h6_b7z0mz"
+      },
+      "geometry": {
+        "default": "geometry.starstore.skin.arms.wide.nohead"
+      },
+      "render_controllers": [
+        "controller.render.starstore.skin"
+      ]
+    }
+  }
+}

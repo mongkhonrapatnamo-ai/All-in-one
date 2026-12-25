@@ -1,0 +1,195 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.rubina.rv.aw_hs_flap": {
+      "loop": true,
+      "animation_length": 100000,
+      "anim_time_update": "q.anim_time < 1 ? (q.cape_flap_amount + 1000) : (q.anim_time + (q.cape_flap_amount + 1000 - q.anim_time) * (q.delta_time > 0 ? (1 - math.pow(0.888889, math.min(q.delta_time, 0.1) * 60)) : 0.111111))",
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_rv_hs_flap = q.anim_time - 1000; return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.rubina.rv.aw_hs_lat": {
+      "loop": true,
+      "animation_length": 100000,
+      "anim_time_update": "q.anim_time < 1 ? (((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed) + 1000) : (q.anim_time + (((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed) + 1000 - q.anim_time) * (q.delta_time > 0 ? (1 - math.pow(0.888889, math.min(q.delta_time, 0.1) * 60)) : 0.111111))",
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_rv_hs_lat = q.anim_time - 1000; return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.rubina.rv.aw_eye": {
+      "loop": true,
+      "animation_length": 3.3,
+      "bones": {
+        "rv_eye": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.7": [
+              0,
+              0,
+              0
+            ],
+            "0.9": [
+              0,
+              -0.8,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.rubina.rv.aw_cape": {
+      "loop": true,
+      "bones": {
+        "rv_part1": {
+          "rotation": [
+            "v.aw_rv_hs_flap * (math.cos(query.modified_distance_moved * 18) * 13)",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part2": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(22 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part3": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(50 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part4": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(76 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part5": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(100 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part6": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(122 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 14) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part7": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(144 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 16) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_capessrtk81": {
+          "rotation": [
+            "math.lerp(0, 70, v.aw_rv_hs_flap) - 0",
+            180,
+            "26 * v.aw_rv_hs_lat"
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.rubina.rv.aw_cape2": {
+      "loop": true,
+      "bones": {
+        "rv_part8": {
+          "rotation": [
+            "v.aw_rv_hs_flap * (math.cos(query.modified_distance_moved * 18) * 13)",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part9": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(25 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part10": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(25 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part11": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(35 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part12": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part13": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 14) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_part14": {
+          "rotation": [
+            "v.aw_rv_hs_flap * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "(query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 16) + 4.5 * v.aw_rv_hs_lat"
+          ]
+        },
+        "rv_capessrtk812": {
+          "rotation": [
+            "math.lerp(0, 70, v.aw_rv_hs_flap) - 0",
+            180,
+            "26 * v.aw_rv_hs_lat"
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

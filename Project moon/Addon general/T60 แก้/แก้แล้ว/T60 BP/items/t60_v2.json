@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "t60:v2",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.helmet"
+      }
+    },
+    "components": {
+      "minecraft:icon": "t60_v2",
+      "minecraft:display_name": {
+        "value": "V2"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head"
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor",
+          "t60:hide_head",
+          "t60:hide_body",
+          "t60:hide_arms",
+          "t60:hide_legs"
+        ]
+      }
+    }
+  }
+}

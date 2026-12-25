@@ -1,0 +1,1124 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.loki.body.idle": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						0.05127,
+						-2.76795,
+						-1.87622
+					],
+					"rotation": [
+						"((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))",
+						22.5,
+						0.0
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						2.5
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						-2.5
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						0.05127,
+						-2.76795,
+						-1.87622
+					],
+					"rotation": [
+						"((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))",
+						"((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))",
+						"((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))",
+						"((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))",
+						"((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))",
+						"((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))",
+						"((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))"
+					],
+					"rotation": [
+						"((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))",
+						0.0,
+						0.0
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))",
+						"((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))"
+					],
+					"rotation": [
+						"((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))",
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						0.05127,
+						-2.76795,
+						-1.87622
+					],
+					"rotation": [
+						"(((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * (math.min(q.anim_time / 0.35, 1)) + -120)",
+						"(((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * (math.min(q.anim_time / 0.35, 1)) + 22.5)",
+						"(((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * -104.93943) : -36.7288) + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * 61.42114) : 21.4974) + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (-7.5 + ((math.min(q.anim_time, 0.35)) - 0) * -19.83571) : -14.4425) + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * 0.06004) : 0.02101) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * 0.16758) : 0.05865) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * -5.2853) : -1.84986) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * -71.42857) : -25) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (2.5 + ((math.min(q.anim_time, 0.35)) - 0) * -7.14286) : 0))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * 71.42857) : 25) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (-2.5 + ((math.min(q.anim_time, 0.35)) - 0) * 7.14286) : 0))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						0.05127,
+						-2.76795,
+						-1.87622
+					],
+					"rotation": [
+						"(((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * (math.min(q.anim_time / 0.35, 1)) + -120)",
+						"(((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + 22.5)",
+						"(((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (-36.7288 + ((math.min(q.anim_time, 0.35)) - 0) * 104.93943) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (21.4974 + ((math.min(q.anim_time, 0.35)) - 0) * -61.42114) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (-14.4425 + ((math.min(q.anim_time, 0.35)) - 0) * 19.83571) : -7.5) + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * ((1 - math.min(q.anim_time / 0.35, 1))) + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0.02101 + ((math.min(q.anim_time, 0.35)) - 0) * -0.06004) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0.05865 + ((math.min(q.anim_time, 0.35)) - 0) * -0.16758) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (-1.84986 + ((math.min(q.anim_time, 0.35)) - 0) * 5.2853) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (-25 + ((math.min(q.anim_time, 0.35)) - 0) * 71.42857) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * 7.14286) : 2.5))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (25 + ((math.min(q.anim_time, 0.35)) - 0) * -71.42857) : 0) + ((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"(((math.min(q.anim_time, 0.35)) < 0.35 ? (0 + ((math.min(q.anim_time, 0.35)) - 0) * -7.14286) : -2.5))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.idle.from.rest": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * (math.min(q.anim_time / 0.25, 1)))",
+						"((-2.76795) * (math.min(q.anim_time / 0.25, 1)))",
+						"((-1.87622) * (math.min(q.anim_time / 0.25, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.25, 1)))",
+						"((22.5) * (math.min(q.anim_time / 0.25, 1)))",
+						0.0
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.25, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((2.5) * (math.min(q.anim_time / 0.25, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((-2.5) * (math.min(q.anim_time / 0.25, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.arm": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						0.05127,
+						-2.76795,
+						-1.87622
+					],
+					"rotation": [
+						"((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))",
+						22.5,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.loki.body.idle.from.arm": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.25, 1))) + (0.05127) * (math.min(q.anim_time / 0.25, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.25, 1))) + (-2.76795) * (math.min(q.anim_time / 0.25, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.25, 1))) + (-1.87622) * (math.min(q.anim_time / 0.25, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * ((1 - math.min(q.anim_time / 0.25, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.25, 1)))",
+						"((22.5) * ((1 - math.min(q.anim_time / 0.25, 1))) + (22.5) * (math.min(q.anim_time / 0.25, 1)))",
+						0.0
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.25, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((2.5) * (math.min(q.anim_time / 0.25, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						0.0,
+						0.0,
+						"((-2.5) * (math.min(q.anim_time / 0.25, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.arm": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((22.5) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						0.0
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.rest": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						0.0
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end.from.start.1": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.85714 + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.14286 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.14286 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (22.5) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.14286 + -5.24697)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.14286 + 3.07106)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.85714 + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.14286 + -8.49179)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.14286 + 0.003)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.14286 + 0.00838)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.14286 + -0.26427)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.14286 + -3.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((2.14286) * ((1 - math.min(q.anim_time / 0.35, 1))) + (2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.14286 + 3.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((-2.14286) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end.from.start.2": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.71429 + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.28571 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.28571 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (22.5) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.28571 + -10.49394)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.28571 + 6.14211)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.71429 + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.28571 + -9.48357)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.28571 + 0.006)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.28571 + 0.01676)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.28571 + -0.52853)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.28571 + -7.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((1.78571) * ((1 - math.min(q.anim_time / 0.35, 1))) + (2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.28571 + 7.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((-1.78571) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end.from.start.3": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.57143 + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.42857 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.42857 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (22.5) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.42857 + -15.74091)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.42857 + 9.21317)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.57143 + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.42857 + -10.47536)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.42857 + 0.00901)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.42857 + 0.02514)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.42857 + -0.7928)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.42857 + -10.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((1.42857) * ((1 - math.min(q.anim_time / 0.35, 1))) + (2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.42857 + 10.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((-1.42857) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end.from.start.4": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.42857 + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.57143 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.57143 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (22.5) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.57143 + -20.98789)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.57143 + 12.28423)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.42857 + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.57143 + -11.46714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.57143 + 0.01201)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.57143 + 0.03352)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.57143 + -1.05706)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.57143 + -14.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((1.07143) * ((1 - math.min(q.anim_time / 0.35, 1))) + (2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.57143 + 14.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((-1.07143) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end.from.start.5": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.28571 + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.71429 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.71429 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (22.5) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.71429 + -26.23486)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.71429 + 15.35529)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.28571 + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.71429 + -12.45893)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.71429 + 0.01501)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.71429 + 0.04189)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.71429 + -1.32133)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.71429 + -17.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((0.71429) * ((1 - math.min(q.anim_time / 0.35, 1))) + (2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.71429 + 17.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((-0.71429) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-end.from.start.6": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.14286 + ((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.85714 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.85714 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (22.5) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.85714 + -31.48183)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.85714 + 18.42634)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.14286 + ((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.85714 + -13.45071)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.85714 + 0.01801)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.85714 + 0.05027)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.85714 + -1.58559)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.85714 + -21.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((0.35714) * ((1 - math.min(q.anim_time / 0.35, 1))) + (2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.85714 + 21.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))))",
+						0.0,
+						"((-0.35714) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.5) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.end.1": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.85714 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.14286 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.85714 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.85714 + -31.48183)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.85714 + 18.42634)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.85714 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.14286 + -13.45071)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.85714 + 0.01801)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.85714 + 0.05027)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.85714 + -1.58559)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.85714 + -21.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((0.35714) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.85714 + 21.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((-0.35714) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.end.2": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.71429 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.28571 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.71429 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.71429 + -26.23486)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.71429 + 15.35529)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.71429 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.28571 + -12.45893)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.71429 + 0.01501)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.71429 + 0.04189)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.71429 + -1.32133)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.71429 + -17.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((0.71429) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.71429 + 17.85714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((-0.71429) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.end.3": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.57143 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.42857 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.57143 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.57143 + -20.98789)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.57143 + 12.28423)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.57143 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.42857 + -11.46714)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.57143 + 0.01201)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.57143 + 0.03352)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.57143 + -1.05706)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.57143 + -14.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((1.07143) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.57143 + 14.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((-1.07143) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.end.4": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.42857 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.57143 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.42857 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.42857 + -15.74091)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.42857 + 9.21317)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.42857 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.57143 + -10.47536)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.42857 + 0.00901)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.42857 + 0.02514)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.42857 + -0.7928)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.42857 + -10.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((1.42857) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.42857)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.42857 + 10.71429)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((-1.42857) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.end.5": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.28571 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.71429 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.28571 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.28571 + -10.49394)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.28571 + 6.14211)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.28571 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.71429 + -9.48357)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.28571 + 0.006)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.28571 + 0.01676)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.28571 + -0.52853)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.28571 + -7.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((1.78571) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.28571)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.28571 + 7.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((-1.78571) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				}
+			}
+		},
+		"animation.loki.body.walk-start.from.end.6": {
+			"loop": true,
+			"animation_length": 600.0,
+			"override_previous_animation": true,
+			"bones": {
+				"rightArm": {
+					"position": [
+						"((0.05127) * ((1 - math.min(q.anim_time / 0.35, 1))) + (0.05127) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-2.76795) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-2.76795) * (math.min(q.anim_time / 0.35, 1)))",
+						"((-1.87622) * ((1 - math.min(q.anim_time / 0.35, 1))) + (-1.87622) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120))))) + 120)) * 0.14286 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-120 + ((math.mod(q.life_time, 1)) - 0) * 2) : ((math.mod(q.life_time, 1)) < 1 ? (-119 + ((math.mod(q.life_time, 1)) - 0.5) * -2) : -120)) + 120)) * 0.85714 + -120)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0) * 19.65571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 0.35) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (-120 + ((math.mod(q.life_time, 1.6)) - 0.65) * 15.28778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (-113.1205 + ((math.mod(q.life_time, 1.6)) - 1.1) * -22.93167) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-120 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : -120)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5))))) + -22.5)) * 0.14286 + 22.5)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0) * 5.81114) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 0.35) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 0.65) * 4.51978) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (24.5339 + ((math.mod(q.life_time, 1.6)) - 1.1) * -6.77967) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (22.5 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 22.5)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0))))))) * 0.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.35 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 14.16571) : ((math.mod(q.life_time, 1.6)) < 0.65 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 0.35) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.1 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.65) * 11.01778) : ((math.mod(q.life_time, 1.6)) < 1.4 ? (4.958 + ((math.mod(q.life_time, 1.6)) - 1.1) * -16.52667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 1.4) * 0) : 0)))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"leftArm": {
+					"position": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288)))) + 36.7288)) * 0.14286 + -5.24697)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-36.7288 + ((math.mod(q.life_time, 1.6)) - 0) * 76.56545) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (5.3822 + ((math.mod(q.life_time, 1.6)) - 0.55) * 108.33333) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (37.8822 + ((math.mod(q.life_time, 1.6)) - 0.85) * -141.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-4.6178 + ((math.mod(q.life_time, 1.6)) - 1.15) * -71.35778) : -36.7288))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974)))) + -21.4974)) * 0.14286 + 3.07106)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (21.4974 + ((math.mod(q.life_time, 1.6)) - 0) * -31.67) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (4.0789 + ((math.mod(q.life_time, 1.6)) - 1.15) * 38.70778) : 21.4974))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425)))) + 14.4425)) * 0.14286 + ((((math.mod(q.life_time, 1)) < 0.5 ? (-7.5 + ((math.mod(q.life_time, 1)) - 0) * -1) : ((math.mod(q.life_time, 1)) < 1 ? (-8 + ((math.mod(q.life_time, 1)) - 0.5) * 1) : -7.5)) + 7.5)) * 0.85714 + -8.49179)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (-14.4425 + ((math.mod(q.life_time, 1.6)) - 0) * -3.15855) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 0.85) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-16.1797 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.86044) : -14.4425))))) * (math.min(q.anim_time / 0.35, 1)))"
+					]
+				},
+				"rightLeg": {
+					"position": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101))) + -0.02101)) * 0.14286 + 0.003)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.02101 + ((math.mod(q.life_time, 1.6)) - 0) * -0.00405) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.25) * 0) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.02 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.00096) : 0.02101)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865))) + -0.05865)) * 0.14286 + 0.00838)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (0.05865 + ((math.mod(q.life_time, 1.6)) - 0) * -2.94844) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-0.67846 + ((math.mod(q.life_time, 1.6)) - 0.25) * 2.26152) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0 + ((math.mod(q.life_time, 1.6)) - 0.55) * 0.05586) : 0.05865)))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986))) + 1.84986)) * 0.14286 + -0.26427)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-1.84986 + ((math.mod(q.life_time, 1.6)) - 0) * -0.39594) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-1.94884 + ((math.mod(q.life_time, 1.6)) - 0.25) * 6.72947) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (0.07 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.82843) : -1.84986)))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25))))) + 25)) * 0.14286 + -3.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (-25 + ((math.mod(q.life_time, 1.6)) - 0) * 60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.25) * 58.33333) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (7.5 + ((math.mod(q.life_time, 1.6)) - 0.55) * 66.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (27.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (15 + ((math.mod(q.life_time, 1.6)) - 1.15) * -88.88889) : -25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((2.14286) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				},
+				"leftLeg": {
+					"position": [
+						0.0,
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0)))))) * 0.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * 0.31572) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (0.17365 + ((math.mod(q.life_time, 1.6)) - 0.55) * -1.61094) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-0.30963 + ((math.mod(q.life_time, 1.6)) - 0.85) * -1.72221) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-0.8263 + ((math.mod(q.life_time, 1.6)) - 1.15) * 1.83621) : 0))))) * (math.min(q.anim_time / 0.35, 1)))",
+						"(((((((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0)))))) * 0.14286)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.55 ? (0 + ((math.mod(q.life_time, 1.6)) - 0) * -1.79056) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-0.98481 + ((math.mod(q.life_time, 1.6)) - 0.55) * -2.36467) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-1.69421 + ((math.mod(q.life_time, 1.6)) - 0.85) * -0.0741) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-1.71644 + ((math.mod(q.life_time, 1.6)) - 1.15) * 3.81431) : 0))))) * (math.min(q.anim_time / 0.35, 1)))"
+					],
+					"rotation": [
+						"(((((((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25))))) + -25)) * 0.14286 + 3.57143)) * ((1 - math.min(q.anim_time / 0.35, 1))) + (((math.mod(q.life_time, 1.6)) < 0.25 ? (25 + ((math.mod(q.life_time, 1.6)) - 0) * -60) : ((math.mod(q.life_time, 1.6)) < 0.55 ? (10 + ((math.mod(q.life_time, 1.6)) - 0.25) * -66.66667) : ((math.mod(q.life_time, 1.6)) < 0.85 ? (-10 + ((math.mod(q.life_time, 1.6)) - 0.55) * -41.66667) : ((math.mod(q.life_time, 1.6)) < 1.15 ? (-22.5 + ((math.mod(q.life_time, 1.6)) - 0.85) * 33.33333) : ((math.mod(q.life_time, 1.6)) < 1.6 ? (-12.5 + ((math.mod(q.life_time, 1.6)) - 1.15) * 83.33333) : 25)))))) * (math.min(q.anim_time / 0.35, 1)))",
+						0.0,
+						"((-2.14286) * ((1 - math.min(q.anim_time / 0.35, 1))))"
+					]
+				}
+			}
+		}
+	}
+}

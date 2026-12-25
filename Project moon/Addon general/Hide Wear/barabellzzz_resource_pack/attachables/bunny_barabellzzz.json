@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "bunny:barabellzzz",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/pamobile/bunny_barabellzzz",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        // bone แรกของโมเดลชื่อ "head" -> Bedrock จับคู่ชื่อ bone กับโมเดลผู้เล่นให้เอง
+        // ตัวนี้คือ "ตัวที่ถืออยู่ในมือ" กดใช้แล้วสคริปต์จะสลับเป็น _worn ให้
+        "default": "geometry.bunny_barabellzzz"
+      },
+      "animations": {
+        "idle": "animation.new3",
+        "fold": "animation.new2"
+      },
+      "scripts": {
+        // เงื่อนไขเดียวกับตัว _worn - ดูคำอธิบายเต็มในไฟล์นั้น
+        "animate": [
+          {
+            "idle": "!c.is_first_person"
+          },
+          {
+            "fold": "!c.is_first_person && q.is_sneaking"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

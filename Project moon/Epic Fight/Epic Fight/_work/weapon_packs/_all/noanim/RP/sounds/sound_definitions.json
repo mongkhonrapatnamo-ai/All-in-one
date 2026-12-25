@@ -1,0 +1,391 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "mb.na.ds_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/ds_s3_full_cut200",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gs_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/gothic_s1_cut400",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gs_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/gothic_s2_cut600",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gs_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/gothic_s3_cut350",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gt_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/guitar_s1_cut200",
+          "volume": 0.45,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gt_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/guitar_s2_cut350",
+          "volume": 0.45,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gt_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/guitar_s3_cut350",
+          "volume": 0.45,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.sh_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/shield_s1_cut400",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.sh_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/shield_s2_cut650",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.yk_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/yume_katana_s1_cut1400",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.yk_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/yume_katana_s2_cut600",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.yk_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/yume_katana_s3_cut600",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.axe1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/axe1",
+          "volume": 0.25,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.axe2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/axe2",
+          "volume": 0.25,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.axe3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/axe3",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.dagger1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/dagger1",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.dagger2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/dagger2",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.dagger3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/dagger3",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.demon_spell": {
+      "category": "block",
+      "sounds": [
+        "sounds/mb/demon_spell"
+      ]
+    },
+    "mb.ds.slash": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/mb/dark_spear_slash",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.ds.wave": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/mb/dark_spear_wave",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.katana2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/katana2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.katana3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/katana3",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.darknslash3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/darknslash3",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.kat0916": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/kat0916",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.kat1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/kat1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.kat2_2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/kat2_2",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.kat_slish2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/slish2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.katdash": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/katdash",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.sh_boom": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/shield_s3_boom",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.sh_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/shield_s3",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.sheathe": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/sheathe",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.s.slish2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/slish2",
+          "volume": 0.5,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

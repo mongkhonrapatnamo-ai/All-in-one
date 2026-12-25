@@ -1,0 +1,196 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.nerinaskin.back-hair": {
+			"loop": true,
+			"bones": {
+				"back-hair2": {
+					"rotation": ["-query.target_x_rotation", 0, 0]
+				},
+				"group3": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 10"
+					]
+				},
+				"group4": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"group5": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(35 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"group6": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"group7": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 10"
+					]
+				},
+				"group8": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 10"
+					]
+				},
+				"group9": {
+					"rotation": [
+						"query.cape_flap_amount * (math.cos(query.modified_distance_moved * 18) * 13)",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 5"
+					]
+				},
+				"group10": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 5"
+					]
+				},
+				"group11": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 5"
+					]
+				},
+				"group12": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(35 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+					]
+				},
+				"back-hair": {
+					"rotation": [
+						"query.cape_flap_amount * (25 - math.cos(query.modified_distance_moved * 18) * 13)",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12"
+					]
+				}
+			}
+		},
+		"animation.nerinaskin.front-hair": {
+			"loop": true,
+			"bones": {
+				"left-front-hair": {
+					"rotation": [
+						"-query.cape_flap_amount * (math.cos(query.modified_distance_moved * 18) * 13)",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+					]
+				},
+				"group": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+					]
+				},
+				"group2": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+					]
+				},
+				"group15": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(35 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 5"
+					]
+				},
+				"group16": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"group17": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"group18": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 10"
+					]
+				},
+				"front-hair": {
+					"rotation": ["-query.target_x_rotation", 0, 0]
+				},
+				"right-front-hair": {
+					"rotation": [
+						"-query.cape_flap_amount * (math.cos(query.modified_distance_moved * 18) * 13)",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7"
+					]
+				},
+				"group13": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7"
+					]
+				},
+				"group14": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7"
+					]
+				},
+				"group19": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(35 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"group20": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12"
+					]
+				},
+				"group21": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 14"
+					]
+				},
+				"group22": {
+					"rotation": [
+						"-query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+						0,
+						"-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 16"
+					]
+				}
+			}
+		}
+	}
+}

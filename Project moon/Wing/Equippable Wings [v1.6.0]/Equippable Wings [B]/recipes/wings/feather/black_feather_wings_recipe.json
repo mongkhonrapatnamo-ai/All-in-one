@@ -1,0 +1,13 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "ewings:black_feather_wings_recipe" },
+        "tags": [ "crafting_table" ],
+        "pattern": [ "---", "-=-", "---" ],
+        "key": {
+            "-": { "item": "minecraft:black_dye" },
+            "=": { "tag": "feather_wings" }
+        },
+        "result": { "item": "ewings:feather_3" }
+    }
+}

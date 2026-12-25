@@ -1,0 +1,366 @@
+Epic Fight - แยกอาวุธ — อาวุธละ 2 แบบ (สร้างด้วย tools/build_weapon_packs.py 21 ต.ค. 2026)
+  มีอนิเมชั่น\    = Epic Fight + อาวุธชิ้นนั้นอย่างเดียว (ไม่ถืออาวุธ = ท่า Epic Fight มือเปล่า) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น
+  ไม่มีอนิเมชั่น\  = อาวุธชิ้นนั้น + สกิลจากสคริปต์ล้วน (ตัวผู้เล่นของเกม) — ใช้คู่ตู้เสื้อผ้า Clothes ได้
+  แต่ละโฟลเดอร์: BP + RP + .mcaddon ล็อกโค้ดแล้ว (สุ่ม UUID + ล็อก JS/JSON แบบ Test Addon Project)
+  ไอเทมชื่อเดียวกับแพ็กหลัก -> เปิดทีละแพ็ก (ห้ามเปิดคู่กับแพ็กหลัก/ตัวแยกอื่นของ Epic Fight)
+
+ต้นทาง: มีอนิเมชั่น 933 ไฟล์ (ไม่มีใครอ้างตั้งแต่ต้น 5 = ไม่แตะ) / ไม่มีอนิเมชั่น 396 ไฟล์ (ไม่มีใครอ้าง 0)
+== ขวานดารา (Axe) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:axe / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['axe'] / render controller ตัด 13 / entity geometry ตัด 13 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 292 / นิยามเสียง 8 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 370 + ย่ออย่างเดียว 28 ไฟล์
+  -> 01 ขวานดารา (Axe)\มีอนิเมชั่น (595 ไฟล์ / Epic Fight - Axe.mcaddon 3.9 MB ล็อกแล้ว)
+== ขวานดารา (Axe) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:axe / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:axe'] / skill_sounds: ท่า ['1']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 45
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 302 / นิยามเสียง 28 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 7 ไฟล์
+  -> 01 ขวานดารา (Axe)\ไม่มีอนิเมชั่น (40 ไฟล์ / Epic Fight - Axe No Animation.mcaddon 0.8 MB ล็อกแล้ว)
+== มีดคู่เงา (Dagger) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:dagger / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['dagger'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 276 / นิยามเสียง 8 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 38 ไฟล์
+  -> 02 มีดคู่เงา (Dagger)\มีอนิเมชั่น (611 ไฟล์ / Epic Fight - Dagger.mcaddon 3.7 MB ล็อกแล้ว)
+== มีดคู่เงา (Dagger) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:dagger / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:dagger'] / skill_sounds: ท่า -
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 45
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 287 / นิยามเสียง 30 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 17 ไฟล์
+  -> 02 มีดคู่เงา (Dagger)\ไม่มีอนิเมชั่น (55 ไฟล์ / Epic Fight - Dagger No Animation.mcaddon 0.5 MB ล็อกแล้ว)
+== Onimaru Kunitsuna (คาตานะ) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:onimaru_kunitsuna / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 286 / นิยามเสียง 9 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 32 ไฟล์
+  -> 03 Onimaru Kunitsuna (คาตานะ)\มีอนิเมชั่น (601 ไฟล์ / Epic Fight - Onimaru Kunitsuna.mcaddon 4.5 MB ล็อกแล้ว)
+== Onimaru Kunitsuna (คาตานะ) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:onimaru_kunitsuna / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:onimaru_kunitsuna'] / skill_sounds: ท่า ['7', '8', '9']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 45
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 292 / นิยามเสียง 25 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 11 ไฟล์
+  -> 03 Onimaru Kunitsuna (คาตานะ)\ไม่มีอนิเมชั่น (50 ไฟล์ / Epic Fight - Onimaru Kunitsuna No Animation.mcaddon 1.4 MB ล็อกแล้ว)
+== Dark Spear (หอกม่วง) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:dark_spear / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['spear', 'sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 277 / นิยามเสียง 9 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 39 ไฟล์
+  -> 04 Dark Spear (หอกม่วง)\มีอนิเมชั่น (610 ไฟล์ / Epic Fight - Dark Spear.mcaddon 3.6 MB ล็อกแล้ว)
+== Dark Spear (หอกม่วง) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:dark_spear / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:dark_spear'] / skill_sounds: ท่า ['12']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 46
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 286 / นิยามเสียง 30 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 18 ไฟล์
+  -> 04 Dark Spear (หอกม่วง)\ไม่มีอนิเมชั่น (56 ไฟล์ / Epic Fight - Dark Spear No Animation.mcaddon 0.5 MB ล็อกแล้ว)
+== Yume Katana (คาตานะ Yume) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:yume_katana / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['sword', 'ykatana'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 276 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 38 ไฟล์
+  -> 05 Yume Katana (คาตานะ Yume)\มีอนิเมชั่น (611 ไฟล์ / Epic Fight - Yume Katana.mcaddon 3.4 MB ล็อกแล้ว)
+== Yume Katana (คาตานะ Yume) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:yume_katana / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:yume_katana'] / skill_sounds: ท่า ['13', '14', '15']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 45
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 284 / นิยามเสียง 30 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 17 ไฟล์
+  -> 05 Yume Katana (คาตานะ Yume)\ไม่มีอนิเมชั่น (58 ไฟล์ / Epic Fight - Yume Katana No Animation.mcaddon 0.4 MB ล็อกแล้ว)
+== Yume Shirokane (เคียว) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:yume_shirokane / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 10
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['scythe', 'sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 306 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 7/7 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 23 ไฟล์
+  -> 06 Yume Shirokane (เคียว)\มีอนิเมชั่น (580 ไฟล์ / Epic Fight - Yume Shirokane.mcaddon 3.6 MB ล็อกแล้ว)
+== Yume Shirokane (เคียว) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:yume_shirokane / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 10
+  input.js: ปุ่มของ - (ไม่มีสกิล) / skill_sounds: ท่า -
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 46
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 317 / นิยามเสียง 33 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 10 + ย่ออย่างเดียว 2 ไฟล์
+  -> 06 Yume Shirokane (เคียว)\ไม่มีอนิเมชั่น (26 ไฟล์ / Epic Fight - Yume Shirokane No Animation.mcaddon 0.4 MB ล็อกแล้ว)
+== Guitasyckle (กีตาร์เคียว) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:guitasyckle / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['axe', 'guitar'] / render controller ตัด 12 / entity geometry ตัด 12 textures ตัด 10
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 276 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 371 + ย่ออย่างเดียว 41 ไฟล์
+  -> 07 Guitasyckle (กีตาร์เคียว)\มีอนิเมชั่น (611 ไฟล์ / Epic Fight - Guitasyckle.mcaddon 3.7 MB ล็อกแล้ว)
+== Guitasyckle (กีตาร์เคียว) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:guitasyckle / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:guitasyckle'] / skill_sounds: ท่า ['19', '20', '21']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 46
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 284 / นิยามเสียง 30 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 20 ไฟล์
+  -> 07 Guitasyckle (กีตาร์เคียว)\ไม่มีอนิเมชั่น (58 ไฟล์ / Epic Fight - Guitasyckle No Animation.mcaddon 0.8 MB ล็อกแล้ว)
+== Gothic Sword (ดาบหมู) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:gothic_sword / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['gothic', 'sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 268 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 42 ไฟล์
+  -> 08 Gothic Sword (ดาบหมู)\มีอนิเมชั่น (619 ไฟล์ / Epic Fight - Gothic Sword.mcaddon 6.8 MB ล็อกแล้ว)
+== Gothic Sword (ดาบหมู) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:gothic_sword / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:gothic_sword'] / skill_sounds: ท่า ['22', '23', '24']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 46
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 276 / นิยามเสียง 30 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 21 ไฟล์
+  -> 08 Gothic Sword (ดาบหมู)\ไม่มีอนิเมชั่น (66 ไฟล์ / Epic Fight - Gothic Sword No Animation.mcaddon 3.9 MB ล็อกแล้ว)
+== Aegis Shield (โล่) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:aegis_shield / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['shield', 'sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 258 / นิยามเสียง 11 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 49 ไฟล์
+  -> 09 Aegis Shield (โล่)\มีอนิเมชั่น (629 ไฟล์ / Epic Fight - Aegis Shield.mcaddon 3.4 MB ล็อกแล้ว)
+== Aegis Shield (โล่) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:aegis_shield / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:aegis_shield'] / skill_sounds: ท่า ['25', '26', '27']
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 44
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 261 / นิยามเสียง 29 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 9/9 ไฟล์ / JSON เข้ารหัส 10 + ย่ออย่างเดียว 28 ไฟล์
+  -> 09 Aegis Shield (โล่)\ไม่มีอนิเมชั่น (83 ไฟล์ / Epic Fight - Aegis Shield No Animation.mcaddon 0.9 MB ล็อกแล้ว)
+== Lance (หอกปา) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:lance / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ ['mb:lance_stuck', 'mb:thrown_lance'] / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['lance', 'sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 304 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 375 + ย่ออย่างเดียว 23 ไฟล์
+  -> 10 Lance (หอกปา)\มีอนิเมชั่น (587 ไฟล์ / Epic Fight - Lance.mcaddon 3.5 MB ล็อกแล้ว)
+== Lance (หอกปา) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:lance / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ ['mb:lance_stuck', 'mb:thrown_lance'] / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ - (ไม่มีสกิล) / skill_sounds: ท่า -
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 43
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 315 / นิยามเสียง 33 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 17 + ย่ออย่างเดียว 2 ไฟล์
+  -> 10 Lance (หอกปา)\ไม่มีอนิเมชั่น (33 ไฟล์ / Epic Fight - Lance No Animation.mcaddon 0.3 MB ล็อกแล้ว)
+== Reigirisu — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:reigirisu / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 10
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['reigirisu', 'sword'] / render controller ตัด 14 / entity geometry ตัด 14 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 306 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 7/7 ไฟล์ / JSON เข้ารหัส 369 + ย่ออย่างเดียว 23 ไฟล์
+  -> 11 Reigirisu\มีอนิเมชั่น (580 ไฟล์ / Epic Fight - Reigirisu.mcaddon 3.4 MB ล็อกแล้ว)
+== Reigirisu — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:reigirisu / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 10
+  input.js: ปุ่มของ - (ไม่มีสกิล) / skill_sounds: ท่า -
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 46
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 317 / นิยามเสียง 33 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 7/7 ไฟล์ / JSON เข้ารหัส 9 + ย่ออย่างเดียว 2 ไฟล์
+  -> 11 Reigirisu\ไม่มีอนิเมชั่น (24 ไฟล์ / Epic Fight - Reigirisu No Animation.mcaddon 0.2 MB ล็อกแล้ว)
+== Sci-Fi Bow (ธนู) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:bow / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun'] / ตัด ['mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['demon_spell', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  ui/: ตัด (ของ DEMON Spell)
+  ตัวแปรถือ: เหลือ ['bow'] / render controller ตัด 13 / entity geometry ตัด 13 textures ตัด 11
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 291 / นิยามเสียง 11 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 377 + ย่ออย่างเดียว 32 ไฟล์
+  -> 12 Sci-Fi Bow (ธนู)\มีอนิเมชั่น (602 ไฟล์ / Epic Fight - Sci-Fi Bow.mcaddon 3.7 MB ล็อกแล้ว)
+== Sci-Fi Bow (ธนู) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:bow / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun'] / ตัด ['mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['demon_spell', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 9
+  input.js: ปุ่มของ ['mb:bow'] / skill_sounds: ท่า -
+  ui/: ตัด (ของ DEMON Spell)
+  คลิป: ตัด 41
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 301 / นิยามเสียง 33 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 18 + ย่ออย่างเดียว 11 ไฟล์
+  -> 12 Sci-Fi Bow (ธนู)\ไม่มีอนิเมชั่น (49 ไฟล์ / Epic Fight - Sci-Fi Bow No Animation.mcaddon 0.5 MB ล็อกแล้ว)
+== DEMON Spell (เวท) — มีอนิเมชั่น
+  ไอเทม: เหลือ mb:demon_spell / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'lance_throw', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 10
+  ตัวแปรถือ: เหลือ - / render controller ตัด 15 / entity geometry ตัด 15 textures ตัด 12
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 301 / นิยามเสียง 10 / ไอคอน 11
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 368 + ย่ออย่างเดียว 28 ไฟล์
+  -> 13 DEMON Spell (เวท)\มีอนิเมชั่น (588 ไฟล์ / Epic Fight - DEMON Spell.mcaddon 3.7 MB ล็อกแล้ว)
+== DEMON Spell (เวท) — ไม่มีอนิเมชั่น
+  ไอเทม: เหลือ mb:demon_spell / ตัด 12
+  attachable: ตัด 12
+  entity: เหลือ - / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance']
+  สคริปต์: ตัด ['bow', 'guard_na', 'lance_throw', 'scythe_combo', 'skill_axe', 'skill_dagger', 'skill_gothic', 'skill_guitar', 'skill_katana', 'skill_shield', 'skill_spear', 'skill_ykatana'] (main.js ตัด import ตาม) / lore ตัด 10
+  input.js: ปุ่มของ - (ไม่มีสกิล) / skill_sounds: ท่า -
+  คลิป: ตัด 51
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 311 / นิยามเสียง 32 / ไอคอน 12
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 8/8 ไฟล์ / JSON เข้ารหัส 7 + ย่ออย่างเดียว 7 ไฟล์
+  -> 13 DEMON Spell (เวท)\ไม่มีอนิเมชั่น (31 ไฟล์ / Epic Fight - DEMON Spell No Animation.mcaddon 0.5 MB ล็อกแล้ว)
+== Epic Fight - อาวุธทั้งหมด — มีอนิเมชั่น (13 ชิ้น)
+  ไอเทม: เหลือ mb:aegis_shield, mb:axe, mb:bow, mb:dagger, mb:dark_spear, mb:demon_spell, mb:gothic_sword, mb:guitasyckle, mb:lance, mb:onimaru_kunitsuna, mb:reigirisu, mb:yume_katana, mb:yume_shirokane / ตัด 0
+  attachable: ตัด 0
+  entity: เหลือ ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance'] / ตัด []
+  สคริปต์: ตัด [] (main.js ตัด import ตาม) / lore ตัด 0
+  ตัวแปรถือ: เหลือ ['axe', 'bow', 'dagger', 'gothic', 'guitar', 'lance', 'reigirisu', 'scythe', 'shield', 'spear', 'sword', 'ykatana'] / render controller ตัด 0 / entity geometry ตัด 0 textures ตัด 0
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 0 / นิยามเสียง 0 / ไอคอน 0
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 18/18 ไฟล์ / JSON เข้ารหัส 432 + ย่ออย่างเดียว 160 ไฟล์
+  -> มีอนิเมชั่น (933 ไฟล์ / Epic Fight - All Weapons.mcaddon 11.1 MB ล็อกแล้ว)
+== Epic Fight - อาวุธทั้งหมด — ไม่มีอนิเมชั่น (13 ชิ้น)
+  ไอเทม: เหลือ mb:aegis_shield, mb:axe, mb:bow, mb:dagger, mb:dark_spear, mb:demon_spell, mb:gothic_sword, mb:guitasyckle, mb:lance, mb:onimaru_kunitsuna, mb:reigirisu, mb:yume_katana, mb:yume_shirokane / ตัด 0
+  attachable: ตัด 0
+  entity: เหลือ ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance'] / ตัด []
+  สคริปต์: ตัด [] (main.js ตัด import ตาม) / lore ตัด 0
+  input.js: ปุ่มของ ['mb:axe', 'mb:dagger', 'mb:onimaru_kunitsuna', 'mb:dark_spear', 'mb:yume_katana', 'mb:gothic_sword', 'mb:guitasyckle', 'mb:aegis_shield', 'mb:bow'] / skill_sounds: ท่า ['1', '7', '8', '9', '12', '13', '14', '15', '19', '20', '21', '22', '23', '24', '25', '26', '27']
+  คลิป: ตัด 0
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 0 / นิยามเสียง 0 / ไอคอน 0
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 20/20 ไฟล์ / JSON เข้ารหัส 64 + ย่ออย่างเดียว 139 ไฟล์
+  -> ไม่มีอนิเมชั่น (396 ไฟล์ / Epic Fight - All Weapons No Animation.mcaddon 9.3 MB ล็อกแล้ว)
+== Epic Fight - อาวุธทั้งหมด — ตู้เสื้อผ้า (13 ชิ้น)
+  ไอเทม: เหลือ mb:aegis_shield, mb:axe, mb:bow, mb:dagger, mb:dark_spear, mb:demon_spell, mb:gothic_sword, mb:guitasyckle, mb:lance, mb:onimaru_kunitsuna, mb:reigirisu, mb:yume_katana, mb:yume_shirokane / ตัด 0
+  attachable: ตัด 0
+  entity: เหลือ ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun', 'mb:lance_stuck', 'mb:thrown_lance'] / ตัด []
+  สคริปต์: ตัด [] (main.js ตัด import ตาม) / lore ตัด 0
+  ตัวแปรถือ: เหลือ ['axe', 'bow', 'dagger', 'gothic', 'guitar', 'lance', 'reigirisu', 'scythe', 'shield', 'spear', 'sword', 'ykatana'] / render controller ตัด 0 / entity geometry ตัด 0 textures ตัด 0
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 0 / นิยามเสียง 0 / ไอคอน 0
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 29/29 ไฟล์ / JSON เข้ารหัส 449 + ย่ออย่างเดียว 177 ไฟล์
+  -> ตู้เสื้อผ้า (1135 ไฟล์ / Epic Fight - All Weapons Wardrobe.mcaddon 19.1 MB ล็อกแล้ว)
+== Epic Fight - ไม่มีธนู — มีอนิเมชั่น (12 ชิ้น)
+  ไอเทม: เหลือ mb:aegis_shield, mb:axe, mb:dagger, mb:dark_spear, mb:demon_spell, mb:gothic_sword, mb:guitasyckle, mb:lance, mb:onimaru_kunitsuna, mb:reigirisu, mb:yume_katana, mb:yume_shirokane / ตัด 1
+  attachable: ตัด 1
+  entity: เหลือ ['mb:lance_stuck', 'mb:thrown_lance'] / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun']
+  สคริปต์: ตัด ['bow'] (main.js ตัด import ตาม) / lore ตัด 1
+  ตัวแปรถือ: เหลือ ['axe', 'dagger', 'gothic', 'guitar', 'lance', 'reigirisu', 'scythe', 'shield', 'spear', 'sword', 'ykatana'] / render controller ตัด 2 / entity geometry ตัด 2 textures ตัด 1
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 18 / นิยามเสียง 0 / ไอคอน 1
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 17/17 ไฟล์ / JSON เข้ารหัส 420 + ย่ออย่างเดียว 151 ไฟล์
+  -> มีอนิเมชั่น (906 ไฟล์ / Epic Fight - No Bow.mcaddon 10.7 MB ล็อกแล้ว)
+== Epic Fight - ไม่มีธนู — ไม่มีอนิเมชั่น (12 ชิ้น)
+  ไอเทม: เหลือ mb:aegis_shield, mb:axe, mb:dagger, mb:dark_spear, mb:demon_spell, mb:gothic_sword, mb:guitasyckle, mb:lance, mb:onimaru_kunitsuna, mb:reigirisu, mb:yume_katana, mb:yume_shirokane / ตัด 1
+  attachable: ตัด 1
+  entity: เหลือ ['mb:lance_stuck', 'mb:thrown_lance'] / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun']
+  สคริปต์: ตัด ['bow'] (main.js ตัด import ตาม) / lore ตัด 1
+  input.js: ปุ่มของ ['mb:axe', 'mb:dagger', 'mb:onimaru_kunitsuna', 'mb:dark_spear', 'mb:yume_katana', 'mb:gothic_sword', 'mb:guitasyckle', 'mb:aegis_shield'] / skill_sounds: ท่า ['1', '7', '8', '9', '12', '13', '14', '15', '19', '20', '21', '22', '23', '24', '25', '26', '27']
+  คลิป: ตัด 7
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 16 / นิยามเสียง 0 / ไอคอน 1
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 19/19 ไฟล์ / JSON เข้ารหัส 54 + ย่ออย่างเดียว 130 ไฟล์
+  -> ไม่มีอนิเมชั่น (371 ไฟล์ / Epic Fight - No Bow No Animation.mcaddon 8.9 MB ล็อกแล้ว)
+== Epic Fight - ไม่มีธนู — ตู้เสื้อผ้า (12 ชิ้น)
+  ไอเทม: เหลือ mb:aegis_shield, mb:axe, mb:dagger, mb:dark_spear, mb:demon_spell, mb:gothic_sword, mb:guitasyckle, mb:lance, mb:onimaru_kunitsuna, mb:reigirisu, mb:yume_katana, mb:yume_shirokane / ตัด 1
+  attachable: ตัด 1
+  entity: เหลือ ['mb:lance_stuck', 'mb:thrown_lance'] / ตัด ['mb:bow_arrow', 'mb:bow_arrow_blast', 'mb:bow_arrow_stun']
+  สคริปต์: ตัด ['bow'] (main.js ตัด import ตาม) / lore ตัด 1
+  ตัวแปรถือ: เหลือ ['axe', 'dagger', 'gothic', 'guitar', 'lance', 'reigirisu', 'scythe', 'shield', 'spear', 'sword', 'ykatana'] / render controller ตัด 2 / entity geometry ตัด 2 textures ตัด 1
+  ตัดของที่ไม่มีใครอ้าง: ไฟล์ 17 / นิยามเสียง 0 / ไอคอน 0
+  🎲 สุ่ม UUID ใหม่ 5 ตัวใน 2 manifest (dependencies ชี้ตัวใหม่แล้ว)
+  🔒 ล็อกโค้ด: JS 28/28 ไฟล์ / JSON เข้ารหัส 437 + ย่ออย่างเดียว 168 ไฟล์
+  -> ตู้เสื้อผ้า (1109 ไฟล์ / Epic Fight - No Bow Wardrobe.mcaddon 18.7 MB ล็อกแล้ว)

@@ -1,0 +1,183 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.hrt_violin.first_person_play": {
+			"initial_state": "start",
+			"states": {
+				"start": {
+					"animations": [
+						"fp_start"
+					],
+					"transitions": [
+						{
+							"loop": "query.all_animations_finished"
+						}
+					]
+				},
+				"loop": {
+					"animations": [
+						"fp_loop"
+					]
+				}
+			}
+		},
+		"controller.animation.hrt.violin_player": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"n_start": "!variable.is_first_person && variable.hrt_violin == 1"
+						},
+						{
+							"n_end": "!variable.is_first_person && variable.hrt_violin == 2"
+						},
+						{
+							"b_start": "!variable.is_first_person && variable.hrt_violin == 3"
+						},
+						{
+							"b_end": "!variable.is_first_person && variable.hrt_violin == 4"
+						}
+					]
+				},
+				"fp": {
+					"transitions": [
+						{
+							"b_loop": "!variable.is_first_person && variable.hrt_violin == 3"
+						},
+						{
+							"b_end": "!variable.is_first_person && variable.hrt_violin == 4"
+						},
+						{
+							"n_loop": "!variable.is_first_person && variable.hrt_violin == 1"
+						},
+						{
+							"n_end": "!variable.is_first_person && variable.hrt_violin == 2"
+						},
+						{
+							"default": "!variable.is_first_person"
+						}
+					]
+				},
+				"n_start": {
+					"animations": [
+						"hrt_n_start"
+					],
+					"transitions": [
+						{
+							"fp": "variable.is_first_person"
+						},
+						{
+							"n_loop": "variable.hrt_violin == 1 && query.all_animations_finished"
+						},
+						{
+							"n_end": "variable.hrt_violin == 2"
+						},
+						{
+							"default": "variable.hrt_violin != 1 && variable.hrt_violin != 2"
+						}
+					]
+				},
+				"n_loop": {
+					"animations": [
+						"hrt_n_loop"
+					],
+					"transitions": [
+						{
+							"fp": "variable.is_first_person"
+						},
+						{
+							"n_end": "variable.hrt_violin == 2"
+						},
+						{
+							"default": "variable.hrt_violin != 1 && variable.hrt_violin != 2"
+						}
+					]
+				},
+				"n_end": {
+					"animations": [
+						"hrt_n_end"
+					],
+					"transitions": [
+						{
+							"fp": "variable.is_first_person"
+						},
+						{
+							"default": "variable.hrt_violin != 2"
+						}
+					]
+				},
+				"b_start": {
+					"animations": [
+						"hrt_b_start"
+					],
+					"transitions": [
+						{
+							"fp": "variable.is_first_person"
+						},
+						{
+							"b_loop": "variable.hrt_violin == 3 && query.all_animations_finished"
+						},
+						{
+							"b_end": "variable.hrt_violin == 4"
+						},
+						{
+							"default": "variable.hrt_violin != 3 && variable.hrt_violin != 4"
+						}
+					]
+				},
+				"b_loop": {
+					"animations": [
+						"hrt_b_loop"
+					],
+					"transitions": [
+						{
+							"fp": "variable.is_first_person"
+						},
+						{
+							"b_end": "variable.hrt_violin == 4"
+						},
+						{
+							"default": "variable.hrt_violin != 3 && variable.hrt_violin != 4"
+						}
+					]
+				},
+				"b_end": {
+					"animations": [
+						"hrt_b_end"
+					],
+					"transitions": [
+						{
+							"fp": "variable.is_first_person"
+						},
+						{
+							"default": "variable.hrt_violin != 4"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.hrt.look_at_target": {
+			"initial_state": "look",
+			"states": {
+				"look": {
+					"animations": [
+						"hrt_vanilla_look_at_target"
+					],
+					"transitions": [
+						{
+							"still": "variable.hrt_violin > 0"
+						}
+					]
+				},
+				"still": {
+					"transitions": [
+						{
+							"look": "variable.hrt_violin == 0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

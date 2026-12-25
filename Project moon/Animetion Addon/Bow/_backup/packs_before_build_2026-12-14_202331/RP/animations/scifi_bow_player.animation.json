@@ -1,0 +1,58 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.scifi_bow.player.hold": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "(v.is_first_person ?? 0) ? 0 : (-12)",
+            "(v.is_first_person ?? 0) ? 0 : (-0)",
+            "(v.is_first_person ?? 0) ? 0 : (0)"
+          ]
+        }
+      }
+    },
+    "animation.scifi_bow.player.draw": {
+      "loop": true,
+      "animation_length": 600,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "(v.is_first_person ?? 0) ? 0 : ((q.anim_time < 0.35 ? (-12 + -222.86 * (q.anim_time - 0)) : (-90)) + q.target_x_rotation * math.clamp(q.anim_time / 0.35, 0, 1))",
+            "(v.is_first_person ?? 0) ? 0 : ((q.anim_time < 0.35 ? (-0 + -57.143 * (q.anim_time - 0)) : (-20)) + q.target_y_rotation * math.clamp(q.anim_time / 0.35, 0, 1))",
+            "(v.is_first_person ?? 0) ? 0 : (0)"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "(v.is_first_person ?? 0) ? 0 : (-84 + q.target_x_rotation * math.clamp(q.anim_time / 0.35, 0, 1))",
+            "(v.is_first_person ?? 0) ? 0 : (68 + q.target_y_rotation * math.clamp(q.anim_time / 0.35, 0, 1))",
+            "(v.is_first_person ?? 0) ? 0 : (0)"
+          ]
+        }
+      }
+    },
+    "animation.scifi_bow.player.release": {
+      "loop": true,
+      "animation_length": 600,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "(v.is_first_person ?? 0) ? 0 : ((q.anim_time < 0.08 ? (-90 + -75 * (q.anim_time - 0)) : ((q.anim_time < 0.35 ? (-96 + 311.11 * (q.anim_time - 0.08)) : (-12)))) + q.target_x_rotation * (1 - math.clamp(q.anim_time / 0.35, 0, 1)))",
+            "(v.is_first_person ?? 0) ? 0 : ((q.anim_time < 0.08 ? (-20 + 0 * (q.anim_time - 0)) : ((q.anim_time < 0.35 ? (-20 + 74.074 * (q.anim_time - 0.08)) : (-0)))) + q.target_y_rotation * (1 - math.clamp(q.anim_time / 0.35, 0, 1)))",
+            "(v.is_first_person ?? 0) ? 0 : (0)"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "(v.is_first_person ?? 0) ? 0 : ((q.anim_time < 0.08 ? (-84 + 50 * (q.anim_time - 0)) : (-80)) + q.target_x_rotation * (1 - math.clamp(q.anim_time / 0.35, 0, 1)))",
+            "(v.is_first_person ?? 0) ? 0 : ((q.anim_time < 0.08 ? (68 + 175 * (q.anim_time - 0)) : (82)) + q.target_y_rotation * (1 - math.clamp(q.anim_time / 0.35, 0, 1)))",
+            "(v.is_first_person ?? 0) ? 0 : (0)"
+          ]
+        }
+      }
+    }
+  }
+}

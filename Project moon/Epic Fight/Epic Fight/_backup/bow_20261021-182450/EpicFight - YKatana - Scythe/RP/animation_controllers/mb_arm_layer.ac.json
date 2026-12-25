@@ -1,0 +1,281 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// เลเยอร์เฉพาะแขน ทับท่าที่ c.mb_body วางไว้: กางโล่ (_n มือเปล่า/_g ถืออาวุธ x _l มือซ้าย/_r มือขวา) / กิน / กล้องส่องทางไกล
+// ไม่กางโล่ระหว่างสกิลหรือท่าตี (v.mb_block คิดใน pre_animation) — ย่อ + โล่มือซ้าย จะได้ไม่ทับท่าสกิล
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_arm_layer": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "off": "1.0"
+            }
+          ]
+        },
+        "off": {
+          "transitions": [
+            {
+              "hold_g_l": "v.mb_block_l && v.mb_armed >= 0.5"
+            },
+            {
+              "hold_n_l": "v.mb_block_l"
+            },
+            {
+              "hold_g_r": "v.mb_block_r && v.mb_armed >= 0.5"
+            },
+            {
+              "hold_n_r": "v.mb_block_r"
+            },
+            { "hold_ms": "v.mb_shield_up" },
+            { "hold_bw": "v.mb_bow_aim" },
+            { "hold_ln": "v.mb_ln_aim" },
+            {
+              "spyglass": "v.mb_spyglass"
+            },
+            {
+              "eat": "v.mb_eat"
+            }
+          ]
+        },
+        // >>> bow aim (สร้างโดย tools/patch_bow_aim.py — แก้ในสคริปต์แล้วรันใหม่ ห้ามแก้มือ)
+        // (18 ต.ค.) ธนู: ง้าง (tools/build_bow.py) — คลิปทับตัวบน (override) ขาเดินตามท่าเดิน / ปล่อย = end_bw 0.25 วิ
+        // (21 ต.ค. 18:00) ท่ายืน/เดิน/ย่อ/ย่อเดิน อยู่ใน state นี้ สลับทันทีตามท่าตัว (v.mb_bw_pose) — ไม่มีท่า Start/End (ผู้ใช้เอาออก)
+        //   ไม่เปลี่ยน state ระหว่างง้าง = ไม่มีเบลนด์ซ้อนคลิป override (เดิมกระตุกกลับท่ายืนตอนง้างสุด 0.6 วิ)
+        "hold_bw": {
+          "animations": [ { "mb.bow_aim": "v.mb_bw_pose == 0.0" }, { "mb.bow_aim_walk": "v.mb_bw_pose == 1.0" }, { "mb.bow_aim_crouch": "v.mb_bw_pose == 2.0" }, { "mb.bow_aim_cwalk": "v.mb_bw_pose == 3.0" } ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "end_bw_shot": "!v.mb_bow_aim && v.mb_hold_bow && !q.is_using_item && q.life_time - v.mb_sh >= 0.3" }, { "end_bw": "!v.mb_bow_aim" } ],
+          "blend_transition": 0.15
+        },
+        // <<< bow aim
+        "end_bw": {
+          "animations": [ { "mb.bow_aim_end": "1.0" } ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "hold_bw": "v.mb_bow_aim" }, { "off": "q.life_time - v.mb_sh >= 0.25" } ],
+          "blend_transition": 0.2
+        },
+        // (19 ต.ค.) ยิงปกติจริง (ง้างพอ) = end_bw + particle ของผู้ใช้ (tools/patch_bow_fx.py)
+        "end_bw_shot": {
+          "animations": [ { "mb.bow_aim_end": "1.0" }, "mb.fx_bow_shot" ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "hold_bw": "v.mb_bow_aim" }, { "off": "q.life_time - v.mb_sh >= 0.25" } ],
+          "blend_transition": 0.2
+        },
+        // (20 ต.ค.) หอก Lance ง้างปา (tools/patch_lance_arm.py) — แขนสองข้าง + หอก ทับท่ายืน/เดิน/ย่อของหอก (ขาเดินได้)
+        "hold_ln": {
+          "animations": [ { "mb.lance_hold_arm": "1.0" } ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "end_ln": "!v.mb_ln_aim && q.life_time - v.mb_sh >= 0.5" }, { "off": "!v.mb_ln_aim" } ],
+          "blend_transition": 0.15
+        },
+        "end_ln": {
+          "animations": [ { "mb.lance_end_arm": "1.0" } ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "hold_ln": "v.mb_ln_aim" }, { "off": "q.life_time - v.mb_sh >= 0.2" } ],
+          "blend_transition": 0.1
+        },
+        // (8 ต.ค.) โล่ Aegis: ยกกัน (tools/build_weapons5.py) — สคริปต์ shield_guard.js กันดาเมจตอน q.is_using_item
+        "hold_ms": {
+          "animations": [ { "mb.shield_block": "1.0" } ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "end_ms": "!v.mb_shield_up" } ]
+        },
+        "end_ms": {
+          "animations": [ { "mb.shield_block_end": "1.0" } ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [ { "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack" }, { "hold_ms": "v.mb_shield_up" }, { "off": "q.life_time - v.mb_sh >= 0.25" } ]
+        },
+        "spyglass": {
+          "animations": [
+            {
+              "mb.spyglass": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "spyglass_end": "!v.mb_spyglass"
+            }
+          ]
+        },
+        "spyglass_end": {
+          "animations": [
+            {
+              "mb.spyglass_end": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_spyglass || q.life_time - v.mb_sh >= 0.6"
+            }
+          ]
+        },
+        "eat": {
+          "animations": [
+            {
+              "mb.eat_arm": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "!v.mb_eat"
+            }
+          ]
+        },
+        "hold_n_l": {
+          "animations": [
+            {
+              "mb.shield_n_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_n_l": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_l || !(v.mb_armed < 0.5)"
+            }
+          ]
+        },
+        "end_n_l": {
+          "animations": [
+            {
+              "mb.shield_end_n_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        },
+        "hold_g_l": {
+          "animations": [
+            {
+              "mb.shield_g_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_g_l": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_l || !(v.mb_armed >= 0.5)"
+            }
+          ]
+        },
+        "end_g_l": {
+          "animations": [
+            {
+              "mb.shield_end_g_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        },
+        "hold_n_r": {
+          "animations": [
+            {
+              "mb.shield_n_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_n_r": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_r || !(v.mb_armed < 0.5)"
+            }
+          ]
+        },
+        "end_n_r": {
+          "animations": [
+            {
+              "mb.shield_end_n_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        },
+        "hold_g_r": {
+          "animations": [
+            {
+              "mb.shield_g_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_g_r": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_r || !(v.mb_armed >= 0.5)"
+            }
+          ]
+        },
+        "end_g_r": {
+          "animations": [
+            {
+              "mb.shield_end_g_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

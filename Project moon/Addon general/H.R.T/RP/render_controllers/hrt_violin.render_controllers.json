@@ -1,0 +1,88 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.hrt_player.third_person": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"helmet": "variable.helmet_layer_visible"
+				},
+				{
+					"leftLegging": "variable.leg_layer_visible"
+				},
+				{
+					"rightLegging": "variable.leg_layer_visible"
+				},
+				{
+					"leftBoot": "variable.boot_layer_visible"
+				},
+				{
+					"rightBoot": "variable.boot_layer_visible"
+				},
+				{
+					"leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+				},
+				{
+					"rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+				},
+				{
+					"bodyArmor": "variable.chest_layer_visible"
+				},
+				{
+					"leftArmArmor": "(variable.chest_layer_visible) && !variable.hrt_violin_bend"
+				},
+				{
+					"rightArmArmor": "(variable.chest_layer_visible) && !variable.hrt_violin_bend"
+				},
+				{
+					"belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+				},
+				{
+					"rightArm": "!variable.hrt_violin_bend"
+				},
+				{
+					"rightSleeve": "!variable.hrt_violin_bend"
+				},
+				{
+					"leftArm": "!variable.hrt_violin_bend"
+				},
+				{
+					"leftSleeve": "!variable.hrt_violin_bend"
+				}
+			]
+		},
+		"controller.render.hrt_violin_props_bend": {
+			"geometry": "Geometry.hrt_props_bend",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.hrt_violin"
+			]
+		},
+		"controller.render.hrt_violin_bend_arms": {
+			"geometry": "variable.hrt_slim ? Geometry.hrt_bend_arms_slim : Geometry.hrt_bend_arms",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			]
+		}
+	}
+}

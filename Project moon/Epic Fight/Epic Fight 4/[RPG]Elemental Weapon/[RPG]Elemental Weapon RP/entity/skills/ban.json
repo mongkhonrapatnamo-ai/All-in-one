@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rex:ban",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "default": "textures/entity/skills/rantai"
+      },
+      "geometry": {
+        "default": "geometry.ban"
+      },
+      "scripts": {
+        "animate": [
+          "move",
+          {
+              "move": "query.is_moving"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.ban.tai"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

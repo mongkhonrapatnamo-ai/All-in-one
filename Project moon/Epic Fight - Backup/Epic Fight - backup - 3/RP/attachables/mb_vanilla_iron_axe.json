@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "minecraft:iron_axe",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/iron_axe"
+      },
+      "geometry": {
+        "default": "geometry.mb_flat_item"
+      },
+      "animations": {
+        "hold": "animation.mb.attach_hold_third",
+        "hide": "animation.mb.attach_hide"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.mb_at_rx = 0.0;",
+          "v.mb_at_ry = 0.0;",
+          "v.mb_at_rz = 0.0;",
+          "v.mb_at_x = 0.0;",
+          "v.mb_at_y = -4.0;",
+          "v.mb_at_z = 2.0;",
+          "v.mb_at_scale = 1.0;"
+        ],
+        "animate": [
+          {
+            "hold": "c.item_slot == 'main_hand' && !c.is_first_person"
+          },
+          {
+            "hide": "c.item_slot != 'main_hand' || c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mb_flat_item"
+      ]
+    }
+  }
+}

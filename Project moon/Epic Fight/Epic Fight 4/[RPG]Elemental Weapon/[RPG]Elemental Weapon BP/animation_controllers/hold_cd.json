@@ -1,0 +1,27 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.hold_cd_a": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "hold_cd": "(query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:leaf') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_leaf_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grav') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_grav_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:loght') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_loght_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:bluf') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_bluf_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grimo') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_grimo_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:mun') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_mun_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:ice') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_ice_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:earth') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_earth_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magmar') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_magmar_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_plaguevo_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thunder') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_thunder_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:darkn') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_darkn_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:crim') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_crim_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:trid') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_trid_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:api') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_api_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:gret') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_gret_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:greton') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_greton_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:smoke') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_smoke_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:soul') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_soul_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_shado_hold') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thorn') && !query.is_sneaking && query.is_using_item && query.scoreboard('cd_thorn_hold') >= 2) || query.scoreboard('cheat_mode') >= 1"
+                        }
+                    ]
+                },
+                "hold_cd": {
+                    "transitions": [
+                        {
+                            "default": "(query.all_animations_finished)"
+                        }
+                    ],
+                    "animations": [
+                        "hold_cd_animation"
+                    ]
+                }
+            }
+        }
+    }
+}

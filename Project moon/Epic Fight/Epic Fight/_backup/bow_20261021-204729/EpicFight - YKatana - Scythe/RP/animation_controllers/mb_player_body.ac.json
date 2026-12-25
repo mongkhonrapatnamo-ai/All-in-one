@@ -1,0 +1,4509 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// ลำดับความสำคัญ: skill (ห้าม skip เล่นจนจบคลิป) > attack_* / attack_*_end (ตีต่อ skip กันเองได้) > ท่าทั่วไป (skip กันเองได้)
+// ทุก state ที่เล่นครั้งเดียว stamp v.mb_st ตอน on_entry แล้ววัดด้วย q.life_time - v.mb_st >= v.mb_len (ความยาวคลิปแช่ไว้ตอนเข้า)
+// ไม่มี state ตัวกลาง (dispatcher) — เงื่อนไขเลือกไม้/ระดับโดนตีฝังในแต่ละ transition จะได้ไม่มีเฟรมที่ไม่มีท่า
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_player_body": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "stand": "1.0"
+            }
+          ]
+        },
+        "stand": {
+          "animations": [
+            {
+              "mb.stand_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.stand_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.stand_g": "v.mb_w_g"
+            },
+            {
+              "mb.stand_2": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.stand_2_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.stand_2_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.stand_2_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.stand_2_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.stand_2_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.stand_2_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.stand_2_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.stand_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.stand_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.stand_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "bow_draw": "v.mb_bow_draw"
+            },
+            {
+              "trident_hold": "v.mb_trident_draw && !v.mb_hold_lance"
+            },
+            {
+              "xbow_hold": "v.mb_xbow_hold"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "v.mb_drawn && (v.mb_hold_spear || v.mb_hold_scythe || v.mb_hold_ykatana || v.mb_hold_reigirisu || v.mb_hold_gothic || v.mb_hold_shield || v.mb_hold_lance)"
+            },
+            {
+              "stand_draw": "v.mb_drawn"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stand_draw": {
+          "animations": [
+            {
+              "mb.stand_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.stand_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.stand_g": "v.mb_w_g"
+            },
+            {
+              "mb.draw": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.draw_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.draw_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.draw_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.draw_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.draw_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.draw_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.draw_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.stand_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.stand_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.stand_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_sheathe": "!v.mb_drawn"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.5"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "stand_drawn": {
+          "animations": [
+            {
+              "mb.stand_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.stand_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.stand_g": "v.mb_w_g"
+            },
+            {
+              "mb.stand_1": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.stand_1_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.stand_1_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.stand_1_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.stand_1_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.stand_1_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.stand_1_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.stand_1_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.stand_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.stand_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.stand_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "trident_hold": "v.mb_trident_draw && !v.mb_hold_lance"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_sheathe": "!v.mb_drawn"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stand_sheathe": {
+          "animations": [
+            {
+              "mb.stand_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.stand_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.stand_g": "v.mb_w_g"
+            },
+            {
+              "mb.sheathe": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.sheathe_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.sheathe_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.sheathe_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.sheathe_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.sheathe_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.sheathe_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.sheathe_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.stand_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.stand_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.stand_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "v.mb_drawn && (v.mb_hold_spear || v.mb_hold_scythe || v.mb_hold_ykatana || v.mb_hold_reigirisu || v.mb_hold_gothic || v.mb_hold_shield || v.mb_hold_lance)"
+            },
+            {
+              "stand_draw": "v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.5"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "walk_start": {
+          "animations": [
+            {
+              "mb.walk_start_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.walk_start_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.walk_start_g": "v.mb_w_g"
+            },
+            {
+              "mb.walk_start_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.walk_start_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.walk_start_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.walk_start_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.walk_start_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.walk_start_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.walk_start_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.walk_start_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.walk_start_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.walk_start_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.walk_start_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.walk_start_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.walk_start_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.walk_start_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.walk_start_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.walk_start_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.walk_start_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.walk_start_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.walk_start_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run": "v.mb_run"
+            },
+            {
+              "walk_end": "!v.mb_walk"
+            },
+            {
+              "walk": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "walk": {
+          "animations": [
+            {
+              "mb.walk_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.walk_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.walk_g": "v.mb_w_g"
+            },
+            {
+              "mb.walk_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.walk_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.walk_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.walk_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.walk_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.walk_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.walk_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.walk_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.walk_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.walk_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.walk_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.walk_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.walk_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.walk_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.walk_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.walk_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.walk_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.walk_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.walk_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run": "v.mb_run"
+            },
+            {
+              "walk_end": "!v.mb_walk"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "walk_end": {
+          "animations": [
+            {
+              "mb.walk_end_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.walk_end_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.walk_end_g": "v.mb_w_g"
+            },
+            {
+              "mb.walk_end_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.walk_end_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.walk_end_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.walk_end_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.walk_end_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.walk_end_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.walk_end_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.walk_end_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.walk_end_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.walk_end_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.walk_end_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.walk_end_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.walk_end_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.walk_end_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.walk_end_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.walk_end_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.walk_end_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.walk_end_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.walk_end_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "run_start": {
+          "animations": [
+            {
+              "mb.run_start_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.run_start_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.run_start_g": "v.mb_w_g"
+            },
+            {
+              "mb.run_start_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.run_start_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.run_start_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.run_start_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.run_start_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.run_start_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.run_start_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.run_start_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.run_start_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.run_start_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.run_start_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.run_start_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.run_start_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.run_start_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.run_start_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.run_start_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.run_start_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.run_start_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.run_start_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "walk": "v.mb_walk"
+            },
+            {
+              "run_end": "!v.mb_run"
+            },
+            {
+              "run": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "run": {
+          "animations": [
+            {
+              "mb.run_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.run_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.run_g": "v.mb_w_g"
+            },
+            {
+              "mb.run_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.run_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.run_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.run_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.run_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.run_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.run_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.run_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.run_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.run_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.run_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.run_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.run_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.run_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.run_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.run_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.run_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.run_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.run_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "walk": "v.mb_walk"
+            },
+            {
+              "run_end": "!v.mb_run"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "run_end": {
+          "animations": [
+            {
+              "mb.run_end_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.run_end_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.run_end_g": "v.mb_w_g"
+            },
+            {
+              "mb.run_end_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.run_end_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.run_end_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.run_end_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.run_end_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.run_end_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.run_end_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.run_end_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.run_end_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.run_end_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.run_end_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.run_end_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.run_end_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.run_end_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.run_end_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.run_end_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.run_end_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.run_end_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.run_end_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "crouch_in": {
+          "animations": [
+            {
+              "mb.crouch_in_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.crouch_in_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.crouch_in_g": "v.mb_w_g"
+            },
+            {
+              "mb.crouch_in_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_in_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_in_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_in_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_in_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_in_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_in_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_in_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_in_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_in_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_in_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_in_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_in_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_in_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_in_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_in_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_in_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.crouch_in_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.crouch_in_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_out": "!v.mb_sneak"
+            },
+            {
+              "crouch": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "crouch": {
+          "animations": [
+            {
+              "mb.crouch_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.crouch_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.crouch_g": "v.mb_w_g"
+            },
+            {
+              "mb.crouch_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.crouch_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.crouch_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk_start": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_out": "!v.mb_sneak"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "crouch_walk_start": {
+          "animations": [
+            {
+              "mb.crouch_walk_start_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.crouch_walk_start_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.crouch_walk_start_g": "v.mb_w_g"
+            },
+            {
+              "mb.crouch_walk_start_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_walk_start_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_walk_start_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_walk_start_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_walk_start_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_walk_start_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_walk_start_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_walk_start_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_walk_start_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_walk_start_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_walk_start_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_walk_start_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_walk_start_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_walk_start_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_walk_start_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_walk_start_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_walk_start_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.crouch_walk_start_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.crouch_walk_start_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "run": "v.mb_run"
+            },
+            {
+              "walk": "v.mb_walk"
+            },
+            {
+              "crouch_out": "!v.mb_sneak"
+            },
+            {
+              "crouch_walk_end": "!v.mb_sneak_walk"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= 0.5 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "crouch_walk": {
+          "animations": [
+            {
+              "mb.crouch_walk_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.crouch_walk_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.crouch_walk_g": "v.mb_w_g"
+            },
+            {
+              "mb.crouch_walk_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_walk_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_walk_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_walk_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_walk_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_walk_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_walk_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_walk_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_walk_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_walk_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_walk_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_walk_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_walk_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_walk_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_walk_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_walk_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_walk_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.crouch_walk_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.crouch_walk_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "run": "v.mb_run"
+            },
+            {
+              "walk": "v.mb_walk"
+            },
+            {
+              "crouch_out": "!v.mb_sneak"
+            },
+            {
+              "crouch_walk_end": "!v.mb_sneak_walk"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "crouch_walk_end": {
+          "animations": [
+            {
+              "mb.crouch_walk_end_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.crouch_walk_end_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.crouch_walk_end_g": "v.mb_w_g"
+            },
+            {
+              "mb.crouch_walk_end_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_walk_end_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_walk_end_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_walk_end_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_walk_end_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_walk_end_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_walk_end_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_walk_end_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_walk_end_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_walk_end_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_walk_end_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_walk_end_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_walk_end_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_walk_end_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_walk_end_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_walk_end_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_walk_end_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.crouch_walk_end_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.crouch_walk_end_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "run": "v.mb_run"
+            },
+            {
+              "walk": "v.mb_walk"
+            },
+            {
+              "crouch_out": "!v.mb_sneak"
+            },
+            {
+              "crouch_walk_start": "v.mb_sneak_walk"
+            },
+            {
+              "crouch": "q.life_time - v.mb_st >= 0.5 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "crouch_out": {
+          "animations": [
+            {
+              "mb.crouch_out_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.crouch_out_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.crouch_out_g": "v.mb_w_g"
+            },
+            {
+              "mb.crouch_out_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_out_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_out_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_out_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_out_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_out_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_out_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_out_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_out_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.crouch_out_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.crouch_out_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.crouch_out_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.crouch_out_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.crouch_out_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.crouch_out_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.crouch_out_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.crouch_out_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.crouch_out_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.crouch_out_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "jump": {
+          "animations": [
+            {
+              "mb.jump_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.jump_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.jump_g": "v.mb_w_g"
+            },
+            {
+              "mb.jump_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.jump_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.jump_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.jump_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.jump_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.jump_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.jump_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.jump_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.jump_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.jump_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.jump_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.jump_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.jump_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.jump_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.jump_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.jump_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.jump_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.jump_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.jump_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "sleep": "q.is_sleeping"
+            },
+            {
+              "ride_horse": "v.mb_ride_horse"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "crouch_walk": "!v.mb_air && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "!v.mb_air && v.mb_sneak"
+            },
+            {
+              "run_start": "!v.mb_air && v.mb_run"
+            },
+            {
+              "walk_start": "!v.mb_air && v.mb_walk"
+            },
+            {
+              "stand_drawn": "!v.mb_air && v.mb_drawn"
+            },
+            {
+              "stand": "!v.mb_air"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "swim_start": {
+          "animations": [
+            {
+              "mb.swim_start_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.swim_start_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.swim_start_g": "v.mb_w_g"
+            },
+            {
+              "mb.swim_start_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_start_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_start_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_start_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_start_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_start_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_start_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_start_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_start_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_start_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_start_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_start_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_start_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_start_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_start_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_start_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_start_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.swim_start_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.swim_start_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_end": "!v.mb_swim"
+            },
+            {
+              "swim_drawn": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_drawn"
+            },
+            {
+              "swim": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "swim": {
+          "animations": [
+            {
+              "mb.swim_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.swim_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.swim_g": "v.mb_w_g"
+            },
+            {
+              "mb.swim_2": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_2_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_2_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_2_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_2_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_2_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_2_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_2_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.swim_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.swim_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_end": "!v.mb_swim"
+            },
+            {
+              "swim_drawn": "v.mb_drawn && (v.mb_hold_spear || v.mb_hold_scythe || v.mb_hold_ykatana || v.mb_hold_reigirisu || v.mb_hold_gothic || v.mb_hold_shield || v.mb_hold_lance)"
+            },
+            {
+              "swim_draw": "v.mb_drawn"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "swim_drawn": {
+          "animations": [
+            {
+              "mb.swim_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.swim_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.swim_g": "v.mb_w_g"
+            },
+            {
+              "mb.swim_1": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_1_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_1_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_1_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_1_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_1_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_1_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_1_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.swim_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.swim_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_end": "!v.mb_swim"
+            },
+            {
+              "swim_sheathe": "!v.mb_drawn"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "swim_draw": {
+          "animations": [
+            {
+              "mb.swim_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.swim_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.swim_g": "v.mb_w_g"
+            },
+            {
+              "mb.swim_draw": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_draw_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_draw_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_draw_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_draw_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_draw_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_draw_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_draw_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.swim_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.swim_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_end": "!v.mb_swim"
+            },
+            {
+              "swim_sheathe": "!v.mb_drawn"
+            },
+            {
+              "swim_drawn": "q.life_time - v.mb_st >= 0.9"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "swim_sheathe": {
+          "animations": [
+            {
+              "mb.swim_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.swim_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.swim_g": "v.mb_w_g"
+            },
+            {
+              "mb.swim_sheathe": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_sheathe_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_sheathe_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_sheathe_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_sheathe_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_sheathe_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_sheathe_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_sheathe_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.swim_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.swim_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_end": "!v.mb_swim"
+            },
+            {
+              "swim_drawn": "v.mb_drawn && (v.mb_hold_spear || v.mb_hold_scythe || v.mb_hold_ykatana || v.mb_hold_reigirisu || v.mb_hold_gothic || v.mb_hold_shield || v.mb_hold_lance)"
+            },
+            {
+              "swim_draw": "v.mb_drawn"
+            },
+            {
+              "swim": "q.life_time - v.mb_st >= 0.9"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "swim_end": {
+          "animations": [
+            {
+              "mb.swim_end_n": "(v.mb_w_n) * (1.0 - v.mb_hold_bow)"
+            },
+            {
+              "mb.swim_end_bw": "(v.mb_w_n) * v.mb_hold_bow"
+            },
+            {
+              "mb.swim_end_g": "v.mb_w_g"
+            },
+            {
+              "mb.swim_end_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_end_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_end_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_end_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_end_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_end_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_end_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_end_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_end_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.swim_end_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.swim_end_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.swim_end_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.swim_end_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.swim_end_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.swim_end_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.swim_end_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.swim_end_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.swim_end_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.swim_end_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.3 * v.mb_move_intro"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "bow_draw": {
+          "animations": [
+            {
+              "mb.bow_draw": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "!v.mb_bow_draw && v.mb_drawn"
+            },
+            {
+              "stand": "!v.mb_bow_draw"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "trident_hold": {
+          "animations": [
+            {
+              "mb.trident_hold": "1.0 - v.mb_hold_lance"
+            },
+            {
+              "mb.trident_hold_ln": "v.mb_hold_lance"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "trident_end": "!v.mb_trident_draw"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "trident_end": {
+          "animations": [
+            {
+              "mb.trident_end": "1.0 - v.mb_hold_lance"
+            },
+            {
+              "mb.trident_end_ln": "v.mb_hold_lance"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "trident_hold": "v.mb_trident_draw && !v.mb_hold_lance"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.2 && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.2"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "xbow_hold": {
+          "animations": [
+            {
+              "mb.xbow_hold": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "xbow_end": "!v.mb_xbow_hold"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "xbow_end": {
+          "animations": [
+            {
+              "mb.xbow_end": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "xbow_hold": "v.mb_xbow_hold"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= 0.3 && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= 0.3"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "mine": {
+          "animations": [
+            {
+              "mb.mine": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "v.mb_swim"
+            },
+            {
+              "jump": "v.mb_air"
+            },
+            {
+              "stand_drawn": "!v.mb_mine && v.mb_drawn"
+            },
+            {
+              "stand": "!v.mb_mine"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "ride_horse": {
+          "animations": [
+            {
+              "mb.ride_horse": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "!v.mb_ride_horse && v.mb_drawn"
+            },
+            {
+              "stand": "!v.mb_ride_horse"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "sleep": {
+          "animations": [
+            {
+              "mb.sleep": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_st = q.life_time;" ],
+          "transitions": [
+            {
+              "stand_drawn": "!q.is_sleeping && v.mb_drawn"
+            },
+            {
+              "stand": "!q.is_sleeping"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "hurt_1": {
+          "animations": [
+            {
+              "mb.hurt_1_n": "v.mb_w_n"
+            },
+            {
+              "mb.hurt_1_g": "v.mb_w_g"
+            },
+            {
+              "mb.hurt_1_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.hurt_1_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.hurt_1_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.hurt_1_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.hurt_1_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.hurt_1_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.hurt_1_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.hurt_1_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.hurt_1_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.hurt_1_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.hurt_1_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.hurt_1_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.hurt_1_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.hurt_1_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.hurt_1_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.hurt_1_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.hurt_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.hurt_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.hurt_1_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_len = v.mb_hold_lance ? 0.5 : (v.mb_hold_shield ? 0.5 : (v.mb_hold_gothic ? 0.5 : (v.mb_hold_guitar ? 0.5 : (v.mb_hold_reigirisu ? 0.5 : (v.mb_hold_ykatana ? 0.5 : (v.mb_hold_scythe ? 0.5 : (v.mb_hold_spear ? 0.5 : (v.mb_hold_axe ? 0.5 : (v.mb_hold_dagger ? 0.5 : (v.mb_hold_sword ? (v.mb_blend >= 0.5 ? 0.5 : 0.6) : (v.mb_global ? 0.5 : 0.5)))))))))));"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "hurt_2": {
+          "animations": [
+            {
+              "mb.hurt_2_n": "v.mb_w_n"
+            },
+            {
+              "mb.hurt_2_g": "v.mb_w_g"
+            },
+            {
+              "mb.hurt_2_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.hurt_2_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.hurt_2_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.hurt_2_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.hurt_2_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.hurt_2_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.hurt_2_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.hurt_2_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.hurt_2_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.hurt_2_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.hurt_2_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.hurt_2_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.hurt_2_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.hurt_2_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.hurt_2_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.hurt_2_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.hurt_2_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.hurt_2_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.hurt_2_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_len = v.mb_hold_lance ? 0.5 : (v.mb_hold_shield ? 0.5 : (v.mb_hold_gothic ? 0.5 : (v.mb_hold_guitar ? 0.5 : (v.mb_hold_reigirisu ? 0.5 : (v.mb_hold_ykatana ? 0.5 : (v.mb_hold_scythe ? 0.5 : (v.mb_hold_spear ? 0.5 : (v.mb_hold_axe ? 0.5 : (v.mb_hold_dagger ? 0.5 : (v.mb_hold_sword ? (v.mb_blend >= 0.5 ? 0.5 : 0.6) : (v.mb_global ? 0.5 : 0.5)))))))))));"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "hurt_3": {
+          "animations": [
+            {
+              "mb.hurt_3_n": "v.mb_w_n"
+            },
+            {
+              "mb.hurt_3_g": "v.mb_w_g"
+            },
+            {
+              "mb.hurt_3_1": "(v.mb_w_1) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.hurt_3_1_sp": "(v.mb_w_1) * v.mb_hold_spear"
+            },
+            {
+              "mb.hurt_3_1_sc": "(v.mb_w_1) * v.mb_hold_scythe"
+            },
+            {
+              "mb.hurt_3_1_yk": "(v.mb_w_1) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.hurt_3_1_rg": "(v.mb_w_1) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.hurt_3_1_gs": "(v.mb_w_1) * v.mb_hold_gothic"
+            },
+            {
+              "mb.hurt_3_1_sh": "(v.mb_w_1) * v.mb_hold_shield"
+            },
+            {
+              "mb.hurt_3_1_ln": "(v.mb_w_1) * v.mb_hold_lance"
+            },
+            {
+              "mb.hurt_3_2": "(v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.hurt_3_2_sp": "(v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.hurt_3_2_sc": "(v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.hurt_3_2_yk": "(v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.hurt_3_2_rg": "(v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.hurt_3_2_gs": "(v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.hurt_3_2_sh": "(v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.hurt_3_2_ln": "(v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.hurt_3_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.hurt_3_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.hurt_3_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_len = v.mb_hold_lance ? 0.6 : (v.mb_hold_shield ? 0.6 : (v.mb_hold_gothic ? 0.6 : (v.mb_hold_guitar ? 0.6 : (v.mb_hold_reigirisu ? 0.6 : (v.mb_hold_ykatana ? 0.6 : (v.mb_hold_scythe ? 0.6 : (v.mb_hold_spear ? 0.6 : (v.mb_hold_axe ? 0.6 : (v.mb_hold_dagger ? 0.6 : (v.mb_hold_sword ? (v.mb_blend >= 0.5 ? 0.6 : 0.6) : (v.mb_global ? 0.6 : 0.6)))))))))));"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "attack_2": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 2.0"
+            },
+            {
+              "attack_3": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 3.0"
+            },
+            {
+              "attack_4": "v.mb_can_attack && v.mb_swing_t > v.mb_st && q.life_time - v.mb_combo_end_t < v.mb_combo_window && v.mb_wkind == v.mb_atk_kind && v.mb_atk_next == 4.0 && v.mb_hold_dagger"
+            },
+            {
+              "attack_draw": "v.mb_can_attack && v.mb_swing_t > v.mb_st && v.mb_hold_sword && v.mb_blend < 0.5"
+            },
+            {
+              "attack_1": "v.mb_can_attack && v.mb_swing_t > v.mb_st"
+            },
+            {
+              "hurt_2": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 2.0"
+            },
+            {
+              "hurt_3": "v.mb_hurt_t > v.mb_st && v.mb_hurt_stage == 3.0"
+            },
+            {
+              "hurt_1": "v.mb_hurt_t > v.mb_st"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len * v.mb_hurt_hold && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_1": {
+          "animations": [
+            {
+              "mb.atk_1": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_1": "v.mb_w_g"
+            },
+            {
+              "mb.satk_1": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_1_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_1_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_1_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_1_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_1_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_1_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_1_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_1_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_combo_t = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_atk_no = 1.0;",
+            "v.mb_atk_kind = v.mb_wkind;",
+            "v.mb_atk_next = 2.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.5 : (v.mb_hold_guitar ? 0.8 : (v.mb_hold_gothic ? 0.35 : (v.mb_hold_shield ? 0.4 : (v.mb_hold_lance ? 0.5 : (v.mb_hold_scythe ? 0.5 : (v.mb_hold_spear ? 0.5 : (v.mb_hold_axe ? 0.8 : (v.mb_hold_dagger ? 0.5 : (v.mb_hold_ykatana ? 0.4 : (v.mb_hold_sword ? 0.2 : (v.mb_global ? 0.4 : 0.3)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.25 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.175 : (v.mb_hold_shield ? 0.2 : (v.mb_hold_lance ? 0.25 : (v.mb_hold_scythe ? 0.25 : (v.mb_hold_spear ? 0.25 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.25 : (v.mb_hold_ykatana ? 0.2 : (v.mb_hold_sword ? 0.1 : (v.mb_global ? 0.2 : 0.15)))))))))));"
+          ],
+          "on_exit": [
+            "v.mb_in_attack = 0.0;",
+            "v.mb_atk_no = 0.0;",
+            "v.mb_combo_end_t = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut"
+            },
+            {
+              "swim_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "attack_1_end": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_1_end": {
+          "animations": [
+            {
+              "mb.atk_end_1": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_end_1": "v.mb_w_g"
+            },
+            {
+              "mb.satk_end_1": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_end_1_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_end_1_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_end_1_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_end_1_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_end_1_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_end_1_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_end_1_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_end_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_end_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_end_1_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.3 : (v.mb_hold_lance ? 0.2 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.2 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.3 : (v.mb_hold_lance ? 0.2 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.2 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));"
+          ],
+          "on_exit": [ "v.mb_in_attack = 0.0;", "v.mb_combo_end_t = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_swing_t > v.mb_combo_t"
+            },
+            {
+              "swim_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_swim"
+            },
+            {
+              "jump": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_air"
+            },
+            {
+              "crouch_walk": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak"
+            },
+            {
+              "run_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_run"
+            },
+            {
+              "walk_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_walk"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_2": {
+          "animations": [
+            {
+              "mb.atk_2": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_2": "v.mb_w_g"
+            },
+            {
+              "mb.satk_2": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_2_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_2_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_2_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_2_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_2_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_2_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_2_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_2_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_2_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_2_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_combo_t = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_atk_no = 2.0;",
+            "v.mb_atk_kind = v.mb_wkind;",
+            "v.mb_atk_next = v.mb_no3 ? 1.0 : 3.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.5 : (v.mb_hold_guitar ? 0.3 : (v.mb_hold_gothic ? 0.45 : (v.mb_hold_shield ? 0.25 : (v.mb_hold_lance ? 0.5 : (v.mb_hold_scythe ? 0.5 : (v.mb_hold_spear ? 0.5 : (v.mb_hold_axe ? 0.3 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 0.8 : (v.mb_hold_sword ? 0.8 : (v.mb_global ? 0.5 : 0.3)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.25 : (v.mb_hold_guitar ? 0.15 : (v.mb_hold_gothic ? 0.225 : (v.mb_hold_shield ? 0.13 : (v.mb_hold_lance ? 0.25 : (v.mb_hold_scythe ? 0.25 : (v.mb_hold_spear ? 0.25 : (v.mb_hold_axe ? 0.15 : (v.mb_hold_dagger ? 0.15 : (v.mb_hold_ykatana ? 0.4 : (v.mb_hold_sword ? 0.4 : (v.mb_global ? 0.25 : 0.15)))))))))));"
+          ],
+          "on_exit": [
+            "v.mb_in_attack = 0.0;",
+            "v.mb_atk_no = 0.0;",
+            "v.mb_combo_end_t = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            { "attack_1": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut && v.mb_no3" },
+            {
+              "attack_3": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut && !v.mb_no3"
+            },
+            {
+              "swim_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "attack_2_end": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_2_end": {
+          "animations": [
+            {
+              "mb.atk_end_2": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_end_2": "v.mb_w_g"
+            },
+            {
+              "mb.satk_end_2": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_end_2_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_end_2_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_end_2_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_end_2_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_end_2_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_end_2_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_end_2_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_end_2_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_end_2_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_end_2_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.3 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.25 : (v.mb_hold_lance ? 0.3 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.3 : (v.mb_hold_axe ? 0.3 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.3 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.25 : (v.mb_hold_lance ? 0.3 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.3 : (v.mb_hold_axe ? 0.3 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));"
+          ],
+          "on_exit": [ "v.mb_in_attack = 0.0;", "v.mb_combo_end_t = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            { "attack_1": "v.mb_swing_t > v.mb_combo_t && v.mb_no3" },
+            {
+              "attack_3": "v.mb_swing_t > v.mb_combo_t && !v.mb_no3"
+            },
+            {
+              "swim_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_swim"
+            },
+            {
+              "jump": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_air"
+            },
+            {
+              "crouch_walk": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak"
+            },
+            {
+              "run_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_run"
+            },
+            {
+              "walk_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_walk"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_3": {
+          "animations": [
+            {
+              "mb.atk_3": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_3": "v.mb_w_g"
+            },
+            {
+              "mb.satk_3": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_3_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_3_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_3_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_3_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_3_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_3_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_3_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_3_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_3_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_3_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_combo_t = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_atk_no = 3.0;",
+            "v.mb_atk_kind = v.mb_wkind;",
+            "v.mb_atk_next = (v.mb_hold_dagger ? 4.0 : 1.0);",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.75 : (v.mb_hold_guitar ? 0.75 : (v.mb_hold_gothic ? 0.4 : (v.mb_hold_shield ? 0.85 : (v.mb_hold_lance ? 1.1 : (v.mb_hold_scythe ? 0.75 : (v.mb_hold_spear ? 1.1 : (v.mb_hold_axe ? 0.9 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 0.6 : (v.mb_hold_sword ? 0.6 : (v.mb_global ? 0.4 : 0.3)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.27 : (v.mb_hold_guitar ? 0.75 : (v.mb_hold_gothic ? 0.2 : (v.mb_hold_shield ? 0.8 : (v.mb_hold_lance ? 0.4 : (v.mb_hold_scythe ? 0.27 : (v.mb_hold_spear ? 0.4 : (v.mb_hold_axe ? 0.45 : (v.mb_hold_dagger ? 0.15 : (v.mb_hold_ykatana ? 0.3 : (v.mb_hold_sword ? 0.3 : (v.mb_global ? 0.2 : 0.15)))))))))));"
+          ],
+          "on_exit": [
+            "v.mb_in_attack = 0.0;",
+            "v.mb_atk_no = 0.0;",
+            "v.mb_combo_end_t = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_4": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut && v.mb_atk_next == 4.0"
+            },
+            {
+              "attack_1": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut"
+            },
+            {
+              "swim_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "attack_3_end": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_3_end": {
+          "animations": [
+            {
+              "mb.atk_end_3": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_end_3": "v.mb_w_g"
+            },
+            {
+              "mb.satk_end_3": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_end_3_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_end_3_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_end_3_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_end_3_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_end_3_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_end_3_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_end_3_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_end_3_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_end_3_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_end_3_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.45 : (v.mb_hold_guitar ? 0.31 : (v.mb_hold_gothic ? 0.4 : (v.mb_hold_shield ? 0.4 : (v.mb_hold_lance ? 0.4 : (v.mb_hold_scythe ? 0.45 : (v.mb_hold_spear ? 0.4 : (v.mb_hold_axe ? 0.2917 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.45 : (v.mb_hold_guitar ? 0.31 : (v.mb_hold_gothic ? 0.4 : (v.mb_hold_shield ? 0.4 : (v.mb_hold_lance ? 0.4 : (v.mb_hold_scythe ? 0.45 : (v.mb_hold_spear ? 0.4 : (v.mb_hold_axe ? 0.2917 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));"
+          ],
+          "on_exit": [ "v.mb_in_attack = 0.0;", "v.mb_combo_end_t = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_4": "v.mb_swing_t > v.mb_combo_t && v.mb_atk_next == 4.0"
+            },
+            {
+              "attack_1": "v.mb_swing_t > v.mb_combo_t"
+            },
+            {
+              "swim_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_swim"
+            },
+            {
+              "jump": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_air"
+            },
+            {
+              "crouch_walk": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak"
+            },
+            {
+              "run_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_run"
+            },
+            {
+              "walk_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_walk"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_4": {
+          "animations": [
+            {
+              "mb.atk_1": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_1": "v.mb_w_g"
+            },
+            {
+              "mb.satk_1": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_1_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_1_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_1_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_1_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_1_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_1_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_1_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_4_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_combo_t = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_atk_no = 4.0;",
+            "v.mb_atk_kind = v.mb_wkind;",
+            "v.mb_atk_next = 1.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.5 : (v.mb_hold_guitar ? 0.8 : (v.mb_hold_gothic ? 0.35 : (v.mb_hold_shield ? 0.4 : (v.mb_hold_lance ? 0.5 : (v.mb_hold_scythe ? 0.5 : (v.mb_hold_spear ? 0.5 : (v.mb_hold_axe ? 0.8 : (v.mb_hold_dagger ? 0.6 : (v.mb_hold_ykatana ? 0.4 : (v.mb_hold_sword ? 0.2 : (v.mb_global ? 0.4 : 0.3)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.25 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.175 : (v.mb_hold_shield ? 0.2 : (v.mb_hold_lance ? 0.25 : (v.mb_hold_scythe ? 0.25 : (v.mb_hold_spear ? 0.25 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 0.2 : (v.mb_hold_sword ? 0.1 : (v.mb_global ? 0.2 : 0.15)))))))))));"
+          ],
+          "on_exit": [
+            "v.mb_in_attack = 0.0;",
+            "v.mb_atk_no = 0.0;",
+            "v.mb_combo_end_t = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_1": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut"
+            },
+            {
+              "swim_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "attack_4_end": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_4_end": {
+          "animations": [
+            {
+              "mb.atk_end_1": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_end_1": "v.mb_w_g"
+            },
+            {
+              "mb.satk_end_1": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.satk_end_1_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.satk_end_1_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.satk_end_1_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.satk_end_1_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.satk_end_1_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.satk_end_1_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.satk_end_1_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_end_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_end_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_end_4_d": "v.mb_w_d"
+            },
+            {
+              "mb.item_gatk": "v.mb_w_g"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.3 : (v.mb_hold_lance ? 0.2 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.2 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.37 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.3 : (v.mb_hold_lance ? 0.2 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.2 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.37 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 1 : (v.mb_global ? 0.4 : 0.4)))))))))));"
+          ],
+          "on_exit": [ "v.mb_in_attack = 0.0;", "v.mb_combo_end_t = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_1": "v.mb_swing_t > v.mb_combo_t"
+            },
+            {
+              "swim_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_swim"
+            },
+            {
+              "jump": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_air"
+            },
+            {
+              "crouch_walk": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak"
+            },
+            {
+              "run_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_run"
+            },
+            {
+              "walk_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_walk"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_draw": {
+          "animations": [
+            {
+              "mb.atk_1": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_1": "v.mb_w_g"
+            },
+            {
+              "mb.atk_draw": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.atk_draw_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.atk_draw_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.atk_draw_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.atk_draw_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.atk_draw_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.atk_draw_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.atk_draw_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_1_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_combo_t = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_atk_no = 9.0;",
+            "v.mb_atk_kind = v.mb_wkind;",
+            "v.mb_atk_next = 2.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.5 : (v.mb_hold_guitar ? 0.8 : (v.mb_hold_gothic ? 0.35 : (v.mb_hold_shield ? 0.4 : (v.mb_hold_lance ? 0.5 : (v.mb_hold_scythe ? 0.5 : (v.mb_hold_spear ? 0.5 : (v.mb_hold_axe ? 0.8 : (v.mb_hold_dagger ? 0.5 : (v.mb_hold_ykatana ? 0.4 : (v.mb_hold_sword ? 0.2 : (v.mb_global ? 0.4 : 0.3)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.25 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.175 : (v.mb_hold_shield ? 0.2 : (v.mb_hold_lance ? 0.25 : (v.mb_hold_scythe ? 0.25 : (v.mb_hold_spear ? 0.25 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.25 : (v.mb_hold_ykatana ? 0.2 : (v.mb_hold_sword ? 0.1 : (v.mb_global ? 0.2 : 0.15)))))))))));"
+          ],
+          "on_exit": [
+            "v.mb_in_attack = 0.0;",
+            "v.mb_atk_no = 0.0;",
+            "v.mb_combo_end_t = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_swing_t > v.mb_combo_t && q.life_time - v.mb_st >= v.mb_cut"
+            },
+            {
+              "swim_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "v.mb_end_skip_move > 0.0 && q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "attack_draw_end": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack_draw_end": {
+          "animations": [
+            {
+              "mb.atk_end_1": "v.mb_w_n"
+            },
+            {
+              "mb.gatk_end_1": "v.mb_w_g"
+            },
+            {
+              "mb.atk_draw_end": "(v.mb_w_1 + v.mb_w_2) * (1.0 - v.mb_hold_spear - v.mb_hold_scythe - v.mb_hold_ykatana - v.mb_hold_reigirisu - v.mb_hold_gothic - v.mb_hold_shield - v.mb_hold_lance)"
+            },
+            {
+              "mb.atk_draw_end_sp": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_spear"
+            },
+            {
+              "mb.atk_draw_end_sc": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_scythe"
+            },
+            {
+              "mb.atk_draw_end_yk": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_ykatana"
+            },
+            {
+              "mb.atk_draw_end_rg": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_reigirisu"
+            },
+            {
+              "mb.atk_draw_end_gs": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_gothic"
+            },
+            {
+              "mb.atk_draw_end_sh": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_shield"
+            },
+            {
+              "mb.atk_draw_end_ln": "(v.mb_w_1 + v.mb_w_2) * v.mb_hold_lance"
+            },
+            {
+              "mb.satk_end_1_a": "(v.mb_w_a) * (1.0 - v.mb_hold_guitar)"
+            },
+            {
+              "mb.satk_end_1_gt": "(v.mb_w_a) * v.mb_hold_guitar"
+            },
+            {
+              "mb.satk_end_1_d": "v.mb_w_d"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_in_attack = 1.0;",
+            "v.mb_len = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.3 : (v.mb_hold_lance ? 0.2 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.2 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 0.2 : (v.mb_global ? 0.4 : 0.4)))))))))));",
+            "v.mb_cut = v.mb_hold_reigirisu ? 0.4 : (v.mb_hold_guitar ? 0.4 : (v.mb_hold_gothic ? 0.3 : (v.mb_hold_shield ? 0.3 : (v.mb_hold_lance ? 0.2 : (v.mb_hold_scythe ? 0.4 : (v.mb_hold_spear ? 0.2 : (v.mb_hold_axe ? 0.4 : (v.mb_hold_dagger ? 0.3 : (v.mb_hold_ykatana ? 1 : (v.mb_hold_sword ? 0.2 : (v.mb_global ? 0.4 : 0.4)))))))))));"
+          ],
+          "on_exit": [ "v.mb_in_attack = 0.0;", "v.mb_combo_end_t = q.life_time;" ],
+          "transitions": [
+            {
+              "skill": "v.mb_skill > 0.0"
+            },
+            {
+              "stand_drawn": "v.mb_wkind != v.mb_atk_kind && v.mb_drawn"
+            },
+            {
+              "stand": "v.mb_wkind != v.mb_atk_kind"
+            },
+            {
+              "mine": "v.mb_mine"
+            },
+            {
+              "attack_2": "v.mb_swing_t > v.mb_combo_t"
+            },
+            {
+              "swim_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_swim"
+            },
+            {
+              "jump": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_air"
+            },
+            {
+              "crouch_walk": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_sneak"
+            },
+            {
+              "run_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_run"
+            },
+            {
+              "walk_start": "(v.mb_end_skip_move > 0.0 || q.life_time - v.mb_st >= v.mb_cut) && v.mb_walk"
+            },
+            {
+              "swim_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_swim"
+            },
+            {
+              "jump": "q.life_time - v.mb_st >= v.mb_len && v.mb_air"
+            },
+            {
+              "crouch_walk": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "q.life_time - v.mb_st >= v.mb_len && v.mb_sneak"
+            },
+            {
+              "run_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_run"
+            },
+            {
+              "walk_start": "q.life_time - v.mb_st >= v.mb_len && v.mb_walk"
+            },
+            {
+              "stand_drawn": "q.life_time - v.mb_st >= v.mb_len && v.mb_drawn"
+            },
+            {
+              "stand": "q.life_time - v.mb_st >= v.mb_len"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "skill": {
+          "animations": [
+            {
+              "mb.skill_axe_1": "v.mb_skill_cur == 1.0"
+            },
+            {
+              "mb.skill_axe_2": "v.mb_skill_cur == 2.0"
+            },
+            {
+              "mb.skill_axe_3": "v.mb_skill_cur == 3.0"
+            },
+            {
+              "mb.skill_dagger_1": "v.mb_skill_cur == 4.0"
+            },
+            {
+              "mb.skill_dagger_2": "v.mb_skill_cur == 5.0"
+            },
+            {
+              "mb.skill_dagger_3": "v.mb_skill_cur == 6.0"
+            },
+            {
+              "mb.skill_katana_1": "v.mb_skill_cur == 7.0"
+            },
+            {
+              "mb.skill_katana_2": "v.mb_skill_cur == 8.0"
+            },
+            {
+              "mb.skill_katana_3": "v.mb_skill_cur == 9.0"
+            },
+            {
+              "mb.skill_spear_1": "v.mb_skill_cur == 10.0"
+            },
+            {
+              "mb.skill_spear_2": "v.mb_skill_cur == 11.0"
+            },
+            {
+              "mb.skill_spear_3": "v.mb_skill_cur == 12.0"
+            },
+            {
+              "mb.skill_ykatana_1": "v.mb_skill_cur == 13.0"
+            },
+            {
+              "mb.skill_ykatana_2": "v.mb_skill_cur == 14.0"
+            },
+            {
+              "mb.skill_ykatana_3": "v.mb_skill_cur == 15.0"
+            },
+            {
+              "mb.skill_guitar_1": "v.mb_skill_cur == 19.0"
+            },
+            {
+              "mb.skill_guitar_2": "v.mb_skill_cur == 20.0"
+            },
+            {
+              "mb.skill_guitar_3": "v.mb_skill_cur == 21.0"
+            },
+            {
+              "mb.skill_gothic_1": "v.mb_skill_cur == 22.0"
+            },
+            {
+              "mb.skill_gothic_2": "v.mb_skill_cur == 23.0"
+            },
+            {
+              "mb.skill_gothic_3": "v.mb_skill_cur == 24.0"
+            },
+            {
+              "mb.skill_shield_1": "v.mb_skill_cur == 25.0"
+            },
+            {
+              "mb.skill_shield_2": "v.mb_skill_cur == 26.0"
+            },
+            {
+              "mb.skill_shield_3": "v.mb_skill_cur == 27.0"
+            },
+            {
+              "mb.skill_bow_1": "v.mb_skill_cur == 28.0"
+            },
+            {
+              "mb.skill_bow_2": "v.mb_skill_cur == 29.0"
+            }
+          ],
+          "on_entry": [
+            "v.mb_st = q.life_time;",
+            "v.mb_skill_cur = v.mb_skill;",
+            "v.mb_in_skill = 1.0;",
+            "v.mb_len = v.mb_skill_cur == 1.0 ? 1.25 : (v.mb_skill_cur == 2.0 ? 1.9 : (v.mb_skill_cur == 3.0 ? 1.5 : (v.mb_skill_cur == 4.0 ? 1.88 : (v.mb_skill_cur == 5.0 ? 1.0 : (v.mb_skill_cur == 6.0 ? 4.93 : (v.mb_skill_cur == 7.0 ? 2.1 : (v.mb_skill_cur == 8.0 ? 1.6 : (v.mb_skill_cur == 9.0 ? 2.7 : (v.mb_skill_cur == 10.0 ? 2.1 : (v.mb_skill_cur == 11.0 ? 3 : (v.mb_skill_cur == 12.0 ? 4.3 : (v.mb_skill_cur == 13.0 ? 2.35 : (v.mb_skill_cur == 14.0 ? 3 : (v.mb_skill_cur == 15.0 ? 5.83 : (v.mb_skill_cur == 19.0 ? 1.45 : (v.mb_skill_cur == 20.0 ? 5.45 : (v.mb_skill_cur == 21.0 ? 4.45 : (v.mb_skill_cur == 22.0 ? 1.6 : (v.mb_skill_cur == 23.0 ? 1.45 : (v.mb_skill_cur == 24.0 ? 5.83 : (v.mb_skill_cur == 25.0 ? 2 : (v.mb_skill_cur == 26.0 ? 1.45 : (v.mb_skill_cur == 27.0 ? 5.5 : (v.mb_skill_cur == 28.0 ? 0.9 : (v.mb_skill_cur == 29.0 ? 1.25 : (0.0))))))))))))))))))))))))));"
+          ],
+          "on_exit": [ "v.mb_in_skill = 0.0;" ],
+          "transitions": [
+            {
+              "swim_start": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_swim"
+            },
+            {
+              "jump": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_air"
+            },
+            {
+              "crouch_walk": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_sneak_walk"
+            },
+            {
+              "crouch_in": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_sneak"
+            },
+            {
+              "run_start": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_run"
+            },
+            {
+              "walk_start": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_walk"
+            },
+            {
+              "stand_drawn": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len) && v.mb_drawn"
+            },
+            {
+              "stand": "(v.mb_skill != v.mb_skill_cur && q.life_time - v.mb_st >= v.mb_len)"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

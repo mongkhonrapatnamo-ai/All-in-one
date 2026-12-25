@@ -1,0 +1,82 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.morph_player.first_person": {
+      "arrays": {
+        "materials": {
+          "Array.materials": [
+            "material.default",
+            "material.mimikyu",
+            "material.meowth"
+          ]
+        },
+        "textures": {
+          "Array.textures": [
+            "texture.default",
+            "texture.mimikyu",
+            "texture.meowth"
+          ]
+        },
+        "geometries": {
+          "Array.geometries": [
+            "geometry.default",
+            "geometry.mimikyu",
+            "geometry.meowth"
+          ]
+        }
+      },
+      "geometry": "Array.geometries[query.variant == 9 ? 1 : (query.variant == 10 ? 2 : 0)]",
+      "materials": [ { "*": "Array.materials[query.variant == 9 ? 1 : (query.variant == 10 ? 2 : 0)]" } ],
+      "textures": [ "Array.textures[query.variant == 9 ? 1 : (query.variant == 10 ? 2 : 0)]" ],
+      "part_visibility": [
+        { "*": false },
+        { "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'map'" },
+        { "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'map'" },
+        { "leftArm": "(query.get_equipped_item_name(0, 1) == 'map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) || (query.get_equipped_item_name('off_hand') == '')" },
+        { "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) || (query.get_equipped_item_name('off_hand') == '')" }
+      ]
+    },
+    "controller.render.morph_player.third_person": {
+      "arrays": {
+        "materials": {
+          "Array.materials": [
+            "material.default",
+            "material.mimikyu",
+            "material.meowth"
+          ]
+        },
+        "textures": {
+          "Array.textures": [
+            "texture.default",
+            "texture.mimikyu",
+            "texture.meowth"
+          ]
+        },
+        "geometries": {
+          "Array.geometries": [
+            "geometry.default",
+            "geometry.mimikyu",
+            "geometry.meowth"
+          ]
+        }
+      },
+      "geometry": "Array.geometries[query.variant == 9 ? 1 : (query.variant == 10 ? 2 : 0)]",
+      "materials": [ { "*": "Array.materials[query.variant == 9 ? 1 : (query.variant == 10 ? 2 : 0)]" } ],
+      "textures": [ "Array.textures[query.variant == 9 ? 1 : (query.variant == 10 ? 2 : 0)]" ],
+      "part_visibility": [
+        { "*": true },
+        { "helmet": "variable.helmet_layer_visible" },
+        { "leftLegging": "variable.leg_layer_visible" },
+        { "rightLegging": "variable.leg_layer_visible" },
+        { "leftBoot": "variable.boot_layer_visible" },
+        { "rightBoot": "variable.boot_layer_visible" },
+        { "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible" },
+        { "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible" },
+        { "bodyArmor": "variable.chest_layer_visible && !query.has_cape" },
+        { "leftArmArmor": "variable.chest_layer_visible && !query.has_cape" },
+        { "rightArmArmor": "variable.chest_layer_visible && !query.has_cape" },
+        { "belt": "variable.chest_layer_visible && variable.leg_layer_visible" }
+      ]
+    }
+  }
+}

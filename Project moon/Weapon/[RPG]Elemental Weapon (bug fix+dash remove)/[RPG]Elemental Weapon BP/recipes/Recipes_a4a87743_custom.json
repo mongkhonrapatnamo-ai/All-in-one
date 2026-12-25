@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_04e6bfe9"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BAB",
+      "CDC",
+      "E E"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:netherite_ingot",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:chain",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_hoe",
+        "data": 0
+      },
+      "D": {
+        "item": "element:darkness",
+        "data": 0
+      },
+      "E": {
+        "item": "element:darkness",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:darkn",
+      "count": 1
+    }
+  }
+}

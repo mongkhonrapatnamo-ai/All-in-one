@@ -1,0 +1,1433 @@
+{
+   "format_version": "1.16.0",
+   "minecraft:entity": {
+      "description": {
+         "identifier": "minecraft:player",
+         "is_spawnable": false,
+         "is_summonable": false,
+         "is_experimental": false
+      },
+      "component_groups": {
+        "minecraft:steve": {
+          "minecraft:variant": {
+            "value": 0
+          },
+          "minecraft:type_family": {
+            "family": [ "player" ]
+          },
+          "minecraft:scale": {
+            "value": 1
+          },
+          "minecraft:attack": {
+            "damage": 1
+          },
+          "minecraft:collision_box": {
+            "width": 0.6,
+            "height": 1.8
+          },
+          "minecraft:underwater_movement": {
+            "value": 0.02
+          },
+          "minecraft:breathable": {
+            "total_supply": 15,
+            "suffocate_time": -1,
+            "inhale_time": 3.75,
+            "generates_bubbles": false
+          },
+          "minecraft:health": {
+            "max": 20
+          },
+          "minecraft:movement": {
+            "value": 0.1
+          },
+          "minecraft:knockback_resistance": {
+            "value": 0.0
+          }
+        },
+         "minecraft:morph_zombie": {
+            "minecraft:variant": {
+               "value": 1
+            },
+            "minecraft:type_family": {
+               "family": [
+                  "zombie",
+                  "undead",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 3
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:burns_in_daylight": {},
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_husk": {
+            "minecraft:variant": {
+               "value": 2
+            },
+            "minecraft:type_family": {
+               "family": [
+                  "husk",
+                  "zombie",
+                  "undead",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 3,
+               "effect_name": "levitation",
+               "effect_duration": 30
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            },
+            "minecraft:scale": {
+               "value": 1.0625
+            }
+         },
+         "minecraft:morph_drowned": {
+            "minecraft:variant": {
+               "value": 3
+            },
+            "minecraft:type_family": {
+               "family": [
+                  "drowned",
+                  "zombie",
+                  "undead",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 3
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:burns_in_daylight": {},
+            "minecraft:underwater_movement": {
+               "value": 0.06
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": 0,
+               "breathes_air": true,
+               "breathes_water": true
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_pigzombie": {
+            "minecraft:variant": {
+               "value": 4
+            },
+            "minecraft:fire_immune": true,
+            "minecraft:type_family": {
+               "family": [
+                  "zombie_pigman",
+                  "undead",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 5
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": 0,
+               "breathes_water": true
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_enderman": {
+            "minecraft:variant": {
+               "value": 5
+            },
+            "minecraft:type_family": {
+               "family": [
+                  "enderman",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 7
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 2.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 40
+            }
+         },
+         "minecraft:morph_skeleton": {
+            "minecraft:variant": {
+               "value": 6
+            },
+            "minecraft:burns_in_daylight": {},
+            "minecraft:type_family": {
+               "family": [
+                  "skeleton",
+                  "undead",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:attack": {
+               "damage": 3
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_stray": {
+            "minecraft:variant": {
+               "value": 7
+            },
+            "minecraft:burns_in_daylight": {},
+            "minecraft:type_family": {
+               "family": [
+                  "stray",
+                  "skeleton",
+                  "monster",
+                  "undead",
+                  "morph"
+               ]
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:attack": {
+               "damage": 1
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_wither_skeleton": {
+            "minecraft:variant": {
+               "value": 8
+            },
+            "minecraft:scale": {
+               "value": 1.2
+            },
+            "minecraft:fire_immune": true,
+            "minecraft:type_family": {
+               "family": [
+                  "wither",
+                  "monster",
+                  "undead",
+                  "skeleton",
+                  "morph"
+               ]
+            },
+            "minecraft:collision_box": {
+               "width": 0.72,
+               "height": 2.01
+            },
+            "minecraft:attack": {
+               "damage": 4,
+               "effect_name": "wither",
+               "effect_duration": 10
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_creeper": {
+            "minecraft:variant": {
+               "value": 9
+            },
+            "minecraft:type_family": {
+               "family": [
+                  "creeper",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 1
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.8
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_blaze": {
+            "minecraft:variant": {
+               "value": 10
+            },
+            "minecraft:fire_immune": true,
+            "minecraft:type_family": {
+               "family": [
+                  "blaze",
+                  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 6
+            },
+            "minecraft:collision_box": {
+               "width": 0.5,
+               "height": 1.8
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": 0,
+               "breathes_water": true
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+         "minecraft:morph_cow": {
+            "minecraft:variant": {
+               "value": 11
+            },
+            "minecraft:type_family": {
+               "family": [
+                  "cow",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 1
+            },
+            "minecraft:collision_box": {
+               "width": 0.9,
+               "height": 1.3
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 10
+            }
+         },
+		 
+		 "minecraft:morph_pig": {
+         "minecraft:variant": {
+               "value": 12
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "pig",
+                  "morph"
+               ]
+            },
+			"minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+			
+			"minecraft:health": {
+               "max": 10
+            },
+            "minecraft:collision_box": {
+               "width": 0.9,
+               "height": 0.9
+             }
+         },
+		 
+		 "minecraft:morph_sheep": {
+            "minecraft:variant": {
+               "value": 13
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "sheep",
+                  "morph"
+               ]
+            },
+			"minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+			"minecraft:health": {
+               "max": 8
+            },
+            "minecraft:collision_box": {
+               "width": 0.9,
+               "height": 1.3
+             }
+         },
+		 
+		 "minecraft:morph_chicken": {
+            "minecraft:variant": {
+               "value": 14
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "chicken",
+                  "morph"
+               ]
+            },
+			"minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+			"minecraft:health": {
+               "max": 4
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 0.8
+             },
+			"minecraft:spawn_entity": {
+              "entities": {
+              "min_wait_time": 300,
+              "max_wait_time": 600,
+              "spawn_sound": "plop",
+              "spawn_item": "egg",
+              "filters": {
+                "test": "rider_count", "subject": "self", "operator": "==", "value": 0
+              }
+            }
+          }
+         },
+
+        "minecraft:morph_irongolem": {
+          "minecraft:variant": {
+            "value": 15
+          },
+          "minecraft:type_family": {
+            "family": [
+              "irongolem",
+              "morph"
+            ]
+          },
+          "minecraft:breathable": {
+            "total_supply": 15,
+            "suffocate_time": -1,
+            "inhale_time": 3.75,
+            "generates_bubbles": false
+          },
+          "minecraft:health": {
+            "max": 100
+          },
+          "minecraft:collision_box": {
+            "width": 1.4,
+            "height": 2.9
+          },
+          "minecraft:attack": {
+            "damage": {
+              "range_min": 7,
+              "range_max": 21
+            }
+          },
+          "minecraft:knockback_resistance": {
+            "value": 1.0
+          }
+        },
+		 
+		 "minecraft:morph_villager": {
+            "minecraft:variant": {
+               "value": 16
+            },
+			   "minecraft:type_family": {
+               "family": [
+                  "villager",
+				      "peasant",
+                  "morph"
+               ]
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+             },
+             "minecraft:health": {
+               "max": 20
+             },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+             }
+         },
+		 
+		 "minecraft:morph_zombie_villager": {
+            "minecraft:variant": {
+               "value": 17
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "zombie",
+				      "zombie_villager", 
+				      "undead", 
+				      "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 3
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:burns_in_daylight": {},
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 20
+            }
+         },
+		 
+		 "minecraft:morph_witch": {
+            "minecraft:variant": {
+               "value": 18
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "witch",
+				  "monster",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 1
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 26
+            }
+         },
+
+         "minecraft:morph_evoker": {
+            "minecraft:variant": {
+               "value": 19
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "evocation_illager", 
+                  "monster", 
+                  "illager",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 1
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 24
+            }
+         },
+
+         "minecraft:morph_vindicator": {
+            "minecraft:variant": {
+               "value": 20
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "vindicator",
+                  "monster", 
+                  "illager",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 5
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 24
+            }
+         },
+
+         "minecraft:morph_pillager": {
+            "minecraft:variant": {
+               "value": 21
+            },
+			"minecraft:type_family": {
+               "family": [
+                  "pillager",
+                  "monster", 
+                  "illager",
+                  "morph"
+               ]
+            },
+            "minecraft:attack": {
+               "damage": 3
+            },
+            "minecraft:collision_box": {
+               "width": 0.6,
+               "height": 1.9
+            },
+            "minecraft:breathable": {
+               "total_supply": 15,
+               "suffocate_time": -1,
+               "inhale_time": 3.75,
+               "generates_bubbles": false
+            },
+            "minecraft:health": {
+               "max": 24
+            }
+         },
+		 
+         "minecraft:blaze_sneaking": {
+            "minecraft:spell_effects": {
+               "add_effects": [
+                  {
+                     "effect": "levitation",
+                     "duration": 6000,
+                     "amplifier": 4,
+                     "visible": false
+                  }
+               ]
+            }
+         },
+         "minecraft:blaze_not_sneaking": {
+            "minecraft:spell_effects": {
+               "remove_effects": "levitation"
+            },
+            "minecraft:timer": {
+               "time": [
+                  0,
+                  0
+               ],
+               "looping": false,
+               "time_down_event": {
+                  "event": "minecraft:remove_blaze_sneaking_state",
+                  "target": "self"
+               }
+            }
+         },
+         "minecraft:creeper_sneaking": { },
+         "minecraft:creeper_not_sneaking": { 
+		    "minecraft:timer": {
+               "time": [ 0, 0 ],
+               "looping": false,
+               "time_down_event": {
+                  "event": "minecraft:remove_creeper_sneaking_state",
+                  "target": "self"
+               }
+            }
+		 },
+         "minecraft:add_bad_omen": {
+            "minecraft:spell_effects": {
+               "add_effects": [
+                  {
+                     "effect": "bad_omen",
+                     "duration": 6000,
+                     "display_on_screen_animation": true
+                  }
+               ]
+            },
+            "minecraft:timer": {
+               "time": [
+                  0,
+                  0
+               ],
+               "looping": false,
+               "time_down_event": {
+                  "event": "minecraft:clear_add_bad_omen",
+                  "target": "self"
+               }
+            }
+         },
+         "minecraft:clear_bad_omen_spell_effect": {
+            "minecraft:spell_effects": {}
+         },
+         "minecraft:raid_trigger": {
+            "minecraft:raid_trigger": {
+               "triggered_event": {
+                  "event": "minecraft:remove_raid_trigger",
+                  "target": "self"
+               }
+            },
+            "minecraft:spell_effects": {
+               "remove_effects": "bad_omen"
+            }
+         }
+      },
+      "components": {
+         "minecraft:experience_reward": {
+            "on_death": "Math.Min(query.player_level * 7, 100)"
+         },
+         "minecraft:is_hidden_when_invisible": {},
+         "minecraft:loot": {
+            "table": "loot_tables/empty.json"
+         },
+         "minecraft:can_climb": {},
+         "minecraft:movement": {
+            "value": 0.1
+         },
+         "minecraft:hurt_on_condition": {
+            "damage_conditions": [
+               {
+                  "filters": {
+                     "all_of": [
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "operator": "!=",
+                           "value": "zombie_pigman"
+                        },
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "operator": "!=",
+                           "value": "wither"
+                        },
+                        {
+                           "test": "in_lava",
+                           "operator": "==",
+                           "value": true
+                        }
+                     ]
+                  },
+                  "cause": "lava",
+                  "damage_per_tick": 4
+               },
+               {
+                  "filters": {
+                     "all_of": [
+                        {
+                           "test": "in_water_or_rain",
+                           "operator": "==",
+                           "value": true
+                        }
+                     ],
+                     "any_of": [
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "value": "enderman"
+                        },
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "value": "blaze"
+                        }
+                     ]
+                  },
+                  "cause": "drowning",
+                  "damage_per_tick": 1
+               }
+            ]
+         },
+         "minecraft:player.saturation": {
+            "value": 20
+         },
+         "minecraft:player.exhaustion": {
+            "value": 0,
+            "max": 4
+         },
+         "minecraft:player.level": {
+            "value": 0,
+            "max": 24791
+         },
+         "minecraft:player.experience": {
+            "value": 0,
+            "max": 1
+         },
+         "minecraft:breathable": {
+            "total_supply": 15,
+            "suffocate_time": -1,
+            "inhale_time": 3.75,
+            "generates_bubbles": false
+         },
+         "minecraft:nameable": {
+            "always_show": true,
+            "allow_name_tag_renaming": false
+         },
+         "minecraft:physics": {},
+         "minecraft:pushable": {
+            "is_pushable": false,
+            "is_pushable_by_piston": true
+         },
+         "minecraft:insomnia": {
+            "days_until_insomnia": 3
+         },
+         "minecraft:rideable": {
+            "seat_count": 2,
+            "family_types": [
+               "parrot_tame"
+            ],
+            "pull_in_entities": true,
+            "seats": [
+               {
+                  "position": [
+                     0.4,
+                     -0.15,
+                     0.04
+                  ],
+                  "min_rider_count": 0,
+                  "max_rider_count": 0,
+                  "lock_rider_rotation": 0
+               },
+               {
+                  "position": [
+                     -0.4,
+                     -0.15,
+                     0.04
+                  ],
+                  "min_rider_count": 1,
+                  "max_rider_count": 2,
+                  "lock_rider_rotation": 0
+               }
+            ]
+         },
+         "minecraft:scaffolding_climber": {},
+         "minecraft:environment_sensor": {
+            "triggers": [
+               {
+                  "filters": {
+                     "any_of": [
+                        {
+                           "test": "has_mob_effect",
+                           "subject": "self",
+                           "value": "bad_omen"
+                        },
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "operator": "==",
+                           "value": "illager"
+                        }
+                     ],
+                     "all_of": [
+                        {
+                           "test": "is_in_village",
+                           "subject": "self",
+                           "value": true
+                        }
+                     ]
+                  },
+                  "event": "minecraft:trigger_raid"
+               },
+               {
+                  "filters": {
+                     "all_of": [
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "operator": "!=",
+                           "value": "player"
+                        },
+                        {
+                           "test": "is_family",
+                           "subject": "self",
+                           "operator": "!=",
+                           "value": "morph"
+                        }
+                     ]
+                  },
+                  "event": "minecraft:base_player"
+               },
+               {
+                  "filters": {
+                     "all_of": [
+                        {
+                           "test": "is_sneaking",
+                           "subject": "self"
+                        }
+                     ]
+                  },
+                  "event": "minecraft:sneaking"
+               },
+               {
+                  "filters": {
+                     "all_of": [
+                        {
+                           "test": "is_sneaking",
+                           "subject": "self",
+                           "value": false
+                        }
+                     ]
+                  },
+                  "event": "minecraft:not_sneaking"
+               },
+			   {
+                  "filters": {
+                     "all_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "hand",
+                          "value": "morph:player_totem"
+                        },
+						{
+                           "test": "is_family",
+                           "subject": "self",
+                           "operator": "!=",
+                           "value": "player"
+                        }
+                     ]
+                  },
+                  "event": "minecraft:base_player"
+               }
+            ]
+         },
+         "minecraft:damage_sensor": {
+            "triggers": [
+               {
+                  "on_damage": {
+                     "filters": {
+                        "all_of": [
+                           {
+                              "test": "has_damage",
+                              "value": "fatal"
+                           }
+                        ]
+                     },
+                     "event": "minecraft:base_player"
+                  }
+               },
+               {
+                  "on_damage": {
+                     "filters": {
+                        "any_of": [
+                           {
+                              "test": "is_family",
+                              "value": "blaze"
+                           },
+                          {
+                            "test": "is_family",
+                            "value": "chicken"
+                          },
+                          {
+                            "test": "is_family",
+                            "value": "irongolem"
+                          }
+                        ]
+                     }
+                  },
+                  "cause": "fall",
+                  "deals_damage": false
+               }
+            ]
+         }
+      },
+      "events": {
+         "minecraft:base_player": {
+            "add": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:morph_zombie",
+                  "minecraft:morph_husk",
+                  "minecraft:morph_drowned",
+                  "minecraft:morph_pigzombie",
+                  "minecraft:morph_enderman",
+                  "morph_skeleton",
+                  "morph_stray",
+                  "morph_wither_skeleton",
+                  "minecraft:morph_creeper",
+                  "minecraft:morph_blaze",
+                  "minecraft:morph_enderman",
+                  "morph_skeleton",
+                  "morph_stray",
+                  "morph_wither_skeleton",
+                  "minecraft:morph_creeper",
+                  "minecraft:morph_cow",
+				  "minecraft:morph_pig",
+				  "minecraft:morph_sheep",
+				  "minecraft:morph_chicken",
+				  "minecraft:morph_irongolem",
+				  "minecraft:morph_villager",
+				  "minecraft:morph_zombie_villager",
+              "minecraft:morph_witch",
+              "minecraft:morph_vindicator",
+				  "minecraft:morph_evoker",
+				  "minecraft:morph_pillager"
+               ]
+            }
+         },
+         "minecraft:morph_zombie": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_zombie"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_husk": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_husk"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_drowned": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_drowned"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_pigzombie": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_pigzombie"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_enderman": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_enderman"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_skeleton": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_skeleton"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_stray": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_stray"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_wither_skeleton": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_wither_skeleton"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_creeper": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_creeper"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_blaze": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_blaze"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+         "minecraft:morph_cow": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_cow"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_pig": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_pig"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_sheep": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_sheep"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_chicken": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_chicken"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_irongolem": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_irongolem"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_villager": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_villager"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_zombie_villager": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_zombie_villager"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+		 "minecraft:morph_witch": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_witch"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+
+         "minecraft:morph_vindicator": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_vindicator"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+
+         "minecraft:morph_evoker": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_evoker"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+
+         "minecraft:morph_pillager": {
+            "add": {
+               "component_groups": [
+                  "minecraft:morph_pillager"
+               ]
+            },
+            "remove": {
+               "component_groups": [
+                  "minecraft:steve"
+               ]
+            }
+         },
+		 
+         "minecraft:sneaking": {
+            "sequence": [
+               {
+                  "filters": {
+                     "test": "is_family",
+                     "value": "blaze"
+                  },
+                  "add": {
+                     "component_groups": [
+                        "minecraft:blaze_sneaking"
+                     ]
+                  }
+               },
+               {
+                  "filters": {
+                     "test": "is_family",
+                     "value": "creeper"
+                  },
+                  "add": {
+                     "component_groups": [
+                        "minecraft:creeper_sneaking"
+                     ]
+                  }
+               }
+            ]
+         },
+         "minecraft:not_sneaking": {
+            "sequence": [
+               {
+                  "filters": {
+                     "test": "is_family",
+                     "value": "blaze"
+                  },
+                  "add": {
+                     "component_groups": [
+                        "minecraft:blaze_not_sneaking"
+                     ]
+                  },
+                  "remove": {
+                     "component_groups": [
+                        "minecraft:blaze_sneaking"
+                     ]
+                  }
+               },
+			   {
+                  "filters": {
+                     "test": "is_family",
+                     "value": "creeper"
+                  },
+                  "add": {
+                     "component_groups": [
+                        "minecraft:creeper_not_sneaking"
+                     ]
+                  },
+                  "remove": {
+                     "component_groups": [
+                        "minecraft:creeper_sneaking"
+                     ]
+                  }
+               }
+            ]
+         },
+         "minecraft:remove_blaze_sneaking_state": {
+            "remove": {
+               "component_groups": [
+                  "minecraft:blaze_not_sneaking"
+               ]
+            }
+         },
+         "minecraft:remove_creeper_sneaking_state": {
+            "remove": {
+               "component_groups": [
+                  "minecraft:creeper_not_sneaking"
+               ]
+            }
+         },
+         "minecraft:gain_bad_omen": {
+            "add": {
+               "component_groups": [
+                  "minecraft:add_bad_omen"
+               ]
+            }
+         },
+         "minecraft:clear_add_bad_omen": {
+            "remove": {
+               "component_groups": [
+                  "minecraft:add_bad_omen"
+               ]
+            },
+            "add": {
+               "component_groups": [
+                  "minecraft:clear_bad_omen_spell_effect"
+               ]
+            }
+         },
+         "minecraft:trigger_raid": {
+            "add": {
+               "component_groups": [
+                  "minecraft:raid_trigger"
+               ]
+            }
+         },
+         "minecraft:remove_raid_trigger": {
+            "remove": {
+               "component_groups": [
+                  "minecraft:raid_trigger"
+               ]
+            }
+         }
+      }
+   }
+}
+
+
+
+

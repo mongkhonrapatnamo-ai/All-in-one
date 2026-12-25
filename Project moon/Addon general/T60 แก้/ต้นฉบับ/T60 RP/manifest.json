@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "T60 RP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "65417a5c-07b3-4065-bb4c-a8a911b26249",
+    "version": [
+      1,
+      0,
+      412
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "cd3e2aa9-94db-4ca9-9c53-05e36bc31ba7",
+      "version": [
+        1,
+        0,
+        412
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b38543b9-999d-47d2-881a-8ddc4ea5d236",
+      "version": [
+        1,
+        0,
+        412
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

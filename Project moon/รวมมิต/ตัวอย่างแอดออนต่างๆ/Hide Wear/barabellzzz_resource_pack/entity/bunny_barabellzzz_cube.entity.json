@@ -1,0 +1,20 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "bunny:barabellzzz_cube",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/entity/pamobile/bunny_barabellzzz"
+            },
+            "geometry": {
+                "default": "geometry.bunny_barabellzzz_cube"
+            },
+            "render_controllers": [
+                "controller.render.bunny_cube"
+            ]
+        }
+    }
+}

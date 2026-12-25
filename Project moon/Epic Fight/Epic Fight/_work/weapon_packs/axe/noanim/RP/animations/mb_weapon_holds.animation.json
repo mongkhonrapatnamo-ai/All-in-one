@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.axe_off_hide": {
+      "loop": true,
+      "bones": {
+        "axe-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.axe_invis": {
+      "loop": true,
+      "bones": {
+        "axe-main": {
+          "scale": 0
+        },
+        "axe-offhand": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

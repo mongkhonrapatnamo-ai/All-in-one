@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "drp:shado",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "frame_0": "textures/entity/attachable/shado/shado1",
+				"frame_1": "textures/entity/attachable/shado/shado2",
+				"frame_2": "textures/entity/attachable/shado/shado3",
+				"frame_3": "textures/entity/attachable/shado/shado4",
+				"frame_4": "textures/entity/attachable/shado/shado5"
+      },
+      "scripts": {
+        "animate": [
+          "move",
+          {
+              "move": "query.is_alive"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.drop"
+      },
+      "geometry": {
+        "default": "geometry.shadodrop"
+      },
+      "render_controllers": [
+        "controller.render.magma"
+      ]
+    }
+  }
+}

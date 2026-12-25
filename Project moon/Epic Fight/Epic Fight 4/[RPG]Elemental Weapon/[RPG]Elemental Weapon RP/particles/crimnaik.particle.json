@@ -1,0 +1,73 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:crimnaik",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/darah"
+			}
+		},
+		"events": {
+			"event": {
+				"particle_effect": {
+					"effect": "rex:crimpasc",
+					"type": "emitter"
+				}
+			},
+			"event1": {
+				"particle_effect": {
+					"effect": "rex:darahdul",
+					"type": "emitter"
+				}
+			},
+			"event2": {
+				"particle_effect": {
+					"effect": "rex:crimptrs",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 2
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_lifetime_events": {
+				"creation_event": ["event", "event1", "event2"]
+			},
+			"minecraft:emitter_shape_disc": {
+				"offset": [0, -3, 0],
+				"radius": 1,
+				"surface_only": true,
+				"direction": [0, 1, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(180,-180)"
+			},
+			"minecraft:particle_initial_speed": "math.random(70,100)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 0.6
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["6-(variable.particle_age*4)", "6-(variable.particle_age*4)"],
+				"facing_camera_mode": "rotate_xyz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.emitter_age ",
+					"gradient": {
+						"0.0": "#C96D0000",
+						"0.24": "#99480000",
+						"0.5": "#00390101"
+					}
+				}
+			}
+		}
+	}
+}

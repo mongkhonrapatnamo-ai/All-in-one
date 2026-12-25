@@ -1,0 +1,70 @@
+// สร้างโดย tools/build_guitar_fx.py — เคียวกีต้า particle สีขาว (แก้ในสคริปต์แล้วรันใหม่)
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "mb:gt_aura_wave",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/mb_bow_streak"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.mag = math.sqrt(v.dir_x * v.dir_x + v.dir_z * v.dir_z); v.fx = v.mag > 0.01 ? v.dir_x / v.mag : 0.0; v.fz = v.mag > 0.01 ? v.dir_z / v.mag : 1.0;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 80
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          "v.fx * 0.8 + (v.particle_random_1 - 0.5) * 0.7",
+          "0.4 + v.particle_random_2 * 1.4",
+          "v.fz * 0.8 + (v.particle_random_3 - 0.5) * 0.7"
+        ],
+        "direction": [
+          "v.fx + (v.particle_random_2 - 0.5) * 0.9",
+          "(v.particle_random_3 - 0.3) * 0.25",
+          "v.fz + (v.particle_random_1 - 0.5) * 0.9"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.5, 0.8)"
+      },
+      "minecraft:particle_initial_speed": "math.random(9, 15)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 2.2
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.7 + v.particle_random_4 * 0.6",
+          "0.08 + v.particle_random_4 * 0.04"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "uv": {
+          "texture_width": 64,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            64,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "math.lerp(1.0, 0.82, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(1.0, 0.92, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(1.0, 1.0, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(0.95, 0.0, (v.particle_age / v.particle_lifetime))"
+        ]
+      }
+    }
+  }
+}

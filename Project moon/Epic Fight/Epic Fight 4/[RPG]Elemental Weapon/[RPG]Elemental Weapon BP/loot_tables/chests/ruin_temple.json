@@ -1,0 +1,385 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:golden_apple"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 5,
+        "max": 8
+      },
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:iron_ingot",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ],
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gold_ingot",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ],
+          "weight": 10
+        },
+        {
+          "type": "item",
+          "name": "minecraft:cobweb",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 5
+              }
+            }
+          ],
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:diamond",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 5
+              }
+            }
+          ],
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:leather_chestplate",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_sword",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_spear",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:cobweb",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:vine",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 0,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "empty",
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 1
+        }
+      ],
+      "entries": [
+        {
+          "type": "item",
+          "name": "element:darkness",
+          "weight": 50
+        },
+        {
+          "type": "empty",
+          "weight": 25
+        },
+        {
+          "type": "item",
+          "name": "element:plague",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:light",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:moon",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:blood",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:water",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:blufire",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:fire",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:magmas",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:thunders",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:cursed",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:gravity",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:wind",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:smoked",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:earths",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:soull",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:shadow",
+          "weight": 20
+        },
+        {
+          "type": "item",
+          "name": "element:nature",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 1
+        }
+      ],
+      "entries": [
+        {
+          "type": "item",
+          "name": "element:darkness",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:plague",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:light",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:moon",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:blood",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:water",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:blufire",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:fire",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:magmas",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:thunders",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:cursed",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:gravity",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:wind",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:smoked",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:earths",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:soull",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:shadow",
+          "weight": 50
+        },
+        {
+          "type": "item",
+          "name": "element:nature",
+          "weight": 50
+        }
+      ]
+    }
+  ]
+}

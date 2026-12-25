@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_dd780fa4"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ABA",
+      "CDC",
+      "BEB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:netherite_ingot",
+        "data": 0
+      },
+      "B": {
+        "item": "element:gravity",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:end_crystal",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:mace",
+        "data": 0
+      },
+      "E": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:grav",
+      "count": 1
+    }
+  }
+}

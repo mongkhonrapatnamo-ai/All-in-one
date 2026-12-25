@@ -1,0 +1,24 @@
+// สร้างโดย tools/add_demon_spell.py จากแอดออน Demon Spear (เอาแค่ demon_Spell)
+// ต้นฉบับอ้างท่า animation.demon_spell.f1 ที่ไม่มี + ลายที่ไม่มีไฟล์ -> ตัดท่า / ลายชี้ไอคอน (เรขาคณิตว่าง = ในมือมองไม่เห็นเหมือนเดิม)
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:demon_spell",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/items/demon_spell",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.demon_spell"
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

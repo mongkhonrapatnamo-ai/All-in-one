@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_e0d397c5"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " D ",
+      "DBC",
+      " D "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:quartz",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:crossbow",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_block",
+        "data": 0
+      },
+      "D": {
+        "item": "element:smoked",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:smok",
+      "count": 1
+    }
+  }
+}

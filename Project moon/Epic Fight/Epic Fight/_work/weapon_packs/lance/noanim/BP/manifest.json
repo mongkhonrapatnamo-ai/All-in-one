@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Lance No Animation [BP]",
+    "description": "Lance อย่างเดียว ไม่มีอนิเมชั่น (สกิลจากสคริปต์ล้วน) — ใช้คู่ตู้เสื้อผ้า Clothes ได้",
+    "uuid": "6974eb59-39cc-4c42-8331-3d350d72b719",
+    "version": [
+      1,
+      0,
+      216
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "353b9fc9-da3a-4742-a119-4724ef9bc938",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "879ce41c-4e6b-4e53-a046-6b4e9d6d3b20",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "สกิลของ Lance (ไม่มีอนิเมชั่น)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

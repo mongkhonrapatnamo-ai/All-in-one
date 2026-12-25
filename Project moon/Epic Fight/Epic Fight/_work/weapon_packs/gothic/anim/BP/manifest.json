@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Gothic Sword [BP]",
+    "description": "Epic Fight + Gothic Sword อย่างเดียว (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "95e72a4c-8d65-4be4-a68a-698cbfd5c10b",
+    "version": [
+      1,
+      0,
+      70
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "337da7a3-a54c-43b6-b6ef-b160936ad7bc",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "9133c13e-c5b4-4425-af43-ffb5dfde97d0",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

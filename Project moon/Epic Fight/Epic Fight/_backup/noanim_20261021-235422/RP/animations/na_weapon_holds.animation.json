@@ -1,0 +1,223 @@
+// สร้างโดย tools/build_noanim.py (แพ็กทำงาน EpicFight - YKatana - Scythe -> แอดออนไม่มีอนิเมชั่น)
+// หอก/เคียว/อาวุธชุดใหม่: ซ่อนชุดสะพายตอนถือมือหลัก / ซ่อนชุดในมือตอนใส่มือซ้าย
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.na_dark_spear_main_only": {
+      "loop": true,
+      "bones": {
+        "spear-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_dark_spear_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_dark_spear_invis": {
+      "loop": true,
+      "bones": {
+        "spear-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_yume_shirokane_main_only": {
+      "loop": true,
+      "bones": {
+        "scythe-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_yume_shirokane_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_yume_shirokane_invis": {
+      "loop": true,
+      "bones": {
+        "scythe-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_gothic_main_only": {
+      "loop": true,
+      "bones": {
+        "katana-offhand-body": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_gothic_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_gothic_invis": {
+      "loop": true,
+      "bones": {
+        "katana-offhand-body": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_shield_main_only": {
+      "loop": true,
+      "bones": {
+        "shield-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_shield_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_shield_invis": {
+      "loop": true,
+      "bones": {
+        "shield-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_lance_main_only": {
+      "loop": true,
+      "bones": {
+        "lance-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_lance_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_lance_invis": {
+      "loop": true,
+      "bones": {
+        "lance-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_reigirisu_main_only": {
+      "loop": true,
+      "bones": {
+        "reigirisu-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_reigirisu_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_reigirisu_invis": {
+      "loop": true,
+      "bones": {
+        "reigirisu-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_bow_main_only": {
+      "loop": true,
+      "bones": {
+        "bow-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_bow_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_bow_invis": {
+      "loop": true,
+      "bones": {
+        "bow-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_guitar_main_only": {
+      "loop": true,
+      "bones": {
+        "guitar-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_guitar_back_only": {
+      "loop": true,
+      "bones": {
+        "axe-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_guitar_invis": {
+      "loop": true,
+      "bones": {
+        "guitar-offhand": {
+          "scale": 0
+        },
+        "axe-main": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

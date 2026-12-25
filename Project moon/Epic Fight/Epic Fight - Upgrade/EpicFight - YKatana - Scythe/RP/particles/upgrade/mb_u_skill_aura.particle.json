@@ -1,0 +1,78 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "mb_u:skill_aura",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/upgrade/aura_atlas"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 24,
+				"max_particles": 14
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.3
+			},
+			"minecraft:emitter_shape_box": {
+				"offset": [
+					0,
+					0.9,
+					0
+				],
+				"half_dimensions": [
+					0.3,
+					0.9,
+					0.3
+				],
+				"surface_only": true,
+				"direction": [
+					0,
+					1,
+					0
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.5, 0.8)"
+			},
+			"minecraft:particle_initial_speed": "math.random(0.5, 1.2)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [
+					0,
+					0.6,
+					0
+				],
+				"linear_drag_coefficient": 0.6
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(v.particle_random_2 > 0.6) ? 0.03 : (0.05 + v.particle_random_1 * 0.05)",
+					"(v.particle_random_2 > 0.6) ? 0.2 : (0.05 + v.particle_random_1 * 0.05)"
+				],
+				"facing_camera_mode": "lookat_y",
+				"uv": {
+					"texture_width": 32,
+					"texture_height": 16,
+					"uv": [
+						"(v.particle_random_2 > 0.6) ? 16 : 0",
+						0
+					],
+					"uv_size": [
+						16,
+						16
+					]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [
+					"((v.cr + v.cg + v.cb) > 0 ? v.cr : 1)",
+					"((v.cr + v.cg + v.cb) > 0 ? v.cg : 1)",
+					"((v.cr + v.cg + v.cb) > 0 ? v.cb : 1)",
+					"math.sin(math.clamp((v.particle_age / v.particle_lifetime) * 180, 0, 180)) * 0.9"
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "minecraft:netherbrick",
+      // จำกัดให้ทำงานเฉพาะตอน "ผู้เล่น" ถืออยู่ (แพตเทิร์นเดียวกับเกราะ .player.json ของเกม)
+      // ไม่มีบรรทัดนี้ -> เอนทิตีอื่นที่ไม่ใช่ผู้เล่น (เช่นลูกบอลหิมะที่ถูกขว้างออกไป)
+      // ก็ถูกเอาไปประเมิน c.is_first_person ด้วย แล้ว log ขึ้น
+      //   "unhandled request for unknown variable 'context.is_first_person'" รัว ๆ
+      // (ผู้ใช้ส่ง log มา 13 ก.ย. — เจอกับ mb_item_snowball.json)
+      "item": { "minecraft:netherbrick": "query.owner_identifier == 'minecraft:player'" },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/items/netherbrick",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.mb_held_item",
+        "first_person": "geometry.mb_held_item_fp"
+      },
+      "animations": {
+        "hold_fp": "animation.mb.held_item_fp",
+        "hold_tp": "animation.mb.held_item_tp"
+      },
+      "scripts": {
+        "animate": [
+          { "hold_fp": "c.is_first_person" },
+          { "hold_tp": "!c.is_first_person" }
+        ]
+      },
+      "render_controllers": [ "controller.render.mb_held_item" ]
+    }
+  }
+}

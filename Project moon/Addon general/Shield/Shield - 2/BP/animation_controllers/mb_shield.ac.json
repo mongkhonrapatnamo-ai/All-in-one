@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    // ================== ตัวจับปุ่มกดสกิลของโล่ (ฝั่ง BP) ==================
+    //
+    //  *** ไฟล์นี้ยัง "ไม่ถูกเปิดใช้" ***
+    //  ปกติสกิลถูกจับด้วย scripts/input.js อยู่แล้ว (ไม่ต้องทำอะไรเพิ่ม)
+    //  ไฟล์นี้มีไว้เผื่ออยากได้อย่างเดียวที่สคริปต์ทำไม่ได้: "ย่อ + ฟันลมเปล่า ๆ ไม่โดนอะไร"
+    //
+    //  วิธีเปิด: เอาสองก้อนนี้ไปใส่ใน description ของ player.json ที่ชนะ load order
+    //  (ตอนนี้มี Clothes / Clothes-Ex / Wardrobe / _t0xbun / Epic Fight ทับ minecraft:player อยู่)
+    //      "animations": { "mb_shield_input": "controller.animation.mb_shield_input" },
+    //      "scripts":    { "animate": [ "mb_shield_input" ] }
+    //  แล้ว input.js จะอ่าน tag ต่อให้เอง (มี debounce กันยิงซ้ำไว้แล้ว)
+    //
+    //  แพ็กนี้ไม่แถม BP/entities/player.json มาให้ เพราะทับได้แค่แพ็กเดียว
+    //  ถ้าแถมมา = ตู้เสื้อผ้า / Clothes / Epic Fight ของคุณพังหมด
+    //
+    //  แพตเทิร์นเดียวกับ controller.animation.mb_input ของแพ็ก Epic Fight
+    //
+    //  ตารางปุ่ม — ปรับว่า tag ไหนยิงสกิลอะไรได้ที่ scripts/config.js -> BINDINGS
+    //     สกิล 1 = ย่อ + ตี          -> tag mbs_k1
+    //     สกิล 2 = ย่อ + กดใช้ค้าง   -> tag mbs_k2   (คลิกขวาค้าง)
+    //     สกิล 3 = ย่อ + กระโดด      -> tag mbs_k3
+    //
+    //  ลำดับใน transitions สำคัญ: ตัวที่เป็นจริง "แวบเดียว" (ตี / กระโดด) ต้องมาก่อน
+    //  ตัวที่เป็นจริง "ค้างยาว" (กดใช้ค้าง) ไม่งั้นพอเริ่มกดค้างแล้วจะกดอย่างอื่นไม่ติดเลย
+    //
+    //  variable.attack_time = ความคืบหน้าท่าเหวี่ยงแขน
+    //  ใส่ ?? 0.0 กันไว้ เพราะ "อ่านตัวแปรที่ยังไม่ถูกตั้งค่า" = error แล้ว Molang ทั้งก้อนหยุดทำงาน
+    //
+    //  ตรวจเฉพาะ "โล่อยู่มือขวา" เท่านั้น — ถ้าตรวจมือซ้ายด้วย เวลาถือดาบ+โล่มือซ้าย
+    //  แล้วย่อตีมอนตามปกติ จะกลายเป็นยิงสกิลทิ้งทุกครั้ง
+    //  (กางโล่ตอนย่อยังใช้ได้ทั้งสองมือ อันนั้นคุมด้วย scripts/guard.js)
+    //
+    //  ทดสอบสกิลแยกเดี่ยว ๆ ได้ด้วยการพิมพ์เอง:  /tag @s add mbs_k1
+    "controller.animation.mb_shield_input": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            { "skill_1": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:mb_shield') && q.is_sneaking && (variable.attack_time ?? 0.0) > 0.0" },
+            { "skill_3": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:mb_shield') && q.is_sneaking && q.is_jumping" },
+            { "skill_2": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:mb_shield') && q.is_sneaking && q.is_using_item" }
+          ]
+        },
+
+        "skill_1": {
+          "on_entry": [ "/tag @s add mbs_k1" ],
+          "transitions": [ { "default": "(variable.attack_time ?? 0.0) <= 0.0" } ]
+        },
+        "skill_2": {
+          "on_entry": [ "/tag @s add mbs_k2" ],
+          "transitions": [ { "default": "!q.is_using_item" } ]
+        },
+        "skill_3": {
+          "on_entry": [ "/tag @s add mbs_k3" ],
+          "transitions": [ { "default": "!q.is_jumping" } ]
+        }
+      }
+    }
+  }
+}

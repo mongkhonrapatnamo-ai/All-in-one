@@ -1,0 +1,697 @@
+{
+  "format_version": "1.18.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:player",
+
+      "materials": {
+        "default": "entity_alphatest",
+        "cape": "entity_alphatest",
+        "animated": "player_animated"
+      },
+
+      "textures": {
+        // "default" บน entity ผู้เล่น = สกินจริงที่ผู้เล่นใส่อยู่ (ไม่ใช่ steve จริง ๆ)
+        // ค่านี้เป็นแค่ตัวสำรองตอนหาสกินไม่เจอ
+        "default": "textures/entity/steve",
+        "cape": "textures/entity/cape_invisible",
+        // ---- Epic Fight ----
+        // ไฟล์นี้เป็น UV ของ "ดาบ + ฝัก" ล้วน ๆ ไม่มีส่วนตัวคน
+        "mb_sword": "textures/entity/epicfight_player"
+      },
+
+      "geometry": {
+        "default": "geometry.humanoid.custom",
+        "cape": "geometry.cape",
+        // ---- Epic Fight ----
+        // แยกจาก EpicFight.geo.json ตัวเดิมเป็น 2 ก้อน (สร้างอัตโนมัติ ชื่อ bone ชุดเดียวกัน)
+        // ตัวคน: cube ทั้งหมด ตัด bone/bone2 ออก -> แปะสกินผู้เล่น
+        "mb_player_body": "geometry.mb_player_body",
+        // ดาบ: โครง bone ครบ แต่เหลือแค่ poly_mesh 2 ก้อน -> แปะ epicfight_player.png
+        "mb_player_sword": "geometry.mb_player_sword"
+      },
+
+      "scripts": {
+        "scale": "0.9375",
+        "initialize": [
+          "variable.is_holding_right = 0.0;",
+          "variable.is_blinking = 0.0;",
+          "variable.last_blink_time = 0.0;",
+          "variable.hand_bob = 0.0;",
+          // ---- Epic Fight ----
+          // ตั้งค่าสวิตช์ตั้งแต่เฟรมแรก (ค่าจริงถูกเซ็ตซ้ำทุกเฟรมใน pre_animation)
+          "v.mb_enable = 1.0;",
+          // เวลาที่ตีครั้งล่าสุด (ตั้งไว้ติดลบเยอะ ๆ เพื่อให้เริ่มเกมมาดาบอยู่ในฝัก)
+          "v.mb_last_attack = -100.0;",
+          // ค่าครอสเฟดระหว่างท่าชุด 2 (ดาบในฝัก = 0) กับชุด 1 (ชักดาบออก = 1)
+          "v.mb_blend = 0.0;",
+          // ตัวช่วยของครอสเฟดแบบอิงเวลา (ดูคำอธิบายใน pre_animation)
+          // mb_switch_t ตั้งไว้ติดลบเยอะ ๆ เพื่อให้เฟรมแรกถือว่าเปลี่ยนเสร็จแล้ว = ดาบอยู่ในฝัก
+          "v.mb_drawn_prev = 0.0;",
+          "v.mb_blend_from = 0.0;",
+          "v.mb_switch_t = -100.0;",
+          // ตัวช่วยของการเฟดเข้า/ออกชุด "ไม่ถืออาวุธ" (ดู v.mb_armed ใน pre_animation)
+          "v.mb_armed = 0.0;",
+          "v.mb_hold_prev = 0.0;",
+          "v.mb_armed_from = 0.0;",
+          "v.mb_armed_t = -100.0;",
+          // ตัวช่วยของคอมโบโจมตี (ดู v.mb_swing_t ใน pre_animation)
+          "v.mb_swing_prev = 0.0;",
+          "v.mb_swing_t = -100.0;",
+          "v.mb_combo_t = -100.0;",
+          // ตัวช่วยของท่าโดนตี (ดู v.mb_hurt_stage ใน pre_animation)
+          "v.mb_hurt_prev = 0.0;",
+          "v.mb_hurt_t = -100.0;",
+          "v.mb_hurt_stage = 1.0;",
+          "v.mb_atk_next = 1.0;",
+          // เวลาที่ท่าตีไม้ล่าสุด "เริ่มเก็บท่า" (ตัวคุมท่า stamp ให้ตอนเข้า attack_*_end)
+          "v.mb_combo_end_t = -100.0;",
+          // ตัวช่วยของการเฟดเข้า/ออกชุด Global (ดู v.mb_gw ใน pre_animation)
+          "v.mb_gw = 0.0;",
+          "v.mb_gw_from = 0.0;",
+          "v.mb_gw_t = -100.0;",
+          "v.mb_global_prev = 0.0;",
+          // นาฬิกาจับเวลาของ state ใน mb_player_body.ac.json
+          // (ทุก state ที่เล่นครั้งเดียวจะ stamp q.life_time ใส่ตัวนี้ตอน on_entry
+          //  แล้วเช็กว่าเล่นครบความยาวหรือยังด้วย q.life_time - v.mb_st >= <ความยาว>
+          //  จงใจไม่ใช้ q.all_animations_finished เพราะแพ็ก Titanfall ไม่ใช้เลยสักที่
+          //  แต่ใช้ on_entry + q.life_time ซึ่งพิสูจน์แล้วว่ารันได้ทั้งสองแพลตฟอร์ม)
+          "v.mb_st = 0.0;",
+
+          // ---------- โหมดต่อสู้ (สลับด้วยไอเทม mb:combat_toggle) ----------
+          // 1 = เปิด (ใช้โมเดล/ท่า Epic Fight)  0 = ปิด (กลับไปเป็น steve ปกติ)
+          // *** อยากให้เริ่มเกมมาเป็นผู้เล่นธรรมดา ให้เปลี่ยนบรรทัดนี้เป็น 0.0 ***
+          "v.mb_combat = 1.0;",
+          "v.mb_use_prev = 0.0;"
+        ],
+        "pre_animation": [
+          // ============ สวิตช์ปิดทั้งระบบ (ไว้ดีบักอย่างเดียว) ============
+          //  v.mb_master = 0 -> กลับไปใช้โมเดล steve เดิมทั้งหมด ไม่สนไอเทมสลับโหมด
+          //     (ถ้าตั้ง 0 แล้วเห็นตัว = ปัญหาอยู่ที่โมเดล/anim ของเรา
+          //      ถ้าตั้ง 0 แล้วยังไม่เห็น = ไฟล์ player.entity.json โหลดไม่ผ่าน)
+          "v.mb_master = 1.0;",
+          // ==================================================================
+
+          // ============ ไอเทมสลับโหมดต่อสู้ (ไม่ใช้ Script API) ============
+          // แนวทางเดียวกับที่แอดออน Clothes ทำ แต่ทำฝั่ง client ล้วน ๆ
+          //
+          // ทำไมไม่ทำแบบ Clothes เป๊ะ ๆ: ของมันเก็บสถานะด้วย minecraft:variant
+          // ฝั่ง BP ซึ่งต้อง override entity minecraft:player ทั้งตัว (ไฟล์ 693 บรรทัด
+          // ที่ก๊อปมาจาก vanilla) แล้วต้องมีสคริปต์ @minecraft/server คอยยิง event
+          // -> ผิดข้อจำกัดสองข้อ (ห้ามใช้ Script API + ต้องรันบน NetEase ได้)
+          //
+          // อันนี้ใช้แค่ molang: จับ "ขอบขาขึ้น" ของการกดใช้ไอเทม แล้วสลับค่าเอง
+          // q.is_using_item + q.is_item_name_any สองตัวนี้ Titanfall ใช้จริง
+          // ใน on_using_item.func.ac.json = ปลอดภัยทั้งสองแพลตฟอร์ม
+          //
+          // ข้อจำกัดที่ต้องรู้: สถานะอยู่ในตัวแปร client เพราะงั้น "รีเซ็ตเป็นค่าเริ่มต้น
+          // เมื่อออกเกม/โหลด chunk ใหม่" ถ้าอยากให้จำข้ามการออกเกม ต้องขยับไปทำฝั่ง BP
+          // (ดูหมายเหตุท้ายไฟล์)
+
+          // กำลังกดใช้ไอเทมสลับโหมดอยู่ไหม
+          // ห้ามใส่ !v.is_paperdoll ตรงนี้ เพราะ pre_animation ถูกเรียกหลายรอบต่อเฟรม
+          // (ตัวจริง + รูปเล็กในช่องไอเทม) ถ้าค่าไม่ตรงกันทุกรอบ ขอบขาขึ้นจะเด้งสองครั้ง
+          "v.mb_use = q.is_using_item && q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:combat_toggle');",
+
+          // สลับเฉพาะ "เฟรมแรกที่เริ่มกด" ครั้งเดียวต่อการกด 1 ที
+          // (รอบที่สองในเฟรมเดียวกัน v.mb_use_prev เป็น 1 แล้ว เลยไม่สลับซ้ำ)
+          "v.mb_combat = (v.mb_use && !v.mb_use_prev) ? (1.0 - v.mb_combat) : v.mb_combat;",
+          "v.mb_use_prev = v.mb_use;",
+
+          // สวิตช์รวมที่ทุกอย่างในแพ็กอ่าน
+          "v.mb_enable = v.mb_master && v.mb_combat;",
+
+          // ตัวกลับด้านของ mb_enable ไว้ให้ attachable ของดาบใช้
+          // จงใจใช้ขั้วนี้เพราะตัวแปรที่ attachable อ่านไม่เจอจะมีค่า 0
+          // -> 0 ต้องแปลว่า "โหมดต่อสู้" ซึ่งเป็นพฤติกรรมเดิมที่ปลอดภัย
+          // (อธิบายเต็มอยู่ในหัวไฟล์ attachables/mb_onimaru_kunitsuna.json)
+          "v.mb_normal_mode = !v.mb_enable;",
+          // ==================================================================
+
+          "variable.helmet_layer_visible = !query.has_head_gear;",
+          "variable.leg_layer_visible = 1.0;",
+          "variable.boot_layer_visible = 1.0;",
+          "variable.chest_layer_visible = 1.0;",
+          "variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 5.0;",
+          "variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+          "variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
+          "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
+          "variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;",
+          "variable.riding_y_offset = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'minecraft:strider') ? -3.0 : 0.0;",
+
+          // ================= Epic Fight =================
+          // ถือดาบ Onimaru Kunitsuna อยู่ในมือหลักไหม
+          //
+          // *** ห้ามใส่ !v.is_paperdoll ตรงนี้ ***
+          // pre_animation ถูกเรียกหลายรอบต่อเฟรม (ตัวจริง + รูปเล็กในช่องไอเทม)
+          // ถ้าค่าต่างกันระหว่างรอบ ตัวจับ "ขอบ" ของ v.mb_blend / v.mb_armed / v.mb_swing_t
+          // จะเห็นว่าค่าพลิกทุกรอบ -> รีเซ็ตนาฬิกาทิ้งตลอด ค่าจะแกว่งไม่มีวันนิ่ง
+          // ไม่ต้องกลัวรูปเล็กในช่องไอเทมมีดาบโผล่ — render controller มี !variable.is_paperdoll คุมอยู่แล้ว
+          "v.mb_hold_sword = q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:onimaru_kunitsuna');",
+
+          // ---------- อาวุธอื่น ๆ (ชั่วคราว: ยืมท่าชุด 1 มาใช้) ----------
+          // ถืออาวุธ vanilla ตัวไหนก็ได้ -> ใช้ชุดท่า "ชักดาบออก" (ชุด 1) ค้างไว้เลย
+          // ไม่ต้องรอชัก/ไม่มีการเก็บเข้าฝัก เพราะไม่มีฝักให้เก็บ
+          //
+          // *** เพิ่ม/ลดอาวุธได้ที่บรรทัดล่างนี้บรรทัดเดียว ***
+          // จงใจไม่ใส่ของใหม่เกิน 1.16 (เช่น minecraft:mace ที่มาตอน 1.21)
+          // ถ้าเป้าหมายเป็นเวอร์ชันใหม่พอ เติมชื่อต่อท้ายในวงเล็บได้เลย
+          // *** อาวุธทุกชนิดในเกม แยกเป็นกลุ่ม ๆ ***
+          // ลบทั้งบรรทัดของกลุ่มไหนก็ได้ถ้าไม่อยากให้ของกลุ่มนั้นเข้าท่า Global
+          // (ลบแล้วอย่าลืมเอาชื่อออกจาก v.mb_other_weapon ข้างล่างด้วย)
+          "v.mb_wg_sword = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:wooden_sword', 'minecraft:stone_sword', 'minecraft:iron_sword', 'minecraft:golden_sword', 'minecraft:diamond_sword', 'minecraft:netherite_sword');",
+          "v.mb_wg_axe = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:wooden_axe', 'minecraft:stone_axe', 'minecraft:iron_axe', 'minecraft:golden_axe', 'minecraft:diamond_axe', 'minecraft:netherite_axe');",
+          "v.mb_wg_pick = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:wooden_pickaxe', 'minecraft:stone_pickaxe', 'minecraft:iron_pickaxe', 'minecraft:golden_pickaxe', 'minecraft:diamond_pickaxe', 'minecraft:netherite_pickaxe');",
+          "v.mb_wg_shovel = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:wooden_shovel', 'minecraft:stone_shovel', 'minecraft:iron_shovel', 'minecraft:golden_shovel', 'minecraft:diamond_shovel', 'minecraft:netherite_shovel');",
+          "v.mb_wg_hoe = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:wooden_hoe', 'minecraft:stone_hoe', 'minecraft:iron_hoe', 'minecraft:golden_hoe', 'minecraft:diamond_hoe', 'minecraft:netherite_hoe');",
+          "v.mb_wg_range = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:bow', 'minecraft:crossbow', 'minecraft:trident');",
+
+          // ---- ของเวอร์ชันใหม่ (ลบบรรทัดนี้ทิ้งได้ถ้าเกมเก่ากว่า 1.21) ----
+          // ชื่อไอเทมที่เกมไม่รู้จักไม่ทำให้พัง แต่ตัดออกได้ถ้าอยากสะอาด
+          "v.mb_wg_new = q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:mace');",
+
+          // รวมทุกกลุ่ม — คาตานะ Epic Fight ไม่นับ เพราะมีชุดท่าของตัวเอง (ชุด 1/2)
+          "v.mb_other_weapon = !v.mb_hold_sword && (v.mb_wg_sword || v.mb_wg_axe || v.mb_wg_pick || v.mb_wg_shovel || v.mb_wg_hoe || v.mb_wg_range || v.mb_wg_new);",
+
+          // ธงแข็ง 0/1 ไว้ให้ตัวจับเวลาใช้ (ตัวเลขความยาวคลิปต่างกันระหว่างสองชุด)
+          "v.mb_global = v.mb_other_weapon;",
+
+          // "ถืออาวุธอยู่ไหม" — คาตานะหรืออาวุธอื่นก็นับ
+          // ตัวนี้คุมว่าจะผสมชุด Normal เข้ามาแค่ไหน (v.mb_armed)
+          "v.mb_weapon = v.mb_hold_sword || v.mb_other_weapon;",
+
+          // ---------- น้ำหนักของชุด "ไม่ถืออาวุธ" ----------
+          // v.mb_armed = 1 ถือดาบอยู่ / 0 ไม่ได้ถือ -> เฟดข้ามกันใน 0.25 วิ
+          // ทุก state ในตัวคุมท่าจะผสมสามชุดด้วยน้ำหนัก:
+          //   ชุด Normal = 1 - v.mb_armed
+          //   ชุด 1      = v.mb_armed * v.mb_blend
+          //   ชุด 2      = v.mb_armed * (1 - v.mb_blend)
+          // รวมกันได้ 1 พอดีเสมอ
+          //
+          // ใช้สูตรอิงเวลาแบบเดียวกับ v.mb_blend (เปลี่ยน 0.25 ได้ถ้าอยากช้า/เร็วกว่านี้)
+          "v.mb_armed_from = (v.mb_weapon != v.mb_hold_prev) ? v.mb_armed : v.mb_armed_from;",
+          "v.mb_armed_t = (v.mb_weapon != v.mb_hold_prev) ? q.life_time : v.mb_armed_t;",
+          "v.mb_hold_prev = v.mb_weapon;",
+          "v.mb_armed = v.mb_armed_from + ((v.mb_weapon ? 1.0 : 0.0) - v.mb_armed_from) * math.clamp((q.life_time - v.mb_armed_t) / 0.25, 0.0, 1.0);",
+
+          // ---------- น้ำหนักของชุด Global (อาวุธอื่นที่ไม่ใช่คาตานะ) ----------
+          // สูตรเดียวกับ v.mb_armed เป๊ะ ๆ เฟดข้ามใน 0.25 วิ
+          // มีไว้กันตัวกระตุกตอนสลับจากคาตานะไปขวาน (v.mb_armed ไม่ขยับ แต่ชุดท่าเปลี่ยน)
+          "v.mb_gw_from = (v.mb_global != v.mb_global_prev) ? v.mb_gw : v.mb_gw_from;",
+          "v.mb_gw_t = (v.mb_global != v.mb_global_prev) ? q.life_time : v.mb_gw_t;",
+          "v.mb_global_prev = v.mb_global;",
+          "v.mb_gw = v.mb_gw_from + ((v.mb_global ? 1.0 : 0.0) - v.mb_gw_from) * math.clamp((q.life_time - v.mb_gw_t) / 0.25, 0.0, 1.0);",
+
+          // ---------- จับจังหวะกดตี (สำหรับคอมโบมือเปล่า) ----------
+          // v.attack_time เป็นตัวแปรที่เกมเซ็ตให้ตอนเหวี่ยงแขน (ไล่ 0 -> 1 แล้วกลับเป็น 0)
+          //
+          // เก็บเป็น "เวลาที่กดล่าสุด" ไม่ใช่ธงขอบ 1 เฟรม เพราะ pre_animation
+          // รันหลายรอบต่อเฟรม รอบแรกตั้งธงแล้วรอบสองล้างทิ้ง ตัวคุมท่าอาจอ่านไม่ทัน
+          // เทียบเวลาแบบนี้อ่านกี่รอบก็ได้ค่าเดิม
+          //
+          // ผลพลอยได้: กดรัวก่อนครบ 0.3 วิ ไม่หาย ค่าค้างไว้ พอถึงเวลาก็ต่อคอมโบให้เลย
+          "v.mb_swing = v.attack_time > 0.0;",
+          "v.mb_swing_t = (v.mb_swing && !v.mb_swing_prev) ? q.life_time : v.mb_swing_t;",
+          "v.mb_swing_prev = v.mb_swing;",
+
+          // เข้าคอมโบได้เฉพาะตอนมือเปล่า (ถือดาบมีชุดท่าของตัวเอง ยังไม่มีท่าโจมตี)
+          // ================== เงื่อนไข "ตีได้ไหม" ==================
+          //  ใช้ตอน "เริ่ม" คอมโบเท่านั้น — การต่อไม้ 2 ไม้ 3 ในคอมโบเดิม
+          //  ใช้กติกาของตัวเอง (ต้องเล่นไม้ปัจจุบันจบก่อน) ไม่ผ่านตรงนี้
+          //
+          //  1) ถือคาตานะไม่ได้ — ยังไม่มีท่าโจมตีของคาตานะ
+          //  2) เพิ่งโดนตี -> ตีไม่ได้จนกว่าท่าโดนตีจะเล่นจบ
+          //  3) คูลดาวน์หลังตีไม้ล่าสุด
+          //  4) ต้องเพิ่งกดตีจริง ๆ ภายใน 0.25 วิ
+          //     (กันไม่ให้ "กดตอนโดนตี" ไปค้างอยู่ในคิว แล้วเด้งออกมาตีเองตอนหมดล็อก)
+          "v.mb_can_attack = !v.mb_hold_sword && (q.life_time - v.mb_hurt_t) >= v.mb_hurt_lock && (q.life_time - v.mb_combo_end_t) >= v.mb_atk_cd && (q.life_time - v.mb_swing_t) < 0.25;",
+
+          // ===== ปุ่มปรับ: คูลดาวน์การตี =====
+          //  นับจาก "วินาทีที่ท่าเก็บท่า (attack_*_end) เริ่มเล่น"
+          //  ท่าเก็บท่ายาว 0.4 วิ เพราะงั้น
+          //     0.4 = ตีต่อได้ทันทีที่ท่าเก็บท่าเล่นจบ (ไม่มีการรอเกินอนิเมชั่นเลย)
+          //     0.6 = รอเพิ่มอีก 0.2 วิ หลังท่าจบ  <- ค่าเริ่มต้น
+          //  ตั้งต่ำกว่า 0.4 ได้ แต่จะตัดท่าเก็บท่าทิ้ง
+          "v.mb_atk_cd = 0.6;",
+
+          // ===== ปุ่มปรับ: โดนตีแล้วห้ามตีกี่วินาที =====
+          //  ตั้งเท่ากับ "ท่าโดนตีที่ยาวที่สุดในทุกชุด" = ตีไม่ได้จนกว่าท่าโดนตีจะจบ
+          //  (ชุด Normal 0.5-0.6 / ชุด 1 0.5-0.6 / ชุด 2 0.6 / Global 0.5-0.6)
+          //  -> retune.py จะไล่ค่านี้ให้ตรงกับคลิปจริงทุกครั้งที่รัน
+          //  0 = ปิด (โดนตีแล้วตีสวนได้ทันที)
+          "v.mb_hurt_lock = 0.6;",
+
+          // ---------- ความยาวคลิปท่าโจมตี ----------
+          // สองชุดยาวไม่เท่ากัน เลยต้องบอกตัวคุมท่าเป็นตัวแปร
+          //   มือเปล่า (Normal-Attack)  ไม้ 1/2/3 = 0.3 ทุกไม้
+          //   อาวุธอื่น (Global-Attack) ไม้ 1 = 0.4 / ไม้ 2 = 0.5 / ไม้ 3 = 0.4
+          // ตัวเลขพวกนี้คุมสองอย่างพร้อมกัน: "เล่นจบเมื่อไหร่" กับ
+          // "ต่อคอมโบไม้ถัดไปได้เร็วสุดเมื่อไหร่" -> ต่อได้ก็ต่อเมื่อไม้นี้เล่นจบแล้ว
+          // (ยังเข้ากติกา "อย่างน้อย 0.3 วิ" ที่สั่งไว้ เพราะไม่มีคลิปไหนสั้นกว่า 0.3)
+          //
+          // *** export ท่าโจมตีใหม่แล้วเลขเปลี่ยน ให้รัน retune.py มันแก้ให้เอง ***
+          "v.mb_atk_len_1 = v.mb_global ? 0.4 : 0.3;",
+          "v.mb_atk_len_2 = v.mb_global ? 0.5 : 0.3;",
+          "v.mb_atk_len_3 = v.mb_global ? 0.4 : 0.3;",
+          "v.mb_atk_len_e = 0.4;",
+
+          // ---------- ว่ายน้ำ ----------
+          // variable.swim_amount เป็นค่าที่ "เอนจินเซ็ตให้เอง" (เหมือน variable.attack_time)
+          // ไม่ต้องคำนวณเอง อ่านได้เลย — vanilla player.entity.json ก็ไม่ได้เซ็ตมันเหมือนกัน
+          // แพ็ก Clothes-Ex / Wardrobe (ก๊อป vanilla มาเต็ม ๆ) ใช้ตัวนี้ 36 ไฟล์
+          // เป็นตัวเลือกท่าว่ายน้ำ:  { "swimming": "variable.swim_amount > 0.0" }
+          //
+          // *** ทำไมถึงดีกว่า q.is_swimming ***
+          //   q.is_swimming = "ว่ายแบบพุ่งไปข้างหน้า" อย่างเดียว
+          //   variable.swim_amount > 0 = "อยู่ในท่านอนราบ" ซึ่งรวม
+          //     - ว่ายน้ำปกติ
+          //     - *** คลานลอดช่องสูงบล็อกเดียว *** (ที่สั่งไว้)
+          //   แถมมันค่อย ๆ ไล่ 0->1 ตอนลงน้ำ และ 1->0 ตอนขึ้นจากน้ำ
+          //   เลยเอาไปคูณความเอียงตัวได้ตรง ๆ (ดู animation.mb.swim_pose)
+          //
+          // ถ้าเวอร์ชันไหนอ่าน variable.swim_amount ไม่ได้ ค่าจะเป็น 0
+          // -> ตกกลับไปใช้ q.is_swimming ตัวเดียวเหมือนเดิม = ไม่พังแน่นอน
+          "v.mb_swim = q.is_swimming || variable.swim_amount > 0.0;",
+
+          // ---------- ปีนบันได: ถอดออกแล้ว ----------
+          // เอาสาขาบันไดออกทั้งหมดตามที่สั่ง (state 4 ตัว + ตัวตรวจจับ)
+          // คลิปยังอยู่ครบใน normal-EpicFight.animation.json ไม่ได้แตะ
+          //   ladder-Normal-Start-Step / Step-1-2 / Step-2-1 / End-Step / Step
+          // อยากได้กลับมา: กู้จากไฟล์สำรอง *.pre-noladder.bak ในโฟลเดอร์ scratchpad
+          //
+          // หมายเหตุ: Bedrock ไม่มี query "เกาะบันไดอยู่ไหม" ที่พิสูจน์แล้ว
+          // ของเดิมเลยต้องเดาจากความเร็วการเคลื่อนที่ ซึ่งไม่มีทางแม่น 100%
+          // ถ้าวันหลังเวอร์ชันที่ใช้มี q.is_on_ladder ค่อยทำใหม่จะง่ายกว่าเยอะ
+
+          // ===== ปุ่มปรับ: ท่า "ตี / โดนตี" ห้ามถูกขัดจังหวะนานแค่ไหน =====
+          //
+          //  *** ความหมายเปลี่ยนแล้ว: เป็น "สัดส่วนของความยาวคลิป" ไม่ใช่วินาที ***
+          //  ตัวคุมท่าเอาไปคูณกับความยาวคลิปของ state นั้น ๆ เอง
+          //  (ท่าต่อย 0.3 / ท่าต่อยจบ 0.4 / ท่าโดนตี 0.5 กับ 0.6)
+          //
+          //  1.0 = เล่นจนจบคลิปก่อน ห้ามอะไรมาขัดทั้งนั้น <- ค่าเริ่มต้น ตามที่สั่ง
+          //  0.5 = โชว์ครึ่งคลิปแล้วให้เดิน/วิ่ง/ว่ายน้ำมาตัดได้
+          //  0.0 = ขัดได้ทันทีเหมือนพฤติกรรมเดิม
+          //
+          //  *** สิ่งเดียวที่ขัดได้เสมอไม่ว่าตั้งเท่าไหร่ = "โดนตีซ้ำ" ***
+          //  เพราะท่าโดนตีต้องไล่ระดับ first -> sec -> third ให้ทัน
+          //  ส่วนคอมโบต่อยไม้ถัดไปก็ต่อได้ตลอด (มีกติกา 0.3 วิของตัวเองอยู่แล้ว)
+          //
+          //  ลำดับความสำคัญที่ได้ออกมา:
+          //     โดนตี  >  ตี  >  ปีนบันได / ว่ายน้ำ / กระโดด  >  เดิน วิ่ง ย่อ
+          //  (เดิน/วิ่ง/ย่อ ยังตัดกันเองได้ทันทีเหมือนเดิม ดู v.mb_move_intro)
+          "v.mb_react_lock = 1.0;",
+
+          // ===== ปุ่มปรับ: ท่า "ออกตัว / เบรก" ของการเคลื่อนที่ยาวแค่ไหน =====
+          //  คูณกับความยาวคลิปของ walk_start/end, run_start/end,
+          //  crouch_in/out, crouch_walk_start/end และ swim_start/end
+          //
+          //  1.0 = เล่นเต็มคลิปตามที่อนิเมเตอร์ทำมา (ค่าเริ่มต้น)
+          //  0.5 = เล่นครึ่งเดียว
+          //  0.0 = ข้ามท่าออกตัวทั้งหมด กระโดดลงลูปเดิน/วิ่ง/ย่อทันทีในเฟรมเดียว
+          //
+          //  *** ตั้ง 0 ไว้แล้วตามที่สั่ง = ไม่มีท่าเชื่อมไหนบังคับให้รออีกเลย ***
+          //  อยากได้ท่าออกตัว/เบรกกลับมาเมื่อไหร่ เปลี่ยนเป็น 1.0
+          //  (ท่าตี กับ ท่าโดนตี ไม่เกี่ยวกับตัวนี้ — คุมด้วย v.mb_react_lock แยกต่างหาก
+          //   ซึ่งยังเป็น 1.0 อยู่ = ยังห้าม skip ตามที่สั่งไว้)
+          "v.mb_move_intro = 0.0;",
+
+          // ===== ปุ่มปรับ: ความเอียงตัวตอนว่ายน้ำ / คลาน =====
+          //  1.0 = นอนราบหันตามสายตาเหมือนว่ายน้ำปกติของเกม (ค่าเริ่มต้น)
+          //  0.0 = ปิด กลับไปว่ายในท่ายืนตรงเหมือนก่อนหน้านี้
+          //  สูตรก๊อปมาจาก vanilla animation.player.swim ทั้งดุ้น
+          //  (ดู animation.mb.swim_pose ใน animations/mb_extra.animation.json)
+          "v.mb_swim_pitch = 1.0;",
+
+          // ---------- โดนตี ----------
+          // q.hurt_time นับถอยหลังหลังโดนดาเมจ (แพ็ก Mimikyu ใช้ query นี้กับผู้เล่นเหมือนกัน)
+          // จับ "ขอบขาขึ้น" = เพิ่งโดนตีเดี๋ยวนี้
+          //
+          // ระดับท่า: โดนซ้ำภายใน 2 วิ -> ขยับไป first -> sec -> third -> วนกลับ first
+          //          เกิน 2 วิเมื่อไหร่ -> รีเซ็ตกลับ first
+          // (บรรทัด stage ต้องอยู่ "ก่อน" บรรทัด mb_hurt_t เพราะมันอ่านค่าเก่าไปเทียบ)
+          "v.mb_hurt = q.hurt_time > 0.0;",
+          "v.mb_hurt_stage = (v.mb_hurt && !v.mb_hurt_prev) ? ((q.life_time - v.mb_hurt_t) < 2.0 ? (v.mb_hurt_stage < 3.0 ? v.mb_hurt_stage + 1.0 : 1.0) : 1.0) : v.mb_hurt_stage;",
+          "v.mb_hurt_t = (v.mb_hurt && !v.mb_hurt_prev) ? q.life_time : v.mb_hurt_t;",
+          "v.mb_hurt_prev = v.mb_hurt;",
+
+          // จับจังหวะ 'ตี' จากตัวแปร attack_time ที่เกมเซ็ตให้ตอนเหวี่ยงแขน
+          // ตีเมื่อไหร่ก็จำ life_time ไว้ แล้วนับถอยหลัง 4 วิ
+          "v.mb_last_attack = (v.mb_hold_sword && v.attack_time > 0.0) ? q.life_time : v.mb_last_attack;",
+
+          // ดาบออกจากฝักอยู่หรือเปล่า (= ท่าชุด 1) — ไม่ถือดาบก็ไม่มีทางชักออก
+          // อาวุธอื่นถือว่า "ชักออกอยู่" ตลอด ส่วนคาตานะยังใช้ตรรกะ 4 วิเหมือนเดิม
+          // อาวุธอื่นไม่เกี่ยวกับฝักดาบแล้ว (มีชุด Global ของตัวเอง)
+          "v.mb_drawn = v.mb_hold_sword && (q.life_time - v.mb_last_attack) < 4.0;",
+
+          // ---------- ครอสเฟดชุด 2 <-> ชุด 1 สำหรับท่าที่ไม่มีอนิเมชั่นชัก/เก็บดาบเฉพาะ ----------
+          // (เดิน วิ่ง ย่อ ย่อเดิน กระโดด — มีแต่ท่ายืนเท่านั้นที่มี Stand-Sword-1-2 / 2-1)
+          //
+          // ===== ปรับความเร็วชัก/เก็บดาบที่นี่ =====
+          // 0.5 วิ = ความยาวจริงของ Stand-Sword-1-2 (0.9 วิ) หารด้วยตัวเร่ง 1.8 เท่า
+          // ถ้าอยากช้าลง/เร็วขึ้นอีก ต้องแก้ 3 ที่ให้ตรงกันเสมอ:
+          //   1) เลข 0.5 บรรทัดล่างในไฟล์นี้
+          //   2) เลข 0.5 ใน stand_draw / stand_sheathe (mb_player_body.ac.json)
+          //   3) ตัวเร่ง 1.8 ใน anim_time_update ของ Stand-Sword-1-2 / 2-1
+          //      (EpicFight.animation.json)  -> 0.9 / <ตัวเร่ง> ต้องเท่ากับเลขข้อ 1-2
+          // -> ไม่ว่าจะยืน เดิน วิ่ง หรือย่ออยู่ ตอนดาบเก็บเข้าฝัก/ชักออกใช้เวลาเท่ากันหมด
+          //
+          // ของเดิมเป็น "v.mb_blend += (target - v.mb_blend) * 0.25" ซึ่งขยับต่อ "เฟรม"
+          // -> เครื่องแรง 120fps เปลี่ยนเสร็จใน ~0.14 วิ / เครื่องอืด 30fps ใช้ ~0.55 วิ
+          // อันใหม่อิง q.life_time ล้วน เลยได้ความเร็วเท่ากันทุกเครื่อง
+
+          // 1) จับ "จังหวะที่ v.mb_drawn เพิ่งพลิกค่า" แล้วจำเวลา + จำค่า blend ณ ตอนนั้นไว้
+          //    (จำค่าเดิมไว้ด้วย เผื่อชักดาบซ้ำกลางคันตอนที่ยังเก็บไม่เสร็จ จะได้วิ่งต่อจากตรงนั้น
+          //     ไม่กระตุกกลับไปเริ่มใหม่ที่ 0)
+          "v.mb_blend_from = (v.mb_drawn != v.mb_drawn_prev) ? v.mb_blend : v.mb_blend_from;",
+          "v.mb_switch_t   = (v.mb_drawn != v.mb_drawn_prev) ? q.life_time : v.mb_switch_t;",
+          "v.mb_drawn_prev = v.mb_drawn;",
+
+          // 2) ไล่จาก mb_blend_from ไปหาเป้าหมาย (ชักออก = 1 / เก็บฝัก = 0) แบบเชิงเส้นใน 0.9 วิ
+          "v.mb_blend = v.mb_blend_from + ((v.mb_drawn ? 1.0 : 0.0) - v.mb_blend_from) * math.clamp((q.life_time - v.mb_switch_t) / 0.5, 0.0, 1.0);",
+
+          // ================= น้ำหนักของชุดท่าทั้งสี่ =================
+          //  ตัวคุมท่าทุก state อ่านสี่ตัวนี้ตรง ๆ ไม่ต้องคิดเลขเองอีก
+          //  บวกกันได้ 1.0 พอดีเสมอ ไม่ว่าจะอยู่ระหว่างเฟดหรือไม่
+          //
+          //    v.mb_w_n = ไม่ถืออาวุธ            (ชุด Normal)
+          //    v.mb_w_g = ถืออาวุธอื่น            (ชุด Global)   <- ใหม่
+          //    v.mb_w_1 = ถือคาตานะ ดาบชักออก     (ชุด 1)
+          //    v.mb_w_2 = ถือคาตานะ ดาบอยู่ในฝัก  (ชุด 2)
+          //
+          //  พิสูจน์ว่าได้ 1 เสมอ:
+          //    w_n + w_g + w_1 + w_2
+          //      = (1-armed) + armed*gw + armed*(1-gw)*blend + armed*(1-gw)*(1-blend)
+          //      = (1-armed) + armed*gw + armed*(1-gw)
+          //      = (1-armed) + armed  =  1
+          "v.mb_w_n = 1.0 - v.mb_armed;",
+          "v.mb_w_g = v.mb_armed * v.mb_gw;",
+          "v.mb_w_1 = v.mb_armed * (1.0 - v.mb_gw) * v.mb_blend;",
+          "v.mb_w_2 = v.mb_armed * (1.0 - v.mb_gw) * (1.0 - v.mb_blend);",
+
+          // ===== ปุ่มปรับ: ตำแหน่ง/มุมของอาวุธที่ถืออยู่ในมือ =====
+          //  ของที่ถือถูกวาดที่ bone ชื่อ rightitem / leftitem ในโมเดลเรา
+          //  ซึ่งแขวนอยู่ใต้ปลายแขน Epic Fight อยู่แล้ว -> วิ่งตามท่าทุกท่า
+          //
+          //  ค่าเริ่มต้นเป็น 0 ทั้งหมด = ไม่ขยับอะไรเลย (ปลอดภัย เหมือนเดิมเป๊ะ)
+          //  ถ้าเข้าเกมแล้วอาวุธหันผิดทาง/จมมือ/ลอยห่างมือ ให้ปรับที่นี่ทีละนิด
+          //
+          //  *** ทำไมปรับที่นี่ไม่ปรับในโมเดล ***
+          //  ไฟล์ .geo.json ถูกเขียนทับทุกครั้งที่ export จาก Blockbench
+          //  แต่ไฟล์นี้ไม่โดน -> ปรับตรงนี้แล้วอยู่ถาวร
+          //  (ดู animation.mb.item_hold ใน animations/mb_extra.animation.json)
+          //
+          //  หมุน (องศา): rx = ก้ม/เงย   ry = หันซ้ายขวา   rz = เอียงข้าง
+          "v.mb_item_rx = 0.0;",
+          "v.mb_item_ry = 0.0;",
+          "v.mb_item_rz = 0.0;",
+          //  เลื่อน (หน่วยโมเดล 1 หน่วย = 1/16 บล็อก)
+          "v.mb_item_x = 0.0;",
+          "v.mb_item_y = 0.0;",
+          "v.mb_item_z = 0.0;",
+
+          // สถานะการเคลื่อนที่ (อิงเกณฑ์เดียวกับ Titanfall pilot_leg.ac.json)
+          "v.mb_air        = !q.is_on_ground;",
+          "v.mb_sneak      = q.is_sneaking && q.is_on_ground;",
+          // ย่อเดิน — เดิมใช้ q.modified_move_speed >= 0.3 (ลอกเกณฑ์มาจาก Titanfall)
+          // แต่ตอนย่อ ผู้เล่นเดินเหลือ ~30% ของความเร็วปกติ ค่าที่ได้เลยไปแตะ 0.3 พอดีเป๊ะ
+          // ตกไปนิดเดียวก็ไม่ผ่าน -> ค้างท่า Crouch-* ที่เป็นท่านิ่ง ขาไม่ขยับเลยสักที
+          // (ตัว Titanfall เองเงื่อนไขนี้ซ่อนอยู่หลัง v.pilot_handle_weapon เลยไม่ค่อยโดน)
+          // เปลี่ยนมาใช้ q.is_moving เป็นตัวหลัก — Titanfall ใช้ตัวนี้ใน not_paperdoll.ac.json
+          // แล้วเหลือ modified_move_speed เป็นตัวสำรองที่ลดเกณฑ์ลงมาเยอะ
+          "v.mb_sneak_walk = v.mb_sneak && (q.is_moving || q.modified_move_speed >= 0.1);",
+          "v.mb_run        = !v.mb_sneak && q.is_sprinting && q.modified_move_speed >= 0.5 && q.is_on_ground;",
+          "v.mb_walk       = !v.mb_sneak && !q.is_sprinting && q.modified_move_speed >= 0.5 && q.is_on_ground;"
+        ],
+        "animate": [
+          "mb_root"
+        ],
+        "variables": {
+          "variable.attack_time": "public",
+          "variable.item_use_normalized": "public"
+        },
+        "should_update_effects_offscreen": "1.0"
+      },
+
+      "animations": {
+        // ---------- vanilla (ห้ามลบ ไม่งั้น controller.animation.player.root พัง) ----------
+        // รายการนี้ยึดตามชุดที่แพ็ก Titanfall ใช้ + ของที่มีมาตั้งแต่ 1.16
+        // ตั้งใจ "ไม่ใส่ของใหม่เกิน 1.21" เพราะถ้าเกมไม่มีอนิเมชั่นนั้นจริง
+        // มันจะขึ้น content error แล้วอาจทำให้ entity ทั้งก้อนโหลดไม่ผ่าน = ตัวละครหาย
+        "root": "controller.animation.player.root",
+        "base_controller": "controller.animation.player.base",
+        "hudplayer": "controller.animation.player.hudplayer",
+        "humanoid_base_pose": "animation.humanoid.base_pose",
+        "look_at_target": "controller.animation.humanoid.look_at_target",
+        "look_at_target_ui": "animation.player.look_at_target.ui",
+        "look_at_target_default": "animation.humanoid.look_at_target.default",
+        "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+        "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+        "look_at_target_inverted": "animation.player.look_at_target.inverted",
+        "cape": "animation.player.cape",
+        "move.arms": "animation.player.move.arms",
+        "move.legs": "animation.player.move.legs",
+        "swimming": "animation.player.swim",
+        "swimming.legs": "animation.player.swim.legs",
+        "riding.arms": "animation.player.riding.arms",
+        "riding.legs": "animation.player.riding.legs",
+        "holding": "animation.player.holding",
+        "brandish_spear": "animation.humanoid.brandish_spear",
+        "charging": "animation.humanoid.charging",
+        "attack.positions": "animation.player.attack.positions",
+        "attack.rotations": "animation.player.attack.rotations",
+        "sneaking": "animation.player.sneaking",
+        "bob": "animation.player.bob",
+        "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+        "fishing_rod": "animation.humanoid.fishing_rod",
+        "use_item_progress": "animation.humanoid.use_item_progress",
+        "skeleton_attack": "animation.skeleton.attack",
+        "sleeping": "animation.player.sleeping",
+        "first_person_base_pose": "animation.player.first_person.base_pose",
+        "first_person_empty_hand": "animation.player.first_person.empty_hand",
+        "first_person_swap_item": "animation.player.first_person.swap_item",
+        "first_person_attack_controller": "controller.animation.player.first_person_attack",
+        "first_person_attack_rotation": "animation.player.first_person.attack_rotation",
+        "first_person_vr_attack_rotation": "animation.player.first_person.vr_attack_rotation",
+        "first_person_walk": "animation.player.first_person.walk",
+        "first_person_map_controller": "controller.animation.player.first_person_map",
+        "first_person_map_hold": "animation.player.first_person.map_hold",
+        "first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
+        "first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
+        "first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
+        "first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
+        "third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+        "third_person_bow_equipped": "animation.player.bow_equipped",
+        "crossbow_hold": "animation.player.crossbow_hold",
+        "crossbow_controller": "controller.animation.player.crossbow",
+        "shield_block_main_hand": "animation.player.shield_block_main_hand",
+        "shield_block_off_hand": "animation.player.shield_block_off_hand",
+        "blink": "controller.animation.persona.blink",
+        "crawling": "animation.player.crawl",
+        "crawling.legs": "animation.player.crawl.legs",
+        "swimming.no_right_arm": "animation.player.swim.no_right_arm",
+        "crawling.no_right_arm": "animation.player.crawl.no_right_arm",
+        "riding.root": "animation.player.riding.root",
+
+        // ---------- ของเวอร์ชันใหม่ ----------
+        // ถ้าเอาไปลง NetEase / เวอร์ชันเก่าแล้วขึ้น content error ให้ลบบล็อกนี้ทิ้ง
+        // (ถ้าอยู่บน 1.21.9x แล้วอยากได้ท่าหอกกลับมา ค่อยเพิ่ม melee_spear เอง)
+        "holding_spyglass": "animation.humanoid.holding_spyglass",
+        "tooting_goat_horn": "animation.humanoid.tooting_goat_horn",
+        "holding_brush": "animation.humanoid.holding_brush",
+        "brushing": "animation.humanoid.brushing",
+        "holding_heavy_core": "animation.player.holding_heavy_core",
+
+        // ================= Epic Fight =================
+        "mb_root": "controller.animation.mb_root",
+        "c.mb_body": "controller.animation.mb_player_body",
+        "mb.head_look": "animation.mb.head_look",
+
+        // ============ ชุด Global: อาวุธอื่นทุกชนิดที่ไม่ใช่คาตานะ ============
+        // ชื่อในไฟล์ Global-EpicFight.animation.json เดิม export ออกมาเป็น
+        // "-Normal" ซึ่งชนกับชุดมือเปล่าทั้ง 25 ท่า -> ชุดหนึ่งทับอีกชุดหายไปเลย
+        // retune.py จะเปลี่ยนให้เป็น "-Global" ให้เองทุกครั้งที่รัน
+        "mb.stand_g": "animation.player_Epic_Fight.Stand-Global",
+        "mb.walk_g": "animation.player_Epic_Fight.Walk-Global",
+        "mb.walk_start_g": "animation.player_Epic_Fight.Walk-Start-Global",
+        "mb.walk_end_g": "animation.player_Epic_Fight.Walk-End-Global",
+        "mb.run_g": "animation.player_Epic_Fight.Run-Global",
+        "mb.run_start_g": "animation.player_Epic_Fight.Run-Start-Global",
+        "mb.run_end_g": "animation.player_Epic_Fight.Run-End-Global",
+        "mb.crouch_g": "animation.player_Epic_Fight.Crouch-Global",
+        "mb.crouch_in_g": "animation.player_Epic_Fight.Stand-Crouch-Global",
+        "mb.crouch_out_g": "animation.player_Epic_Fight.Crouch-Stand-Global",
+        "mb.crouch_walk_g": "animation.player_Epic_Fight.Crouch-Walk-Global",
+        // Start/End สลับกันเหมือนอีกสามชุด (ไฟล์ชื่อ End คือท่าออกตัว)
+        "mb.crouch_walk_start_g": "animation.player_Epic_Fight.Crouch-Walk-End-Global",
+        "mb.crouch_walk_end_g": "animation.player_Epic_Fight.Crouch-Walk-Start-Global",
+        "mb.jump_g": "animation.player_Epic_Fight.Jump-Global",
+        "mb.swim_g": "animation.player_Epic_Fight.swim-Global",
+        // ตรวจจากคีย์เฟรมแล้ว: swim-Start-Global วิ่งจากท่าว่าย -> ท่ายืน (= End)
+        "mb.swim_start_g": "animation.player_Epic_Fight.swim-End-Global",
+        "mb.swim_end_g": "animation.player_Epic_Fight.swim-Start-Global",
+        "mb.hurt_1_g": "animation.player_Epic_Fight.Damaged-first-Global",
+        "mb.hurt_2_g": "animation.player_Epic_Fight.Damaged-sec-Global",
+        "mb.hurt_3_g": "animation.player_Epic_Fight.Damaged-third-Global",
+        // คอมโบ 3 ไม้ของอาวุธอื่น
+        "mb.gatk_1": "animation.player_Epic_Fight.Global-Attack-1",
+        "mb.gatk_end_1": "animation.player_Epic_Fight.Global-Attack-End-1",
+        "mb.gatk_2": "animation.player_Epic_Fight.Global-Attack-2",
+        "mb.gatk_end_2": "animation.player_Epic_Fight.Global-Attack-End-2",
+        "mb.gatk_3": "animation.player_Epic_Fight.Global-Attack-3",
+        "mb.gatk_end_3": "animation.player_Epic_Fight.Global-Attack-End-3",
+        "mb.item_hold": "animation.mb.item_hold",
+        "mb.swim_pose": "animation.mb.swim_pose",
+
+        // ยืน + เปิด/ปิดฝัก  (ชุด 1 = ชักดาบออก, ชุด 2 = ดาบอยู่ในฝัก)
+        "mb.stand_1": "animation.player_Epic_Fight.Stand-Sword-1",
+        "mb.stand_2": "animation.player_Epic_Fight.Stand-Sword-2",
+        "mb.sheathe": "animation.player_Epic_Fight.Stand-Sword-1-2",
+        "mb.draw": "animation.player_Epic_Fight.Stand-Sword-2-1",
+
+        // เดิน
+        "mb.walk_1": "animation.player_Epic_Fight.Walk-Sword-1",
+        "mb.walk_2": "animation.player_Epic_Fight.Walk-Sword-2",
+        "mb.walk_start_1": "animation.player_Epic_Fight.Walk-Start-1",
+        "mb.walk_start_2": "animation.player_Epic_Fight.Walk-Start-2",
+        "mb.walk_end_1": "animation.player_Epic_Fight.Walk-End-1",
+        "mb.walk_end_2": "animation.player_Epic_Fight.Walk-End-2",
+
+        // วิ่ง
+        "mb.run_1": "animation.player_Epic_Fight.Run-Sword-1",
+        "mb.run_2": "animation.player_Epic_Fight.Run-Sword-2",
+        "mb.run_start_1": "animation.player_Epic_Fight.Run-Start-1",
+        "mb.run_end_1": "animation.player_Epic_Fight.Run-End-1",
+        // !! ของชุด 2 ในไฟล์อนิเมชั่น "สลับกัน" !!
+        // ตรวจทุก bone แล้ว: Run-Start-2 วิ่งจากท่าวิ่ง -> ท่ายืน (= End)
+        // ส่วน Run-End-2 วิ่งจากท่ายืน -> ท่าวิ่ง (= Start)  ผิดกัน 32 จาก 38 ช่อง
+        // เลยสลับกลับตรงนี้แทนที่จะไปแก้ไฟล์อนิเมชั่น (แก้ที่เดียว ย้อนกลับง่าย)
+        // ถ้าวันหลังไปแก้ต้นฉบับใน Blockbench ให้สลับสองบรรทัดนี้กลับด้วย
+        "mb.run_start_2": "animation.player_Epic_Fight.Run-End-2",
+        "mb.run_end_2": "animation.player_Epic_Fight.Run-Start-2",
+
+        // ย่อ
+        "mb.crouch_1": "animation.player_Epic_Fight.Crouch-1",
+        "mb.crouch_2": "animation.player_Epic_Fight.Crouch-2",
+        "mb.crouch_in_1": "animation.player_Epic_Fight.Stand-Crouch-1",
+        "mb.crouch_in_2": "animation.player_Epic_Fight.Stand-Crouch-2",
+        "mb.crouch_out_1": "animation.player_Epic_Fight.Crouch-Stand-1",
+        "mb.crouch_out_2": "animation.player_Epic_Fight.Crouch-Stand-2",
+
+        // ย่อเดิน
+        "mb.crouch_walk_1": "animation.player_Epic_Fight.Crouch-Walk-1",
+        "mb.crouch_walk_2": "animation.player_Epic_Fight.Crouch-Walk-2",
+        // !! สลับกันเหมือนกันทั้งสองชุด !!
+        // Crouch-Walk-Start-* เริ่มที่ท่าเดิน จบที่ท่าย่อนิ่ง (= End)
+        // Crouch-Walk-End-*   เริ่มที่ท่าย่อนิ่ง จบที่ท่าเดิน (= Start)
+        "mb.crouch_walk_start_1": "animation.player_Epic_Fight.Crouch-Walk-End-1",
+        "mb.crouch_walk_start_2": "animation.player_Epic_Fight.Crouch-Walk-End-2",
+        "mb.crouch_walk_end_1": "animation.player_Epic_Fight.Crouch-Walk-Start-1",
+        "mb.crouch_walk_end_2": "animation.player_Epic_Fight.Crouch-Walk-Start-2",
+
+        // กระโดด / ลอยตัว
+        "mb.jump_1": "animation.player_Epic_Fight.Jump-1",
+        "mb.jump_2": "animation.player_Epic_Fight.Jump-2",
+
+        // ---------- ชุด "ไม่ถืออาวุธ" (Normal) ----------
+        // ใช้ตอนเปิดโหมดต่อสู้แต่ไม่ได้ถือ mb:onimaru_kunitsuna
+        // ครบ 14 ท่าเท่าชุด 1-2 เป๊ะ ผสมเข้ามาด้วยน้ำหนัก (1 - v.mb_armed)
+        "mb.stand_n": "animation.player_Epic_Fight.Stand-Normal",
+        "mb.walk_n": "animation.player_Epic_Fight.Walk-Normal",
+        "mb.walk_start_n": "animation.player_Epic_Fight.Walk-Start-Normal",
+        "mb.walk_end_n": "animation.player_Epic_Fight.Walk-End-Normal",
+        "mb.run_n": "animation.player_Epic_Fight.Run-Normal",
+        "mb.run_start_n": "animation.player_Epic_Fight.Run-Start-Normal",
+        "mb.run_end_n": "animation.player_Epic_Fight.Run-End-Normal",
+        "mb.crouch_n": "animation.player_Epic_Fight.Crouch-Normal",
+        "mb.crouch_in_n": "animation.player_Epic_Fight.Stand-Crouch-Normal",
+        "mb.crouch_out_n": "animation.player_Epic_Fight.Crouch-Stand-Normal",
+        "mb.crouch_walk_n": "animation.player_Epic_Fight.Crouch-Walk-Normal",
+        // !! ชุด Normal ก็สลับเหมือนชุด 1 และ 2 !! (ตรวจจากคีย์เฟรมแล้ว)
+        // Crouch-Walk-Start-Normal จบที่ท่าย่อนิ่ง = ท่าหยุด
+        // Crouch-Walk-End-Normal   เริ่มที่ท่าย่อนิ่ง = ท่าออกตัว
+        "mb.crouch_walk_start_n": "animation.player_Epic_Fight.Crouch-Walk-End-Normal",
+        "mb.crouch_walk_end_n": "animation.player_Epic_Fight.Crouch-Walk-Start-Normal",
+        "mb.jump_n": "animation.player_Epic_Fight.Jump-Normal",
+
+        // ---------- โจมตีมือเปล่า (คอมโบ 3 ไม้) ----------
+        // ตัวที่ไม่มี End = ท่าออกอาวุธ / ตัวที่มี End = ท่าเก็บตัวกลับ
+        "mb.atk_1": "animation.player_Epic_Fight.Normal-Attack-1",
+        "mb.atk_end_1": "animation.player_Epic_Fight.Normal-Attack-End-1",
+        "mb.atk_2": "animation.player_Epic_Fight.Normal-Attack-2",
+        "mb.atk_end_2": "animation.player_Epic_Fight.Normal-Attack-End-2",
+        "mb.atk_3": "animation.player_Epic_Fight.Normal-Attack-3",
+        "mb.atk_end_3": "animation.player_Epic_Fight.Normal-Attack-End-3",
+
+        // ---------- ว่ายน้ำ ----------
+        "mb.swim_1": "animation.player_Epic_Fight.swim-1",
+        "mb.swim_2": "animation.player_Epic_Fight.swim-2",
+        "mb.swim_n": "animation.player_Epic_Fight.swim-Normal",
+        // ชุด 1 ชื่อถูกทาง แต่ชุด 2 กับ Normal สลับกัน (ตรวจจากคีย์เฟรมทุก bone แล้ว)
+        //   swim-Start-2 / swim-Start-Normal   วิ่งจากท่าว่าย -> ท่ายืน  = ท่าจบ
+        //   swim-End-2   / swim-End-Normal     วิ่งจากท่ายืน -> ท่าว่าย  = ท่าเริ่ม
+        // (อาการเดียวกับ Run ชุด 2 และ Crouch-Walk ที่เจอก่อนหน้านี้)
+        "mb.swim_start_1": "animation.player_Epic_Fight.swim-Start-1",
+        "mb.swim_end_1": "animation.player_Epic_Fight.swim-End-1",
+        "mb.swim_start_2": "animation.player_Epic_Fight.swim-End-2",
+        "mb.swim_end_2": "animation.player_Epic_Fight.swim-Start-2",
+        "mb.swim_start_n": "animation.player_Epic_Fight.swim-End-Normal",
+        "mb.swim_end_n": "animation.player_Epic_Fight.swim-Start-Normal",
+        // ชัก/เก็บดาบระหว่างว่ายน้ำ (ยาว 0.9 เท่าท่าบนบก)
+        "mb.swim_draw": "animation.player_Epic_Fight.swim-Sword-2-1",
+        "mb.swim_sheathe": "animation.player_Epic_Fight.swim-Sword-1-2",
+
+        // ---------- โดนตี (3 ระดับ ต่อเนื่องภายใน 2 วิ) ----------
+        // ระวังตัวพิมพ์: ชุด 1 ใช้ "Sec" ตัว S ใหญ่ / ชุด Normal ใช้ "sec" ตัวเล็ก
+        "mb.hurt_1_1": "animation.player_Epic_Fight.Damaged-first-1",
+        "mb.hurt_2_1": "animation.player_Epic_Fight.Damaged-Sec-1",
+        "mb.hurt_3_1": "animation.player_Epic_Fight.Damaged-third-1",
+        // ชุด 2 มีแค่ Damaged-first-2 ตัวเดียว -> ระดับ 2 กับ 3 ใช้ตัวเดิมไปก่อน
+        // ถ้าทำ Damaged-Sec-2 / Damaged-third-2 เพิ่มเมื่อไหร่ แก้แค่สองบรรทัดล่างนี้
+        "mb.hurt_1_2": "animation.player_Epic_Fight.Damaged-first-2",
+        "mb.hurt_2_2": "animation.player_Epic_Fight.Damaged-first-2",
+        "mb.hurt_3_2": "animation.player_Epic_Fight.Damaged-first-2",
+        "mb.hurt_1_n": "animation.player_Epic_Fight.Damaged-first-Normal",
+        "mb.hurt_2_n": "animation.player_Epic_Fight.Damaged-sec-Normal",
+        "mb.hurt_3_n": "animation.player_Epic_Fight.Damaged-third-Normal",
+
+        // ท่าชุด "ไม่มีอาวุธ" ของ Epic Fight — ขยับแค่ขา ไม่มีคีย์แขนและไม่มีท่ายืน
+        // เลยยังไม่ได้เอามาใช้ (ถ้าใช้ แขนจะกางค้างเป็นท่า bind pose)
+        "mb.base_walk": "animation.player_Epic_Fight.Walk",
+        "mb.base_run": "animation.player_Epic_Fight.Run",
+        "mb.base_crouch": "animation.player_Epic_Fight.Crouch",
+        "mb.base_crouch_walk": "animation.player_Epic_Fight.Crouch-Walk"
+      },
+
+      // หมายเหตุ: จงใจไม่ใส่ controller.render.player.*_spectator และไม่ใช้ q.is_spectator
+      // เพราะเป็นของใหม่ (1.20.60+) ถ้าเวอร์ชันเกมไม่รู้จัก query นี้
+      // เงื่อนไขทั้งบรรทัดจะ compile ไม่ผ่าน -> ไม่มี render controller ตัวไหนทำงาน -> ตัวละครหายทั้งตัว
+      // (แพ็ก Titanfall ที่ใช้เป็นต้นแบบก็ไม่ใช้เหมือนกัน)
+      "render_controllers": [
+        {
+          "controller.render.player.first_person": "variable.is_first_person"
+        },
+        {
+          // โมเดล steve เดิม: ใช้ตอนปิดสวิตช์ หรือตอนเป็นรูปตัวเล็กในช่องไอเทม (paperdoll)
+          "controller.render.player.third_person": "!variable.is_first_person && !variable.map_face_icon && (variable.is_paperdoll || !variable.mb_enable)"
+        },
+        {
+          "controller.render.player.map": "variable.map_face_icon"
+        },
+        // ---- Epic Fight ----
+        // ตัวคน: วาดตลอด (ใช้สกินจริงของผู้เล่น)
+        {
+          "controller.render.mb_player_body": "!variable.is_first_person && !variable.map_face_icon && !variable.is_paperdoll && variable.mb_enable"
+        },
+        // ดาบ: วาดเฉพาะตอนถือ mb:onimaru_kunitsuna อยู่ในมือหลัก
+        // (ไม่ถือ = ไม่วาด ไม่ต้องพึ่งอนิเมชั่นย่อ scale ให้เป็น 0 อีกแล้ว)
+        {
+          "controller.render.mb_player_sword": "!variable.is_first_person && !variable.map_face_icon && !variable.is_paperdoll && variable.mb_enable && variable.mb_hold_sword"
+        }
+      ],
+
+      "enable_attachables": true
+    }
+  }
+}

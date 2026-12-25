@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:reigirisu",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/attachables/reigirisu"
+      },
+      "geometry": {
+        "default": "geometry.reigirisu"
+      },
+      "animations": {
+        "hold_main_hand": "animation.reigirisu.f3",
+        "first_person": "animation.reigirisu.f1"
+      },
+
+      "scripts": {
+        "animate": [
+          {"hold_main_hand": "context.item_slot == 'main_hand'" },
+          {"first_person": "context.item_slot == 'main_hand' && context.is_first_person"}
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

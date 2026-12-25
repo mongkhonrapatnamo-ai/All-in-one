@@ -1,0 +1,48 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:circled2",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/ang"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 120
+			},
+			"minecraft:emitter_lifetime_looping": {
+				"active_time": 2
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 0.3, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "Math.random(4,8)"
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(180,-180)"
+			},
+			"minecraft:particle_initial_speed": 100,
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 0.2
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["13+variable.particle_age", "13+variable.particle_age"],
+				"facing_camera_mode": "rotate_xyz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "variable.particle_age",
+					"gradient": {
+						"0.0": "#6EFFFEE3",
+						"0.19": "#FFFFFFAD",
+						"0.54": "#E6FBF8A0",
+						"1.0": "#00FFEC80"
+					}
+				}
+			}
+		}
+	}
+}

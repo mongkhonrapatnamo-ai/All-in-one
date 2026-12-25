@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Sci-Fi Bow No Animation [BP]",
+    "description": "Sci-Fi Bow อย่างเดียว ไม่มีอนิเมชั่น (สกิลจากสคริปต์ล้วน) — ใช้คู่ตู้เสื้อผ้า Clothes ได้",
+    "uuid": "e3f74459-ad2e-4272-a066-671eb7e42e90",
+    "version": [
+      1,
+      0,
+      216
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1690298f-bb8d-4ea1-924b-276e4dc962c1",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "a679607d-5500-4e01-9690-b35b75d4a658",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "สกิลของ Sci-Fi Bow (ไม่มีอนิเมชั่น)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

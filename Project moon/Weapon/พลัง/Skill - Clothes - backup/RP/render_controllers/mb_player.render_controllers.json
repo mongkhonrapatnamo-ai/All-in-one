@@ -1,0 +1,136 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mb.model": {
+      "arrays": {
+        "textures": {
+          "Array.model_tex": [
+            "Texture.default",
+            "Texture.mb_ranka",
+            "Texture.mb_yanyu",
+            "Texture.mb_ravella"
+          ]
+        },
+        "geometries": {
+          "Array.model_geo": [
+            "Geometry.default",
+            "Geometry.mb_ranka",
+            "Geometry.mb_yanyu",
+            "Geometry.mb_ravella"
+          ]
+        }
+      },
+      "geometry": "Array.model_geo[math.clamp(query.mark_variant, 0, 3)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.model_tex[math.clamp(query.mark_variant, 0, 3)]"
+      ]
+    },
+    "controller.render.mb.hat": {
+      "geometry": "Geometry.mb_squid",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.mb_squid"
+      ]
+    },
+    "controller.render.mb.ear": {
+      "geometry": "Geometry.mb_ear_yanyu",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.mb_ear_yanyu"
+      ]
+    },
+    "controller.render.mb.body": {
+      "geometry": "Geometry.mb_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.mb.chest": {
+      "geometry": "Geometry.mb_chest",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.mb.player": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "body": "math.mod(math.floor(query.skin_id / 2), 2) != 1"
+        },
+        {
+          "jacket": "math.mod(math.floor(query.skin_id / 2), 2) != 1"
+        },
+        {
+          "leftArm": true
+        },
+        {
+          "rightArm": true
+        },
+        {
+          "leftSleeve": true
+        },
+        {
+          "rightSleeve": true
+        },
+        {
+          "leftItem": true
+        },
+        {
+          "rightItem": true
+        },
+        {
+          "leftLeg": true
+        },
+        {
+          "rightLeg": true
+        },
+        {
+          "leftPants": true
+        },
+        {
+          "rightPants": true
+        },
+        {
+          "head": "math.mod(query.skin_id, 2) != 1 && query.mark_variant == 0"
+        },
+        {
+          "hat": "math.mod(query.skin_id, 2) != 1 && query.mark_variant == 0"
+        }
+      ]
+    }
+  }
+}

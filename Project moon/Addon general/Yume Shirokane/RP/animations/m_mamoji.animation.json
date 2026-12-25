@@ -1,0 +1,50 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.m_mamoji.hold_main_hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"scale": 1
+				},
+				"bone2": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.m_mamoji.hold_off_hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"scale": 0
+				},
+				"bone2": {
+					"scale": 1
+				}
+			}
+		},
+		"animation.m_mamoji.f1-main-hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [-5.6369, 58.7353, -57.6254],
+					"position": [5.58526, 6.42152, 8.25378]
+				},
+				"bone2": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.m_mamoji.f1-off-hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"scale": 0
+				},
+				"bone2": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

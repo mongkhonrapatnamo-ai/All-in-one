@@ -1,0 +1,17 @@
+{
+	"format_version": "1.19.0",
+	"animation_controllers": {
+		"controller.animation.jongkok_magmac": {
+			"initial_state": "idle",
+			"states": {
+				"idle": {
+					"animations": ["jongkok_magma"],
+					"transitions": [
+						{"idle": "q.ground_speed < 0.4 && q.is_sneaking"}
+					],
+					"blend_transition": 0.0
+				}
+			}
+		}
+	}
+}

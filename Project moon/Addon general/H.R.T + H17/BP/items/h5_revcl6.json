@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starstore:skin_h5_revcl6",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.boots"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "H5"
+      },
+      "minecraft:icon": "skin_h5_revcl6",
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet"
+      },
+      "minecraft:tags": {
+        "tags": [
+          "starstore:h17_head",
+          "starstore:h17_h5_revcl6"
+        ]
+      }
+    }
+  }
+}

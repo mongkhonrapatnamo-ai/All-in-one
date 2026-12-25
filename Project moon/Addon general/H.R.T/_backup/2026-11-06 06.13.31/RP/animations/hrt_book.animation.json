@@ -1,0 +1,21 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt_book.main_hand": {
+			"loop": true,
+			"bones": {
+				"book_left": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.hrt_book.off_hand": {
+			"loop": true,
+			"bones": {
+				"book": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

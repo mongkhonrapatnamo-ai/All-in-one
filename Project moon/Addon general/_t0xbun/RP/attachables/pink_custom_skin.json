@@ -1,0 +1,26 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:pink_custom_skin",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/pink_custom_skin"
+			},
+			"geometry": {
+				"default": "geometry.pink_custom_skin"
+			},
+			"animations": {
+				"idle": "animation.pink_custom_skin"
+			},
+			"scripts": {
+				"animate": ["idle"]
+			},
+			"render_controllers": [
+				"controller.render.item_default"
+			]
+		}
+	}
+}

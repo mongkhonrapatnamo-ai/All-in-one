@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_bd6700cd"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "A A",
+      "BCB",
+      " D "
+    ],
+    "key": {
+      "A": {
+        "item": "element:ices",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:ice",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_chestplate",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:diamond",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:icewing",
+      "count": 1
+    }
+  }
+}

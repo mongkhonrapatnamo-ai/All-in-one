@@ -1,0 +1,53 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+ "controller.animation.batm1": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "grimo_lari": "query.is_sprinting && !query.is_sneaking && query.get_equipped_item_name == 'grimo'"
+            }
+          ],
+          "on_entry": [
+            "/effect @s speed 1 3 true",
+            "/effect @s jump_boost 1 3 true",
+            "/particle rex:batcm",
+            "/playanimation @s animation.mun.lari"
+          ]
+        },
+        "grimo_lari": {
+          "transitions": [
+            {
+              "default": "!variable.attack_time > 0"
+            }
+          ],
+          "on_entry": [
+            "/playanimation @s animation.evo.sa"
+            
+            
+            ]
+    }
+}
+}
+}
+}
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+              
+              
+                 

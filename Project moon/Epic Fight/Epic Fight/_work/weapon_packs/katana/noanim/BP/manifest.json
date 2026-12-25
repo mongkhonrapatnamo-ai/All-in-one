@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Onimaru Kunitsuna No Animation [BP]",
+    "description": "Onimaru Kunitsuna อย่างเดียว ไม่มีอนิเมชั่น (สกิลจากสคริปต์ล้วน) — ใช้คู่ตู้เสื้อผ้า Clothes ได้",
+    "uuid": "d42f8c55-5553-44c8-a8c4-433ec7d79f7a",
+    "version": [
+      1,
+      0,
+      216
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ba24f883-e5a5-4398-ad75-4a4f528d5e16",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "a66b8875-2469-4c12-840b-6ee35421206b",
+      "version": [
+        1,
+        0,
+        216
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "สกิลของ Onimaru Kunitsuna (ไม่มีอนิเมชั่น)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","render_controllers":{"controller.render.mb_held_item":{"geometry":"q.is_first_person ? Geometry.first_person : Geometry.default","materials":[{"*":"(variable.is_enchanted ?? 0.0) ? Material.enchanted : Material.default"}],"textures":["Texture.default","Texture.enchanted"]}}}

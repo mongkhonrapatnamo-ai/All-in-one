@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:deep_wound",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/deep_wound",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.deep_wound"
+      },
+      "animations": {
+        "hold_f": "animation.deep_wound.hold_f",
+        "hold_t": "animation.deep_wound.hold_t"
+      },
+      "scripts": {
+        "animate": [
+          { "hold_f": "context.is_first_person == 1.0" },
+          { "hold_t": "context.is_first_person == 0.0" }
+        ]
+      },
+      "render_controllers": [ "controller.render.item_default" ]
+    }
+  }
+}

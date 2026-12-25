@@ -1,0 +1,123 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "head": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_head') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_head'))"
+        },
+        {
+          "hat": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_head') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_head'))"
+        },
+        {
+          "helmet": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_head') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_head'))"
+        },
+        {
+          "body": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_body') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_body'))"
+        },
+        {
+          "jacket": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_body') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_body'))"
+        },
+        {
+          "bodyArmor": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_body') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_body'))"
+        },
+        {
+          "belt": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_body') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_body'))"
+        },
+        {
+          "rightArm": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_arms') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_arms'))"
+        },
+        {
+          "leftArm": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_arms') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_arms'))"
+        },
+        {
+          "rightSleeve": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_arms') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_arms'))"
+        },
+        {
+          "leftSleeve": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_arms') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_arms'))"
+        },
+        {
+          "rightArmArmor": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_arms') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_arms'))"
+        },
+        {
+          "leftArmArmor": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_arms') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_arms'))"
+        },
+        {
+          "rightLeg": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "leftLeg": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "rightPants": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "leftPants": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "rightLegging": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "leftLegging": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "rightBoot": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "leftBoot": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "rightSock": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        },
+        {
+          "leftSock": "!(q.equipped_item_any_tag('slot.armor.chest', 't60:hide_legs') || q.equipped_item_any_tag('slot.armor.head', 't60:hide_legs'))"
+        }
+      ]
+    }
+  }
+}

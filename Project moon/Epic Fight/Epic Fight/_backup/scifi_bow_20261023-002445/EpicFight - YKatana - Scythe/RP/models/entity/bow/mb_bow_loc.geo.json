@@ -1,0 +1,58 @@
+// สร้างโดย tools/patch_bow_fx.py — geometry locator ล้วนของธนู: จุดปล่อย particle ตอนยิง (ปลายลูกธนูตอนปล่อย)
+// mb_bw_shot = ยิงปกติ (Bow-Aim ง้างสุด) / mb_bw_s2 = สกิล 2 (Skill-Bow-2 วิ 1) — แก้ท่าแล้ว รัน python tools/patch_bow_fx.py ใหม่
+// rotation [0, 180, 0] = ให้ +z ของ particle ชี้หน้า — ถ้าในเกมพุ่งไปข้างหลัง เปลี่ยน LOC_ROT ในสคริปต์เป็น (0, 0, 0)
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mb_bow_loc",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 8,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "mb_bw_fx",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "locators": {
+            "mb_bw_shot": {
+              "offset": [
+                1.928,
+                22.47,
+                -19.056
+              ],
+              "rotation": [
+                0,
+                180,
+                0
+              ]
+            },
+            "mb_bw_s2": {
+              "offset": [
+                4.399,
+                17.97,
+                -19.142
+              ],
+              "rotation": [
+                0,
+                180,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

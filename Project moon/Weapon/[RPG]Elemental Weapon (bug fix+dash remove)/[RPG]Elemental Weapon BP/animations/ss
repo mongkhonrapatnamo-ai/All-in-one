@@ -1,0 +1,194 @@
+# 🌊 **Aegis of Poseidon – Skillset Cinematic Flow (Final)**
+
+---
+
+## **Skill 1 – Ocean Fang** *(Right Click)*
+
+📜 *Nusuk trident ke tanah → hiu air raksasa lompat ke langit → jatuh ke musuh → pecah jadi ledakan air.*
+
+**Detail Visual Flow:**
+
+1. **Activation (nusuk ke tanah)**
+
+   * Player animasi nusuk → tanah sekitar bergetar.
+   * `nautilus_particle` → spiral biru muncul dari tanah.
+   * `conduit_particle` → aura laut berputar di sekitar trident.
+   * Visualnya kayak tanah “retak” air keluar.
+
+2. **Summon Hiu**
+
+   * Dari titik tusukan muncul hiu air transparan.
+   * `dolphin_attack_particle` → semburan cepat kayak sirip.
+   * `bubble_column_up_particle` → efek kolom air kayak geyser.
+   * `cloud_particle` → kabut putih bikin kesan tekanan air.
+
+3. **Hiu Lompat ke Langit**
+
+   * Hiu terangkat ke atas tinggi.
+   * `bubble_particle` → gelembung-gelembung naik.
+   * `dragon_breath_particle` tipis → jejak kabut basah.
+
+4. **Jatuh ke Musuh**
+
+   * Hiu menukik ke target.
+   * `splash_particle` → cipratan jatuh.
+   * `falling_water_particle` → tetesan air ikut turun.
+   * `conduit_particle` → aura biru di jalur jatuh.
+
+5. **Impact & Ledakan**
+
+   * Saat hiu menghantam tanah/musuh → pecah.
+   * `large_explosion_particle` → ledakan inti.
+   * `splash_particle` + `water_evaporation_actor_particle` → tsunami mini menyebar.
+   * `totem_particle` → percikan mistis biru ke atas.
+   * Visualnya kayak **ledakan bom air bercampur cahaya dewa**.
+
+---
+
+## **Skill 2 – Bubble Prison** *(Left Click + Jump)*
+
+📜 *Player dash ke belakang → gelembung raksasa ke depan → musuh terjebak.*
+
+**Detail Visual Flow:**
+
+1. **Dash ke Belakang**
+
+   * Player terdorong mundur cepat.
+   * `bubble_particle` → jejak kecil gelembung.
+   * `cloud_particle` → asap putih tipis kayak splash angin.
+   * `nautilus_particle` → spiral biru di jalur dash.
+
+2. **Bubble Raksasa Spawn**
+
+   * Di depan player muncul bola transparan besar.
+   * `bubble_column_up_particle` → efek naik ke atas.
+   * `conduit_particle` → cincin biru mengitari bubble.
+   * Terlihat kayak bola kaca berair.
+
+3. **Musuh Terjebak**
+
+   * Musuh “masuk” bubble → animasi melayang sedikit.
+   * `enchanting_table_particle` → partikel melingkar kayak rune air.
+   * `bubble_particle` di sekitar badan musuh.
+   * Efek visual: kayak ikan masuk ke dalam bola air.
+
+4. **Bubble Pecah**
+
+   * Setelah beberapa detik → gelembung meledak air.
+   * `splash_particle` → cipratan keluar.
+   * `falling_water_particle` → tetesan jatuh.
+   * Visualnya kayak balon air pecah.
+
+---
+
+## **Skill 3 – Trident’s Hunt** *(Sneak + Left Click)*
+
+📜 *Player memanggil 3 hiu air yang menyeruduk lurus ke depan.*
+
+**Detail Visual Flow:**
+
+1. **Activation (Lingkaran Air di Tanah)**
+
+   * Player sneak → tanah muncul lingkaran biru.
+   * `nautilus_particle` → spiral laut di tanah.
+   * `conduit_particle` → aura dewa laut muncul.
+
+2. **Summon 3 Hiu**
+
+   * Tiga hiu transparan muncul dari lingkaran.
+   * `dolphin_attack_particle` → efek sirip.
+   * `bubble_column_up_particle` → semburan air di spawn point.
+
+3. **Charge Forward**
+
+   * Hiu meluncur lurus ke arah target.
+   * `bubble_particle` → jejak di belakang hiu.
+   * `cloud_particle` → efek “air pecah” di jalur.
+
+4. **Impact**
+
+   * Tiap hiu nabrak musuh → cipratan besar.
+   * `splash_particle` + `explosion_particle`.
+   * Visualnya kayak torpedo air.
+
+5. **End**
+
+   * Hiu hilang dengan kabut air.
+   * `dragon_breath_particle` tipis → aura menghilang.
+
+---
+
+## **Skill 4 – Tidal Judgment (Aqua Stomp)** *(Sneak + Jump)*
+
+📜 *Player lompat → menghentak trident ke tanah → gelembung-gelembung besar menyebar → meledak jadi shockwave air.*
+
+**Detail Visual Flow:**
+
+1. **Activation (Lompat + Stomp)**
+
+   * Player lompat tinggi → trident dihantam ke tanah.
+   * `cloud_particle` → tanah berdebu halus.
+   * `nautilus_particle` → spiral biru menyebar.
+
+2. **Bubble Spread**
+
+   * Dari titik stomp → muncul banyak gelembung besar ke segala arah.
+   * `bubble_column_up_particle` + `conduit_particle`.
+   * Efek visual kayak tsunami kecil mulai muncul.
+
+3. **Build-up (Detik Sebelum Meledak)**
+
+   * Bubble makin besar → bersinar biru.
+   * `enchanting_table_particle` → rune laut di sekitar bubble.
+   * `water_evaporation_actor_particle` → kabut basah.
+
+4. **Explosion**
+
+   * Semua bubble meledak bersamaan → shockwave.
+   * `large_explosion_particle` → inti ledakan.
+   * `splash_particle` + `falling_water_particle` → tsunami kecil.
+   * `totem_particle` → efek mistis percikan.
+
+5. **Aftermath**
+
+   * Tanah basah, kabut biru tersisa sebentar.
+   * Visual seperti “waterquake” (gempa air).
+
+---
+
+## **Ultimate – Leviathan’s Wrath** *(Sneak + Right Click)*
+
+📜 *Player memanggil pusaran air raksasa → muncul hiu Leviathan raksasa → jatuh menghantam tanah → menciptakan tsunami di segala arah.*
+
+**Detail Visual Flow:**
+
+1. **Activation**
+
+   * Player angkat trident → langit menggelap sebentar.
+   * `conduit_particle` + `nautilus_particle` → aura sakral.
+   * `cloud_particle` → kabut pekat menyelimuti area.
+
+2. **Whirlpool Spawn**
+
+   * Tanah/air sekitar → terbentuk pusaran air raksasa.
+   * `bubble_column_up_particle` → pusaran naik.
+   * `dragon_breath_particle` → kabut tebal melingkar.
+
+3. **Summon Leviathan**
+
+   * Hiu Leviathan muncul perlahan dari pusaran.
+   * `dolphin_attack_particle` → gerakan sirip.
+   * `endrod_particle` → aura mistis.
+
+4. **Fall & Slam**
+
+   * Leviathan jatuh menghantam tanah.
+   * `splash_particle` → tsunami raksasa.
+   * `explosion_particle` → ledakan inti.
+   * `water_evaporation_actor_particle` → kabut air menyebar jauh.
+
+5. **Tsunami Shockwave**
+
+   * Air menyebar 360° kayak ombak besar.
+   * `large_explosion_particle` + `splash_particle`.
+   * Efek akhir: area banjir sebentar, musuh tersapu.

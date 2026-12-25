@@ -1,0 +1,56 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "H.R.T BP",
+		"description": "Moonveil bunny BP",
+		"uuid": "8403bee3-f633-4683-8b5b-6899835c1176",
+		"version": [
+			1,
+			0,
+			7
+		],
+		"min_engine_version": [
+			1,
+			21,
+			90
+		]
+	},
+	"modules": [
+		{
+			"description": "Moonveil bunny BP",
+			"type": "data",
+			"uuid": "d4d72811-cbfb-4751-b888-f32c045538c5",
+			"version": [
+				1,
+				0,
+				7
+			]
+		},
+		{
+			"description": "H.R.T 10: Wither on hit / H.R.T 11 Violin: sneak + use to play, sneak to stop",
+			"language": "javascript",
+			"type": "script",
+			"uuid": "12ed9a16-88c0-4027-a086-2074e29a16a8",
+			"version": [
+				1,
+				0,
+				7
+			],
+			"entry": "scripts/main.js"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "0d040bd6-809f-40db-83eb-d216b76b40ca",
+			"version": [
+				1,
+				0,
+				7
+			]
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "2.0.0"
+		}
+	]
+}

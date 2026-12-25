@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Yume Katana [BP]",
+    "description": "Epic Fight + Yume Katana อย่างเดียว (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "f7da627a-8a4d-4d24-8444-78a70981ddb8",
+    "version": [
+      1,
+      0,
+      70
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bb9a8947-a6cc-4dd4-a4a5-5205f9f76092",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "a6eeb231-c458-46d7-b9a6-0d0fae98a9df",
+      "version": [
+        1,
+        0,
+        70
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

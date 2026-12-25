@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:ravella",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bird-ravella",
+    	"minecraft:display_name": {
+				"value": "Ravella Veyr"
+			},
+      "minecraft:max_stack_size": 1,
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:allow_off_hand": false,
+      "minecraft:hand_equipped": true,
+      "minecraft:glint": true,
+      "minecraft:hover_text_color": "light_purple",
+      "minecraft:use_modifiers": {
+        "use_duration": 0.1,
+        "movement_modifier": 1.0
+      },
+      "mb:skill_doll": {}
+    }
+  }
+}

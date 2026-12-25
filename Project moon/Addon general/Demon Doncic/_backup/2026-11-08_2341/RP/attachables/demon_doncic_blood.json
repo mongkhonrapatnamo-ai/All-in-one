@@ -1,0 +1,29 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:demon_doncic_blood",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"default": "textures/entity/Demon_Doncic_Blood"
+			},
+			"geometry": {
+				"default": "geometry.demon_doncic"
+			},
+			"animations": {
+				"demon_doncic": "animation.demon_doncic_blood"
+			},
+			"scripts": {
+				"animate": [
+					"demon_doncic_blood"
+				]
+			},
+			"render_controllers": [
+				"controller.render.armor"
+			]
+		}
+	}
+}

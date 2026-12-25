@@ -1,0 +1,19 @@
+{
+    "format_version": "1.21.20",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "rex:kyrosarena_pool"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "kyrosarena",
+                    "processors": "rex:kyrosareaprocessor",
+                    "projection": "rigid"
+                },
+                "weight": 4
+            }
+        ]
+    }
+}

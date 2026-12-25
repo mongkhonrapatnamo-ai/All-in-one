@@ -1,0 +1,21 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.attach_hold_third": {
+			"loop": true,
+			"bones": {
+				"mb_item_root": {
+					"rotation": ["v.mb_at_rx", "v.mb_at_ry", "v.mb_at_rz"],
+					"position": ["v.mb_at_x", "v.mb_at_y", "v.mb_at_z"],
+					"scale": "v.mb_at_scale"
+				}
+			}
+		},
+		"animation.mb.attach_hide": {
+			"loop": true,
+			"bones": {
+				"mb_item_root": { "scale": 0 }
+			}
+		}
+	}
+}

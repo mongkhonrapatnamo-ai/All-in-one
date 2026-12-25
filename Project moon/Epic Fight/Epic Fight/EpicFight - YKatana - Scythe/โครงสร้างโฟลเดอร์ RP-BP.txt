@@ -1,0 +1,101 @@
+﻿โครงสร้างโฟลเดอร์ RP / BP — แยกตามอาวุธ (20 ต.ค. 2026)
+
+ผู้ใช้: "แยกไฟล์แยกเป็นโฟลเดอร์ให้หน่อย แยกเป็นหมวดหมู่ไว้ทั้ง rp bp" -> เลือก "แยกตามอาวุธ"
+เกมอ่านโฟลเดอร์ย่อยได้เอง (ท่า/โมเดล/particle อ้างด้วย id ไม่ใช่ชื่อไฟล์) / ชื่อโฟลเดอร์เป็นอังกฤษ ให้มือถือ/คอนโซลอ่านได้
+rig ใน Blockbench (*.bbmodel ในโฟลเดอร์นี้) ชี้ path ท่าที่ใหม่แล้ว — Save All เขียนลงโฟลเดอร์ย่อยของอาวุธนั้นเอง
+ไฟล์ใหม่วางไว้ชั้นบนก็ได้ — ตอนแพ็ก (tools/pack_mcaddon.py) จะย้ายเข้าหมวดให้เอง (กฎ: tools/packpaths.py)
+
+[RP/animations]  ท่า (animation)
+    axe/              3 ไฟล์   ขวาน
+    bow/              4 ไฟล์   ธนู Sci-Fi Bow
+    core/            15 ไฟล์   ของกลาง (ตัวคน / ท่าพื้นฐาน / ใช้ร่วมหลายอาวุธ)
+    dagger/           3 ไฟล์   มีดคู่
+    gothic/           2 ไฟล์   ดาบ Gothic (ดาบหมู)
+    guitar/           2 ไฟล์   เคียวกีต้า
+    katana/           5 ไฟล์   คาตานะ Onimaru
+    lance/            3 ไฟล์   หอก Lance (ปาได้)
+    reigirisu/        2 ไฟล์   Reigirisu
+    scythe/           2 ไฟล์   เคียว Yume Shirokane
+    shield/           2 ไฟล์   โล่ Aegis (โล่แดง)
+    spear/            3 ไฟล์   หอก Dark Spear
+    ykatana/          2 ไฟล์   คาตานะ Yume
+
+[RP/models/entity]  โมเดล (geometry)
+    axe/              4 ไฟล์   ขวาน
+    bow/              4 ไฟล์   ธนู Sci-Fi Bow
+    core/             3 ไฟล์   ของกลาง (ตัวคน / ท่าพื้นฐาน / ใช้ร่วมหลายอาวุธ)
+    dagger/           3 ไฟล์   มีดคู่
+    demon_spell/      1 ไฟล์   DEMON Spell
+    gothic/           2 ไฟล์   ดาบ Gothic (ดาบหมู)
+    guitar/           2 ไฟล์   เคียวกีต้า
+    items/            2 ไฟล์   ของทั่วไปที่ถือ (ไม่ใช่อาวุธ)
+    katana/           2 ไฟล์   คาตานะ Onimaru
+    lance/            4 ไฟล์   หอก Lance (ปาได้)
+    reigirisu/        2 ไฟล์   Reigirisu
+    scythe/           2 ไฟล์   เคียว Yume Shirokane
+    shield/           2 ไฟล์   โล่ Aegis (โล่แดง)
+    spear/            3 ไฟล์   หอก Dark Spear
+    wardrobe/         1 ไฟล์   ตู้เสื้อผ้า
+    ykatana/          2 ไฟล์   คาตานะ Yume
+
+[RP/particles]  particle
+    axe/              6 ไฟล์   ขวาน
+    bow/             20 ไฟล์   ธนู Sci-Fi Bow
+    dagger/          15 ไฟล์   มีดคู่
+    demon_spell/      3 ไฟล์   DEMON Spell
+    gothic/          23 ไฟล์   ดาบ Gothic (ดาบหมู)
+    guitar/          18 ไฟล์   เคียวกีต้า
+    katana/          10 ไฟล์   คาตานะ Onimaru
+    shield/          22 ไฟล์   โล่ Aegis (โล่แดง)
+    spear/           17 ไฟล์   หอก Dark Spear
+    ykatana/         15 ไฟล์   คาตานะ Yume
+
+[RP/textures/particle]  ลาย particle
+    axe/              6 ไฟล์   ขวาน
+    bow/             12 ไฟล์   ธนู Sci-Fi Bow
+    dagger/          12 ไฟล์   มีดคู่
+    demon_spell/      3 ไฟล์   DEMON Spell
+    gothic/          23 ไฟล์   ดาบ Gothic (ดาบหมู)
+    guitar/           9 ไฟล์   เคียวกีต้า
+    katana/           9 ไฟล์   คาตานะ Onimaru
+    shield/          22 ไฟล์   โล่ Aegis (โล่แดง)
+    spear/           12 ไฟล์   หอก Dark Spear
+    ykatana/         15 ไฟล์   คาตานะ Yume
+
+[RP/sounds/mb]  ไฟล์เสียง
+    axe/              9 ไฟล์   ขวาน
+    dagger/           3 ไฟล์   มีดคู่
+    demon_spell/      1 ไฟล์   DEMON Spell
+    gothic/           3 ไฟล์   ดาบ Gothic (ดาบหมู)
+    katana/           8 ไฟล์   คาตานะ Onimaru
+    shield/           4 ไฟล์   โล่ Aegis (โล่แดง)
+    spear/            6 ไฟล์   หอก Dark Spear
+    ykatana/          3 ไฟล์   คาตานะ Yume
+
+[RP/attachables]  ไอเท็มที่ถือ/สะพาย (attachable)
+    items/          294 ไฟล์   ของทั่วไปที่ถือ (ไม่ใช่อาวุธ)
+    weapons/         13 ไฟล์   อาวุธทุกชิ้น
+
+[RP/entity]  entity ฝั่งภาพ (ผู้เล่น / ลูกธนู / หอกที่ปา)
+    bow/              3 ไฟล์   ธนู Sci-Fi Bow
+    core/             1 ไฟล์   ของกลาง (ตัวคน / ท่าพื้นฐาน / ใช้ร่วมหลายอาวุธ)
+    lance/            2 ไฟล์   หอก Lance (ปาได้)
+
+[BP/entities]  entity ฝั่งพฤติกรรม
+    bow/              3 ไฟล์   ธนู Sci-Fi Bow
+    core/             1 ไฟล์   ของกลาง (ตัวคน / ท่าพื้นฐาน / ใช้ร่วมหลายอาวุธ)
+    lance/            2 ไฟล์   หอก Lance (ปาได้)
+
+[BP/items]  ไอเท็ม
+    weapons/         13 ไฟล์   อาวุธทุกชิ้น
+
+[BP/scripts]  สคริปต์ (main.js core.js util.js lore.js combo.js ... อยู่ชั้นบน)
+    skills/          11 ไฟล์   สกิลของแต่ละอาวุธ (+ ธนู / หอกปา / DEMON Spell)
+    (ชั้นบน)           7 ไฟล์
+
+ไม่ได้แยก (ไฟล์น้อย / ประเภทเดียว / เกมต้องการที่เดิม):
+    RP/animation_controllers  RP/render_controllers  RP/textures/attachables (ลายอาวุธ)  RP/textures/items (ไอคอน)
+    RP/textures/entity  RP/textures/wardrobe  RP/textures/item_texture.json  RP/sounds/sound_definitions.json
+    RP/models/player-model  RP/texts  RP/ui  BP/animation_controllers  manifest.json / pack_icon.png
+
+หมายเหตุ: Skill-EpicFight.animation.json (ท่าสกิลของหลายอาวุธรวมไฟล์เดียว) อยู่ RP/animations/core/

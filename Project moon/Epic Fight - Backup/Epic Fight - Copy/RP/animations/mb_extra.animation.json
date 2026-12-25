@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    // หันหัวตามกล้อง — จำเป็น เพราะอนิเมชั่นหันหัวของ vanilla จับ bone ชื่อ "head"
+    // แต่โมเดล Epic Fight ใช้ชื่อ "PHead" เลยไม่ติด (ลอกจาก animation.pilot_player.head_look ของ Titanfall)
+    //
+    // ค่านี้เป็นแบบ "บวกทับ" ท่าเดิม ซึ่งท่า Stand-Sword-* มีการก้มหัวไว้อยู่แล้ว ~30 องศา
+    // ถ้ารู้สึกหันเยอะไป ลดตัวคูณ 1.0 ให้เหลือ 0.5 ได้
+    // ถ้าอยากปิดทั้งหมด ลบ "mb.head_look" ออกจาก mb_root.ac.json
+    "animation.mb.head_look": {
+      "loop": true,
+      "bones": {
+        "PHead": {
+          "rotation": [
+            "q.target_x_rotation * 1.0",
+            "q.target_y_rotation * 1.0",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Marcus v2 BP",
+    "description": "Moonveil bunny - ตู้ชุดตุ๊กตา (ไอเท็มช่องเกราะอกช่องเดียว)",
+    "uuid": "85c70379-1ffa-4604-b569-32fe6bd248bc",
+    "version": [
+      1,
+      1,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny - ตู้ชุดตุ๊กตา (ไอเท็มช่องเกราะอกช่องเดียว)",
+      "type": "data",
+      "uuid": "191076d3-5f41-4fcc-a3e3-ebfe9b578f0e",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "description": "Marcus doll menu",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "3829f036-c1f9-4e79-931e-dd367acbe07b",
+      "version": [
+        1,
+        1,
+        1
+      ],
+      "entry": "scripts/marcus2_main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5d7169ce-3ce8-4eef-a0ea-36c4c37971de",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

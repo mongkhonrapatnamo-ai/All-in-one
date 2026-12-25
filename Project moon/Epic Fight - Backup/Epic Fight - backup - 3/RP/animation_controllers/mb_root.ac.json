@@ -1,0 +1,72 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    // ตัวห่อ root ของ vanilla (แพตเทิร์นเดียวกับ controller.animation.not_paperdoll ของ Titanfall)
+    // player.entity.json เรียกแค่ตัวนี้ตัวเดียวใน scripts.animate
+    "controller.animation.mb_root": {
+      // *** ห้ามตั้ง initial_state เป็น "default" ตรง ๆ ***
+      //  Bedrock จะไม่ "เข้า" state แรกผ่าน transition -> ตัวคุมท่าลูกที่ถูกเรียก
+      //  จากในลิสต์ animations ของ state นั้น (c.mb_body) ไม่ถูกสร้างขึ้นมาเลย
+      //  -> เข้าเกมมาตัวค้างท่า bind pose ยืนตรงแข็ง จนกว่าจะกดสลับโหมดต่อสู้
+      //     (การกดทำให้เงื่อนไข v.mb_enable พลิก = บังคับให้ประเมินใหม่ ตัวถึงขยับ)
+      //  มี state เปล่าคั่นแล้วเฟรมแรกเกิด transition init -> default ทันที
+      "initial_state": "init",
+      "states": {
+
+        "init": {
+          "transitions": [
+            { "default": "1.0" }
+          ]
+        },
+
+        "default": {
+          "animations": [
+            // อนิเมชั่นทั้งหมดของเกมเดิม - ยังต้องเล่นอยู่ 3 กรณี
+            //   1) ปิดโหมดต่อสู้ (!v.mb_enable) -> วาดโมเดล steve เดิม ต้องมีท่าเดินท่าวิ่ง
+            //   2) มุมมองบุคคลที่หนึ่ง            -> แขนที่เห็นในจอเป็นของ vanilla ล้วน
+            //   3) รูปเล็กในช่องไอเทม (paperdoll) -> วาดโมเดล steve เหมือนกัน
+            //
+            // *** ทำไมต้องปิดตอนโหมดต่อสู้ ***
+            // เดิมทีปล่อยเปิดตลอดได้เพราะโมเดล Epic Fight ไม่มี bone ชื่อ head/body เลย
+            // อนิเมชั่น vanilla จับอะไรไม่ได้ก็เลยไม่ตีกัน
+            // แต่ตอนนี้ EpicFight_body.geo.json เพิ่ม bone ชื่อ vanilla ไว้ให้ attachable
+            // ของแอดออนอื่นเกาะ (หมวก / หูกระต่าย / ปีก) ถ้าปล่อย vanilla เล่นต่อ
+            // look_at_target จะไปหมุน bone "head" ซ้ำกับที่ mb.head_look หมุน PHead ไปแล้ว
+            // = หมุนสองเท่า หันหัวทีของที่เกาะหัวสะบัดไปไกลกว่าหัว
+            //
+            // ถ้าวันหลังอยากได้ท่า vanilla บางอย่างกลับมา (เช่นท่ายกธนู ท่ายกโล่
+            // ที่ขยับ bone rightitem / leftitem) ให้เปลี่ยนบรรทัดล่างกลับเป็น "root",
+            // แล้วต้องลบ bone ชื่อ vanilla ใน EpicFight_body.geo.json ออกด้วย
+            {
+              "root": "!v.mb_enable || v.is_first_person || v.is_paperdoll"
+            },
+
+            // ---- Epic Fight ----
+            // ตอนนี้เปิดตลอดเวลา ไม่ได้ผูกกับการถือดาบแล้ว
+            // (ไม่ถือดาบ -> v.mb_drawn = 0 -> คุมให้อยู่ท่าชุด 2 "ดาบในฝัก" เอง)
+            {
+              "c.mb_body": "v.mb_enable && !v.is_first_person && !v.is_paperdoll"
+            },
+            // (ไม่ต้องมีอนิเมชั่นซ่อนดาบแล้ว — ดาบเป็น geometry แยก
+            //  ที่ render controller เปิด/ปิดตาม v.mb_hold_sword ให้เอง)
+            {
+              // หันหัวตามกล้อง (ลบบรรทัดนี้ถ้าไม่อยากให้หัวขยับ)
+              "mb.head_look": "v.mb_enable && !v.is_first_person && !v.is_paperdoll"
+            },
+            {
+              // ปุ่มปรับตำแหน่งอาวุธในมือ (ค่าเริ่มต้น 0 = ไม่ขยับ)
+              "mb.item_hold": "v.mb_enable && !v.is_first_person && !v.is_paperdoll"
+            },
+            {
+              // เอียงตัวนอนราบตอนว่ายน้ำ / คลานลอดช่องสูงบล็อกเดียว
+              // เปิดค้างไว้ตลอด ไม่ต้องมีเงื่อนไขว่ายน้ำ เพราะข้างในคูณด้วย
+              // variable.swim_amount ที่เป็น 0 ตอนอยู่บนบกอยู่แล้ว = ไม่มีผล
+              // (ปิดถาวรได้ด้วยการตั้ง v.mb_swim_pitch = 0 ใน player.entity.json)
+              "mb.swim_pose": "v.mb_enable && !v.is_first_person && !v.is_paperdoll"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,477 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.item.leaf": {
+            "animation_length": 2,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add tian",
+                    "/title @s actionbar §l§aWind Spread",
+                    "/scoreboard players set @s antiattack 3",
+                    "/particle rex:awale ~~~",
+                    "/playsound items.sembur @a[r=30]",
+                    "/playanimation @s animation.leaf.skill1"
+                ],
+                "1.0": [
+                    "/summon rex:basica ~~1~ facing ^^^1000",
+                    "/summon rex:basica ~~1~ facing ^^^-1000",
+                    "/summon rex:basica ~~1~ facing ^1000^^",
+                    "/summon rex:basica ~~1~ facing ^-1000^^",
+                    "/scoreboard players set @s cd_leaf_hold 100"
+                ],
+                "1.5": [
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "1.8": [
+                    "/tag @e remove tian"
+                ]
+            }
+        },
+        "animation.item.leaf1": {
+            "animation_length": 1,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/camerashake add @s 0.3 0.5 positional",
+                    "/particle rex:leafblink~~~",
+                    "/playanimation @s animation.leaf.skill2",
+                    "/execute as @s at @s run scriptevent no:forward8",
+                    "/playsound items.jalan @a[r=30]"
+                ]
+            }
+        },
+        "animation.item.leaf2": {
+            "animation_length": 6.9,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add slash",
+                    "/scoreboard players set @s antiattack 3",
+                    "/title @s actionbar §l§aBreeze",
+                    "/particle rex:leafturun ~~~",
+                    "/playsound items.angel1 @a[r=30]"
+                ],
+                "0.2": [
+                    "/inputpermission set @s movement disabled"
+                ],
+                "0.5": [
+                    "/particle rex:leafturun1 ~~~",
+                    "/particle rex:anginimp ~~~"
+                ],
+                "0.75": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "1.0": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "1.25": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "1.5": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "1.75": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "2.0": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "2.25": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "2.5": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "2.75": [
+                    "/particle rex:anginimp1 ~~~"
+                ],
+                "3.0": [
+                    "/particle rex:leaflash11 ~~~",
+                    "/inputpermission set @s movement enabled",
+                    "/tag @s add sla",
+                    "/particle rex:leaflash22 ~~~",
+                    "/particle rex:anginimp1 ~~~",
+                    "/execute as @s at @s run scriptevent no:forward1",
+                    "/playsound items.wind_slash1 @a[r=30]",
+                    "/playanimation @s animation.leaf.slash1",
+                    "/damage @e[r=4,tag=!slash] 5 entity_attack entity @s"
+                ],
+                "3.5": [
+                    "/particle rex:leaflash11 ~~~",
+                    "/particle rex:leaflash22 ~~~",
+                    "/playsound items.wind_slash2 @a[r=30]",
+                    "/particle rex:anginimp1 ~~~",
+                    "/execute as @s at @s run scriptevent no:forward1",
+                    "/playanimation @s animation.leaf.slash2",
+                    "/damage @e[r=4,tag=!slash] 5 entity_attack entity @s"
+                ],
+                "4.0": [
+                    "/particle rex:leaflash11 ~~~",
+                    "/particle rex:leaflash22 ~~~",
+                    "/playsound items.wind_slash3 @a[r=30]",
+                    "/particle rex:anginimp1 ~~~",
+                    "/execute as @s at @s run scriptevent no:forward1",
+                    "/playanimation @s animation.leaf.slash3",
+                    "/damage @e[r=4,tag=!slash] 5 entity_attack entity @s"
+                ],
+                "4.5": [
+                    "/particle rex:leaflash11 ~~~",
+                    "/particle rex:leaflash22 ~~~",
+                    "/playsound items.wind_slash4 @a[r=30]",
+                    "/particle rex:anginimp1 ~~~",
+                    "/execute as @s at @s run scriptevent no:forward1",
+                    "/playanimation @s animation.leaf.slash4",
+                    "/damage @e[r=4,tag=!slash] 5 entity_attack entity @s"
+                ],
+                "5.0": [
+                    "/particle rex:leaflash11 ~~~",
+                    "/particle rex:leaflash22 ~~~",
+                    "/particle rex:anginimp1 ~~~",
+                    "/playsound items.wind_slash1 @a[r=30]",
+                    "/execute as @s at @s run scriptevent no:forward1",
+                    "/playanimation @s animation.leaf.slash1",
+                    "/damage @e[r=4,tag=!slash] 5 entity_attack entity @s"
+                ],
+                "5.5": [
+                    "/particle rex:leaflash11 ~~~",
+                    "/particle rex:leaflash22 ~~~",
+                    "/particle rex:anginimp1 ~~~",
+                    "/particle rex:leafdor ~~~",
+                    "/playsound items.anh @a[r=30]",
+                    "/playanimation @s animation.leaf.slash2",
+                    "/damage @e[r=4,tag=!slash] 5 entity_attack entity @s",
+                    "/summon rex:bli ~~~ facing ^^^1000",
+                    "/tag @s remove sla"
+                ],
+                "5.6": [
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "6.7": [
+                    "/tag @s remove slash",
+                    "/kill @e[type=rex:bli]"
+                ],
+                "6.8": [
+                    "/scoreboard players set @s cd_leaf_shiftklik 200"
+                ]
+            }
+        },
+        "animation.item.leaf3": {
+            "animation_length": 3.1,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add skab"
+                ],
+                "0.1": [
+                    "/tp @s @e[r=7,c=1,tag=!skab]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/title @s actionbar §l§aSpirit Combo",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/tag @e[r=3,tag=!skab] add ikut",
+                    "/playsound items.bhg @a[r=30]"
+                ],
+                "0.5": [
+                    "/tp @s ~ ~ ~4",
+                    "/tp @e[tag=ikut,tag=!skab] @s",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/execute at @s run particle rex:leaflash11 ~ ~ ~",
+                    "/damage @e[tag=ikut] 5 entity_attack entity @s",
+                    "/playsound items.bhg @a[r=30]"
+                ],
+                "0.8": [
+                    "/execute at @s run particle rex:leaflash22 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~ ~1 ~-4",
+                    "/playsound items.darkslash2 @a[r=30]",
+                    "/tp @e[tag=ikut,tag=!skab] @s"
+                ],
+                "1.0": [
+                    "/execute at @s run particle rex:leaflash11 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/playsound items.sing2 @a[r=30]",
+                    "/tp @s ~4 ~2 ~",
+                    "/tp @e[tag=ikut,tag=!skab] @s",
+                    "/playsound items.bhg @a[r=30]"
+                ],
+                "1.2": [
+                    "/execute at @s run particle rex:leaflash22 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 5 entity_attack entity @s",
+                    "/tp @s ~-4 ~3 ~",
+                    "/playsound items.darkslash3 @a[r=30]",
+                    "/tp @e[tag=ikut,tag=!skab] @s"
+                ],
+                "1.5": [
+                    "/execute at @s run particle rex:leaflash11 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~ ~1 ~-4",
+                    "/tp @e[tag=ikut,tag=!skab] @s",
+                    "/playsound items.bhg @a[r=30]"
+                ],
+                "1.7": [
+                    "/execute at @s run particle rex:leaflash22 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~ ~2 ~4",
+                    "/playsound items.darkslash1 @a[r=30]",
+                    "/tp @e[tag=ikut,tag=!skab] @s"
+                ],
+                "2.0": [
+                    "/execute at @s run particle rex:leaflash11 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~4 ~2 ~",
+                    "/tp @e[tag=ikut,tag=!skab] @s",
+                    "/playsound items.bhg @a[r=30]"
+                ],
+                "2.2": [
+                    "/execute at @s run particle rex:leaflash22 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~-4 ~3 ~",
+                    "/playsound items.darkslash3 @a[r=30]",
+                    "/tp @e[tag=ikut,tag=!skab] @s"
+                ],
+                "2.5": [
+                    "/execute at @s run particle rex:leaflash11 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~ ~ ~-4",
+                    "/tp @e[tag=ikut,tag=!skab] @s"
+                ],
+                "2.7": [
+                    "/execute at @s run particle rex:leaflash22 ~ ~ ~",
+                    "/particle rex:slc ~~~",
+                    "/particle rex:leafblink ~~~",
+                    "/execute at @e[tag=ikut] run particle rex:raw1",
+                    "/damage @e[tag=ikut] 3 entity_attack entity @s",
+                    "/tp @s ~ ~1 ~4",
+                    "/tp @e[tag=ikut,tag=!skab] @s",
+                    "/scoreboard players set @s antiattack 0",
+                    "/effect @s resistance 2 3 true"
+                ],
+                "2.9": [
+                    "/tag @s remove skab",
+                    "/tag @e remove ikut"
+                ],
+                "3.0": [
+                    "/scoreboard players set @s cd_leaf_shiftjump 260"
+                ]
+            }
+        },
+        "animation.item.leaf4": {
+            "animation_length": 39.1,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/particle rex:domainangin~~~",
+                    "/scoreboard players set @s antiattack 3",
+                    "/tag @s add tahan",
+                    "/tag @s add ggy",
+                    "/particle rex:leafaw",
+                    "/particle rex:leafturun1",
+                    "/playsound items.ultiawal @a[r=30]",
+                    "/playanimation @s animation.leaf.ult",
+                    "/title @s actionbar §l§aWind Spirit Typhoon"
+                ],
+                "0.2": [
+                    "/inputpermission set @s movement disabled"
+                ],
+                "1.1": [
+                    "/particle rex:leafnaik ~~~"
+                ],
+                "4.0": [
+                    "/summon rex:spirit ^^^-1 facing ^^^1000",
+                    "/particle rex:ijoudan",
+                    "/particle rex:leafdor~~~",
+                    "/particle rex:leafling3",
+                    "/particle rex:leafms"
+                ],
+                "5.0": [
+                    "/playsound items.cime @a[r=30]"
+                ],
+                "10.0": [
+                    "/playsound items.angel2 @a[r=30] ~~~ 50"
+                ],
+                "10.5": [
+                    "/camerashake add @s 0.4 0.5 positional",
+                    "/summon rex:uli ^^1^1 facing ^^^1000"
+                ],
+                "11.0": [
+                    "/inputpermission set @s movement enabled"
+                ],
+                "11.5": [
+                    "/execute as @e[type=rex:uli] run tag @e[r=2] add jembik",
+                    "/camerashake add @s 0.3 0.5 positional"
+                ],
+                "12.5": [
+                    "/execute at @e[type=rex:uli] run particle rex:tajamle~~~",
+                    "/playsound items.bakudan @a[r=30] ~~~ 20",
+                    "/execute at @e[type=rex:uli] run summon rex:waya ~~~",
+                    "/summon rex:tutu ~~~ facing ^^^1000",
+                    "/camerashake add @s 0.3 0.5 positional"
+                ],
+                "18.0": [
+                    "/execute at @e[type=rex:waya] run particle rex:preleaf ~~~",
+                    "/tag @s remove tahan"
+                ],
+                "18.9": [
+                    "/inputpermission set @s movement disabled",
+                    "/tp @s @e[type=rex:waya]"
+                ],
+                "19.0": [
+                    "/particle rex:raw ~~~",
+                    "/playsound items.sringi @a[r=30] ~~~ 80",
+                    "/camerashake add @s 0.5 10 positional",
+                    "/effect @s invisibility 9 1 true",
+                    "/tag @s add ultileaf",
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "20.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "21.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "21.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "22.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "22.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "23.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "23.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "24.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "24.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "25.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "25.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "26.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "26.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "27.0": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "27.5": [
+                    "/execute at @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] run particle rex:raw1 ~~~",
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "28.0": [
+                    "/tp @s @e[type=rex:tutu]",
+                    "/tag @s remove ultileaf",
+                    "/scoreboard players set @s antiattack 0",
+                    "/inputpermission set @s movement enabled"
+                ],
+                "28.5": [
+                    "/execute at @e[type=rex:uli] run particle rex:leafduar ~~~",
+                    "/playsound items.bum1 @a[r=30] ~~~ 80"
+                ],
+                "28.6": [
+                    "/damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s",
+                    "/playsound items.wind @a[r=30] ~~~ 80",
+                    "/execute at @e[type=rex:waya] run particle rex:leafimpact1 ~~2~",
+                    "/camerashake add @s 1 0.5 positional"
+                ],
+                "29.6": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "30.1": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "30.6": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "31.1": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "31.6": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "32.1": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "33.0": [
+                    "/tag @e remove sakit"
+                ],
+                "33.1": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "34.1": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "34.6": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "34.9": [
+                    "/kill @e[type=rex:waya]",
+                    "/kill @e[type=rex:tutu]"
+                ],
+                "35.1": [
+                    "/execute as @e[type=rex:uli] run damage @e[r=20,tag=!ggy,type=!armor_stand,type=!item,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s"
+                ],
+                "39.0": [
+                    "/tag @s remove ggy"
+                ],
+                "35.0": [
+                    "/scoreboard players set @s cd_leaf_ulti 700"
+                ]
+            }
+        }
+    }
+}

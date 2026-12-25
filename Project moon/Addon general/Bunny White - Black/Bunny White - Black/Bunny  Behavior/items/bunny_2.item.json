@@ -1,0 +1,24 @@
+{
+	"format_version": "1.20.50",
+	"minecraft:item": {
+		"description": {
+			"identifier": "tky:bunny_2",
+			"menu_category": {
+				"category": "equipment",
+				"group":"itemGroup.name.helmet"
+			}
+		},
+		"components": {
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "bunny_2",
+			"minecraft:wearable": {
+				"slot": "slot.armor.head",
+				"protection": 0
+			},
+			"minecraft:enchantable": {
+				"slot": "armor_head",
+				"value": 9
+			}
+		}
+	}
+}

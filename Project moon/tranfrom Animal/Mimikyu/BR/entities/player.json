@@ -1,0 +1,414 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:player",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "minecraft:steve": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:type_family": {
+          "family": [
+            "player"
+          ]
+        },
+        "minecraft:scale": {
+          "value": 1
+        },
+        "minecraft:attack": {
+          "damage": 1
+        },
+        "minecraft:collision_box": {
+          "width": 0.6,
+          "height": 1.8
+        },
+        "minecraft:underwater_movement": {
+          "value": 0.02
+        },
+        "minecraft:breathable": {
+          "total_supply": 15,
+          "suffocate_time": -1,
+          "inhale_time": 3.75,
+          "generates_bubbles": false
+        },
+        "minecraft:health": {
+          "max": 20
+        },
+        "minecraft:movement": {
+          "value": 0.1
+        },
+        "minecraft:knockback_resistance": {
+          "value": 0.0
+        }
+      },
+      "mb:mimikyu": {
+        "minecraft:variant": {
+          "value": 9
+        },
+        "minecraft:type_family": {
+          "family": [
+            "mimikyu",
+            "morph"
+          ]
+        },
+        "minecraft:scale": {
+          "value": 1
+        },
+        "minecraft:collision_box": {
+          "width": 0.7,
+          "height": 1.4
+        }
+      },
+      "mb:meowth": {
+        "minecraft:variant": {
+          "value": 10
+        },
+        "minecraft:type_family": {
+          "family": [
+            "meowth",
+            "morph"
+          ]
+        },
+        "minecraft:scale": {
+          "value": 1
+        },
+        "minecraft:collision_box": {
+          "width": 0.6,
+          "height": 1.5
+        }
+      },
+      "minecraft:add_bad_omen": {
+        "minecraft:spell_effects": {
+          "add_effects": [
+            {
+              "effect": "bad_omen",
+              "duration": 6000,
+              "display_on_screen_animation": true
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": [
+            0,
+            0
+          ],
+          "looping": false,
+          "time_down_event": {
+            "event": "minecraft:clear_add_bad_omen",
+            "target": "self"
+          }
+        }
+      },
+      "minecraft:clear_bad_omen_spell_effect": {
+        "minecraft:spell_effects": {}
+      },
+      "minecraft:raid_trigger": {
+        "minecraft:raid_trigger": {
+          "triggered_event": {
+            "event": "minecraft:remove_raid_trigger",
+            "target": "self"
+          }
+        },
+        "minecraft:spell_effects": {
+          "remove_effects": "bad_omen"
+        }
+      }
+    },
+    "components": {
+      "minecraft:experience_reward": {
+        "on_death": "Math.Min(query.player_level * 7, 100)"
+      },
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:can_climb": {},
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "operator": "!=",
+                  "value": "zombie_pigman"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "operator": "!=",
+                  "value": "wither"
+                },
+                {
+                  "test": "in_lava",
+                  "operator": "==",
+                  "value": true
+                }
+              ]
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "in_water_or_rain",
+                  "operator": "==",
+                  "value": true
+                }
+              ],
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "value": "enderman"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "value": "blaze"
+                }
+              ]
+            },
+            "cause": "drowning",
+            "damage_per_tick": 1
+          }
+        ]
+      },
+      "minecraft:player.saturation": {
+        "value": 20
+      },
+      "minecraft:player.exhaustion": {
+        "value": 0,
+        "max": 4
+      },
+      "minecraft:player.level": {
+        "value": 0,
+        "max": 24791
+      },
+      "minecraft:player.experience": {
+        "value": 0,
+        "max": 1
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": -1,
+        "inhale_time": 3.75,
+        "generates_bubbles": false
+      },
+      "minecraft:nameable": {
+        "always_show": true,
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:insomnia": {
+        "days_until_insomnia": 3
+      },
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "family_types": [
+          "parrot_tame"
+        ],
+        "pull_in_entities": true,
+        "seats": [
+          {
+            "position": [
+              0.4,
+              -0.15,
+              0.04
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              -0.4,
+              -0.15,
+              0.04
+            ],
+            "min_rider_count": 1,
+            "max_rider_count": 2,
+            "lock_rider_rotation": 0
+          }
+        ]
+      },
+      "minecraft:scaffolding_climber": {},
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "has_mob_effect",
+                  "subject": "self",
+                  "value": "bad_omen"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "operator": "==",
+                  "value": "illager"
+                }
+              ],
+              "all_of": [
+                {
+                  "test": "is_in_village",
+                  "subject": "self",
+                  "value": true
+                }
+              ]
+            },
+            "event": "minecraft:trigger_raid"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "operator": "!=",
+                  "value": "player"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "operator": "!=",
+                  "value": "morph"
+                }
+              ]
+            },
+            "event": "minecraft:base_player"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_sneaking",
+                  "subject": "self"
+                }
+              ]
+            },
+            "event": "minecraft:sneaking"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_sneaking",
+                  "subject": "self",
+                  "value": false
+                }
+              ]
+            },
+            "event": "minecraft:not_sneaking"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_equipment",
+                  "subject": "self",
+                  "domain": "hand",
+                  "value": "morph:player_totem"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "self",
+                  "operator": "!=",
+                  "value": "player"
+                }
+              ]
+            },
+            "event": "minecraft:base_player"
+          }
+        ]
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  }
+                ]
+              },
+              "event": "minecraft:base_player"
+            }
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:base_player": {
+        "add": {
+          "component_groups": [
+            "minecraft:steve"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "mb:mimikyu",
+            "mb:meowth"
+          ]
+        }
+      },
+      "mb:transform_mimikyu": {
+        "add": {
+          "component_groups": [
+            "mb:mimikyu"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "minecraft:steve",
+            "mb:meowth"
+          ]
+        }
+      },
+      "mb:transform_meowth": {
+        "add": {
+          "component_groups": [
+            "mb:meowth"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "minecraft:steve",
+            "mb:mimikyu"
+          ]
+        }
+      },
+      "mb:transform_human": {
+        "add": {
+          "component_groups": [
+            "minecraft:steve"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "mb:mimikyu",
+            "mb:meowth"
+          ]
+        }
+      }
+    }
+  }
+}

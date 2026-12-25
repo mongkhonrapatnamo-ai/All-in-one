@@ -1,0 +1,63 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.dagger-epicfight.dagger-f-off-hand": {
+			"loop": true,
+			"bones": {
+				"dagger-offhand": {
+					"scale": 0
+				},
+				"dagger-main": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.dagger-epicfight.dagger-t-off-hand": {
+			"loop": true,
+			"bones": {
+				"dagger-offhand": {
+					"scale": 1
+				},
+				"dagger-main": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.dagger-epicfight.dagger-f-main-hand": {
+			"loop": true,
+			"bones": {
+				"dagger-offhand": {
+					"scale": 0
+				},
+				"main-dagger-1": {
+					"rotation": [-354.8975, 7.2074, 16.0401],
+					"position": [1.60038, 7.22573, -7.70365]
+				},
+				"main-dagger-body-1": {
+					"position": [23.24573, 23.33452, 2.03374],
+					"scale": 0
+				},
+				"main-dagger-2": {
+					"rotation": [-221.9604, -44.8825, 111.6199],
+					"position": [-14.82878, -3.79347, -14.33698],
+					"scale": 0
+				},
+				"main-dagger-body-2": {
+					"position": [-25.35898, -25.45584, 2.21862],
+					"scale": 0
+				}
+			}
+		},
+		"animation.dagger-epicfight.dagger-t-main-hand": {
+			"loop": true,
+			"bones": {
+				"dagger-offhand": {
+					"scale": 0
+				},
+				"dagger-main": {
+					"scale": 1
+				}
+			}
+		}
+	}
+}

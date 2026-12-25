@@ -1,0 +1,122 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    // ชื่อ bone ต้องตรงกับ models/entity/mb_shield.geo.json -> "mb_shield"
+    // ตัวเลขทั้งหมดอยู่ที่ attachables/mb_shield.entity.json -> initialize ที่เดียว
+    //
+    // ท่า "ถือเฉย ๆ" ใช้ค่าของโล่ในเกมจริงเป๊ะ ๆ
+    // ท่า "กางโล่" เป็นค่าที่ทำขึ้นเอง เพราะของเกมขยับโล่แค่ 2 หน่วย/12 องศา
+    // (ของเกมได้ท่ายกมาจากอนิเมชันแขนผู้เล่น ซึ่งไอเทมสั่งทำเรียกใช้ไม่ได้)
+    // -> คลิปกางโล่เลยไล่คีย์เฟรมจาก "ท่าถือ" ไป "ท่ากาง" ใน 0.12 วิ ให้เห็นเป็นการยกจริง
+
+    // ---------------- มุมมองบุคคลที่หนึ่ง: ถือเฉย ๆ ----------------
+    "animation.mb_shield.wield_main_hand_first_person": {
+      "loop": true,
+      "bones": {
+        "mb_shield": {
+          "position": [ "variable.main_hand_first_person_pos_x", "variable.main_hand_first_person_pos_y", "variable.main_hand_first_person_pos_z" ],
+          "rotation": [ "variable.main_hand_first_person_rot_x", "variable.main_hand_first_person_rot_y", "variable.main_hand_first_person_rot_z" ]
+        }
+      }
+    },
+    "animation.mb_shield.wield_off_hand_first_person": {
+      "loop": true,
+      "bones": {
+        "mb_shield": {
+          "position": [ "variable.off_hand_first_person_pos_x", "variable.off_hand_first_person_pos_y", "variable.is_using_bow ? variable.off_hand_first_person_with_bow_pos_z : variable.off_hand_first_person_pos_z" ],
+          "rotation": [ "variable.off_hand_first_person_rot_x", "variable.off_hand_first_person_rot_y", "variable.off_hand_first_person_rot_z" ]
+        }
+      }
+    },
+
+    // ---------------- มุมมองบุคคลที่หนึ่ง: กางโล่ ----------------
+    "animation.mb_shield.wield_main_hand_first_person_blocking": {
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "mb_shield": {
+          "position": {
+            "0": [
+              "variable.main_hand_first_person_pos_x",
+              "variable.main_hand_first_person_pos_y",
+              "variable.main_hand_first_person_pos_z"
+            ],
+            "0.12": [
+              "variable.main_hand_first_person_pos_x + variable.main_hand_block_pos_x",
+              "variable.main_hand_first_person_pos_y + variable.main_hand_block_pos_y",
+              "variable.main_hand_first_person_pos_z + variable.main_hand_block_pos_z"
+            ]
+          },
+          "rotation": {
+            "0": [
+              "variable.main_hand_first_person_rot_x",
+              "variable.main_hand_first_person_rot_y",
+              "variable.main_hand_first_person_rot_z"
+            ],
+            "0.12": [
+              "variable.main_hand_first_person_rot_x + variable.main_hand_block_rot_x",
+              "variable.main_hand_first_person_rot_y + variable.main_hand_block_rot_y",
+              "variable.main_hand_first_person_rot_z + variable.main_hand_block_rot_z"
+            ]
+          }
+        }
+      }
+    },
+    "animation.mb_shield.wield_off_hand_first_person_blocking": {
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "mb_shield": {
+          "position": {
+            "0": [
+              "variable.off_hand_first_person_pos_x",
+              "variable.off_hand_first_person_pos_y",
+              "variable.is_using_bow ? variable.off_hand_first_person_with_bow_pos_z : variable.off_hand_first_person_pos_z"
+            ],
+            "0.12": [
+              "variable.off_hand_first_person_pos_x + variable.off_hand_block_pos_x",
+              "variable.off_hand_first_person_pos_y + variable.off_hand_block_pos_y",
+              "(variable.is_using_bow ? variable.off_hand_first_person_with_bow_pos_z : variable.off_hand_first_person_pos_z) + variable.off_hand_block_pos_z"
+            ]
+          },
+          "rotation": {
+            "0": [
+              "variable.off_hand_first_person_rot_x",
+              "variable.off_hand_first_person_rot_y",
+              "variable.off_hand_first_person_rot_z"
+            ],
+            "0.12": [
+              "variable.off_hand_first_person_rot_x + variable.off_hand_block_rot_x",
+              "variable.off_hand_first_person_rot_y + variable.off_hand_block_rot_y",
+              "variable.off_hand_first_person_rot_z + variable.off_hand_block_rot_z"
+            ]
+          }
+        }
+      }
+    },
+
+    // ---------------- มุมมองบุคคลที่สาม: ถือเฉย ๆ (คนอื่นมองเห็น) ----------------
+    //  ค่าเริ่มต้น = ของโล่ในเกมจริงเป๊ะ ๆ  แยกตัวแปรมือขวา/มือซ้ายไว้ จูนทีละข้างได้
+    //  scale ติดลบคือของเกมเอง ใช้กลับด้านโมเดลให้มือซ้าย ห้ามลบทิ้ง
+    "animation.mb_shield.wield_third_person": {
+      "loop": true,
+      "bones": {
+        "mb_shield": {
+          "position": [
+            "c.item_slot == 'main_hand' ? variable.main_hand_third_person_pos_x : variable.off_hand_third_person_pos_x",
+            "c.item_slot == 'main_hand' ? variable.main_hand_third_person_pos_y : variable.off_hand_third_person_pos_y",
+            "c.item_slot == 'main_hand' ? variable.main_hand_third_person_pos_z : variable.off_hand_third_person_pos_z"
+          ],
+          "rotation": [
+            "c.item_slot == 'main_hand' ? variable.main_hand_third_person_rot_x : variable.off_hand_third_person_rot_x",
+            "c.item_slot == 'main_hand' ? variable.main_hand_third_person_rot_y : variable.off_hand_third_person_rot_y",
+            "c.item_slot == 'main_hand' ? variable.main_hand_third_person_rot_z : variable.off_hand_third_person_rot_z"
+          ],
+          "scale": [ "c.item_slot == 'main_hand' ? 1.0 : -1.0", -1.0, "c.item_slot == 'main_hand' ? -1.0 : 1.0" ]
+        }
+      }
+    }
+
+    // ไม่มีท่ากางโล่มุมมองบุคคลที่สาม — เหมือนโล่ของเกมเป๊ะ ๆ
+    //  ของเกมได้ท่ากางที่คนอื่นเห็นจากอนิเมชันแขนผู้เล่น ไม่ใช่จากตัวโล่
+    //  ถ้าขยับแต่ตัวโล่โดยแขนยังอยู่ท่าเดิม โล่จะหลุดลอยออกจากมือ
+  }
+}

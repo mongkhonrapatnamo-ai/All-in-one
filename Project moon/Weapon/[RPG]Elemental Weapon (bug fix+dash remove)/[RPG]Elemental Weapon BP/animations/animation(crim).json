@@ -1,0 +1,309 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.crim": {
+      "animation_length": 9.0,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add spear",
+          "/title @s actionbar §l§4Bloody Spear",
+          "/scoreboard players set @s antiattack 3",
+          "/playanimation @s animation.crimson.lempar",
+          "/particle rex:crimledd",
+          "/particle rex:crimpas",
+          "/particle rex:dakima"
+        ],
+        "1.0": [
+           "/playsound items.throw @a[r=30]",
+          "/summon rex:spear ^^1.5^1 facing ^^^1000",
+          "/particle rex:crimpas"
+        ],
+        "2.0":[
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "8.8": [
+          "/tag @s remove spear",
+          "/scoreboard players set @s cd_crim_hold 240"
+        ]
+      }
+    },
+    "animation.item.crimshift": {
+    "animation_length": 4.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add spear",
+          "/playsound items.jalan @a[r=30]",
+          "/playanimation @s animation.crimson.jendol"
+        ],
+        "0.85": [
+          "/tp @s @e[tag=geto]",
+          "/scoreboard players reset @s nani"
+        ],
+        "1.0": [
+          "/particle rex:crimpas",
+           "/playsound items.jendol @a[r=30]",
+          "/damage @e[r=4,tag=!spear,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] 6 thorns entity @s",
+          "/effect @e[r=4,tag=!spear,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] slowness 2 true",
+          "/particle rex:crimpas",
+           "/particle rex:crimptr",
+          "/particle rex:crimpas",
+          "/particle rex:crimledss",
+          "/particle rex:darahdus",
+          "/particle rex:retaktn"
+        ],
+        "1.5": [
+          "/tag @e remove geto",
+          "/tag @s remove spear"
+        ]
+      }
+    },
+    "animation.item.crim2": {
+      "animation_length": 6.2,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §l§4Blood Sucker",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:sebcrim",
+           "/playsound items.suck @a[r=30]",
+          "/particle rex:crimjoun",
+          "/particle rex:dakima"
+        ],
+        "0.3": [
+          "/tag @s add sedot",
+          "/effect @e[r=15,tag=!sedot,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] slowness 3 2",
+          "/damage @e[r=15,tag=!sedot,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] 3 entity_attack entity @s",
+          "/execute at @e[r=15,tag=!sedot,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run particle rex:drh",
+          "/execute at @e[r=15,tag=!sedot,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run particle rex:bocor",
+          "/execute at @e[r=15,tag=!sedot,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run particle rex:bocor",
+          "/execute at @e[r=15,tag=!sedot,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run summon rex:dar ^^^ facing @s"
+        ],
+        "1.0": [
+          
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "6.01": [
+          "/tag @s remove sedot",
+          "/scoreboard players set @s cd_crim_shiftklik 200"
+        ]
+      }
+    },
+    "animation.item.crim3": {
+      "animation_length": 5.6,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playsound items.combohol @a[r=30]",
+          "/scoreboard players set @s antiattack 3",
+          "/title @s actionbar §l§4Crimson Combo:Blood Pool",
+          "/playanimation @s animation.darkness.garap",
+          "/particle rex:crimled",
+          "/particle rex:crimjo",
+          "/tag @s add titit",
+          "/effect @e[r=11,tag=!nja] slowness 2 2 true"
+        ],
+        "0.5": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+          "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim1 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks1",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "0.75": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim2 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks2",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "1.0": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim1 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks1",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "1.25": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim2 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks2",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "1.5": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim1 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks1",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "1.75": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim2 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks2",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "2.0": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim1 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks1",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "2.25": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim2 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks2",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "2.5": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim1 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks1",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "2.75": [
+          "/particle rex:crimcom ~~~",
+          "/tag @s add sla",
+          "/particle rex:crimcom ~~~",
+          "/particle rex:dakima ~~~",
+           "/particle rex:crimledd ~~~",
+          "/execute as @s at @s run scriptevent no:forward1",
+          "/playsound items.crim2 @a[r=30]",
+          "/playanimation @s animation.crimson.attacks2",
+          "/damage @e[r=4,tag=!titit] 3 entity_attack entity @s"
+        ],
+        "3.0": [
+
+          "/summon rex:crimna ~~~ facing ^^^1000",
+          "/playsound items.hand @a[r=30]",
+          "/summon rex:crimna ~~~ facing ^750^^1000",
+          "/scoreboard players set @s antiattack 0",
+          "/summon rex:crimna ~~~ facing ^-750^^1000"
+        ],
+        "5.4": [
+          "/tag @s remove titit",
+          "/scoreboard players set @s cd_crim_shiftjump 220"
+        ]
+      }
+    },
+    "animation.item.crim1": {
+      "animation_length": 4.6,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add da",
+          "/scoreboard players set @s antiattack 3",
+          "/title @s actionbar §l§4Blood Dash",
+          "/particle rex:crimpix",
+          "/particle rex:crimjo ~~~",
+          "/particle rex:crimledd ~~~",
+          "/particle rex:crimled ~~~",
+          "/playsound items.pierceda @a[r=30]"
+        ],
+        "0.1": [
+          "/particle rex:crimledd ~~~",
+          "/playanimation @s animation.crimson.attack4"
+        ],
+        "0.3": [
+          "/summon custom:knock ^^^",
+          "/tag @e[r=3,tag=!da,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor",
+          "/particle rex:crimledd ~~~"
+        ],
+        "0.4": [
+          "/tag @e[r=3,tag=!da,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor"
+        ],
+        "0.5": [
+          "/tag @e[r=3,tag=!da,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor"
+        ],
+        "0.6": [
+          "/tag @e[r=3,tag=!da,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor"
+        ],
+        "0.7": [
+          "/tag @e[r=3,tag=!da,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor"
+        ],
+        "0.8": [
+          "/tag @e[r=3,tag=!da,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor"
+        ],
+        "1.0": [
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "4.4": [
+          "/tag @s remove da",
+          "/scoreboard players set @s cd_crim_klikjump 140"
+        ]
+      }
+    },
+    "animation.item.crim4": {
+      "animation_length": 18.1,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §l§4Crimson Blood Orb",
+          "/effect @s resistance 3 1 true",
+          "/scoreboard players set @s antiattack 3",
+          "/tag @s add boladarah",
+          "/playanimation @s animation.crimson.ulti",
+          "/playsound items.darah @a[r=30]",
+          "/particle rex:sebcrim"
+        ],
+        "1.0833":[
+          "/summon rex:boladarah ~~3~",
+          "/particle rex:crimledd",
+          "/playsound items.orb @a[r=30]",
+          
+          "/scoreboard players set @s antiattack 0",
+          "/particle rex:crimledds",
+          "/particle rex:crimled"
+        ],
+        "17.8": [
+          "/tag @s remove boladarah"
+        ],
+        "17.9": [
+          "/scoreboard players set @s cd_crim_ulti 600"
+        ]
+      }
+    }
+  }
+}

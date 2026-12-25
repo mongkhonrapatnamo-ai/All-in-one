@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jiha - bearlolipop BP",
+    "description": "Skin_jiha wardrobe + อกกลม bearlolipop (รวมเป็นแอดออนเดียว)",
+    "uuid": "f031f859-76c0-4977-b525-c2d16a7af7ba",
+    "version": [
+      1,
+      0,
+      2
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "be4a9e46-49dc-42f1-a4b0-3f2d97cbcd73",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "85d4269c-bba9-40d4-83b9-f4159091c3e0",
+      "version": [
+        1,
+        0,
+        2
+      ],
+      "entry": "scripts/__merged_entry.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c8954999-d181-4b12-9b9e-14a412524d0c",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny",
+      "bearlolipop shop"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.dash_run": {
+      "animation_length": 1.9,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playanimation @s animation.smoke.dash"
+        ],
+        "0.05": [
+          "/summon custom:knockm"
+        ]
+      }
+    }
+  }
+}

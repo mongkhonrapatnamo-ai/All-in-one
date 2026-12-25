@@ -1,0 +1,50 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bunny Black",
+    "description": "Bunny Black Behavior Pack",
+    "uuid": "eba3af96-a24e-899b-5afb-ba23ad8a4286",
+    "version": [
+      1,
+      0,
+      7
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ],
+    "generated_with": {
+      "blockbench_item_wizard": [
+        "1.2.4"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "description": "Behavior",
+      "version": [
+        1,
+        0,
+        7
+      ],
+      "uuid": "01ea5680-f17e-3f31-78a4-f9de396dbb23",
+      "type": "data"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "68056dea-1891-3f7f-4197-d000577162d0",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    }
+  ]
+}

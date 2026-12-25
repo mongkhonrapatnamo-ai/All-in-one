@@ -1,0 +1,41 @@
+{
+  // ไอเทมสลับ "โหมดต่อสู้" — ถือแล้วคลิกขวา (มือถือ = กดค้าง) เพื่อเปิด/ปิด
+  //
+  // สูตรคอมโพเนนต์ชุดนี้ลอกมาจาก Titanfall เป๊ะ ๆ
+  // (items/pilot/pilot_melee.json และ change_titan_follow.json)
+  // หลักการ:
+  //   minecraft:food + use_duration ยาวมาก = กดค้างได้ไม่รู้จบและไม่ถูกกินหาย
+  //   -> q.is_using_item ฝั่ง client เป็น true ตอนกด ซึ่งคือสัญญาณที่เราเอาไปสลับโหมด
+  //   minecraft:cooldown กันกดรัว
+  "format_version": "1.20.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:combat_toggle",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "mb_combat_toggle",
+      "minecraft:display_name": {
+        "value": "Combat Stance Toggle"
+      },
+      // ห้ามลบสามตัวนี้ ไม่งั้น q.is_using_item จะไม่เคยเป็น true
+      "minecraft:use_modifiers": {
+        "use_duration": 99999,
+        "movement_modifier": 1
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      },
+      "minecraft:cooldown": {
+        "category": "use",
+        "duration": 1
+      },
+      // false = ถือแล้วไม่ทำท่าถืออาวุธ (เป็นแค่ปุ่ม ไม่ใช่ของใช้ตี)
+      "minecraft:hand_equipped": false
+    }
+  }
+}

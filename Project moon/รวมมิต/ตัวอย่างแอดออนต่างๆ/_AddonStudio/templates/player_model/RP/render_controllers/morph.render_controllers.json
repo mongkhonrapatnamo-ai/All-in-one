@@ -1,0 +1,74 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.morph_player.first_person": {
+      "arrays": {
+        "materials": {
+          "Array.materials": [
+            "material.default",
+            "material.pink_skin"
+          ]
+        },
+        "textures": {
+          "Array.textures": [
+            "texture.default",
+            "texture.pink_skin"
+          ]
+        },
+        "geometries": {
+          "Array.geometries": [
+            "geometry.default",
+            "geometry.pink_skin"
+          ]
+        }
+      },
+      "geometry": "Array.geometries[query.variant == 30 ? 1 : 0]",
+      "materials": [ { "*": "Array.materials[query.variant == 30 ? 1 : 0]" } ],
+      "textures": [ "Array.textures[query.variant == 30 ? 1 : 0]" ],
+      "part_visibility": [
+        { "*": false },
+        { "rightArm": true },
+        { "leftArm": true }
+      ]
+    },
+    "controller.render.morph_player.third_person": {
+      "arrays": {
+        "materials": {
+          "Array.materials": [
+            "material.default",
+            "material.pink_skin"
+          ]
+        },
+        "textures": {
+          "Array.textures": [
+            "texture.default",
+            "texture.pink_skin"
+          ]
+        },
+        "geometries": {
+          "Array.geometries": [
+            "geometry.default",
+            "geometry.pink_skin"
+          ]
+        }
+      },
+      "geometry": "Array.geometries[query.variant == 30 ? 1 : 0]",
+      "materials": [ { "*": "Array.materials[query.variant == 30 ? 1 : 0]" } ],
+      "textures": [ "Array.textures[query.variant == 30 ? 1 : 0]" ],
+      "part_visibility": [
+        { "*": true },
+        { "helmet": "variable.helmet_layer_visible" },
+        { "leftLegging": "variable.leg_layer_visible" },
+        { "rightLegging": "variable.leg_layer_visible" },
+        { "leftBoot": "variable.boot_layer_visible" },
+        { "rightBoot": "variable.boot_layer_visible" },
+        { "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible" },
+        { "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible" },
+        { "bodyArmor": "variable.chest_layer_visible && !query.has_cape" },
+        { "leftArmArmor": "variable.chest_layer_visible && !query.has_cape" },
+        { "rightArmArmor": "variable.chest_layer_visible && !query.has_cape" },
+        { "belt": "variable.chest_layer_visible && variable.leg_layer_visible" }
+      ]
+    }
+  }
+}

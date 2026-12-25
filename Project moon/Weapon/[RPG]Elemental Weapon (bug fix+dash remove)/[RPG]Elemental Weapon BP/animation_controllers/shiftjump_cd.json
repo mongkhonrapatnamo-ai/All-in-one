@@ -1,0 +1,27 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.shiftjump_cd_a": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "shiftjump_cd": "(query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:leaf') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_leaf_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grav') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_grav_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:loght') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_loght_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:bluf') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_bluf_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grimo') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_grimo_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:mun') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_mun_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:ice') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_ice_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:earth') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_earth_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magmar') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_magmar_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_plaguevo_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thunder') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_thunder_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:darkn') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_darkn_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:crim') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_crim_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:trid') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_trid_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:api') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_api_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:gret') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_gret_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:greton') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_greton_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:smoke') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_smoke_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:soul') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_soul_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_shado_shiftjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thorn') && query.is_sneaking && query.is_jumping && query.scoreboard('cd_thorn_shiftjump') >= 2) || query.scoreboard('cheat_mode') >= 1"
+                        }
+                    ]
+                },
+                "shiftjump_cd": {
+                    "transitions": [
+                        {
+                            "default": "(query.all_animations_finished)"
+                        }
+                    ],
+                    "animations": [
+                        "shiftjump_cd_animation"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "format_version": "1.21.20",
+    "minecraft:structure_set": {
+        "description": {
+            "identifier": "rex:kyrosarenaset"
+        },
+        "structures": [
+            {
+                "structure": "rex:kyrosarena",
+                "weight": 4
+            }
+        ],
+        "placement": {
+            "type": "minecraft:random_spread",
+            "salt": 28347095,
+            "spread_type": "linear",
+            "separation": 10,
+            "spacing": 100
+        }
+    }
+}

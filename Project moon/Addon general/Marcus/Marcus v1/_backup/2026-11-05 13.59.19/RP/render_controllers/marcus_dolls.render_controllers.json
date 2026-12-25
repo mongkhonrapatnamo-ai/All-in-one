@@ -1,0 +1,33 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.marcus_dolls": {
+			"geometry": "Geometry.marcus_doll",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.marcus_doll"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"marcus_back": "math.mod(query.skin_id, 2) == 1"
+				},
+				{
+					"marcus_shoulder": "math.mod(math.floor(query.skin_id / 2), 2) == 1"
+				},
+				{
+					"marcus_hip_right": "math.mod(math.floor(query.skin_id / 4), 2) == 1"
+				},
+				{
+					"marcus_hip_left": "math.mod(math.floor(query.skin_id / 8), 2) == 1"
+				}
+			]
+		}
+	}
+}

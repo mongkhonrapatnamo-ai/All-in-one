@@ -1,0 +1,33 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_67601a43"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ABA",
+      "C C"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:diamond_block",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:beacon",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_sword",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:zeus",
+      "count": 1
+    }
+  }
+}

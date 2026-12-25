@@ -1,0 +1,112 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt.violin_play": {
+			"loop": true,
+			"animation_length": 2.0,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							18.0,
+							-22.0,
+							14.0
+						],
+						"1.0": [
+							18.0,
+							-22.0,
+							14.0
+						],
+						"2.0": [
+							18.0,
+							-22.0,
+							14.0
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -95.59)",
+							"variable.is_first_person ? 0.0 : (-this + -16.12)",
+							"variable.is_first_person ? 0.0 : (-this + -24.58)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -95.59)",
+							"variable.is_first_person ? 0.0 : (-this + -16.12)",
+							"variable.is_first_person ? 0.0 : (-this + -24.58)"
+						],
+						"2.0": [
+							"variable.is_first_person ? 0.0 : (-this + -95.59)",
+							"variable.is_first_person ? 0.0 : (-this + -16.12)",
+							"variable.is_first_person ? 0.0 : (-this + -24.58)"
+						]
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -87.04)",
+							"variable.is_first_person ? 0.0 : (-this + -43.13)",
+							"variable.is_first_person ? 0.0 : (-this + -29.05)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -88.53)",
+							"variable.is_first_person ? 0.0 : (-this + -27.18)",
+							"variable.is_first_person ? 0.0 : (-this + -28.19)"
+						],
+						"2.0": [
+							"variable.is_first_person ? 0.0 : (-this + -87.04)",
+							"variable.is_first_person ? 0.0 : (-this + -43.13)",
+							"variable.is_first_person ? 0.0 : (-this + -29.05)"
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt.violin_play.item": {
+			"loop": true,
+			"animation_length": 2.0,
+			"bones": {
+				"bow_play": {
+					"position": {
+						"0.0": [
+							2.983,
+							-0.259,
+							0.185
+						],
+						"1.0": [
+							-6.96,
+							0.605,
+							-0.432
+						],
+						"2.0": [
+							2.983,
+							-0.259,
+							0.185
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt_violin_playing.first_person": {
+			"loop": true,
+			"bones": {
+				"violin_play": {
+					"scale": 0
+				},
+				"bow_play": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.hrt_violin_playing.third_person": {
+			"loop": true,
+			"bones": {
+				"violin": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

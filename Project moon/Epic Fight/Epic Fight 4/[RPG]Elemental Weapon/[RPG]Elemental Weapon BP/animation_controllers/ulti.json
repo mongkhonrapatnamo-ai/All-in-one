@@ -1,0 +1,277 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.items.ulti": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "leaf_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:leaf') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_leaf_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "grav_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grav') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_grav_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "loght_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:loght') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_loght_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "bluf_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:bluf') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_bluf_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "mun_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:mun') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_mun_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "grimo_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grimo') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_grimo_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "magma_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magma') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_magma_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "ice_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:ice') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_ice_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "plaguevo_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_plaguevo_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "darkn_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:darkn') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_darkn_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "earth_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:earth') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_earth_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "thunder_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thunder') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_thunder_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "crim_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:crim') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_crim_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "api_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:api') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_api_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "trid_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:trid') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_trid_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "gret_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:gret') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_gret_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "smoke_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:smoke') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_smoke_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "soul_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:soul') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_soul_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "shado_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_shado_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            },
+            {
+              "thorn_use4": "query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thorn') && (query.is_sneaking) && (query.is_using_item) && (!variable.attack_time) && !query.scoreboard('cd_thorn_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            }
+          ],
+          "on_exit": [
+            "/tag @p remove custom"
+          ]
+        },
+        "leaf_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "leaf_finished4"
+          ]
+        },
+        "grav_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "grav_finished4"
+          ]
+        },
+        "loght_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "loght_finished4"
+          ]
+        },
+        "bluf_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "bluf_finished4"
+          ]
+        },
+        "mun_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "mun_finished4"
+          ]
+        },
+        "grimo_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "grimo_finished4"
+          ]
+        },
+        "magma_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "magma_finished4"
+          ]
+        },
+        "ice_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "ice_finished4"
+          ]
+        },
+        "plaguevo_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "plaguevo_finished4"
+          ]
+        },
+        "darkn_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "darkn_finished4"
+          ]
+        },
+        "earth_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "earth_finished4"
+          ]
+        },
+        "thunder_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "thunder_finished4"
+          ]
+        },
+        "crim_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "crim_finished4"
+          ]
+        },
+        "api_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "api_finished4"
+          ]
+        },
+        "trid_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "trid_finished4"
+          ]
+        },
+        "gret_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "gret_finished4"
+          ]
+        },
+        "smoke_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "smoke_finished4"
+          ]
+        },
+        "soul_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "soul_finished4"
+          ]
+        },
+        "shado_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "shado_finished4"
+          ]
+        },
+        "thorn_use4": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "thorn_finished4"
+          ]
+        }
+      }
+    }
+  }
+}

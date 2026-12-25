@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "drp:trid",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "default": "textures/entity/attachable/trid"
+      },
+      "scripts": {
+        "animate": [
+          "move",
+          {
+              "move": "query.is_alive"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.drop"
+      },
+      "geometry": {
+        "default": "geometry.triddrop"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

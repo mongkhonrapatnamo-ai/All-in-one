@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "emotesize:emote_size",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "emote_size_icon",
+      "minecraft:display_name": {
+        "value": "§l§eMenu อกกลม (128)§r\n§7คลิกขวาเพื่อเปิดเมนู"
+      },
+      "minecraft:glint": true,
+      "minecraft:hand_equipped": false
+    }
+  }
+}

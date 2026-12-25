@@ -1,0 +1,2067 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.evo.tpp": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [15, 0, 0],
+					"position": [0, 0.25882, 0.96593]
+				},
+				"waist": {
+					"position": [6, -15, -1]
+				},
+				"RightArm": {
+					"rotation": [-7.5, 0, 0]
+				}
+			}
+		},
+		"animation.evo.fpp": {
+			"loop": true,
+			"bones": {
+				"RightArm": {
+					"rotation": [-16.12829, 61.14729, -52.12629],
+					"position": [-8.25411, -2.3717, -2.69158]
+				},
+				"LeftArm": {
+					"rotation": [-154.52297, -67.61858, 131.15907],
+					"position": [-15.61812, -0.01746, -16.73541]
+				}
+			}
+		},
+		"animation.evo.attack1": {
+			"animation_length": 0.5,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [0, 27.5, 0],
+						"0.3333": [0, -35, 0]
+					},
+					"position": [0, 0, 0]
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [-181.68435, -13.73983, -96.0528],
+						"0.3333": [-18.28233, -5.58942, -72.0513]
+					},
+					"position": [0, 0, 0]
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [0, 0, 0],
+						"0.25": [37.5, 0, 0]
+					},
+					"position": [0, 0, 0]
+				},
+				"meh": {
+					"rotation": [-180, -70, -360]
+				},
+				"bone2": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.3333": [82.5, 0, 0]
+					}
+				},
+				"root_item": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.3333": [-370, 0, 0]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.0": {
+					"effect": "evoslash1",
+					"locator": "meh"
+				}
+			}
+		},
+		"animation.evo.attack2": {
+			"animation_length": 0.5,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [0, -27.5, 0],
+						"0.2917": [0, 17.5, 0]
+					},
+					"position": [0, 0, 0]
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [0, 0, 0],
+						"0.25": [60, 0, 0]
+					},
+					"position": [0, 0, 0]
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [60, 0, -60],
+						"0.2917": [-151.63554, 16.76559, -71.06517]
+					},
+					"position": [0, 0, 0]
+				},
+				"meh": {
+					"rotation": [-24.99974, 81.61484, 151.69527],
+					"position": [2, 7, 6]
+				}
+			},
+			"particle_effects": {
+				"0.0": {
+					"effect": "evoslash2",
+					"locator": "meh"
+				}
+			}
+		},
+		"animation.evo.attack3": {
+			"animation_length": 0.5,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": [-12.5, 0, 0],
+						"0.2083": [-12.5, 0, 0],
+						"0.375": [5, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 0, 2],
+						"0.2083": [0, 0, 2],
+						"0.375": [0, 0, -1]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": [46.99693, 51.7101, 53.79601],
+						"0.2083": [65, 0, 90],
+						"0.375": [-88.4259, -17.43127, -5.24133]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.2083": [0, 0, 0]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": [55.00087, -63.17628, -65.50103],
+						"0.2083": [75, 0, -97.5],
+						"0.375": [-130, 0, -97.5]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.2083": [0, 0, 0]
+					}
+				},
+				"meh": {
+					"rotation": {
+						"0.0": [0, -185, 0],
+						"0.0833": [0, -155, 0]
+					},
+					"position": [-6, -1, 1]
+				}
+			},
+			"particle_effects": {
+				"0.0833": {
+					"effect": "evoslash1",
+					"locator": "meh"
+				},
+				"0.1667": {
+					"effect": "evoslash2",
+					"locator": "meh"
+				}
+			}
+		},
+		"animation.evo.attack4": {
+			"animation_length": 0.75,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 0, 0]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0833": [-90.21865, -4.99523, 92.50954],
+						"0.25": [-90.22, -5, 92.51],
+						"0.4167": [20.95311, 14.41606, 48.78849]
+					},
+					"position": {
+						"0.0833": [0, 0, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [-194.98783, -1.54421, -187.50385],
+						"0.0833": [-121.27545, 12.84912, -96.57396],
+						"0.25": [-131.28, 12.85, -96.57],
+						"0.4167": [28.10461, -19.05293, -44.98465]
+					},
+					"position": {
+						"0.0": [1, 0, 0],
+						"0.0833": [0, 0, 0],
+						"0.25": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.evo.kirin": {
+			"animation_length": 15.2083,
+			"bones": {
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [-99.42205, 37.12482, -5.71946],
+						"0.75": [-99.42, 37.12, -5.72],
+						"0.875": [-98.26419, -24.77666, 3.48086],
+						"1.75": [-98.26, -24.78, 3.48],
+						"2.0": [-175.76, -24.78, 3.48]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [-109.4254, -58.52505, 16.73958],
+						"0.75": [-109.43, -58.53, 16.74],
+						"0.875": [-100.2384, 12.30164, -2.20827],
+						"1.75": [-100.24, 12.3, -2.21],
+						"2.0": [2.26, 12.3, -2.21],
+						"9.8333": [2.26, 12.3, -2.21]
+					}
+				},
+				"meh": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"1.875": [-3, 22, 6],
+						"2.0417": [-6, 22, 11]
+					}
+				}
+			},
+			"particle_effects": {
+				"1.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"6.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"7.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"8.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"9.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"10.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"11.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"12.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.7917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.875": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"13.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.0": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.2917": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.375": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.4583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.5417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.625": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.7083": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"14.9583": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"15.0417": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"15.125": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"15.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"15.2083": {
+					"effect": "cidori",
+					"locator": "meh"
+				}
+			}
+		},
+		"animation.evo.lompat": {
+			"animation_length": 0.5833,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [-15, 0, 0],
+						"0.25": [60, 0, 0]
+					},
+					"position": {
+						"0.0": [0, -1, 2],
+						"0.25": [0, -8, -10]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [-206.27408, 39.40865, -17.40119],
+						"0.25": [-8.67283, -18.74724, 7.09597]
+					}
+				},
+				"corrents2": {
+					"rotation": {
+						"0.0": [8.25394, 74.79781, -99.57524],
+						"0.0833": [72.39578, 40.97604, -31.62111],
+						"0.1667": [38.49169, 28.96018, -8.24712],
+						"0.25": [-75.58433, 14.47815, -12.47036]
+					}
+				},
+				"corrents7": {
+					"rotation": {
+						"0.0": [89.99999, 12.5, -109.99999],
+						"0.1667": [59.99999, 12.5, -109.99999],
+						"0.25": [-63.4697, 15.4117, 17.3321]
+					}
+				},
+				"corrents8": {
+					"rotation": [-22.5, 0, 0]
+				},
+				"corrents10": {
+					"rotation": [90, 12.5, -87.5]
+				},
+				"corrents23": {
+					"rotation": [37.5, 0, 0]
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [-207.22644, -22.52101, 11.14843],
+						"0.25": [-10.92046, 27.87953, -11.65876]
+					}
+				},
+				"corrents12": {
+					"rotation": {
+						"0.0": [108.86784, -53.10479, 17.17679],
+						"0.0833": [82.29553, -16.71599, 27.23232],
+						"0.1667": [28.37203, -8.8318, 11.19525],
+						"0.25": [-64.12797, -8.8318, 11.19525]
+					}
+				},
+				"corrents17": {
+					"rotation": {
+						"0.0": [90, -22.5, 142.5],
+						"0.0833": [75, -22.5, 142.5],
+						"0.1667": [70, -22.5, 142.5],
+						"0.25": [204.31029, -14.41422, 237.18835]
+					}
+				},
+				"corrents18": {
+					"rotation": [12.5, 0, 0]
+				},
+				"corrents20": {
+					"rotation": {
+						"0.0": [12.5, 0, 0],
+						"0.0833": [8.6683, -13.02772, -1.92936],
+						"0.1667": [72.5, -25, 77.5],
+						"0.25": [90, -12.5, 77.5]
+					}
+				},
+				"corrents22": {
+					"rotation": {
+						"0.0": [37.5, 0, 0],
+						"0.1667": [-79.16662, -31.25566, -109.46955],
+						"0.25": [-102.5, -15, -127.5]
+					}
+				},
+				"RightLeg": {
+					"rotation": {
+						"0.0": [7.5, 0, 0],
+						"0.25": [17.5, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, -2],
+						"0.25": [0, -1, -1]
+					}
+				},
+				"LeftLeg": {
+					"rotation": {
+						"0.0": [25, 0, 0],
+						"0.25": [7.5, 0, 0]
+					}
+				},
+				"root": {
+					"rotation": {
+						"0.0": [-7.5, 0, 0],
+						"0.25": [-7.5, 0, 0]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.1667": {
+					"effect": "som_1_1",
+					"locator": "som_1_1"
+				}
+			}
+		},
+		"animation.evo.beruntun": {
+			"animation_length": 2.9167,
+			"override_previous_animation": true,
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.1667": [-2.79641, 29.89269, 5.24526],
+						"0.3333": [7.94201, -22.47603, 5.77187],
+						"0.5": [4.99047, -40.14784, 5.89868],
+						"0.6667": [-1.67764, 42.35738, 2.44442],
+						"0.8333": [-15, 0, 0],
+						"1.0": [22.5, 0, 0],
+						"1.1667": [24.14867, -20.70481, -9.00717],
+						"1.3333": [20.77435, 30.10775, 12.78246],
+						"1.5": [16.89693, -36.26907, -10.80202],
+						"1.75": [11.32922, 43.44241, 12.58155],
+						"1.9167": [22.5, 0, 0],
+						"2.0833": [24.14867, -20.70481, -9.00717],
+						"2.25": [20.77435, 30.10775, 12.78246],
+						"2.4167": [16.89693, -36.26907, -10.80202],
+						"2.6667": [11.32922, 43.44241, 12.58155]
+					},
+					"position": [0, 0, 0]
+				},
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.1667": [-3.48303, 24.77164, -0.76511],
+						"0.3333": [-3.2764, -15.16435, 1.55371],
+						"0.5": [-3.42681, -22.65157, 2.01686],
+						"0.6667": [-3.17336, 4.80462, 0.4297],
+						"0.8333": [-8.17336, 4.80462, 0.4297],
+						"1.0": [4.7482, 24.74333, 2.05776],
+						"1.1667": [4.3503, -7.65984, -0.51433],
+						"1.3333": [5.24684, 34.7056, 3.05962],
+						"1.5": [5.27006, -35.06749, -2.96697],
+						"1.75": [1.82664, 4.80462, 0.4297],
+						"2.0": [4.3503, -7.65984, -0.51433],
+						"2.1667": [5.24684, 34.7056, 3.05962],
+						"2.3333": [5.27006, -35.06749, -2.96697],
+						"2.5833": [1.82664, 4.80462, 0.4297]
+					},
+					"position": [0, 0, 0]
+				},
+				"Head": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.1667": [-147.02501, -12.80911, -46.1453],
+						"0.3333": [-34.52501, -12.80911, -46.1453],
+						"0.5": [-143.65804, -42.7733, 87.34027],
+						"0.6667": [3.17937, -4.49653, 113.91196],
+						"0.8333": [-142.66119, -11.46729, -23.02246],
+						"1.0": [-172.2172, -5.79536, -42.43164],
+						"1.1667": [-39.7172, -5.79536, -42.43164],
+						"1.3333": [-190.41722, 8.44992, -94.22221],
+						"1.5": [-50.41722, 8.44992, -94.22221],
+						"1.75": [-162.24116, 47.24731, -82.78997],
+						"2.0": [-39.7172, -5.79536, -42.43164],
+						"2.1667": [-190.41722, 8.44992, -94.22221],
+						"2.3333": [-50.41722, 8.44992, -94.22221],
+						"2.5833": [-162.24116, 47.24731, -82.78997]
+					},
+					"position": [0, 0, 0]
+				},
+				"corrents2": {
+					"scale": 0
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.1667": [-55, 0, -25],
+						"0.3333": [-143.43189, -44.64767, 111.9435],
+						"0.5": [-84.34122, -11.98272, 101.09065],
+						"0.6667": [-23.18786, 21.75851, 80.08426],
+						"0.8333": [-151.58716, 5.54511, 22.24841],
+						"1.0": [-26.58716, 5.54511, 22.24841],
+						"1.1667": [-176.06745, 4.01738, 57.34218],
+						"1.3333": [-63.56745, 4.01738, 57.34218],
+						"1.5": [54.7944, -34.73218, -104.55763],
+						"1.75": [-97.7056, -34.73218, -104.55763],
+						"2.0": [-176.06745, 4.01738, 57.34218],
+						"2.1667": [-63.56745, 4.01738, 57.34218],
+						"2.3333": [54.7944, -34.73218, -104.55763],
+						"2.5833": [-97.7056, -34.73218, -104.55763]
+					},
+					"position": [0, 0, 0]
+				},
+				"corrents12": {
+					"scale": 0
+				},
+				"som_3_1": {
+					"rotation": [0, 0, -67.5]
+				},
+				"som_3_2": {
+					"rotation": {
+						"1.0": [1.75378, -9.84655, 209.84892],
+						"1.25": [1.75378, -9.84655, 209.84892],
+						"1.3333": [3.11085, -64.17395, 262.39467],
+						"1.4167": [1.75378, -9.84655, 209.84892],
+						"1.5": [-21.77602, -45.59871, 261.3335],
+						"2.0833": [-14.16479, -46.73103, 305.19247],
+						"2.1667": [47.61298, -9.65594, 204.77926]
+					}
+				},
+				"som_3_3": {
+					"rotation": {
+						"1.1667": [0, -35, -135],
+						"1.8333": [34.58897, -5.71617, -216.78112]
+					}
+				},
+				"som_3_4": {
+					"rotation": [0, 0, 152.5]
+				},
+				"som_3_5": {
+					"rotation": {
+						"1.0": [-379.97259, 7.26728, -403.69065],
+						"1.4167": [-379.97259, 7.26728, -403.69065],
+						"1.5": [-379.30128, 8.94855, -398.93404]
+					}
+				},
+				"som_3_6": {
+					"rotation": {
+						"0.1667": [0, 0, 57.5],
+						"0.4167": [0, 0, 55],
+						"0.5": [0, 0, 160],
+						"1.5": [32.5, 0, 182.5]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.1667": {
+					"effect": "som_attcks_1",
+					"locator": "som_3_6"
+				},
+				"0.25": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_1"
+				},
+				"0.5": {
+					"effect": "som_attcks_1",
+					"locator": "som_3_6"
+				},
+				"0.75": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_3"
+				},
+				"0.9167": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_5"
+				},
+				"1.0": [
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_2"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_5"
+					}
+				],
+				"1.1667": [
+					{
+						"effect": "som_attcks_3",
+						"locator": "som_3_3"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_1"
+					}
+				],
+				"1.25": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_5"
+				},
+				"1.3333": [
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_4"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_2"
+					}
+				],
+				"1.5": [
+					{
+						"effect": "som_attcks_3",
+						"locator": "som_3_2"
+					},
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_5"
+					},
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_6"
+					}
+				],
+				"1.5833": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_3"
+				},
+				"1.6667": [
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_2"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_5"
+					}
+				],
+				"1.8333": [
+					{
+						"effect": "som_attcks_3",
+						"locator": "som_3_3"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_1"
+					}
+				],
+				"1.9167": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_2"
+				},
+				"2.0": [
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_4"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_2"
+					}
+				],
+				"2.1667": [
+					{
+						"effect": "som_attcks_3",
+						"locator": "som_3_2"
+					},
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_5"
+					},
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_6"
+					}
+				],
+				"2.25": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_4"
+				},
+				"2.3333": [
+					{
+						"effect": "som_attcks_3",
+						"locator": "som_3_3"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_1"
+					}
+				],
+				"2.4167": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_1"
+				},
+				"2.5": [
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_2"
+					},
+					{
+						"effect": "som_attcks_1",
+						"locator": "som_3_5"
+					}
+				],
+				"2.5833": {
+					"effect": "som_3_explosao",
+					"locator": "som_exploson_5"
+				},
+				"2.6667": [
+					{
+						"effect": "som_attcks_3",
+						"locator": "som_3_2"
+					},
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_5"
+					},
+					{
+						"effect": "som_attcks_2",
+						"locator": "som_3_6"
+					}
+				]
+			}
+		},
+		"animation.evo.maju": {
+			"animation_length": 3,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [45, 0, 0],
+						"1.5": [45, 0, 0],
+						"1.625": [-15, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -5, -7],
+						"1.5": [0, -5, -7],
+						"1.625": [0, 0, 3]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [-95.99806, -44.13603, 77.64892],
+						"1.25": [-96, -44.14, 77.65],
+						"1.5": [-96, -44.14, 77.65],
+						"1.625": [20.41856, 4.24423, 100.33615],
+						"1.75": [50.41856, 4.24423, 100.33615]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [-114.70307, 34.1454, -88.53472],
+						"1.25": [-114.7, 34.15, -88.53],
+						"1.5": [-114.7, 34.15, -88.53],
+						"1.625": [2.3179, 1.68043, -90.03466],
+						"1.75": [27.3179, 1.68043, -90.03466]
+					}
+				},
+				"RightLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [25, 0, 0],
+						"1.5": [25, 0, 0],
+						"1.5833": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -1, 0],
+						"1.5": [0, -1, 0],
+						"1.5833": [0, 0, 0]
+					}
+				},
+				"LeftLeg": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"meh": {
+					"rotation": [177.18203, 27.47162, -181.30078],
+					"position": {
+						"0.0": [0, 0, 0],
+						"1.5417": [0, 31, -64]
+					}
+				}
+			},
+			"particle_effects": {
+				"1.5417": {
+					"effect": "detir",
+					"locator": "ev"
+				}
+			}
+		},
+		"animation.evo.trans": {
+			"animation_length": 12,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [52.5, 0, 0],
+						"3.2083": [52.5, 0, 0],
+						"3.5": [-5, 0, 0],
+						"4.5": [-5, 0, 0],
+						"5.0": [-72.5, 0, 0],
+						"10.25": [-72.5, 0, 0],
+						"10.75": [60, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, -7, -9],
+						"3.2083": [0, -7, -9],
+						"3.5": [0, 0, 1],
+						"4.5": [0, 0, 1],
+						"5.0": [0, -2, 11],
+						"10.25": [0, -2, 11],
+						"10.75": [0, -14, -10]
+					}
+				},
+				"Head": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [47.5, 0, 0],
+						"3.2083": [47.5, 0, 0],
+						"3.5": [-12.5, 0, 0],
+						"4.5": [-12.5, 0, 0],
+						"5.0": [-33.69007, -25.65891, 16.10211],
+						"6.2083": [-41.93011, -41.56076, 30.78973],
+						"10.25": [-41.93, -41.56, 30.79],
+						"10.75": [0, 0, 0],
+						"11.0": [0, 0, 0],
+						"11.125": [-55, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"3.2083": [0, 0, 0],
+						"4.5": [0, 0, 0],
+						"10.25": [0, 0, 0],
+						"10.75": [0, 0, 0],
+						"11.0": [0, 0, 0]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [-57.5, 0, 0],
+						"3.2083": [-57.5, 0, 0],
+						"3.5": [-205.85389, 56.77406, -61.81321],
+						"4.5": [-205.85, 56.77, -61.81],
+						"5.0": [-240.14155, 7.87195, -117.23463],
+						"10.25": [-240.14, 7.87, -117.23],
+						"10.75": [-75, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"3.2083": [0, 0, 0],
+						"4.5": [0, 0, 0],
+						"10.25": [0, 0, 0]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [-65, 0, 0],
+						"3.2083": [-65, 0, 0],
+						"3.5": [-1.83478, -75.13741, -137.7465],
+						"4.5": [-1.83, -75.14, -137.75],
+						"5.0": [73.93054, -22.17589, -223.43801],
+						"10.25": [73.93, -22.18, -223.44],
+						"10.75": [1.11716, -49.42695, -97.81841]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"3.2083": [0, 0, 0],
+						"4.5": [0, 0, 0],
+						"10.25": [0, 0, 0]
+					}
+				},
+				"RightLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"2.75": [0, 0, 0],
+						"4.5": [-17.5, 0, 0],
+						"10.25": [-17.5, 0, 0],
+						"10.75": [-8.28342, 15.46973, 61.37298]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"3.2083": [0, 0, 0],
+						"4.5": [0, 0, 0],
+						"5.0": [0, 8, 0],
+						"10.25": [0, 8, 0],
+						"10.75": [0, -6, 0]
+					}
+				},
+				"LeftLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"3.2083": [0, 0, 0],
+						"4.5": [0, 0, 0],
+						"5.0": [10, 0, 0],
+						"10.25": [10, 0, 0],
+						"10.75": [-70, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"3.2083": [0, 0, 0],
+						"4.5": [0, 0, 0],
+						"5.0": [0, 7, 0],
+						"10.25": [0, 7, 0],
+						"10.4167": [0, 1, 0],
+						"10.75": [0, -7, 3]
+					}
+				}
+			}
+		},
+		"animation.evo.tonj": {
+			"animation_length": 1,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 22.5, 0],
+						"0.25": [0, 22.5, 0],
+						"0.4167": [0, -17.5, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [0, 0, 0]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0833": [62.00658, 12.63796, 106.45013],
+						"0.375": [62.01, 12.64, 106.45],
+						"0.5": [8.25475, 12.29062, 75.17216]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.375": [0, 0, 0],
+						"0.5": [0, 0, -5]
+					}
+				},
+				"LeftArm": {
+					"rotation": [-87.14973, 27.15946, -28.68756]
+				}
+			}
+		},
+		"animation.evo.mutar": {
+			"animation_length": 2,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.5": [0, -360, 0],
+						"0.7083": [0, -360, 0],
+						"1.0": [-362.5, -360, 0],
+						"1.0833": [-362.5, -360, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.7083": [0, 0, 0]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [0, 0, 97.5],
+						"0.5": [0, 0, 97.5],
+						"0.625": [-95, 0, 0],
+						"0.7083": [-95, 0, 0],
+						"1.0833": [-95, 0, 0],
+						"1.125": [-10, 0, 0]
+					},
+					"position": {
+						"0.5": [0, 0, 0],
+						"0.7083": [0, 0, 0]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, -90],
+						"0.5": [0, 0, -90],
+						"0.625": [30, 0, -2.5],
+						"0.7083": [30, 0, -2.5],
+						"1.0833": [30, 0, -2.5],
+						"1.125": [-2.5, 0, -2.5]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.5": [0, 0, 0],
+						"0.7083": [0, 0, 0],
+						"1.0833": [0, 0, 0]
+					}
+				},
+				"RightLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.5": [0, -270, 0],
+						"0.7083": [0, -270, 0],
+						"0.75": [-90, -305, -90],
+						"0.875": [90.00005, -447.5, -270.00005],
+						"0.9167": [90, -405, -270],
+						"1.0": [0, -270, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.7083": [0, 0, 0],
+						"0.75": [0, 5, -9],
+						"0.7917": [0, 16, -9],
+						"0.8333": [0, 25, -6],
+						"0.875": [0, 23, 5],
+						"0.9167": [0, 14, 12],
+						"0.9583": [0, 4, 10],
+						"1.0": [0, 0, 0]
+					}
+				},
+				"LeftLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.5": [0, -270, 0],
+						"0.7083": [0, -270, 0],
+						"0.75": [-90, -305, -90],
+						"0.8333": [-90, -362.5, -90],
+						"0.875": [-85.0376, -383.74122, -96.83959],
+						"0.9167": [-74.08919, -433.21172, -110.10245],
+						"0.9583": [85.2031, -341.24068, -276.38339],
+						"1.0": [0, -270, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.7083": [0, 0, 0],
+						"0.75": [0, 5, -9],
+						"0.7917": [0, 16, -9],
+						"0.8333": [0, 25, -6],
+						"0.875": [0, 25, 7],
+						"0.9167": [0, 15, 13],
+						"0.9583": [0, 4, 10],
+						"1.0": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.evo.saltobl": {
+			"animation_length": 0.75,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.625": [-360, 0, 0]
+					},
+					"position": [0, 0, 0]
+				},
+				"Head": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0417": [-15, 0, 0],
+						"0.0833": [-65, 0, 0],
+						"0.125": [-67.5, 0, 0],
+						"0.1667": [-92.5, 0, 0],
+						"0.2083": [-132.5, 0, 0],
+						"0.25": [-187.5, 0, 0],
+						"0.2917": [-217.5, 0, 0],
+						"0.3333": [-217.5, 0, 0],
+						"0.375": [-237.5, 0, 0],
+						"0.4167": [-272.5, 0, 0],
+						"0.4583": [-297.5, 0, 0],
+						"0.5": [-315, 0, 0],
+						"0.5417": [-337.5, 0, 0],
+						"0.5833": [-355, 0, 0],
+						"0.625": [-362.5, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 0, 0],
+						"0.125": [0, 0, 0],
+						"0.1667": [0, 0, 0],
+						"0.5833": [0, 0, 0],
+						"0.625": [0, 0, 0]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.0": [7.64445, 1.25093, 15.78813],
+						"0.0833": [7.64, 1.25, 15.79],
+						"0.2083": [-154.63888, 21.30434, -19.72936],
+						"0.5833": [-154.64, 21.3, -19.73],
+						"0.625": [7.64445, 1.25093, 15.78813]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 0, 0],
+						"0.5833": [0, 0, 0]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.0": [0, 0, -20],
+						"0.0833": [0, 0, -20],
+						"0.2083": [-166.18535, -14.60559, 25.72113],
+						"0.5833": [-166.19, -14.61, 25.72],
+						"0.625": [0, 0, -20]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0833": [0, 0, 0],
+						"0.5833": [0, 0, 0]
+					}
+				},
+				"RightLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0417": [-25, 0, 0],
+						"0.0833": [-42.5, 0, 0],
+						"0.25": [-160, 0, 0],
+						"0.375": [-255, 0, 0],
+						"0.4167": [-315, 0, 0],
+						"0.4583": [-80, 0, 0],
+						"0.5": [-345, 0, 0],
+						"0.5833": [-205, 0, 0],
+						"0.625": [-360, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0417": [0, 2, -4],
+						"0.0833": [0, 5, -10],
+						"0.125": [0, 9, -10],
+						"0.1667": [0, 15, -10],
+						"0.2083": [0, 17, -10],
+						"0.25": [0, 22, -6],
+						"0.2917": [0, 22, -2],
+						"0.3333": [0, 23, 4],
+						"0.375": [0, 21, 9],
+						"0.4167": [0, 18, 9],
+						"0.4583": [0, 13, 12],
+						"0.5": [0, 7, 10],
+						"0.5417": [0, 4, 9],
+						"0.5833": [0, 2, 4],
+						"0.625": [0, 0, 0]
+					}
+				},
+				"LeftLeg": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0417": [-32.5, 0, 0],
+						"0.0833": [-72.5, 0, 0],
+						"0.1667": [-130, 0, 0],
+						"0.25": [-205, 0, 0],
+						"0.2917": [-247.5, 0, 0],
+						"0.375": [-285, 0, 0],
+						"0.4167": [-290, 0, 0],
+						"0.5": [-320, 0, 0],
+						"0.5833": [-360, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.0417": [0, 2, -5],
+						"0.0833": [0, 6, -9],
+						"0.125": [0, 9, -9],
+						"0.1667": [0, 13, -9],
+						"0.2083": [0, 19, -11],
+						"0.25": [0, 22, -7],
+						"0.2917": [0, 22, -2],
+						"0.3333": [0, 23, 3],
+						"0.375": [0, 20, 7],
+						"0.4167": [0, 18, 10],
+						"0.4583": [0, 13, 13],
+						"0.5": [0, 9, 11],
+						"0.5417": [0, 4, 8],
+						"0.5833": [0, 1, 4],
+						"0.625": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

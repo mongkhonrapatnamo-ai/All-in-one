@@ -1,0 +1,117 @@
+{
+  "อ่านก่อน": [
+    "ตั้งเวลาท่าตีทุกอาวุธ แยกทีละท่า — แก้เลขแล้วรัน: python tools/apply_attack_timing.py (หรือบอก Claude ให้รันให้)",
+    "len  = ท่านี้เล่นกี่วินาที (ปกติเท่าความยาวคลิป / สั้นกว่า = ตัดท่าก่อนจบ / ยาวกว่า = ค้างเฟรมสุดท้าย)",
+    "skip = ท่าตี (ไม้ N): กดตีซ้ำแล้วตัดเข้าไม้ถัดไปได้ตั้งแต่วินาทีที่เท่าไร (ใส่เท่า len = ต้องเล่นจบก่อน / 0 = ตัดได้ทันที)",
+    "skip = ท่าเก็บท่า: เดิน/วิ่ง/ย่อ/กระโดด/ว่ายน้ำตัดท่านี้ได้ตั้งแต่วินาทีที่เท่าไร (ใส่เท่า len = เล่นจบก่อน) — กดตีต่อตัดได้ทันทีเสมอ",
+    "clip = ชื่อคลิปในไฟล์อนิเมชั่น (ไว้ดูเฉย ๆ ห้ามแก้)"
+  ],
+  "Reigirisu": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Reigirisu-1", "len": 0.5, "skip": 0.25},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Reigirisu-End-1", "len": 0.4, "skip": 0.4},
+    "ไม้ 2":          {"clip": "Normal-Attack-Reigirisu-2", "len": 0.5, "skip": 0.25},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Reigirisu-End-2", "len": 0.4, "skip": 0.4},
+    "ไม้ 3":          {"clip": "Normal-Attack-Reigirisu-3", "len": 0.75, "skip": 0.27},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Reigirisu-End-3", "len": 0.45, "skip": 0.45}
+  },
+  "เคียว": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Scythe-1", "len": 0.5, "skip": 0.25},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Scythe-End-1", "len": 0.4, "skip": 0.4},
+    "ไม้ 2":          {"clip": "Normal-Attack-Scythe-2", "len": 0.5, "skip": 0.25},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Scythe-End-2", "len": 0.4, "skip": 0.4},
+    "ไม้ 3":          {"clip": "Normal-Attack-Scythe-3", "len": 0.75, "skip": 0.27},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Scythe-End-3", "len": 0.45, "skip": 0.45}
+  },
+  "หอก Lance": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Lance-1", "len": 0.5, "skip": 0.25},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Lance-End-1", "len": 0.2, "skip": 0.2},
+    "ไม้ 2":          {"clip": "Normal-Attack-Lance-2", "len": 0.5, "skip": 0.25},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Lance-End-2", "len": 0.3, "skip": 0.3},
+    "ไม้ 3":          {"clip": "Normal-Attack-Lance-3", "len": 1.1, "skip": 0.4},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Lance-End-3", "len": 0.4, "skip": 0.4}
+  },
+  "หอก": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Spear-1", "len": 0.5, "skip": 0.25},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Spear-End-1", "len": 0.2, "skip": 0.2},
+    "ไม้ 2":          {"clip": "Normal-Attack-Spear-2", "len": 0.5, "skip": 0.25},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Spear-End-2", "len": 0.3, "skip": 0.3},
+    "ไม้ 3":          {"clip": "Normal-Attack-Spear-3", "len": 1.1, "skip": 0.4},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Spear-End-3", "len": 0.4, "skip": 0.4}
+  },
+  "กีตาร์": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Guitar-1", "len": 0.8, "skip": 0.4},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Guitar-End-1", "len": 0.4, "skip": 0.4},
+    "ไม้ 2":          {"clip": "Normal-Attack-Guitar-2", "len": 0.3, "skip": 0.15},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Guitar-End-2", "len": 0.3, "skip": 0.3},
+    "ไม้ 3":          {"clip": "Normal-Attack-Guitar-3", "len": 0.75, "skip": 0.75},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Guitar-End-3", "len": 0.31, "skip": 0.31}
+  },
+  "ขวาน": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Axe-1", "len": 0.8, "skip": 0.4},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Axe-End-1", "len": 0.4, "skip": 0.4},
+    "ไม้ 2":          {"clip": "Normal-Attack-Axe-2", "len": 0.3, "skip": 0.15},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Axe-End-2", "len": 0.3, "skip": 0.3},
+    "ไม้ 3":          {"clip": "Normal-Attack-Axe-3", "len": 0.9, "skip": 0.45},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Axe-End-3", "len": 0.2917, "skip": 0.2917}
+  },
+  "มีดคู่": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Dagger-1", "len": 0.5, "skip": 0.25},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Dagger-End-1", "len": 0.3, "skip": 0.3},
+    "ไม้ 2":          {"clip": "Normal-Attack-Dagger-2", "len": 0.3, "skip": 0.15},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Dagger-End-2", "len": 0.3, "skip": 0.3},
+    "ไม้ 3":          {"clip": "Normal-Attack-Dagger-3", "len": 0.3, "skip": 0.15},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Dagger-End-3", "len": 0.3, "skip": 0.3},
+    "ไม้ 4":          {"clip": "Normal-Attack-Dagger-4", "len": 0.6, "skip": 0.3},
+    "ไม้ 4 เก็บท่า":  {"clip": "Normal-Attack-Dagger-End-4", "len": 0.37, "skip": 0.37}
+  },
+  "ดาบ Gothic": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Gothic-1", "len": 0.35, "skip": 0.175},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Gothic-End-1", "len": 0.3, "skip": 0.3},
+    "ไม้ 2":          {"clip": "Normal-Attack-Gothic-2", "len": 0.45, "skip": 0.225},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Gothic-End-2", "len": 0.3, "skip": 0.3},
+    "ไม้ 3":          {"clip": "Normal-Attack-Gothic-3", "len": 0.4, "skip": 0.2},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Gothic-End-3", "len": 0.4, "skip": 0.4}
+  },
+  "โล่": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Shield-1", "len": 0.4, "skip": 0.2},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Shield-End-1", "len": 0.3, "skip": 0.3},
+    "ไม้ 2":          {"clip": "Normal-Attack-Shield-2", "len": 0.25, "skip": 0.13},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Shield-End-2", "len": 0.25, "skip": 0.25},
+    "ไม้ 3":          {"clip": "Normal-Attack-Shield-3", "len": 0.85, "skip": 0.8},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Shield-End-3", "len": 0.4, "skip": 0.4}
+  },
+  "คาตานะ Yume": {
+    "ไม้ 1":          {"clip": "Normal-Attack-YKatana-1", "len": 0.4, "skip": 0.2},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-YKatana-End-1", "len": 1.0, "skip": 1.0},
+    "ไม้ 2":          {"clip": "Normal-Attack-YKatana-2", "len": 0.8, "skip": 0.4},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-YKatana-End-2", "len": 1.0, "skip": 1.0},
+    "ไม้ 3":          {"clip": "Normal-Attack-YKatana-3", "len": 0.6, "skip": 0.3},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-YKatana-End-3", "len": 1.0, "skip": 1.0}
+  },
+  "คาตานะ": {
+    "ไม้ 1":          {"clip": "Normal-Attack-Sword-1", "len": 0.2, "skip": 0.1},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-Sword-End-1", "len": 1.0, "skip": 1.0},
+    "ไม้ 2":          {"clip": "Normal-Attack-Sword-2", "len": 0.8, "skip": 0.4},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-Sword-End-2", "len": 1.0, "skip": 1.0},
+    "ไม้ 3":          {"clip": "Normal-Attack-Sword-3", "len": 0.6, "skip": 0.3},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-Sword-End-3", "len": 1.0, "skip": 1.0},
+    "ตีชัก":          {"clip": "Normal-Attack-Sword-1-2", "len": 0.2, "skip": 0.1},
+    "ตีชัก เก็บท่า":  {"clip": "Normal-Attack-Sword-End-1-2", "len": 0.2, "skip": 0.2}
+  },
+  "อาวุธ Minecraft": {
+    "ไม้ 1":          {"clip": "Global-Attack-1", "len": 0.4, "skip": 0.2},
+    "ไม้ 1 เก็บท่า":  {"clip": "Global-Attack-End-1", "len": 0.4, "skip": 0.4},
+    "ไม้ 2":          {"clip": "Global-Attack-2", "len": 0.5, "skip": 0.25},
+    "ไม้ 2 เก็บท่า":  {"clip": "Global-Attack-End-2", "len": 0.4, "skip": 0.4},
+    "ไม้ 3":          {"clip": "Global-Attack-3", "len": 0.4, "skip": 0.2},
+    "ไม้ 3 เก็บท่า":  {"clip": "Global-Attack-End-3", "len": 0.4, "skip": 0.4}
+  },
+  "มือเปล่า": {
+    "ไม้ 1":          {"clip": "Normal-Attack-1", "len": 0.3, "skip": 0.15},
+    "ไม้ 1 เก็บท่า":  {"clip": "Normal-Attack-End-1", "len": 0.4, "skip": 0.4},
+    "ไม้ 2":          {"clip": "Normal-Attack-2", "len": 0.3, "skip": 0.15},
+    "ไม้ 2 เก็บท่า":  {"clip": "Normal-Attack-End-2", "len": 0.4, "skip": 0.4},
+    "ไม้ 3":          {"clip": "Normal-Attack-3", "len": 0.3, "skip": 0.15},
+    "ไม้ 3 เก็บท่า":  {"clip": "Normal-Attack-End-3", "len": 0.4, "skip": 0.4}
+  }
+}

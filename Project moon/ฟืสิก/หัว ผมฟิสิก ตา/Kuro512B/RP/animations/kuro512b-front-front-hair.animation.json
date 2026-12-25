@@ -1,0 +1,63 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.kuro512b.front-hair": {
+			"loop": true,
+			"bones": {
+				"part1": {
+					"rotation": [
+						"query.cape_flap_amount * (math.cos(query.modified_distance_moved * 18) * 13)",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7"
+					]
+				},
+				"part2": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(22 - query.modified_distance_moved * 18) * 13",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7"
+					]
+				},
+				"part3": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(50 - query.modified_distance_moved * 18) * 13",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 7"
+					]
+				},
+				"part4": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(76 - query.modified_distance_moved * 18) * 13",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+					]
+				},
+				"part5": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(100 - query.modified_distance_moved * 18) * 13",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12"
+					]
+				},
+				"part6": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(122 - query.modified_distance_moved * 18) * 13",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 14"
+					]
+				},
+				"part7": {
+					"rotation": [
+						"query.cape_flap_amount * math.cos(144 - query.modified_distance_moved * 18) * 13",
+						0,
+						"query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 16"
+					]
+				},
+				"capessrtk81": {
+					"rotation": ["math.lerp(0, 70, query.cape_flap_amount) - 0", 0, 0],
+					"position": [0, 0, 0]
+				}
+			}
+		}
+	}
+}

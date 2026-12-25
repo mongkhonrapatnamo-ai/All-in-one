@@ -1,0 +1,37 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "crafting:thorn"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "#NE",
+            "EVE",
+            "B  "
+        ],
+        "key": {
+            "#": {
+                "item": "minecraft:cactus_flower"
+            },
+            "N": {
+                "item": "minecraft:netherite_sword"
+            },
+            "E": {
+                "item": "element:nature"
+            },
+            "V": {
+                "item": "minecraft:vine"
+            },
+            "B": {
+                "item": "minecraft:breeze_rod"
+            }
+        },
+        "result": {
+            "item": "rex:thorn",
+            "count": 1
+        }
+    }
+}

@@ -1,0 +1,60 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Marcus BP",
+		"description": "Moonveil bunny - ตู้เสื้อผ้าแบบเดิม (ไม่ใช้ไอเท็ม) ใช้ร่วมกับแอดออนอื่นได้ ให้ Marcus อยู่บนสุด",
+		"uuid": "ce8cd82f-8760-4c19-a187-a5542138a059",
+		"version": [
+			1,
+			2,
+			0
+		],
+		"min_engine_version": [
+			1,
+			21,
+			90
+		]
+	},
+	"modules": [
+		{
+			"description": "Moonveil bunny - ตู้เสื้อผ้าแบบเดิม (ไม่ใช้ไอเท็ม) ใช้ร่วมกับแอดออนอื่นได้ ให้ Marcus อยู่บนสุด",
+			"type": "data",
+			"uuid": "3e950ef6-ec63-4413-a584-f0849a8ee6c8",
+			"version": [
+				1,
+				2,
+				0
+			]
+		},
+		{
+			"description": "Marcus doll menu",
+			"language": "javascript",
+			"type": "script",
+			"uuid": "7f88f057-aaf9-4b04-a716-92f29ae57455",
+			"version": [
+				1,
+				2,
+				0
+			],
+			"entry": "scripts/marcus_main.js"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "5ec0ecdd-eb0f-400b-8cb0-949570b956aa",
+			"version": [
+				1,
+				2,
+				0
+			]
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "2.0.0"
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "2.0.0"
+		}
+	]
+}

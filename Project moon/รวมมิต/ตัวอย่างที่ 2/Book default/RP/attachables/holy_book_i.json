@@ -1,0 +1,19 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:holy_book_i",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"default": "textures/entity/holy_book"
+			},
+			"geometry": {
+				"default": "geometry.holy_book"
+			},
+			"render_controllers": ["controller.render.holy_book"]
+		}
+	}
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Onimaru Kunitsuna [BP]",
+    "description": "Epic Fight: katana / axe / dual daggers + skills",
+    "uuid": "9c9c759f-61e5-46c0-a101-d16000fe83ee",
+    "version": [
+      1,
+      0,
+      284
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e670e914-d9d3-4c64-a424-eb56d4b016e8",
+      "version": [
+        1,
+        0,
+        284
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "dcb60315-2286-435f-9392-cc5aa07b4e58",
+      "version": [
+        1,
+        0,
+        284
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

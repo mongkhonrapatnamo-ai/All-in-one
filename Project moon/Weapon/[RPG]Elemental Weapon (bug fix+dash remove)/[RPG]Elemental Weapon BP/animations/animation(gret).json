@@ -1,0 +1,356 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.item.gret": {
+            "animation_length": 5.1,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add nasi",
+                    "/playsound items.buatawal @a[r=30]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playanimation @s animation.gret.digidaw",
+                    "/title @s actionbar §l§4Summon Devil"
+                ],
+                "0.6": [
+                    "/summon rex:demit ~~~ facing ^^^1000",
+                    "/particle rex:gretaw ~~~",
+                    "/particle rex:pchpetir2s ~~~",
+                    "/particle rex:srimpas ~~~",
+                    "/particle rex:gretledd ~~~",
+                    "/particle rex:srimpas ~~~"
+                ],
+                "2.08": [
+                    "/camerashake add @s 0.3 0.3 positional",
+                    "/execute as @e[type=rex:demit] positioned ^^^5 run damage @e[tag=!nasi,type=!xp_orb,type=!item,type=!armor_stand,family=!damage,family=!proj,family=!real,r=6] 9 entity_attack entity @s",
+                    "/particle rex:pchpetir2s ~ ~ ~",
+                    "/particle rex:gretaw ~~~",
+                    "/particle rex:srimpas ~~~"
+                ],
+                "2.21": [
+                    "/camerashake add @s 0.3 0.3 positional",
+                    "/execute as @e[type=rex:demit] positioned ^^^5 run damage @e[tag=!nasi,type=!xp_orb,type=!item,type=!armor_stand,family=!damage,family=!proj,family=!real,r=6] 8 entity_attack entity @s",
+                    "/particle rex:pchpetir2s ~ ~ ~",
+                    "/particle rex:gretaw ~~~",
+                    "/particle rex:srimpas ~~~"
+                ],
+                "2.71": [
+                    "/camerashake add @s 0.6 0.3 positional",
+                    "/execute as @e[type=rex:demit] positioned ^^^5 run damage @e[tag=!nasi,type=!xp_orb,type=!item,type=!armor_stand,family=!damage,family=!proj,family=!real,r=7] 12 entity_attack entity @s",
+                    "/particle rex:pchpetir2s ~ ~ ~",
+                    "/particle rex:gretaw ~~~",
+                    "/scoreboard players set @s antiattack 0",
+                    "/particle rex:srimpas ~~~"
+                ],
+                "4.8": [
+                    "/tag @s remove nasi"
+                ],
+                "5.0": [
+                    "/scoreboard players set @s cd_gret_hold 180"
+                ]
+            }
+        },
+        "animation.item.gret1": {
+            "animation_length": 3.0,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add beub",
+                    "/effect @s slowness 2 2 true",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playsound items.jalan @a[r=40]",
+                    "/playsound items.buatawal @a[r=30]",
+                    "/particle rex:gretaw ~~~",
+                    "/title @s actionbar §l§4Triple Slash"
+                ],
+                "0.2": [
+                    "/playanimation @s animation.gret.skillnak"
+                ],
+                "1.24": [
+                    "/particle rex:outcryawsa",
+                    "/effect @s slowness 0 0 true"
+                ],
+                "1.4": [
+                    "/summon rex:biba ~~1~ facing ^^^1000",
+                    "/camerashake add @s 0.5 0.5 positional",
+                    "/playsound items.zdevslash4 @a[r=30]",
+                    
+                    "/playsound items.zdevslash1 @a[r=30]",
+                    
+                    "/playsound items.zdevslash2 @a[r=30]",
+                    "/particle rex:gretledasapa ~~~",
+                    "/particle rex:srimpas ~~~",
+                    "/particle rex:gretaw ~~~",
+                    "/summon rex:biba ~~1~ facing ^450^^1000",
+                    "/summon rex:biba ~~1~ facing ^-450^^1000"
+                ],
+                "1.6": [
+                    "/effect @s speed 3 8 true",
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "2.8": [
+                    "/tag @s remove beub"
+                ],
+                "2.9": [
+                    "/scoreboard players set @s cd_gret_klikjump 140"
+                ]
+            }
+        },
+        "animation.item.gret2": {
+            "animation_length": 4.5,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add prg",
+                    "/particle rex:outcryaw ~~~",
+                    "/playsound items.buatawal @a[r=30]",
+                    "/playsound items.supremacys @a[r=30]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/particle rex:srimpasa ~~~",
+                    "/effect @s slowness 5 3 true",
+                    "/playanimation @s animation.gret.roar",
+                    "/title @s actionbar §l§4Devil Supremacy"
+                ],
+                "1.0": [
+                    "/particle rex:outcry1 ~~~",
+                    "/tag @s add sta",
+                    "/summon rex:outcry ~~~",
+                    "/camerashake add @s 0.5 3 positional",
+                    "/particle rex:suprem4 ~~~"
+                ],
+                "4.0": [
+                    "/effect @s slowness 0 0 true",
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "4.4": [
+                    "/tag @s remove prg",
+                    "/scoreboard players set @s cd_gret_shiftklik 200"
+                ]
+            }
+        },
+        "animation.item.gret3": {
+            "animation_length": 7.3,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/title @s actionbar §l§4Razevenge",
+                    "/playsound items.buatawal @a[r=30]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/effect @s slowness 4 2 true",
+                    "/tag @s add nego",
+                    "/particle rex:simpass",
+                    "/playsound items.jalan @a[r=30]",
+                    "/playanimation @s animation.gret.muter"
+                ],
+                "1.17": [
+                    "/effect @s slowness 0 0 true",
+                    "/tag @s add usus",
+                    "/camerashake add @s 0.4 3.3 positional",
+                    "/effect @s speed 4 10 true"
+                ],
+                "4.5": [
+                    "/particle rex:retakred",
+                    "/particle rex:gretleds ~~~",
+                    "/particle rex:outcryimpass ~~~",
+                    "/particle rex:outcryimpass ~~~",
+                    "/particle rex:gretpetir ~~~",
+                    "/particle rex:gretpetir ~~~",
+                    "/particle rex:simpassa ~~~",
+                    "/playsound items.razevenge1 @a[r=30]",
+                    "/tag @s remove usus",
+                    "/particle rex:crimpas ~~~",
+                    "/particle rex:crimpas ~~~",
+                    "/scoreboard players set @s antiattack 0",
+                    "/particle rex:pchpetir2s ~ ~ ~",
+                    "/camerashake add @a[r=12] 0.9 0.5 positional",
+                    "/damage @e[r=9,tag=!nego,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj,family=!real] 8 entity_attack entity @s",
+                    "/effect @e[r=9,tag=!nego,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj,family=!real] blindness 3 2 true",
+                    "/effect @s speed 0 0 true",
+                    "/particle rex:pchpetir2s ~ ~ ~"
+                ],
+                "7.01": [
+                    "/tag @s remove nego"
+                ],
+                "7.2": [
+                    "/scoreboard players set @s cd_gret_shiftjump 200"
+                ]
+            }
+        },
+        "animation.item.gret4": {
+            "animation_length": 43.7,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add ggelo",
+                    "/camera @s fade time 0.2 0.2 0.5 color 0 0 0",
+                    "/scoreboard players set @s antiattack 3",
+                    "/execute as @s anchored feet run camera @s set minecraft:free pos ^^1.5^2 facing @s",
+                    "/effect @s slowness 7 6 true",
+                    "/effect @s resistance 7 13 true",
+                    "/playsound items.buatawal @a[r=30]",
+                    "/playsound items.ketawa @a[r=30]",
+                    "/particle rex:demon ~~~",
+                    "/particle rex:simpass ~~~",
+                    "/effect @s slowness 3 2 true",
+                    "/playanimation @s animation.gretons.new",
+                    "/title @s actionbar §l§4Devil Awakening"
+                ],
+                "0.2": [
+                    "/inputpermission set @s movement disabled",
+                    "/inputpermission set @s camera disabled"
+                ],
+                "2.8": [
+                    "/playsound items.amby @a[r=30]"
+                ],
+                "3.1": [
+                    "/camera @s set minecraft:free pos ^2^2^3 facing @s"
+                ],
+                "6.83": [
+                    "/camera @s set minecraft:free pos ^^1^1.8 facing @s",
+                    "/replaceitem entity @s slot.weapon.mainhand 0 rex:greton",
+                    "/effect @s slowness 8 8 true",
+                    "/camera @a[r=12] fade time 0.05 0.1 0.1 color 204 0 5",
+                    "/tag @s add grar",
+                    "/particle rex:crimpas ~~~",
+                    "/particle rex:simpassa ~~~",
+                    "/playsound items.staby @a[r=30]",
+                    "/particle rex:gretledsh ~~~",
+                    "/particle rex:gretpetir ~ ~ ~",
+                    "/particle rex:pchpetir2s ~ ~ ~",
+                    "/particle rex:pchpetir2s ~ ~ ~",
+                    "/particle rex:retakred",
+                    "/camerashake add @a[r=20] 0.9 0.5 positional"
+                ],
+                "13.37": [
+                    "/particle rex:gretledd",
+                    "/playsound items.lepas @a[r=30]",
+                    "/inputpermission set @s movement enabled",
+                    "/inputpermission set @s camera enabled",
+                    "/effect @s slowness 0 0 true",
+                    "/camerashake add @a[r=20] 0.5 0.5 positional"
+                ],
+                "13.6": [
+                    "/camera @s clear",
+                    "/effect @s resistance 30 1 true",
+                    "/effect @s speed 30 2 true",
+                    "/effect @s strength 30 1 true",
+                    "/effect @s jump_boost 30 2 true",
+                    "/scoreboard players set @s antiattack 0",
+                    "/effect @s regeneration 3 255 true",
+                    "/effect @s health_boost 30 10 true"
+                ],
+                "16.6": [
+                    "/tag @e remove ggelo"
+                ],
+                "43.6": [
+                    "/replaceitem entity @s slot.weapon.mainhand 0 rex:gret",
+                    "/tag @s remove grar"
+                ],
+                "43.65": [
+                    "/scoreboard players set @s cd_gret_ulti 800"
+                ]
+            }
+        },
+        "animation.item.greton": {
+            "animation_length": 20.7,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add nanai",
+                    "/effect @s resistance 7 8 true",
+                    "/title @s actionbar §l§4Chaos Storm",
+                    "/tag @s add demis",
+                    "/effect @s slowness 7 4 true",
+                    "/playsound items.buatawal @a[r=30]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/playsound items.amby @a[r=30]",
+                    "/playsound items.supremacys @a[r=30]",
+                    "/particle rex:simpass",
+                    "/particle rex:srimasukassa",
+                    "/particle rex:sebatas ~~~"
+                ],
+                "5.01": [
+                    "/playanimation @s animation.gretons.digidaw",
+                    "/effect @s slowness 0 0 true",
+                    "/particle rex:gretaw ~~~",
+                    "/particle rex:pchpetir2s ~~~",
+                    "/particle rex:srimpas ~~~",
+                    "/particle rex:gretledd ~~~",
+                    "/particle rex:srimpas ~~~",
+                    "/summon rex:demis ~~~ facing ^^^1000"
+                ],
+                "5.67": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "5.83": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "5.99": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "6.15": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "6.31": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "6.47": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "6.63": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "6.79": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "6.95": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "7.11": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "7.27": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "7.59": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "7.91": [
+                    "/summon rex:demtembak ~~~ facing ^^^1000"
+                ],
+                "11.0": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam2 ^^1^2 facing ^^^1000",
+                    "/partice rex:gretledsh"
+                ],
+                "11.5": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam2 ^^1^2 facing ^^^1000"
+                ],
+                "12.0": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam2 ^^1^2 facing ^^^1000"
+                ],
+                "12.5": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam2 ^^1^2 facing ^^^1000"
+                ],
+                "13.0": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam1 ^^1^2 facing ^^^1000"
+                ],
+                "13.5": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam2 ^^1^2 facing ^^^1000"
+                ],
+                "14.0": [
+                    "/execute as @e[type=rex:demis] at @s run summon rex:dembeam2 ^^1^2 facing ^^^1000"
+                ],
+                "16.4": [
+                    "/tag @e remove demis",
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "18.4": [
+                    "/tag @e remove nanai"
+                ],
+                "20.6": [
+                    "/scoreboard players set @s cd_greton_ulti 600"
+                ]
+            }
+        }
+    }
+}

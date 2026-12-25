@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "geometry.morph.zombie:geometry.zombie.v1.8": {
+    "texturewidth": 64,
+    "textureheight": 32,
+	"bones": [
+      {
+        "name": "leftItem",
+        "pivot": [ 6.0, 15.0, 1.0 ],
+        "neverRender": true,
+        "parent": "leftArm"
+      }
+    ]
+	
+	
+  }
+}

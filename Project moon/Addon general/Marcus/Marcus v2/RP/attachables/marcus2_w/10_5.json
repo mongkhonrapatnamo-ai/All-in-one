@@ -1,0 +1,30 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:marcus2_w_10_5",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/marcus2/marcus_doll"
+			},
+			"geometry": {
+				"default": "geometry.marcus2_dolls"
+			},
+			"animations": {
+				"hide": "animation.marcus2.hide"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"hide": "context.is_first_person || context.item_slot == 'main_hand' || context.item_slot == 'off_hand'"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.marcus2_w_10_5"
+			]
+		}
+	}
+}

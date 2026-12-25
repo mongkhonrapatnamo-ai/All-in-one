@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:kuro512b",
+      "menu_category": {
+        "category": "equipment",
+        "group":  "itemGroup.name.leggings"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": {
+        "textures": {
+          "default": "kuro512b"
+        }
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor"
+        ]
+      },
+      "minecraft:display_name": {
+        "value": "Saki"
+      }
+    }
+  }
+}

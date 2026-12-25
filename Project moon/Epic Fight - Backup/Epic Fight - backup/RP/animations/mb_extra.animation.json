@@ -1,0 +1,49 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.head_look": {
+			"loop": true,
+			"bones": {
+				"PHead": {
+					"rotation": ["q.target_x_rotation * 1.0", "q.target_y_rotation * 1.0", 0]
+				}
+			}
+		},
+		"animation.mb.swim_pose": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"rotation": ["variable.swim_amount * (90 + query.target_x_rotation) * variable.mb_swim_pitch", 0, 0],
+					"position": [
+						0,
+						"(math.sin(query.target_x_rotation) * 24.0 + 3.0) * variable.swim_amount * variable.mb_swim_pitch",
+						"(math.cos(query.target_x_rotation) * 24.0 + 9.0) * variable.swim_amount * variable.mb_swim_pitch"
+					]
+				}
+			}
+		},
+
+		// ================= ตำแหน่งอาวุธในมือ =================
+		//  rightItem / leftItem คือ bone ที่เอนจินเอาของที่ถืออยู่ไปวาง
+		//  ในโมเดลเราแขวนไว้ใต้ PRightArm2 / PLeftArm2 = ปลายแขน Epic Fight
+		//  เพราะงั้นอาวุธทุกชิ้นในเกมวิ่งตามท่าให้อยู่แล้วโดยไม่ต้องทำอะไร
+		//
+		//  ตัวนี้เป็นแค่ "ปุ่มปรับละเอียด" เผื่ออาวุธบางชิ้นหันผิดทางหรือไม่พอดีมือ
+		//  ค่าทั้งหกตั้งไว้ที่ 0 ใน player.entity.json = ไม่ขยับอะไรเลย
+		//  แก้ตัวเลขที่นั่น ไม่ต้องแก้ที่นี่ (ไฟล์นี้ไม่ได้ถูก export ทับ แต่ .geo โดน)
+		// =====================================================
+		"animation.mb.item_hold": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": ["v.mb_item_rx", "v.mb_item_ry", "v.mb_item_rz"],
+					"position": ["v.mb_item_x", "v.mb_item_y", "v.mb_item_z"]
+				},
+				"leftItem": {
+					"rotation": ["v.mb_item_rx", "-v.mb_item_ry", "-v.mb_item_rz"],
+					"position": ["-v.mb_item_x", "v.mb_item_y", "v.mb_item_z"]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Under sea - §e§l§oMimikyu BP",
+		"description": "Moonveil bunny BP",
+		"uuid": "6e5cc86e-1c78-2cf4-fdfb-6f5829072775",
+		"version": [1, 0, 0],
+		"min_engine_version": [1, 20, 80]
+	},
+	"metadata": {
+		"authors": ["WardenBlast Studios"]
+	},
+	"modules": [
+		{
+			"description": "Moonveil bunny BP",
+			"version": [1, 0, 0],
+			"uuid": "7af3f617-1879-5df6-e69b-67d565525dfc",
+			"type": "data"
+		},
+		{
+			"description": "Mimikyu Script",
+			"language": "javascript",
+			"type": "script",
+			"uuid": "c3d4e5f6-a7b8-4901-bcde-f01234567890",
+			"version": [1, 0, 0],
+			"entry": "scripts/main.js"
+		}
+	],
+	"dependencies": [
+		{
+			"module_name": "@minecraft/server",
+			"version": "1.11.0"
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "1.2.0"
+		}
+	]
+}

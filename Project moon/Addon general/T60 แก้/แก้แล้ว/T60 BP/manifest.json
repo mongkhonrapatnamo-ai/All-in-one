@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "T60 BP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "b38543b9-999d-47d2-881a-8ddc4ea5d236",
+    "version": [
+      1,
+      0,
+      419
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5bc0d165-0227-4be2-a0cd-79b5ea8ae8f7",
+      "version": [
+        1,
+        0,
+        419
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "65417a5c-07b3-4065-bb4c-a8a911b26249",
+      "version": [
+        1,
+        0,
+        419
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "titan:emote",
+      "category": "equipment"
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "titan.emote"
+      },
+      "minecraft:display_name": {
+        "value": "Emote"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:allow_off_hand": false
+    }
+  }
+}

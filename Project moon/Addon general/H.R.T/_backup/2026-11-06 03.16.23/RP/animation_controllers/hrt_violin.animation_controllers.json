@@ -1,0 +1,25 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.hrt_violin.item_play": {
+			"initial_state": "start",
+			"states": {
+				"start": {
+					"animations": [
+						"start"
+					],
+					"transitions": [
+						{
+							"loop": "query.all_animations_finished"
+						}
+					]
+				},
+				"loop": {
+					"animations": [
+						"loop"
+					]
+				}
+			}
+		}
+	}
+}

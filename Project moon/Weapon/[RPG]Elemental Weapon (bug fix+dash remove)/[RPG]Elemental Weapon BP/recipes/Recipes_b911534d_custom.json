@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_c95ccd60"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "DAD",
+      "nBD",
+      "DCn"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:gold_block",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:netherite_sword",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      },
+      "D": {
+        "item": "element:light",
+        "data": 0
+      },
+      "n": {
+        "item": "minecraft:netherite_ingot",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:loght",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_6c35130c"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BCB",
+      " DC",
+      "CE "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:netherite_block",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:blaze_powder",
+        "data": 0
+      },
+      "C": {
+        "item": "element:magmas",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:netherite_axe",
+        "data": 0
+      },
+      "E": {
+        "item": "minecraft:blaze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:magmar",
+      "count": 1
+    }
+  }
+}

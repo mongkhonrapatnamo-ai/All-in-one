@@ -1,0 +1,26 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:item": {
+        "description": {
+            "identifier": "ewings:demon_0",
+            "menu_category": {
+                "group": "itemGroup.name.chestplate",
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": "demon_0",
+            "minecraft:rarity": "epic",
+            "minecraft:display_name": { "value": "item.wings.demon_wings" },
+            "minecraft:durability": {
+                "damage_chance": {
+                    "min": 0,
+                    "max": 0
+                }
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:glint": { "value": true },
+            "minecraft:tags": { "tags": [ "ewings:demon", "ewings:wings", "ewings:Mhafy1016" ] }
+        }
+    }
+}

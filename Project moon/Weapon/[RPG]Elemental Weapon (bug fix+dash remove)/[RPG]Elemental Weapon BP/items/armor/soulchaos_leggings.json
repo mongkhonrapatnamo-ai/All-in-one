@@ -1,0 +1,32 @@
+{
+	"format_version": "1.20.50",
+	"minecraft:item": {
+		"description": {
+			"identifier": "rex:soulchaos_leggings",
+			"menu_category": {
+			   "category": "equipment",
+			   "group": "itemGroup.name.leggings"
+		  }
+		},
+		"components": {
+			"minecraft:max_stack_size": 1,
+			"minecraft:enchantable": {
+				"value": 10,
+				"slot": "armor_legs"
+			},
+			"minecraft:icon": {
+				"texture": "chaosl"
+			},
+			"minecraft:wearable": {
+				"slot": "slot.armor.legs",
+				"protection": 20
+			},
+			"minecraft:creative_category": {
+				"parent": "itemGroup.name.leggings"
+			},
+			"minecraft:display_name": {
+				"value": "§rSoulChaos Leggings\n\n§r§l§5[ Before using this, make sure you dont hold any elemental weapons ]"
+			}
+		}
+	}
+}

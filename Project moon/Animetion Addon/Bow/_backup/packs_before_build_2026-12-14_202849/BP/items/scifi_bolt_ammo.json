@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:scifi_bolt_ammo",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": true
+      }
+    },
+    "components": {
+      "minecraft:icon": "scifi_bow",
+      "minecraft:display_name": {
+        "value": "Sci-Fi Bolt"
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "mb:scifi_bolt",
+        "minimum_critical_power": 1.0
+      }
+    }
+  }
+}

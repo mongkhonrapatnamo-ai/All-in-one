@@ -1,0 +1,178 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.mun": {
+      "animation_length": 3.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add sss",
+          "/playanimation @s animation.mun.skill1",
+          "/title @s actionbar §lMoonlit Pull",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:munbwhhd",
+          "/playsound items.ruby @a[r=30]",
+          "/particle rex:kdip",
+          "/summon rex:munrub~~~ facing ^^^1000"
+        ],
+        "0.3": [
+          "/tag @e[tag=!sss,r=8] add thu"
+        ],
+        "0.8": [
+          "/tp @e[tag=thu] @s",
+          "/effect @e[tag=thu] slowness 3 2 true",
+          "/scoreboard players set @s antiattack 0",
+          "/camerashake add @s 0.3 0.5 positional",
+          "/particle rex:munbwhhd"
+        ],
+        "1.0": [
+						"/execute as @s at @s run scriptevent no:backward5"
+        ],
+        "3.0": [
+          "/tag @e remove thu"
+        ],
+        "3.3": [
+          "/tag @s remove sss",
+          "/scoreboard players set @s cd_mun_hold 160"
+        ]
+      }
+    },
+    "animation.item.mun1": {
+      "animation_length": 3.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/summon rex:kjum ^^1^-1 facing ^^^1000",
+          "/particle rex:kdip",
+          "/tag @s add kju"
+        ],
+        "0.5": [
+          "/effect @e[r=4] speed 1 2 true"
+        ],
+        "3.2": [
+          "/tag @s remove kju"
+        ]
+      }
+    },
+    "animation.item.mun2": {
+      "animation_length": 3.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add spir",
+          "/playsound items.spirawal @a[r=30]",
+          "/title @s actionbar §lMoonburst TriSlash",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:munbwhhd",
+          "/tag @s add njay"
+        ],
+        "1.2": [
+          "/summon rex:spirmun ~~1~ facing ^^^1000",
+          "/playsound items.spira @a[r=30]",
+          "/camerashake add @s 0.3 0.5 positional",
+          "/particle rex:kdip",
+						"/execute as @s at @s run scriptevent no:backward3"
+        ],
+        "1.7": [
+          "/summon rex:spirmun ~~1~ facing ^^^1000",
+          "/playsound items.spira @a[r=30]",
+          "/camerashake add @s 0.3 0.5 positional",
+              "/particle rex:kdip",
+						"/execute as @s at @s run scriptevent no:backward3"
+        ],
+        "2.2": [
+          "/summon rex:spirmun ~~1~ facing ^^^1000",
+          "/playsound items.spira @a[r=30]",
+          "/camerashake add @s 0.3 0.5 positional",
+          "/particle rex:kdip",
+          "/scoreboard players set @s antiattack 0",
+						"/execute as @s at @s run scriptevent no:backward3"
+        ],
+        "3.4": [
+          "/tag @s remove spir"
+        ],
+        "3.45": [
+          "/tag @s remove njay",
+          "/scoreboard players set @s cd_mun_shiftklik 200"
+        ]
+      }
+    },
+    "animation.item.mun3": {
+      "animation_length": 2.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add buim",
+          "/title @s actionbar §lMoonfall Beam",
+          "/scoreboard players set @s antiattack 3",
+          "/playsound items.lompaa @a[r=30]",
+          "/particle rex:kdip",
+          "/particle rex:munbwhhd",
+          "/particle rex:munatashd",
+          "/tag @s add xx",
+          "/particle rex:muntajam",
+          "/execute as @s at @s run scriptevent no:up4",
+          "/effect @s resistance 3 3 true"
+        ],
+        "0.2": [
+          "/effect @s resistance 3 6 true",
+          "/particle rex:munatashd"
+        ],
+        "2.05": [
+          "/particle rex:retakl",
+          "/playsound items.geprekmun @a[r=30]",
+          "/particle rex:munbwhhd",
+          "/particle rex:kebang1",
+          "/particle rex:munbwhpixel",
+          "/tag @s remove xx",
+          "/camerashake add @s 0.3 0.5 positional",
+          "/particle rex:munhdblast",
+          "/summon rex:bim ~~~ facing ^^^1000",
+          "/summon rex:bim ~~~ facing ^450^^1000",
+          "/summon rex:bim ~~~ facing ^-450^^1000"
+        ],
+        "2.1": [
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "2.4": [
+          "/tag @s remove buim",
+          "/scoreboard players set @s cd_mun_shiftjump 220"
+        ]
+      }
+    },
+    "animation.item.mun4": {
+      "animation_length": 15.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §lNightfall Judgement",
+          "/scoreboard players set @s antiattack 3",
+          "/tag @s add muuu",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:munbwhhd",
+          "/particle rex:ultia1",
+          "/playsound items.ultimun @a[r=30]",
+          "/tag @s add bolmun",
+          "/effect @e[r=60] blindness 1 6 true",
+          "/effect @e[r=60,tag=!bolmun] slowness 10 1 true"
+        ],
+        "1.0": [
+          "/particle rex:munimpeksedeng",
+          "/particle rex:munnaikhd",
+          "/particle rex:munbwhhd",
+          "/summon rex:pot~~30~"
+        ],
+        "11.0": [
+          "/tag @s remove muuu",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "15.0": [
+          "/tag @s remove bolmun"
+        ],
+        "15.4": [
+          "/scoreboard players set @s cd_mun_ulti 700"
+        ]
+      }
+    }
+  }
+}

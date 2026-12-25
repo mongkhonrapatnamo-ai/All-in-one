@@ -1,0 +1,75 @@
+{
+	"format_version": "1.16.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.light_leggings",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "waist",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "belt",
+					"parent": "body",
+					"pivot": [0, 12, 0],
+					"binding": "'belt'",
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.51, "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "RightLeg",
+					"parent": "waist",
+					"pivot": [-1.9, 12, 0],
+					"cubes": [
+						{
+							"origin": [-3.9, 0, -2],
+							"size": [4, 12, 4],
+							"uv": {
+								"north": {"uv": [185.11111, 224], "uv_size": [45.11111, 0]},
+								"east": {"uv": [191.33333, 224], "uv_size": [32.66667, 0]},
+								"south": {"uv": [178.5, 224], "uv_size": [45.5, 0]},
+								"west": {"uv": [192.11111, 224], "uv_size": [31.88889, 0]},
+								"up": {"uv": [224, 224], "uv_size": [-2, 0]},
+								"down": {"uv": [230.22222, 222], "uv_size": [-42.38889, 2]}
+							}
+						},
+						{"origin": [-3.9, -0.75, -2], "size": [4, 12.75, 4], "inflate": 0.5, "uv": [0, 16]}
+					]
+				},
+				{
+					"name": "LeftLeg",
+					"parent": "waist",
+					"pivot": [1.9, 12, 0],
+					"cubes": [
+						{"origin": [-0.1, -0.75, -2], "size": [4, 12.75, 4], "inflate": 0.5, "uv": [16, 16]},
+						{
+							"origin": [-0.1, 0, -2],
+							"size": [4, 12, 4],
+							"uv": {
+								"north": {"uv": [224, 222], "uv_size": [0, -110]},
+								"east": {"uv": [182.38889, 224], "uv_size": [47.83333, -3]},
+								"south": {"uv": [178.5, 224], "uv_size": [45.5, 0]},
+								"west": {"uv": [224, 224], "uv_size": [0, 0]},
+								"up": {"uv": [220, 224], "uv_size": [4, 0]},
+								"down": {"uv": [183.94444, 224], "uv_size": [40.05556, 0]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

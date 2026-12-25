@@ -1,0 +1,47 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:magmar",
+			"materials": {
+				"default": "enderman",
+				"enchanted": "enderman"
+			},
+			"textures": {
+				"frame_0": "textures/entity/attachable/magma/magma1",
+				"frame_1": "textures/entity/attachable/magma/magma2",
+				"frame_2": "textures/entity/attachable/magma/magma3",
+				"frame_3": "textures/entity/attachable/magma/magma4",
+				"frame_4": "textures/entity/attachable/magma/magma5",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.magma",
+				"on_back": "geometry.magma_back"
+			},
+			"animations": {
+				"hold_first_person": "animation.magma.fpp",
+				"hold_third_person": "animation.magma.tpp",
+				"back": "animation.magma_back"
+			},
+			"scripts": {
+				"animate": [
+			{
+				"hold_first_person": "c.is_first_person"
+			},
+			{
+				"hold_third_person": "!c.is_first_person"
+		    },
+			{
+				"back": "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:magmar')"
+			}
+		]
+	},
+			"render_controllers": [
+				{"controller.render.default" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magmar')"},
+				{"controller.render.magma" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magmar')"},
+				{"controller.render.animated_on_back" : "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:magmar')"}
+			]
+		}
+	}
+}

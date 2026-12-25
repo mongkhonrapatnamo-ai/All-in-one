@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_4a469b75"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " A ",
+      "nBn",
+      "ACA"
+    ],
+    "key": {
+      "A": {
+        "item": "element:wind",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:emerald_block",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_sword",
+        "data": 0
+      },
+      "n": {
+        "item": "minecraft:netherite_ingot",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:leaf",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:plaguevo",
+			"materials": {
+				"default": "enderman",
+				"enchanted": "enderman"
+			},
+			"textures": {
+				"plag_0": "textures/entity/attachable/plague/plague1",
+				"plag_1": "textures/entity/attachable/plague/plague1",
+				"plag_2": "textures/entity/attachable/plague/plague2",
+				"plag_3": "textures/entity/attachable/plague/plague2",
+				"plag_4": "textures/entity/attachable/plague/plague3",
+				"plag_5": "textures/entity/attachable/plague/plague3",
+				"plag_6": "textures/entity/attachable/plague/plague4",
+				"plag_7": "textures/entity/attachable/plague/plague4",
+				"plag_8": "textures/entity/attachable/plague/plague5",
+				"plag_9": "textures/entity/attachable/plague/plague5",
+				"plag_10": "textures/entity/attachable/plague/plague6",
+				"plag_11": "textures/entity/attachable/plague/plague6",
+				"plag_12": "textures/entity/attachable/plague/plague7",
+				"plag_13": "textures/entity/attachable/plague/plague7",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.plaguevo",
+				"on_back": "geometry.plaguevo_back"
+			},
+			"animations": {
+				"hold_first_person": "animation.plaguevo.fpp",
+				"hold_third_person": "animation.plaguevo.tpp",
+				"back": "animation.plaguevo_back"
+			},
+			"scripts": {
+				"animate": [
+			{
+				"hold_first_person": "c.is_first_person"
+			},
+			{
+				"hold_third_person": "!c.is_first_person"
+		    },
+			{
+				"back": "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:plaguevo')"
+			}
+		]
+	},
+			"render_controllers": [
+				{"controller.render.default" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo')"},
+				{"controller.render.plaguevo" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo')"},
+				{"controller.render.animated_plague_back" : "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:plaguevo')"}
+			]
+		}
+	}
+}

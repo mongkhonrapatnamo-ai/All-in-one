@@ -1,0 +1,70 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "Lunaria shawl BP",
+    "name": "Moonveil bunny",
+    "uuid": "8d9e9de5-d90e-49ed-94d7-3383189cae5b",
+    "version": [
+      0,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Lunaria shawl BP",
+      "type": "data",
+      "uuid": "104d7e71-59ce-403e-a6ee-e05af06e4e8f",
+      "version": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "uuid": "76812501-0461-4aa4-817c-047e2a721462",
+      "version": [
+        0,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "790370e8-db7b-4599-9eaa-723e1835d2a5",
+      "version": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "version": "2.7.0",
+      "module_name": "@minecraft/server"
+    },
+    {
+      "version": "2.0.0",
+      "module_name": "@minecraft/server-ui"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny "
+    ],
+    "generated_with": {
+      "MAM": [
+        "3.8.16"
+      ]
+    },
+    "url": "https://addonsmaker.com/"
+  }
+}

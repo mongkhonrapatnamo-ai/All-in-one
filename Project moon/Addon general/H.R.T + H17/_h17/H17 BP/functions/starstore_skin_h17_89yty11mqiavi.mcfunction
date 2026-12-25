@@ -1,0 +1,1 @@
+effect @a[hasitem={item=starstore:skin_h2_g5943q,location=slot.armor.legs}] invisibility 5 255 true

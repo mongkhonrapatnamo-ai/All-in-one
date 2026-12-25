@@ -1,0 +1,50 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hold_cd": {
+      "animation_length": 0.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/function cooldown/cd_hold"
+        ]
+      }
+    },
+     "animation.klikjump_cd": {
+      "animation_length": 0.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/function cooldown/cd_klikjump"
+          ]
+        }
+      },
+     "animation.shiftjump_cd": {
+      "animation_length": 0.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/function cooldown/cd_shiftjump"
+          ]
+        }
+      },
+     "animation.shiftklik_cd": {
+      "animation_length": 0.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/function cooldown/cd_shiftklik"
+          ]
+        }
+      },
+     "animation.ulti_cd": {
+      "animation_length": 0.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/function cooldown/cd_ulti"
+          ]
+        }
+      }
+    }
+  }

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // แยกเป็น 2 ตัวเพราะ render controller หนึ่งตัวใช้ texture ได้แบบเดียว
+    // แต่ตัวคนต้องใช้ "สกินจริงของผู้เล่น" ส่วนดาบต้องใช้ epicfight_player.png
+    // (แพตเทิร์นเดียวกับ Titanfall ที่แยก controller.render.pilot_player
+    //  ออกจาก controller.render.pilot_back_battery — คนละ geometry คนละ texture
+    //  แต่ชื่อ bone ชุดเดียวกัน อนิเมชั่นตัวเดียวเลยขยับพร้อมกันเป๊ะ)
+
+    // ---- ตัวคน ----
+    // geometry.mb_player_body = EpicFight.geo.json ที่ตัด bone/bone2 (ดาบ) ออก
+    // texture.default บน entity ผู้เล่น = สกินที่ผู้เล่นใส่อยู่จริง
+    // UV ของ cube ทุกชิ้นตรงกับผังสกิน 64x64 มาตรฐาน (แขนกว้าง 3 = ทรง slim/Alex)
+    "controller.render.mb_player_body": {
+      "geometry": "geometry.mb_player_body",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.default" ],
+      "is_hurt_color": {}
+    },
+
+    // ---- ดาบ ----
+    // geometry.mb_player_sword = โครง bone ชุดเดิมทั้งหมด (ไว้รับอนิเมชั่น)
+    // แต่เหลือแค่ poly_mesh 2 ก้อน: bone = ดาบมือขวา, bone2 = ฝัก/มือซ้าย
+    "controller.render.mb_player_sword": {
+      "geometry": "geometry.mb_player_sword",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_sword" ],
+      "is_hurt_color": {}
+    }
+  }
+}

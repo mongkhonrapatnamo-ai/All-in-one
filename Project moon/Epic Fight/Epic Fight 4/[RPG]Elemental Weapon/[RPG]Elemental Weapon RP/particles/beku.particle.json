@@ -1,0 +1,51 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:beku",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/snow"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 150
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_sphere": {
+				"radius": 3,
+				"direction": ["variable.emitter_random_1 * 0.02 + Math.random(-0.05, 0.05)", "variable.emitter_random_2 * 0.02 + Math.random(-0.03, 0.05)", "variable.emitter_random_3 * 0.02 + Math.random(-0.05, 0.05)"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "4 / Math.Random(1, 5) + 0.1"
+			},
+			"minecraft:particle_initial_speed": 7,
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [0, 2, 0],
+				"linear_drag_coefficient": 5.3
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["variable.particle_random_1 * variable.particle_random_2 * 0.20 + 0.10", "variable.particle_random_1 * variable.particle_random_2 * 0.20 + 0.10"],
+				"facing_camera_mode": "lookat_xyz"
+			},
+			"minecraft:particle_motion_collision": {
+				"collision_drag": 10,
+				"coefficient_of_restitution": 0.1,
+				"collision_radius": 0.1
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.0": "#FFD9FFFF",
+						"0.88": "#FFC6FFFF",
+						"0.99": "#05FFFFFF"
+					}
+				}
+			}
+		}
+	}
+}

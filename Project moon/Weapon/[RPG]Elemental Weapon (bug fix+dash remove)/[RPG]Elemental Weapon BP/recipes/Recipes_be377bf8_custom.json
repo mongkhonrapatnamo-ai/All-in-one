@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_b93c7204"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ABC",
+      " DB",
+      "E  "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:conduit",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:prismarine",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:diamond_block",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:trident",
+        "data": 0
+      },
+      "E": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:tri",
+      "count": 1
+    }
+  }
+}

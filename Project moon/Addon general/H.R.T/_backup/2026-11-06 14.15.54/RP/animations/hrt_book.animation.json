@@ -1,0 +1,73 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt_book.first_person": {
+			"loop": true,
+			"bones": {
+				"book": {
+					"rotation": [
+						-0.0,
+						-0.0,
+						0.0
+					],
+					"position": [
+						-3.9438,
+						4.60319,
+						-0.50704
+					]
+				}
+			}
+		},
+		"animation.hrt_book.first_person_off_hand": {
+			"loop": true,
+			"bones": {
+				"book": {
+					"rotation": [
+						-80.2484,
+						-50.4103,
+						-83.7499
+					],
+					"position": [
+						3.9123,
+						14.09352,
+						-18.84321
+					]
+				}
+			}
+		},
+		"animation.hrt_book.third_person": {
+			"loop": true,
+			"bones": {
+				"book": {
+					"rotation": [
+						-0.0,
+						-0.0,
+						0.0
+					],
+					"position": [
+						-0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_book.third_person_off_hand": {
+			"loop": true,
+			"bones": {
+				"book": {
+					"rotation": [
+						-0.0,
+						180.0,
+						0.0
+					],
+					"position": [
+						-0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		}
+	}
+}

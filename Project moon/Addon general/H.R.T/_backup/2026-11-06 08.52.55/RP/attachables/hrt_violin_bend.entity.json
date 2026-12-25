@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:hrt_11_violin_bend",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"default": "textures/attachables/hrt_violin",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.hrt_violin"
+			},
+			"animations": {
+				"first_person": "animation.hrt_violin.first_person",
+				"third_person": "animation.hrt_violin.third_person",
+				"back": "animation.hrt_violin.back",
+				"hide": "animation.hrt_violin.hide_third_person"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"first_person": "context.is_first_person && context.item_slot == 'main_hand'"
+					},
+					{
+						"third_person": "!context.is_first_person && context.item_slot == 'main_hand'"
+					},
+					{
+						"back": "!context.is_first_person && context.item_slot == 'off_hand'"
+					},
+					{
+						"hide": "context.is_first_person && context.item_slot == 'off_hand'"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.item_default"
+			]
+		}
+	}
+}

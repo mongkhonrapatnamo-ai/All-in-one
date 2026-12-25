@@ -1,0 +1,38 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:gravnak2",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/ang"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 200
+			},
+			"minecraft:emitter_lifetime_looping": {
+				"active_time": 3
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 0.5, 0],
+				"direction": ["math.random(-3,2)", 0.9, "math.random(2,-3)"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.6,3)"
+			},
+			"minecraft:particle_initial_speed": 30,
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 2
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["math.random(0.3,0.8)", 1],
+				"facing_camera_mode": "lookat_xyz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [0.63922, 0.05882, 0.77647, 0.81961]
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "t55:models_merged",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/t55/models/models_merged",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.t55.models_merged",
+        "hidden": "geometry.t55.empty"
+      },
+      "render_controllers": [
+        "controller.render.t55.models_merged"
+      ],
+      "scripts": {
+        "pre_animation": [
+          "v.aw_in_hand = c.item_slot == 'main_hand' || c.item_slot == 'off_hand';"
+        ]
+      }
+    }
+  }
+}

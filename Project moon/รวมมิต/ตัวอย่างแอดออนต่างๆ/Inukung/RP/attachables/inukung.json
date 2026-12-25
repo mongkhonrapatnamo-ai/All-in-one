@@ -1,0 +1,29 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:inukung",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"default": "textures/entity/inukung"
+			},
+			"geometry": {
+				"default": "geometry.inukung"
+			},
+			"animations": {
+				"inukung_anim": "animation.inukung"
+			},
+			"scripts": {
+				"animate": [
+					"inukung_anim"
+				]
+			},
+			"render_controllers": [
+				"controller.render.armor"
+			]
+		}
+	}
+}

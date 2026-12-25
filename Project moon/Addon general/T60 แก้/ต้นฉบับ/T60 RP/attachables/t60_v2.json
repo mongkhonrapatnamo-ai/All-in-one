@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "t60:v2",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/t60/models/v2",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.t60.v2",
+        "hidden": "geometry.t60.empty"
+      },
+      "render_controllers": [
+        "controller.render.t60.v2"
+      ],
+      "animations": {
+        "wing": "animation.t60.v2.wing",
+        "tail": "animation.t60.v2.tail",
+        "tail2": "animation.t60.v2.tail2"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.aw_in_hand = c.item_slot == 'main_hand' || c.item_slot == 'off_hand';"
+        ],
+        "animate": [
+          "wing",
+          "tail",
+          "tail2"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:saki",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/models/saki_512"
+      },
+      "geometry": {
+        "default": "geometry.saki_512"
+      },
+			"animations": {
+				"eye":"animation.saki_512.eye",
+				"front-hair":"animation.saki_512.front-hair",
+				"back-hair":"animation.saki_512.back-hair"
+			},
+			"scripts": {"animate": [
+				"eye",
+        "front-hair",
+        "back-hair"
+		]},
+      "render_controllers": [
+        "controller.render.saki_512"
+      ]
+    }
+  }
+}
+

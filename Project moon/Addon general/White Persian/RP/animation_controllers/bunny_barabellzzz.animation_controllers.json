@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.bunny_barabellzzz.ears": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "sneaking": "q.is_sneaking"
+            }
+          ]
+        },
+        "sneaking": {
+          "animations": [
+            "ear_sneak"
+          ],
+          "blend_transition": 0.0,
+          "transitions": [
+            {
+              "standing": "!q.is_sneaking"
+            }
+          ]
+        },
+        "standing": {
+          "animations": [
+            "ear_stand"
+          ],
+          "blend_transition": 0.0,
+          "transitions": [
+            {
+              "sneaking": "q.is_sneaking"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rex:lig3",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "default": "textures/entity/skills/sliga"
+      },
+      "geometry": {
+        "default": "geometry.lig3"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

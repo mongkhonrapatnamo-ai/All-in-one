@@ -1,0 +1,25 @@
+{
+	"format_version": "1.8.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:spirit_pant",
+			"materials": {
+				"default": "enderman",
+				"enchanted": "armor_enchanted"
+			},
+			"textures": {
+				"default": "textures/armor/typhoon",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"leg": "geometry.spirit_pant"
+			},
+			"scripts": {
+				"parent_setup": "variable.chest_layer_visible = 0.0;"
+			},
+			"render_controllers": [
+				"controller.render.armor_leg"
+			]
+		}
+	}
+}

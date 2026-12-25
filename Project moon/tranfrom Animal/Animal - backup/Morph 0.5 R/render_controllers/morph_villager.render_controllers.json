@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.villager_overlay_morph.third_person": {
+      "arrays": {
+        "materials": {
+            "Array.materials": [
+              "material.villager_masked",
+              "material.zombie_villager_masked" ]
+        },
+        "textures": {
+          "Array.biomes": [
+            "Texture.villager_plains",
+            "Texture.zombie_villager_plains" ],
+          "Array.professions": [
+            "Texture.villager_farmer",
+            "Texture.zombie_villager_farmer" ]
+      },
+      "geometries": {
+        "Array.geometries": [
+          "geometry.villager",
+          "geometry.zombie_villager" ]
+    }
+      },
+      "geometry": "Array.geometries[(query.variant == 17)]",
+      "materials": [ { "*": "Array.materials[(query.variant == 17)]" } ],
+      "textures": [ "Array.biomes[(query.variant == 17)]", "Array.professions[(query.variant == 17)]" ]
+    }
+  }
+}

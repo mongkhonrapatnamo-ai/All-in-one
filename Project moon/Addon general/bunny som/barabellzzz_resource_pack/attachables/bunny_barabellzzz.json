@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "bunny:barabellzzz",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/pamobile/bunny_bunnysom",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.bunny_barabellzzz"
+      },
+      "animations": {
+        "ear_sneak": "animation.bunny_barabellzzz.sneak",
+        "ear_stand": "animation.bunny_barabellzzz.unsneak",
+        "ears": "controller.animation.bunny_barabellzzz.ears"
+      },
+      "scripts": {
+        "animate": [
+          "ears"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.armor"
+      ]
+    }
+  }
+}

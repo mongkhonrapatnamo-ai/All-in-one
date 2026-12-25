@@ -1,0 +1,58 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // แยกเป็น 2 ตัวเพราะ render controller หนึ่งตัวใช้ texture ได้แบบเดียว
+    // แต่ตัวคนต้องใช้ "สกินจริงของผู้เล่น" ส่วนดาบต้องใช้ epicfight_player.png
+    // (แพตเทิร์นเดียวกับ Titanfall ที่แยก controller.render.pilot_player
+    //  ออกจาก controller.render.pilot_back_battery — คนละ geometry คนละ texture
+    //  แต่ชื่อ bone ชุดเดียวกัน อนิเมชั่นตัวเดียวเลยขยับพร้อมกันเป๊ะ)
+
+    // ---- ตัวคน ----
+    // geometry.mb_player_body = EpicFight.geo.json ที่ตัด bone/bone2 (ดาบ) ออก
+    // texture.default บน entity ผู้เล่น = สกินที่ผู้เล่นใส่อยู่จริง
+    // UV ของ cube ทุกชิ้นตรงกับผังสกิน 64x64 มาตรฐาน (แขนกว้าง 3 = ทรง slim/Alex)
+    "controller.render.mb_player_body": {
+      "geometry": "geometry.mb_player_body",
+      "materials": [
+        { "*": "material.default" }
+      ],
+
+      // ---- ชุดจากตู้เสื้อผ้าของ Clothes-Ex ----
+      //  ชุดในแอดออนนั้นคือ "สกินทั้งใบ" ที่สลับด้วย query.variant (0 = สกินจริงของผู้เล่น)
+      //  ของเดิมตรงนี้ล็อกไว้ที่ texture.default -> เปิดโหมดต่อสู้ทีไรชุดหายกลับเป็นสกินเดิมทุกที
+      //  ใช้สูตรเดียวกับ controller.render.player.third_person ของ Clothes-Ex เป๊ะ
+      //  -> ใส่ชุดแล้วเห็นเหมือนกันทั้งเปิดและปิดโหมดต่อสู้
+      //
+      //  เพิ่มชุดใหม่: เติมชื่อต่อท้าย Array.skins แล้วขยับเลข 7 ให้เท่าจำนวนชุด
+      //  (ต้องเพิ่มใน controller.render.player.third_person ของ Clothes-Ex ให้ตรงกันด้วย)
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.clothes1",
+            "Texture.clothes2",
+            "Texture.clothes3",
+            "Texture.clothes4",
+            "Texture.clothes5",
+            "Texture.clothes6",
+            "Texture.clothes7"
+          ]
+        }
+      },
+      "textures": [ "Array.skins[math.clamp(query.variant, 0, 7)]" ],
+      "is_hurt_color": {}
+    },
+
+    // ---- ดาบ ----
+    // geometry.mb_player_sword = โครง bone ชุดเดิมทั้งหมด (ไว้รับอนิเมชั่น)
+    // แต่เหลือแค่ poly_mesh 2 ก้อน: bone = ดาบมือขวา, bone2 = ฝัก/มือซ้าย
+    "controller.render.mb_player_sword": {
+      "geometry": "geometry.mb_player_sword",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_sword" ],
+      "is_hurt_color": {}
+    }
+  }
+}

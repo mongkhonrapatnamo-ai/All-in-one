@@ -1,0 +1,26 @@
+{
+    "format_version": "1.20.50",
+    "minecraft:item": {
+        "description": {
+            "identifier": "mb:blink",
+            "menu_category": {
+                "category": "equipment",
+                "group": "itemGroup.name.miscellaneous"
+            }
+        },
+        "components": {
+            "minecraft:display_name": {
+                "value": "§b§lBlink"
+            },
+            "minecraft:icon": {
+                "texture": "blink_item"
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:hand_equipped": false,
+            "minecraft:foil": true,
+            "minecraft:can_destroy_in_creative": false,
+            "minecraft:should_despawn": false,
+            "minecraft:stacked_by_data": true
+        }
+    }
+}

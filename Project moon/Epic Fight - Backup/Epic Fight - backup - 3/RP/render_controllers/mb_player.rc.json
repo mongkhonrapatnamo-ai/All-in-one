@@ -1,0 +1,233 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // แยกเป็น 2 ตัวเพราะ render controller หนึ่งตัวใช้ texture ได้แบบเดียว
+    // แต่ตัวคนต้องใช้ "สกินจริงของผู้เล่น" ส่วนดาบต้องใช้ epicfight_player.png
+    // (แพตเทิร์นเดียวกับ Titanfall ที่แยก controller.render.pilot_player
+    //  ออกจาก controller.render.pilot_back_battery — คนละ geometry คนละ texture
+    //  แต่ชื่อ bone ชุดเดียวกัน อนิเมชั่นตัวเดียวเลยขยับพร้อมกันเป๊ะ)
+
+    // ---- ตัวคน ----
+    // geometry.mb_player_body = EpicFight.geo.json ที่ตัด bone/bone2 (ดาบ) ออก
+    // texture.default บน entity ผู้เล่น = สกินที่ผู้เล่นใส่อยู่จริง
+    // UV ของ cube ทุกชิ้นตรงกับผังสกิน 64x64 มาตรฐาน (แขนกว้าง 3 = ทรง slim/Alex)
+    // ============ โมเดล steve เดิม + ชุดจากตู้เสื้อผ้า ============
+    //  ยกมาจาก Clothes-Ex ทั้งดุ้น เพื่อให้แพ็กนี้ใช้ได้เดี่ยว ๆ
+    //  ใช้ตอน "ปิด" โหมดต่อสู้ (และรูปเล็กในช่องไอเทม)
+    //  ถ้าไม่มีตัวนี้จะตกไปใช้ของ vanilla ซึ่งไม่มีการสลับชุด
+    //  -> ปิดโหมดต่อสู้ทีไรชุดหายกลับเป็นสกินเดิมทุกที
+    //
+    //  เปิด Clothes-Ex คู่กันก็ไม่ชนกัน (นิยามเหมือนกันเป๊ะ ตัวไหนชนะก็ได้ผลเท่ากัน)
+    "controller.render.player.first_person": {
+      "geometry": "Geometry.vanilla_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(query.variant, 0, 7)]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.clothes1",
+            "Texture.clothes2",
+            "Texture.clothes3",
+            "Texture.clothes4",
+            "Texture.clothes5",
+            "Texture.clothes6",
+            "Texture.clothes7"
+          ]
+        }
+      }
+    },
+
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.vanilla_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(query.variant, 0, 7)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.clothes1",
+            "Texture.clothes2",
+            "Texture.clothes3",
+            "Texture.clothes4",
+            "Texture.clothes5",
+            "Texture.clothes6",
+            "Texture.clothes7"
+          ]
+        }
+      }
+    },
+
+    "controller.render.mb_player_body": {
+      "geometry": "geometry.mb_player_body",
+      "materials": [
+        { "*": "material.default" }
+      ],
+
+      // ---- ชุดจากตู้เสื้อผ้าของ Clothes-Ex ----
+      //  ชุดในแอดออนนั้นคือ "สกินทั้งใบ" สลับด้วย query.variant (0 = สกินจริงของผู้เล่น)
+      //  สูตรเดียวกับ controller.render.player.third_person ของ Clothes-Ex เป๊ะ
+      //  -> ใส่ชุดแล้วเห็นเหมือนกันทั้งเปิดและปิดโหมดต่อสู้
+      //
+      //  ไม่ได้ใช้ Clothes-Ex ก็ไม่พัง: query.variant เป็น 0 -> Texture.default
+      //  (คีย์ clothes1..7 ประกาศไว้ใน player.entity.json แล้ว ห้ามลบ)
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.clothes1",
+            "Texture.clothes2",
+            "Texture.clothes3",
+            "Texture.clothes4",
+            "Texture.clothes5",
+            "Texture.clothes6",
+            "Texture.clothes7"
+          ]
+        }
+      },
+      "textures": [ "Array.skins[math.clamp(query.variant, 0, 7)]" ],
+      "is_hurt_color": {}
+    },
+
+    // ---- ดาบ ----
+    // geometry.mb_player_sword = โครง bone ชุดเดิมทั้งหมด (ไว้รับอนิเมชั่น)
+    // แต่เหลือแค่ poly_mesh 2 ก้อน: bone = ดาบมือขวา, bone2 = ฝัก/มือซ้าย
+    "controller.render.mb_player_sword": {
+      "geometry": "geometry.mb_player_sword",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_sword" ],
+      "is_hurt_color": {}
+    },
+
+    // ================= ตู้เสื้อผ้า (ย้ายมาจากแอดออน Clothes-Ex) =================
+    //  ทรงผมกับที่คาดผมเป็น geometry แยกที่วาดทับตัวผู้เล่นอีกชั้น
+    //  โมเดลมันใช้ bone ชื่อ root / waist / body / head ซึ่ง EpicFight_body.geo.json
+    //  มีครบอยู่แล้ว -> เกาะหัวแล้ววิ่งตามท่า Epic Fight ให้เอง
+    //
+    //  เลขที่ใช้เลือกแบบมาจากฝั่ง BP (scripts/wardrobe.js สั่ง event ใส่ให้)
+    //     query.mark_variant = ทรงผม   query.skin_id = ที่คาดผม
+    // ---- หอก: วาดเป็นส่วนหนึ่งของตัวละคร (โหมดต่อสู้) ----
+    //  geometry.mb_player_spear = โครงกระดูก P* ชุดเดียวกับตัวคน + เมชหอกเกาะ PRightArm2
+    //  -> วิ่งตามท่าทุกท่าเอง ไม่ต้องคีย์อนิเมชั่นเพิ่มสักตัว
+    //  (นี่คือวิธีเดียวที่ได้ผลจริง — ขยับ bone rightItem ผ่านอนิเมชั่นไม่มีผลกับของในมือ)
+    "controller.render.mb_player_spear": {
+      "geometry": "geometry.mb_player_spear",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.mb_spear" ],
+      "is_hurt_color": {}
+    },
+
+    "controller.render.bunny.head": {
+      "arrays": {
+        "textures": {
+          "Array.head_tex": [
+            "Texture.default",
+            "Texture.head1",
+            "Texture.head2",
+            "Texture.head3"
+          ]
+        },
+        "geometries": {
+          "Array.head_geo": [
+            "Geometry.bunny_head",
+            "Geometry.bunny_head",
+            "Geometry.bunny_head",
+            "Geometry.bunny_head2"
+          ]
+        }
+      },
+      "geometry": "Array.head_geo[math.clamp(query.mark_variant, 0, 3)]",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "Array.head_tex[math.clamp(query.mark_variant, 0, 3)]" ]
+    },
+
+    "controller.render.bunny.band": {
+      "arrays": {
+        "textures": {
+          "Array.band_tex": [
+            "Texture.default",
+            "Texture.band1"
+          ]
+        }
+      },
+      "geometry": "Geometry.bunny_headband",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "Array.band_tex[math.clamp(query.skin_id, 0, 1)]" ]
+    }
+  }
+}

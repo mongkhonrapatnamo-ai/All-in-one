@@ -1,0 +1,175 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.grav": {
+      "animation_length": 2.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add br",
+          "/tag @s add sta",
+          "/title @s actionbar §l§uGravity Slam",
+          "/particle rex:impek ~~~",
+          "/playsound items.1awa @a[r=30]",
+          "/scoreboard players set @s antiattack 3",
+          "/playanimation @s animation.grav.skill1"
+        ],
+        "0.55": [
+          "/summon rex:impek ^^1.5^ facing ^^^1000",
+          "/scoreboard players set @s antiattack 0",
+          "/tag @s remove sta"
+        ],
+        "2.3": [
+          "/tag @s remove br"
+        ],
+        "2.35": [
+          "/scoreboard players set @s cd_grav_hold 140"
+        ]
+      }
+    },
+    "animation.item.grav1": {
+      "animation_length": 1.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/camerashake add @s 0.3 0.5 positional",
+          "/tag @s add oler",
+          "/effect @s slow_falling 5 2 true",
+          "/scriptevent rex:upgravity",
+          "/playsound items.jalan @a[r=30]"
+        ],
+        "0.2": [
+          "/execute as @s at @s run scriptevent no:up3"
+        ],
+        "0.7": [
+          "/tag @s remove oler"
+        ]
+      }
+    },
+    "animation.item.grav2": {
+      "animation_length": 8.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add pg",
+          "/scoreboard players set @s antiattack 3"
+        ],
+        "0.1": [
+          "/playanimation @s animation.grav.skill2",
+          "/title @s actionbar §l§uGravity Supremacy"
+        ],
+        "0.2": [
+          "/inputpermission set @s movement disabled"
+        ],
+        "1.0": [
+          "/particle rex:suprem1 ~~~",
+          "/playsound items.gravslash4 @a[r=30]",
+          "/playsound items.supremacy @a[r=30]",
+          "/tag @s add sta",
+          "/summon rex:suprem ~~~",
+          "/camerashake add @s 0.5 8 positional",
+          "/particle rex:suprem4 ~~~"
+        ],
+        "8.0": [
+          "/scoreboard players set @s antiattack 0",
+          "/inputpermission set @s movement enabled"
+        ],
+        "8.3": [
+          "/tag @s remove pg",
+          "/tag @s remove sta",
+          "/kill @e[type=rex:suprem]",
+          "/scoreboard players set @s cd_grav_shiftklik 300"
+        ]
+      }
+    },
+    "animation.item.grav3": {
+      "animation_length": 1.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add bg",
+          "/scoreboard players set @s antiattack 3",
+          "/tag @e[r=15,tag=!bg,c=1] add fufu"
+        ],
+        "0.2": [
+          "/title @s actionbar §l§uCosmic Meteor",
+          "/playanimation @s animation.grav.skill3",
+          "/camerashake add @s 0.3 0.5 positional",
+          "/tag @s add oler",
+          "/effect @s slow_falling 5 2 true",
+          "/summon custom:knock ^^^1",
+          "/playsound items.3awal @a[r=30] ~~~ 300"
+        ],
+        "0.3": [
+          "/execute as @s at @s run scriptevent no:up3"
+        ],
+        "1.0": [
+          "/summon rex:fufu ^7^2^1 facing @e[tag=fufu]",
+          "/summon rex:fufu ^-7^2^1 facing @e[tag=fufu]",
+          "/summon rex:fufu ^7^10^13 facing @e[tag=fufu]",
+          "/summon rex:fufu ^-7^10^13 facing @e[tag=fufu]"
+        ],
+        "1.4": [
+          "/tag @e remove fufu",
+          "/tag @s remove oler",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "1.45": [
+          "/tag @s remove bg",
+          "/scoreboard players set @s cd_grav_shiftjump 300"
+        ]
+      }
+    },
+    "animation.item.grav4": {
+      "animation_length": 49.0,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add gravanto",
+          "/scoreboard players set @s antiattack 3",
+          "/playsound items.treee @a[r=30]"
+        ],
+        "0.1": [
+          "/playanimation @s animation.grav.skill41",
+          "/title @s actionbar §l§uBlackhole"
+        ],
+        "0.2": [
+          "/inputpermission set @s movement disabled"
+        ],
+        "0.5": [
+          "/summon rex:jembuthole ^^2^1 facing ^^^1000",
+          "/particle rex:suprem2 ~~~"
+        ],
+        "2.0": [
+          "/playanimation @s animation.grav.skill42",
+          "/particle rex:gravnak~~~",
+          "/tag @s add sta",
+          "/particle rex:gravnak1~~~"
+        ],
+        "3.5": [
+          "/playsound items.blaku @a[r=30]"
+        ],
+        "5.5": [
+          "/summon rex:tarikan ^^3^",
+          "/inputpermission set @s movement enabled",
+          "/particle rex:gravnak2 ~~~",
+          "/particle rex:suprem2 ~~~",
+          "/tag @s remove sta"
+        ],
+        "11.5": [
+          "/playsound items.stut @a[r=80]"
+        ],
+        "32.5": [
+          "/particle rex:batuan~~~"
+        ],
+        "48.4": [
+          "/tag @s remove gravanto",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "48.9": [
+          "/scoreboard players set @s cd_grav_ulti 2000"
+        ]
+      }
+    }
+  }
+}

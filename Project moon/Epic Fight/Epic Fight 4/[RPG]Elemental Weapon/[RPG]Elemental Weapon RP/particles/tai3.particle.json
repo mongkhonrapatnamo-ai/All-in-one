@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:tai3",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/tai3"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_looping": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 0.3, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1.2
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation_rate": 200
+			},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [13, 13],
+				"facing_camera_mode": "emitter_transform_xz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.0": "#FFF6F498",
+						"0.77": "#00FFF7A6"
+					}
+				}
+			}
+		}
+	}
+}

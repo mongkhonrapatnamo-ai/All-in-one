@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - No Bow [BP]",
+    "description": "Epic Fight อาวุธครบทุกชิ้นยกเว้นธนู (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight ตัวอื่น",
+    "uuid": "24d19c43-5eb5-4239-ba66-bc1493369a8f",
+    "version": [
+      1,
+      0,
+      71
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "20df5110-6667-402b-9eca-449261381695",
+      "version": [
+        1,
+        0,
+        71
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "24d65aaa-93ff-4584-8828-580b7d5dc01a",
+      "version": [
+        1,
+        0,
+        71
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

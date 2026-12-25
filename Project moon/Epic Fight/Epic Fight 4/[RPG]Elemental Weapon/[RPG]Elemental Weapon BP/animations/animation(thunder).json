@@ -1,0 +1,264 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.thunder": {
+      "animation_length": 5.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add cidor",
+          "/scoreboard players set @s antiattack 3",
+          "/effect @s slowness 4 5 true",
+          "/particle rex:cidorawal1~ ~ ~",
+          "/particle rex:sebtr1~ ~ ~",
+          "/playanimation @s animation.thunder.chidori",
+          "/particle rex:ptdeluk ~~~",
+          "/playsound items.ptrmenyala @a[r=30]",
+          "/title @s actionbar §l§bLightning Beast Speed"
+        ],
+        "3.0": [
+          "/effect @s slowness 0 0 true",
+          "/tag @s add chid",
+          "/effect @s speed 3 13 true"
+        ],
+        "5.0": [
+          "/effect @s speed 0 0 true",
+          "/scoreboard players set @s antiattack 0",
+          "/tag @s remove chid",
+          "/tag @s remove cidor"
+        ],
+        "5.3": [
+          "/scoreboard players set @s cd_thunder_hold 140"
+        ]
+      }
+    },
+    "animation.item.thunder1": {
+      "animation_length": 3.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add slashis",
+          "/playsound items.jalan @a[r=30]",
+          "/title @s actionbar §l§bThunder Release",
+          "/scoreboard players set @s antiattack 3",
+						"/execute as @s at @s run scriptevent no:backward8"
+        ],
+        "0.5": [
+          "/summon rex:slashis ~~1~ facing ^^^1000",
+          "/scoreboard players set @s antiattack 0",
+          "/playsound items.ptrmenyala @a[r=30]"
+        ],
+        "3.0": [
+          "/tag @s remove slashis"
+        ],
+        "3.3": [
+          "/scoreboard players set @s cd_thunder_klikjump 80"
+        ]
+      }
+    },
+    "animation.item.thunder2": {
+      "animation_length": 13.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add huala",
+          "/title @s actionbar §l§bStorm Slash",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:cidorawal1~ ~ ~",
+          "/particle rex:sebtr1~ ~ ~",
+          "/particle rex:hitaul ~~~",
+          "/playsound items.ptrmenyala @a[r=30]",
+          "/playsound items.serap @a[r=30]",
+          "/effect @s slowness 3 2 true",
+          "/effect @e[r=15,tag=!huala] slowness 3 3 true",
+          "/effect @s resistance 3 1 true"
+        ],
+        "2.9": [
+          "/particle rex:sebtr1 ~~~",
+          "/summon rex:sula ~~~ facing ^^^1000",
+          "/scoreboard players set @s antiattack 0",
+          "/playsound items.hando @a[r=30]"
+        ],
+        "13.3": [
+          "/tag @s remove huala"
+        ],
+        "13.3": [
+          "/scoreboard players set @s cd_thunder_shiftklik 300"
+        ]
+      }
+    },
+    "animation.item.thunder3": {
+      "animation_length": 8.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add hhb",
+          "/title @s actionbar §l§bThunder Beam",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:cidorawal1~ ~ ~",
+          "/particle rex:sebtr1~ ~ ~",
+          "/playsound items.tret1 @a[r=30]",
+          "/execute as @s at @s anchored feet run summon rex:fade1 ^10^10^5 facing ^^^1000",
+          "/execute as @s at @s anchored feet run summon rex:fade2 ^-5^10^10 facing ^^^1000",
+          "/execute as @s at @s anchored feet run summon rex:fade3 ^10^10^15 facing ^^^1000",
+          "/execute as @s at @s anchored feet run summon rex:fade4 ^-5^10^20 facing ^^^1000",
+          "/execute as @s at @s anchored feet run summon rex:fade5 ^^10^25 facing ^^^1000"
+        ],
+        "2.0": [
+          "/tp @s @e[type=rex:fade1]",
+          "/playsound items.evo1 @a[r=30]",
+          "/playsound items.tret2 @a[r=30]",
+           "/particle rex:thunderslash11",
+           "/damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=7,family=!damage] 4 lightning entity @s",
+          "/particle rex:thunderslash22",
+          "/particle rex:tppe"
+        ],
+        "2.2": [
+          "/tp @s @e[type=rex:fade2]",
+          "/particle rex:tppe",
+          "/playsound items.evo2 @a[r=30]",
+           "/particle rex:thunderslash11",
+           "/playsound items.tret2 @a[r=30]",
+           "/damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=7,family=!damage] 4 lightning entity @s",
+            "/particle rex:thunderslash22"
+        ],
+        "2.4": [
+          "/tp @s @e[type=rex:fade3]",
+          "/playsound items.evo1 @a[r=30]",
+          "/particle rex:tppe",
+          "/playsound items.tret2 @a[r=30]",
+           "/damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=7,family=!damage] 4 lightning entity @s",
+           "/particle rex:thunderslash11",
+            "/particle rex:thunderslash22"
+        ],
+        "2.6": [
+          "/tp @s @e[type=rex:fade4]",
+          "/particle rex:tppe",
+          "/playsound items.evo2 @a[r=30]",
+           "/playsound items.tret2 @a[r=30]",
+           "/damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=7,family=!damage] 4 lightning entity @s",
+           "/particle rex:thunderslash11",
+            "/particle rex:thunderslash22"
+        ],
+        "2.8": [
+          "/tp @s @e[type=rex:fade5]",
+          "/particle rex:tppe",
+           "/damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=7,family=!damage] 4 lightning entity @s",
+           "/particle rex:thunderslash11",
+            "/particle rex:thunderslash22"
+        ],
+        "3.2": [
+          "/execute at @e[type=rex:fade1] run particle rex:ptrbi",
+          "/execute at @e[type=rex:fade1] run playsound items.discharge @a[r=30]",
+          "/execute at @e[type=rex:fade1] run damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=9,family=!damage] 8 lightning entity @s"
+        ],
+        "3.5": [
+          "/execute at @e[type=rex:fade2] run particle rex:ptrbi",
+          "/execute at @e[type=rex:fade1] run playsound items.discharge @a[r=30]",
+          "/execute at @e[type=rex:fade1] run damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=9,family=!damage] 8 lightning entity @s"
+        ],
+        "3.8": [
+          "/execute at @e[type=rex:fade3] run particle rex:ptrbi",
+          "/execute at @e[type=rex:fade1] run playsound items.discharge @a[r=30]",
+          "/execute at @e[type=rex:fade1] run damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=9,family=!damage] 8 lightning entity @s"
+          ],
+        "4.1": [
+          "/execute at @e[type=rex:fade4] run particle rex:ptrbi",
+          "/execute at @e[type=rex:fade1] run playsound items.discharge @a[r=30]",
+          "/scoreboard players set @s antiattack 0",
+          "/execute at @e[type=rex:fade1] run damage @e[type=!item,type=!armor_stand,type=!xp_orb,tag=!hhb,r=9,family=!damage] 8 lightning entity @s"
+        ],
+        "8.1": [
+          "/tag @s remove hhb"
+        ],
+        "8.4": [
+          "/scoreboard players set @s cd_thunder_shiftjump 200"
+        ]
+      }
+    },
+    "animation.item.thunder4": {
+      "animation_length": 16.0,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add naga",
+          "/summon rex:kirin ^^10^15 facing ^^^1000",
+          "/effect @s slowness 13 3 true",
+          "/tag @e[type=rex:kirin] add kiri",
+          "/camera @s fade color 0 0 0",
+          "/scoreboard players set @s antiattack 3",
+          "/camera @s set minecraft:free pos ^^2^2 facing @s",
+          "/playsound items.tret1 @a[r=30]",
+          "/playanimation @s animation.evo.kirin",
+          "/title @s actionbar §l§bThe Thunder Dragon:Kirin"
+        ],
+         "0.1": [
+          "/inputpermission set @s movement disabled"
+        ],
+        "1.5": [
+          "/camera @s fade color 0 0 0",
+          "/playsound items.kirinaw @a[r=30]",
+          "/execute at @e[tag=kiri] run particle rex:ptrfiresuilebar~~~",
+          "/execute at @e[tag=kiri] run effect @e[r=30,tag=!hhb] slowness 10 3 true",
+          "/camera @s clear"
+        ],
+        "1.8": [
+          "/particle rex:ptdeluk~~~1",
+          "/inputpermission set @s movement enabled",
+          "/particle rex:ptdeluk~~~-1",
+          "/particle rex:ptdeluk~1~~",
+          "/particle rex:ptdeluk~-1~~"
+        ],
+        "3.0": [
+          "/execute at @e[tag=kiri] run particle rex:awan~~~",
+          "/execute at @e[tag=kiri] run particle rex:awan1~~~"
+        ],
+        "5.0": [
+          "/execute at @e[tag=kiri] run particle rex:petirbulat3~~-4~",
+          "/playsound items.kirin @a[r=30]"
+        ],
+        "7.0": [
+          "/execute at @e[tag=kiri] run summon rex:naga ~~40~",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "10.9": [
+          "/playsound items.bakudan @a[r=30]"
+        ],
+        "15.9": [
+          "/tag @e remove naga" 
+        ],
+        "15.95": [
+          "/scoreboard players set @s cd_thunder_ulti 700"
+        ]
+      }
+    },
+    "animation.item.thunderun": {
+      "animation_length": 0.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/effect @s speed 1 7 true",
+          "/particle rex:idlepetirl"
+        ],
+        "0.05": [
+          "/particle rex:idlepetirl"
+        ],
+        "0.1": [
+          "/particle rex:idlepetirl"
+        ],
+        "0.15": [
+          "/particle rex:idlepetirl"
+        ],
+        "0.2": [
+          "/particle rex:idlepetirl"
+        ],
+        "0.25": [
+          "/particle rex:idlepetirl"
+        ],
+         "0.29": [
+          "/effect @s speed 0 0 true"
+        ]
+      }
+    }
+  }
+}

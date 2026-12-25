@@ -1,0 +1,177 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.wings.dragonfly.default": {
+			"loop": true,
+			"bones": {
+				"leftWingA": {
+					"rotation": [0, 20, 0]
+				},
+				"leftWingB": {
+					"rotation": [0, 15, 0]
+				},
+				"rightWingA": {
+					"rotation": [0, -20, 0]
+				},
+				"rightWingB": {
+					"rotation": [0, -15, 0]
+				}
+			}
+		},
+		"animation.wings.dragonfly.idle": {
+			"loop": true
+		},
+		"animation.wings.dragonfly.flap": {
+			"loop": true,
+			"bones": {
+				"leftWingA": {
+					"rotation": [0, "Math.abs(Math.cos(q.anim_time * 360 * 4) * 90) - 15", 0]
+				},
+				"leftWingB": {
+					"rotation": [0, "Math.abs(Math.sin(q.anim_time * 360 * 4) * 90) - 15", 0]
+				},
+				"rightWingA": {
+					"rotation": [0, "-Math.abs(Math.cos(q.anim_time * 360 * 4) * 90) + 15", 0]
+				},
+				"rightWingB": {
+					"rotation": [0, "-Math.abs(Math.sin(q.anim_time * 360 * 4) * 90) + 15", 0]
+				}
+			}
+		},
+		"animation.wings.dragonfly.glide": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"leftWingA": {
+					"rotation": {
+						"0.0": [0, 20, "-(60 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.0": [0, 25, "-(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.9": [0, 20.41, "-(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"2.0": [0, 20, "-(85 * (math.max(q.head_x_rotation(0),0) / 90))"]
+					}
+				},
+				"leftWingB": {
+					"rotation": {
+						"0.0": [0, 15, "-(60 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.0": [0, 17.5, "-(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.9": [0, 15.21, "-(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"2.0": [0, 15, "-(85 * (math.max(q.head_x_rotation(0),0) / 90))"]
+					}
+				},
+				"rightWingA": {
+					"rotation": {
+						"0.0": [0, -20, "(60 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.0": [0, -25, "(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.9": [0, -20.41, "(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"2.0": [0, -20, "(85 * (math.max(q.head_x_rotation(0),0) / 90))"]
+					}
+				},
+				"rightWingB": {
+					"rotation": {
+						"0.0": [0, -15, "(60 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.0": [0, -17.5, "(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"1.9": [0, -15.21, "(85 * (math.max(q.head_x_rotation(0),0) / 90))"],
+						"2.0": [0, -15, "(85 * (math.max(q.head_x_rotation(0),0) / 90))"]
+					}
+				}
+			}
+		},
+		"animation.wings.dragonfly.fall": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"leftWingA": {
+					"rotation": {
+						"0.0": [0, 20, 0],
+						"1.0": [0, 25, 0],
+						"2.0": [0, 20, 0]
+					}
+				},
+				"leftWingB": {
+					"rotation": {
+						"0.0": [0, 15, 0],
+						"1.0": [0, 17.5, 0],
+						"2.0": [0, 15, 0]
+					}
+				},
+				"rightWingA": {
+					"rotation": {
+						"0.0": [0, -20, 0],
+						"1.0": [0, -25, 0],
+						"2.0": [0, -20, 0]
+					}
+				},
+				"rightWingB": {
+					"rotation": {
+						"0.0": [0, -15, 0],
+						"1.0": [0, -17.5, 0],
+						"2.0": [0, -15, 0]
+					}
+				}
+			}
+		},
+		"animation.wings.dragonfly.fold": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"leftWingA": {
+					"rotation": {
+						"0.0": [0, 20, 0],
+						"0.25": [-2.68036, 17.32446, -92.85109]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [-4, 2, 0]
+					}
+				},
+				"leftWingB": {
+					"rotation": {
+						"0.0": [0, 15, 0],
+						"0.25": [2.664, 14.7669, -60.3453]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [-2, 4, 0]
+					}
+				},
+				"rightWingA": {
+					"rotation": {
+						"0.0": [0, -20, 0],
+						"0.25": [2.68032, -17.32447, 93.09953]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [4, 2, 0]
+					}
+				},
+				"rightWingB": {
+					"rotation": {
+						"0.0": [0, -15, 0],
+						"0.25": [-2.66399, -14.76689, 60.34527]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.25": [2, 4, 0]
+					}
+				}
+			}
+		},
+		"animation.wings.dragonfly.hover": {
+			"loop": true,
+			"bones": {
+				"leftWingA": {
+					"rotation": [0, "Math.abs(Math.cos(q.anim_time * 360 * 4) * 90) - 15", 0]
+				},
+				"leftWingB": {
+					"rotation": [0, "Math.abs(Math.sin(q.anim_time * 360 * 4) * 90) - 15", 0]
+				},
+				"rightWingA": {
+					"rotation": [0, "-Math.abs(Math.cos(q.anim_time * 360 * 4) * 90) + 15", 0]
+				},
+				"rightWingB": {
+					"rotation": [0, "-Math.abs(Math.sin(q.anim_time * 360 * 4) * 90) + 15", 0]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.aerastudio_ca7c4a.skin.head": {
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "geometry": "geometry.head",
+      "textures": [
+        "texture.default"
+      ]
+    },
+    "controller.render.aerastudio_ca7c4a.skin": {
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "geometry": "geometry.default",
+      "textures": [
+        "texture.default"
+      ]
+    },
+    "controller.render.aerastudio_ca7c4a.skin.hair.front": {
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "geometry": "geometry.frontHair",
+      "textures": [
+        "texture.default"
+      ]
+    },
+    "controller.render.aerastudio_ca7c4a.skin.hair.back": {
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "geometry": "geometry.backHair",
+      "textures": [
+        "texture.default"
+      ]
+    },
+    "controller.render.aerastudio_ca7c4a.custom.model": {
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "geometry": "geometry.customModel",
+      "textures": [
+        "texture.model"
+      ]
+    }
+  }
+}

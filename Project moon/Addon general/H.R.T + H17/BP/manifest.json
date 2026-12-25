@@ -1,0 +1,56 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "H.R.T + H17 BP",
+    "description": "H.R.T + H17 (Star Store) — personal use",
+    "uuid": "ffd9ec5c-c460-4040-9803-4a1a81f19ca2",
+    "version": [
+      1,
+      113,
+      4
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "6ce5d7f4-355e-4790-b208-7975ac8ec035",
+      "version": [
+        1,
+        113,
+        4
+      ]
+    },
+    {
+      "description": "H.R.T 10: Wither on hit / H.R.T 11 Violin: sneak + use to play, sneak to stop",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "b04d4337-4c74-488f-902e-c8454f1ed345",
+      "version": [
+        1,
+        113,
+        4
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5b0be1e4-5777-4a0e-860b-c82e87e84edc",
+      "version": [
+        1,
+        113,
+        4
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

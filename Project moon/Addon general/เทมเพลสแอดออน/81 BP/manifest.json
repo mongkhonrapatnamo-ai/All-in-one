@@ -1,0 +1,40 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Inthi",
+		"description": "SSRSKIN",
+		"uuid": "409224b9-022a-4c5e-8eee-6ef7161f674c",
+		"version": [
+			1,
+			0,
+			0
+		],
+		"min_engine_version": [
+			1,
+			20,
+			0
+		]
+	},
+	"modules": [
+		{
+			"description": "Behavior",
+			"version": [
+				1,
+				0,
+				0
+			],
+			"uuid": "d07acee8-e442-4f75-9740-61d8ec0409ac",
+			"type": "data"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "613d8adc-0d0b-4c1d-9975-4bde1b1e54da",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+	]
+}

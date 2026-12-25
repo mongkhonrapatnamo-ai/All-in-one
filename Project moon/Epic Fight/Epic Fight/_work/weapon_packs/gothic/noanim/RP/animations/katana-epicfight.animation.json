@@ -1,0 +1,62 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.katana-epicfight.katana-f-main-hand": {
+      "loop": true,
+      "bones": {
+        "katana-offhand-body": {
+          "scale": 0
+        },
+        "katana-main-1": {
+          "rotation": [
+            -43.7434,
+            -72.109,
+            -20.2511
+          ],
+          "position": [
+            8.42889,
+            -4.42583,
+            -9.21391
+          ]
+        },
+        "katana-main-body-1": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.katana-epicfight.katana-t-main-hand": {
+      "loop": true,
+      "bones": {
+        "katana-offhand-body": {
+          "scale": 0
+        },
+        "katana-main": {
+          "position": [
+            6,
+            -15.52296,
+            -0.87653
+          ]
+        },
+        "katana-main-body-1": {
+          "rotation": [
+            0,
+            0,
+            25
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "katana-main-1": {
+          "position": [
+            15.5,
+            -1,
+            7
+          ]
+        }
+      }
+    }
+  }
+}

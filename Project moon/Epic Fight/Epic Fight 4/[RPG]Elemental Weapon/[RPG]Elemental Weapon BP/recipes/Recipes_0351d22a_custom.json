@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_f6724297"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "CAD",
+      "E  "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:netherite_sword",
+        "data": 0
+      },
+      "B": {
+        "item": "element:plague",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:potion",
+        "data": 25
+      },
+      "D": {
+        "item": "minecraft:netherite_ingot",
+        "data": 0
+      },
+      "E": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:plaguevo",
+      "count": 1
+    }
+  }
+}

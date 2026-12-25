@@ -1,0 +1,46 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:der",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/der"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 7, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1
+			},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [5, 8],
+				"facing_camera_mode": "lookat_y",
+				"uv": {
+					"texture_width": 960,
+					"texture_height": 192,
+					"flipbook": {
+						"base_UV": [768, 0],
+						"size_UV": [192, 192],
+						"step_UV": [-192, 0],
+						"frames_per_second": 15,
+						"max_frame": 13
+					}
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [0.19608, 0.03922, 0.2902, 1]
+			}
+		}
+	}
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_3c16a53d"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " A ",
+      "BCD",
+      " E "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:netherite_block",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:fireball",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_axe",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:blue_ice",
+        "data": 0
+      },
+      "E": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:double",
+      "count": 1
+    }
+  }
+}

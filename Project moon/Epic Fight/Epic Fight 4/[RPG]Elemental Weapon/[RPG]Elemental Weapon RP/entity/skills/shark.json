@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rex:shark",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "default": "textures/entity/skills/shark"
+      },
+      "geometry": {
+        "default": "geometry.shark"
+      },
+      "particle_effects": {
+        "hitwata": "rex:hitwata",
+        "hitwat": "rex:hitwat"
+      },
+      "scripts": {
+        "animate": [
+          "move",
+          {
+              "move": "query.is_moving"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.shark.ndelep"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

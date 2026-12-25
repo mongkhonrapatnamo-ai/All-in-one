@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "starstore:skin_h1_tg5bvs",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/starstore_skin/h1_tg5bvs"
+      },
+      "geometry": {
+        "default": "geometry.starstore.skin.arms.slim.nohead",
+        "frontHair": "geometry.starstore.skin.hair.front",
+        "backHair": "geometry.starstore.skin.hair.back"
+      },
+      "render_controllers": [
+        "controller.render.starstore.skin",
+        "controller.render.starstore.skin.hair.front",
+        "controller.render.starstore.skin.hair.back"
+      ]
+    }
+  }
+}

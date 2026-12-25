@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "nerinaskin BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "2eec80b1-8575-45ff-aa48-950199aa3411",
+    "version": [
+      1,
+      0,
+      40
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "Behavior",
+      "version": [
+        1,
+        0,
+        40
+      ],
+      "uuid": "d95ce1a1-5c71-4cb2-9215-1d5cff5197eb",
+      "type": "data"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f62a42e0-907c-4bd2-8b2e-b06bdec121ec",
+      "version": [
+        1,
+        0,
+        40
+      ]
+    }
+  ]
+}

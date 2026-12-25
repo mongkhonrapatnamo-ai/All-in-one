@@ -1,0 +1,17 @@
+// สร้างโดย tools/build_lance_throw.py — render controller กลางของ projectile (หอก Lance / ลูกธนู)
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.mb_projectile": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

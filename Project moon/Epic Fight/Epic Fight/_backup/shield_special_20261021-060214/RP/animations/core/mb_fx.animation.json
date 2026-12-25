@@ -1,0 +1,373 @@
+// สร้างโดย tools/build_fx.py — ห้ามแก้มือ (แก้ตาราง ATTACK/SKILL/SOUNDS ในสคริปต์แล้วรันใหม่)
+// คลิป "เอฟเฟกต์" ไม่มี bone มีแต่คีย์ sound_effects / particle_effects — เวลา = วินาทีในคลิปตี/สกิลของผู้ใช้
+// ชื่อย่อเสียง mb_<id> -> sound_effects ใน player.entity.json -> mb.s.<id> ใน sound_definitions.json
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.fx_axe_1": {
+			"animation_length": 0.95,
+			"sound_effects": {
+				"0.5": {
+					"effect": "mb_slish2"
+				},
+				"0.7": {
+					"effect": "mb_darknslash3"
+				}
+			}
+		},
+		"animation.mb.fx_axe_2": {
+			"animation_length": 0.45,
+			"sound_effects": {
+				"0.1": {
+					"effect": "mb_slish3"
+				}
+			}
+		},
+		"animation.mb.fx_axe_3": {
+			"animation_length": 1.05,
+			"sound_effects": {
+				"0.1": {
+					"effect": "mb_slish2"
+				},
+				"0.9": {
+					"effect": "mb_hand"
+				}
+			},
+			"particle_effects": {
+				"0.875": {
+					"effect": "mb_axe_hit3",
+					"locator": "mb_axe_ground"
+				}
+			}
+		},
+		"animation.mb.fx_dag_1": {
+			"animation_length": 0.65,
+			"sound_effects": {
+				"0.35": {
+					"effect": "mb_darknslash1"
+				}
+			}
+		},
+		"animation.mb.fx_dag_2": {
+			"animation_length": 0.45,
+			"sound_effects": {
+				"0.2": {
+					"effect": "mb_darknslash2"
+				}
+			}
+		},
+		"animation.mb.fx_dag_3": {
+			"animation_length": 0.45,
+			"sound_effects": {
+				"0.2": {
+					"effect": "mb_darknslash1"
+				}
+			}
+		},
+		"animation.mb.fx_dag_4": {
+			"animation_length": 0.75,
+			"sound_effects": {
+				"0.35": {
+					"effect": "mb_darknslash2"
+				},
+				"0.5": {
+					"effect": "mb_darknslash1"
+				}
+			}
+		},
+		"animation.mb.fx_kat_1": {
+			"animation_length": 0.35,
+			"sound_effects": {
+				"0.05": {
+					"effect": "mb_kat1"
+				}
+			}
+		},
+		"animation.mb.fx_kat_2": {
+			"animation_length": 0.95,
+			"sound_effects": {
+				"0.2": {
+					"effect": "mb_kat1"
+				},
+				"0.6": {
+					"effect": "mb_kat2_2"
+				}
+			}
+		},
+		"animation.mb.fx_kat_3": {
+			"animation_length": 0.75,
+			"sound_effects": {
+				"0.45": {
+					"effect": "mb_kat3"
+				}
+			}
+		},
+		"animation.mb.fx_kat_draw": {
+			"animation_length": 0.45,
+			"sound_effects": {
+				"0.05": {
+					"effect": "mb_kat1"
+				}
+			}
+		},
+		"animation.mb.fx_spear_1": {
+			"animation_length": 0.65,
+			"sound_effects": {
+				"0.2": {
+					"effect": "mb_ds_evo1"
+				}
+			}
+		},
+		"animation.mb.fx_spear_2": {
+			"animation_length": 0.65,
+			"sound_effects": {
+				"0.3": {
+					"effect": "mb_ds_evo2"
+				}
+			}
+		},
+		"animation.mb.fx_spear_3": {
+			"animation_length": 1.25,
+			"sound_effects": {
+				"0.7": {
+					"effect": "mb_ds_leaf"
+				}
+			}
+		},
+		"animation.mb.fx_yk_1": {
+			"animation_length": 0.55,
+			"sound_effects": {
+				"0.05": {
+					"effect": "mb_yk_kat1"
+				}
+			}
+		},
+		"animation.mb.fx_yk_2": {
+			"animation_length": 0.95,
+			"sound_effects": {
+				"0.2": {
+					"effect": "mb_yk_kat1"
+				},
+				"0.6": {
+					"effect": "mb_yk_kat2_2"
+				}
+			}
+		},
+		"animation.mb.fx_yk_3": {
+			"animation_length": 0.75,
+			"sound_effects": {
+				"0.45": {
+					"effect": "mb_yk_kat3"
+				}
+			}
+		},
+		"animation.mb.fx_gt_1": {
+			"animation_length": 0.95,
+			"sound_effects": {
+				"0.5": {
+					"effect": "mb_gt_slish2"
+				},
+				"0.7": {
+					"effect": "mb_gt_darknslash3"
+				}
+			}
+		},
+		"animation.mb.fx_gt_2": {
+			"animation_length": 0.45,
+			"sound_effects": {
+				"0.1": {
+					"effect": "mb_gt_slish3"
+				}
+			}
+		},
+		"animation.mb.fx_gt_3": {
+			"animation_length": 0.9,
+			"sound_effects": {
+				"0.05": {
+					"effect": "mb_gt_slish2"
+				},
+				"0.45": {
+					"effect": "mb_gt_slish3"
+				}
+			},
+			"particle_effects": {
+				"0.05": [
+					{
+						"effect": "mb_gt_wind_arc",
+						"locator": "mb_gt_core"
+					},
+					{
+						"effect": "mb_gt_wind_streak",
+						"locator": "mb_gt_core"
+					},
+					{
+						"effect": "mb_gt_wind_trail",
+						"locator": "mb_gt_tip"
+					}
+				],
+				"0.2": {
+					"effect": "mb_gt_wind_trail",
+					"locator": "mb_gt_tip"
+				},
+				"0.35": {
+					"effect": "mb_gt_wind_trail",
+					"locator": "mb_gt_tip"
+				},
+				"0.5": {
+					"effect": "mb_gt_wind_trail",
+					"locator": "mb_gt_tip"
+				},
+				"0.65": {
+					"effect": "mb_gt_wind_trail",
+					"locator": "mb_gt_tip"
+				},
+				"0.68": {
+					"effect": "mb_gt_wind_gust",
+					"locator": "mb_gt_core"
+				}
+			}
+		},
+		"animation.mb.fx_skill_1": {
+			"animation_length": 1.4,
+			"sound_effects": {
+				"0.5": {
+					"effect": "mb_slish2"
+				},
+				"0.6": {
+					"effect": "mb_darknslash3"
+				}
+			}
+		},
+		"animation.mb.fx_skill_7": {
+			"animation_length": 2.25,
+			"sound_effects": {
+				"0.6": {
+					"effect": "mb_kat0916"
+				},
+				"1.0": {
+					"effect": "mb_katdash"
+				},
+				"1.55": {
+					"effect": "mb_kat1"
+				}
+			}
+		},
+		"animation.mb.fx_skill_8": {
+			"animation_length": 1.75,
+			"sound_effects": {
+				"0.2": {
+					"effect": "mb_kat1"
+				},
+				"0.6": {
+					"effect": "mb_kat2_2"
+				}
+			}
+		},
+		"animation.mb.fx_skill_9": {
+			"animation_length": 2.85,
+			"sound_effects": {
+				"0.5": {
+					"effect": "mb_kat_slish2"
+				},
+				"2.0": {
+					"effect": "mb_sheathe"
+				}
+			}
+		},
+		"animation.mb.fx_skill_12": {
+			"animation_length": 4.45,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_ds_s3"
+				}
+			}
+		},
+		"animation.mb.fx_skill_13": {
+			"animation_length": 2.5,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_yk_s1"
+				}
+			}
+		},
+		"animation.mb.fx_skill_14": {
+			"animation_length": 3.15,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_yk_s2"
+				}
+			}
+		},
+		"animation.mb.fx_skill_15": {
+			"animation_length": 5.98,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_yk_s3"
+				}
+			}
+		},
+		"animation.mb.fx_skill_19": {
+			"animation_length": 1.6,
+			"sound_effects": {}
+		},
+		"animation.mb.fx_skill_20": {
+			"animation_length": 5.6,
+			"sound_effects": {}
+		},
+		"animation.mb.fx_skill_21": {
+			"animation_length": 4.6,
+			"sound_effects": {}
+		},
+		"animation.mb.fx_skill_22": {
+			"animation_length": 1.75,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_gs_s1"
+				}
+			}
+		},
+		"animation.mb.fx_skill_23": {
+			"animation_length": 1.6,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_gs_s2"
+				}
+			}
+		},
+		"animation.mb.fx_skill_24": {
+			"animation_length": 5.98,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_gs_s3"
+				}
+			}
+		},
+		"animation.mb.fx_skill_25": {
+			"animation_length": 2.15,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_sh_s1"
+				}
+			}
+		},
+		"animation.mb.fx_skill_26": {
+			"animation_length": 2.15,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_sh_s2"
+				}
+			}
+		},
+		"animation.mb.fx_skill_27": {
+			"animation_length": 5.65,
+			"sound_effects": {
+				"0.0": {
+					"effect": "mb_sh_s3"
+				},
+				"5.0": {
+					"effect": "mb_sh_boom"
+				}
+			}
+		}
+	}
+}

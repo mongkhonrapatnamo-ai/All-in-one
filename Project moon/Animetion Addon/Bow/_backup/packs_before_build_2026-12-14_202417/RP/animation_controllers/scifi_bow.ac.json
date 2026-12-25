@@ -1,0 +1,202 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.scifi_bow.item": {
+      "initial_state": "start",
+      "states": {
+        "start": {
+          "animations": [
+            "hide"
+          ],
+          "transitions": [
+            {
+              "fp_hold": "v.scifi_bow_mode == 1"
+            },
+            {
+              "fp_draw": "v.scifi_bow_mode == 2"
+            },
+            {
+              "back": "v.scifi_bow_mode == 3"
+            },
+            {
+              "hidden": "v.scifi_bow_mode == 4"
+            },
+            {
+              "tp_hold": "v.scifi_bow_mode == 5"
+            },
+            {
+              "tp_draw": "v.scifi_bow_mode == 6"
+            }
+          ]
+        },
+        "fp_hold": {
+          "animations": [
+            "first_person_hold",
+            "no_bolt"
+          ],
+          "transitions": [
+            {
+              "fp_draw": "v.scifi_bow_mode == 2"
+            },
+            {
+              "back": "v.scifi_bow_mode == 3"
+            },
+            {
+              "hidden": "v.scifi_bow_mode == 4"
+            },
+            {
+              "tp_hold": "v.scifi_bow_mode == 5"
+            },
+            {
+              "tp_draw": "v.scifi_bow_mode == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "fp_draw": {
+          "animations": [
+            "first_person_draw",
+            "pull"
+          ],
+          "transitions": [
+            {
+              "fp_hold": "v.scifi_bow_mode == 1"
+            },
+            {
+              "back": "v.scifi_bow_mode == 3"
+            },
+            {
+              "hidden": "v.scifi_bow_mode == 4"
+            },
+            {
+              "tp_hold": "v.scifi_bow_mode == 5"
+            },
+            {
+              "tp_draw": "v.scifi_bow_mode == 6"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "back": {
+          "animations": [
+            "back",
+            "no_bolt"
+          ],
+          "transitions": [
+            {
+              "fp_hold": "v.scifi_bow_mode == 1"
+            },
+            {
+              "fp_draw": "v.scifi_bow_mode == 2"
+            },
+            {
+              "hidden": "v.scifi_bow_mode == 4"
+            },
+            {
+              "tp_hold": "v.scifi_bow_mode == 5"
+            },
+            {
+              "tp_draw": "v.scifi_bow_mode == 6"
+            }
+          ]
+        },
+        "hidden": {
+          "animations": [
+            "hide"
+          ],
+          "transitions": [
+            {
+              "fp_hold": "v.scifi_bow_mode == 1"
+            },
+            {
+              "fp_draw": "v.scifi_bow_mode == 2"
+            },
+            {
+              "back": "v.scifi_bow_mode == 3"
+            },
+            {
+              "tp_hold": "v.scifi_bow_mode == 5"
+            },
+            {
+              "tp_draw": "v.scifi_bow_mode == 6"
+            }
+          ]
+        },
+        "tp_hold": {
+          "animations": [
+            "third_person_hold",
+            "no_bolt"
+          ],
+          "transitions": [
+            {
+              "fp_hold": "v.scifi_bow_mode == 1"
+            },
+            {
+              "fp_draw": "v.scifi_bow_mode == 2"
+            },
+            {
+              "back": "v.scifi_bow_mode == 3"
+            },
+            {
+              "hidden": "v.scifi_bow_mode == 4"
+            },
+            {
+              "tp_draw": "v.scifi_bow_mode == 6"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "tp_draw": {
+          "animations": [
+            "third_person_draw",
+            "pull"
+          ],
+          "transitions": [
+            {
+              "fp_hold": "v.scifi_bow_mode == 1"
+            },
+            {
+              "fp_draw": "v.scifi_bow_mode == 2"
+            },
+            {
+              "back": "v.scifi_bow_mode == 3"
+            },
+            {
+              "hidden": "v.scifi_bow_mode == 4"
+            },
+            {
+              "tp_hold": "v.scifi_bow_mode == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.scifi_bow.back_item": {
+      "initial_state": "back",
+      "states": {
+        "back": {
+          "animations": [
+            "back",
+            "no_bolt"
+          ],
+          "transitions": [
+            {
+              "hidden": "c.is_first_person"
+            }
+          ]
+        },
+        "hidden": {
+          "animations": [
+            "hide"
+          ],
+          "transitions": [
+            {
+              "back": "!c.is_first_person"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

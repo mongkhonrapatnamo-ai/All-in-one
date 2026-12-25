@@ -1,0 +1,43 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:watais",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/ngew"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 20,
+				"max_particles": 100
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.,1) "
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation_rate": 250
+			},
+			"minecraft:particle_initial_speed": 3,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["3+(v.particle_age*30)", "3+(v.particle_age*30)"],
+				"facing_camera_mode": "lookat_direction"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age",
+					"gradient": {
+						"0.1": "#2B0090FB",
+						"0.38": "#005ABAFF"
+					}
+				}
+			}
+		}
+	}
+}

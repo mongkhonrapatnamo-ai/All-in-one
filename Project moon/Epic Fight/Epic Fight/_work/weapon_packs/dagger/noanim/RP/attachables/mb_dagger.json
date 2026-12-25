@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      // identifier ต้องตรงกับ id ของไอเทมใน BP/items/ เป๊ะ ๆ
+      // (15 ก.ย. เคยเขียน "mb:katana" ทั้งที่ไอเทมชื่อ mb:onimaru_kunitsuna -> โมเดลดาบยาวไม่ขึ้นเลย)
+      "identifier": "mb:dagger",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/dagger-epicfight",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.dagger-epicfight"
+      },
+      // ===================== ท่าถือ (แพตเทิร์น SYLVANIS AXE) =====================
+      //  ไม่มี animation controller / ไม่มีท่าสกิล — เลือกคลิปตรง ๆ จาก 2 อย่าง
+      //     c.item_slot        'main_hand' = มือหลัก -> ชุดในมือ / อื่น ๆ = มือซ้าย -> ชุดสะพายหลัง
+      //     c.is_first_person  มุมมองที่ 1 / ที่ 3
+      //  คลิป f_*/t_* เป็นของผู้ใช้ (Blockbench export ทับได้เลย)
+      //  off_hide เป็นของเรา: ซ่อน "ชุดในมือ" ทีละกระดูกตอนอาวุธอยู่มือซ้าย
+      //     เพราะชิ้นที่เกาะ leftArm/body ถูกยกขึ้นเป็นกระดูกรากแล้ว ไม่ได้เป็นลูกของ
+      //     dagger-main อีกต่อไป -> คลิปของผู้ใช้ที่สั่ง scale 0 ที่ dagger-main ซ่อนไม่ครบ
+      //     (สร้างโดย tools/build_weapon_models.py)
+      "animations": {
+        "f_main": "animation.dagger-epicfight.dagger-f-main-hand",
+        "t_main": "animation.dagger-epicfight.dagger-t-main-hand",
+        "f_off": "animation.dagger-epicfight.dagger-f-off-hand",
+        "t_off": "animation.dagger-epicfight.dagger-t-off-hand",
+        "off_hide": "animation.mb.dagger_off_hide",
+        "invis": "animation.mb.dagger_invis"
+      },
+      "scripts": {
+        "animate": [
+          { "f_main": "c.is_first_person && c.item_slot == 'main_hand'" },
+          { "t_main": "!c.is_first_person && c.item_slot == 'main_hand'" },
+          { "f_off": "c.is_first_person && c.item_slot != 'main_hand'" },
+          { "t_off": "!c.is_first_person && c.item_slot != 'main_hand'" },
+          { "off_hide": "c.item_slot != 'main_hand'" },
+          { "invis": "q.is_invisible" }
+        ]
+      },
+      "render_controllers": [ "controller.render.mb_weapon" ]
+    }
+  }
+}

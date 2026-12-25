@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    // ตัวสลับท่าโล่ — โครงเดียวกับ controller.animation.shield.wield ของเกมเป๊ะ ๆ
+    //
+    //  *** ห้ามเปลี่ยนเงื่อนไขข้างล่างให้ไปอ่าน variable.* ***
+    //  เงื่อนไขใน transitions ถูกประเมินคนละจังหวะกับ pre_animation
+    //  ตัวแปรที่ตั้งไว้ใน pre_animation จะยังไม่มีค่าตอน transition ทำงาน
+    //  สถานะจะไม่เคยถูกเข้าเลย และไม่ขึ้น error ใน content log ด้วย
+    //  -> ต้องเขียน query.* ลงไปตรง ๆ แบบนี้เท่านั้น
+    //  (โล่ของเกมก็ใช้ query.blocking ตรง ๆ / แพ็ก Hide Wear ก็ใช้ q.is_sneaking ตรง ๆ)
+    //
+    //  เงื่อนไขกางโล่ = "q.is_sneaking || q.blocking"
+    //    is_sneaking = ย่อค้าง (ตัวหลัก)
+    //    blocking    = คลิกขวาค้าง (ไอเทมตั้ง use_animation = block ไว้)
+    //  ต้องตรงกับ GUARD.bySneak / GUARD.byUse ฝั่งสคริปต์ใน BP/scripts/guard.js
+    //  อยากปิดท่ากางตอนย่อ = ลบ "q.is_sneaking || " ออกจากทั้ง 2 ที่ข้างล่าง
+    //
+    //  หมายเหตุ: มุมมองบุคคลที่สามมีท่าเดียว (wield_third_person) ทั้งตอนกางและไม่กาง
+    //  เหมือนโล่ของเกมเป๊ะ ๆ — ของเกมได้ท่ากางที่คนอื่นเห็นมาจากอนิเมชันแขนผู้เล่น
+    //  ไม่ได้มาจากตัวโล่ ถ้าไปขยับตัวโล่เองโล่จะหลุดลอยออกจากมือ
+    "controller.animation.mb_shield.wield": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            { "wield_main_hand_first_person": "c.item_slot == 'main_hand'" },
+            { "wield_off_hand_first_person": "c.item_slot != 'main_hand'" }
+          ],
+          "transitions": [
+            { "third_person": "!c.is_first_person" },
+            { "blocking": "q.is_sneaking || q.blocking" }
+          ]
+        },
+
+        "blocking": {
+          "animations": [
+            { "wield_main_hand_first_person_block": "c.item_slot == 'main_hand'" },
+            { "wield_off_hand_first_person_block": "c.item_slot != 'main_hand'" }
+          ],
+          "transitions": [
+            { "third_person": "!c.is_first_person" },
+            { "default": "!(q.is_sneaking || q.blocking)" }
+          ]
+        },
+
+        "third_person": {
+          "animations": [ "wield_third_person" ],
+          "transitions": [
+            { "default": "c.is_first_person" }
+          ]
+        }
+      }
+    }
+  }
+}

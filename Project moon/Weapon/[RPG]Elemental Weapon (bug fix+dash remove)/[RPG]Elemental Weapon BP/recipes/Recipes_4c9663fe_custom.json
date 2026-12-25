@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_c409b5a7"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " AB",
+      " C ",
+      "D  "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:netherite_block",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:end_crystal",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_sword",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:dark",
+      "count": 1
+    }
+  }
+}

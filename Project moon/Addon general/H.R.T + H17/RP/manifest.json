@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "H.R.T + H17 RP",
+    "description": "H.R.T + H17 (Star Store) — personal use",
+    "uuid": "5b0be1e4-5777-4a0e-860b-c82e87e84edc",
+    "version": [
+      1,
+      113,
+      4
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny RP",
+      "type": "resources",
+      "uuid": "82e32545-de15-4cd5-96c5-fcc8a3d1b810",
+      "version": [
+        1,
+        113,
+        4
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ffd9ec5c-c460-4040-9803-4a1a81f19ca2",
+      "version": [
+        1,
+        113,
+        4
+      ]
+    }
+  ]
+}

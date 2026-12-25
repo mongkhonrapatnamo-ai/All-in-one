@@ -1,0 +1,68 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:hujanacid",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/chy"
+			}
+		},
+		"events": {
+			"event": {
+				"particle_effect": {
+					"effect": "rex:tetes",
+					"type": "emitter"
+				}
+			},
+			"event2": {
+				"particle_effect": {
+					"effect": "rex:perr",
+					"type": "emitter"
+				}
+			},
+			"event1": {
+				"particle_effect": {
+					"effect": "rex:acidcloud",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 100,
+				"max_particles": 200
+			},
+			"minecraft:emitter_lifetime_looping": {
+				"active_time": 9
+			},
+			"minecraft:emitter_lifetime_events": {
+				"creation_event": "event1"
+			},
+			"minecraft:emitter_shape_disc": {
+				"offset": [0, 30, 0],
+				"radius": 16,
+				"direction": [0, -1, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1
+			},
+			"minecraft:particle_lifetime_events": {
+				"expiration_event": ["event", "event2"]
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": 900
+			},
+			"minecraft:particle_initial_speed": 30,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0.13, 3],
+				"facing_camera_mode": "lookat_y"
+			},
+			"minecraft:particle_motion_collision": {},
+			"minecraft:particle_appearance_tinting": {
+				"color": [0.01961, 0.48235, 0, 1]
+			}
+		}
+	}
+}

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "mb.na.gt_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/guitar_s1_cut200",
+          "volume": 0.45,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gt_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/guitar_s2_cut350",
+          "volume": 0.45,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.gt_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/guitar_s3_cut350",
+          "volume": 0.45,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

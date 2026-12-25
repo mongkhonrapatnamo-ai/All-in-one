@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "nerinaskin RP",
+    "description": "Moonveil bunny RP",
+    "uuid": "f62a42e0-907c-4bd2-8b2e-b06bdec121ec",
+    "version": [
+      1,
+      0,
+      40
+    ],
+    "min_engine_version": [
+      1,
+      16,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "makebytppslimskin",
+      "type": "resources",
+      "uuid": "85932f7c-f965-4c34-90c5-eb774b7dafa5",
+      "version": [
+        1,
+        0,
+        40
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2eec80b1-8575-45ff-aa48-950199aa3411",
+      "version": [
+        1,
+        0,
+        40
+      ]
+    }
+  ]
+}

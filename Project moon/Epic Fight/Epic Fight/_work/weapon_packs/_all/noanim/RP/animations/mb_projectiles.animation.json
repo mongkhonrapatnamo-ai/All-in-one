@@ -1,0 +1,30 @@
+// สร้างโดย tools/build_lance_throw.py — ท่าของ projectile (หอก Lance / ลูกธนู) — bone ชื่อ body
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.projectile_fly": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "-q.target_x_rotation",
+            "-q.target_y_rotation",
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.mb.lance_stuck": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "q.property('mb:pitch')",
+            "q.property('mb:yaw') - q.body_y_rotation",
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

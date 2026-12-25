@@ -1,0 +1,1631 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt_violin.hide_third_person": {
+			"loop": true,
+			"bones": {
+				"violin": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.hrt.violin_start": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -19.5179)",
+							"variable.is_first_person ? 0.0 : (-this + 23.7696)",
+							"variable.is_first_person ? 0.0 : (-this + 19.1826)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 76.5323)",
+							"variable.is_first_person ? 0.0 : (-this + 35.6536)",
+							"variable.is_first_person ? 0.0 : (-this + 45.2828)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -0.3915795396)",
+							"variable.is_first_person ? 0.0 : (-this + -1.8570799076)",
+							"variable.is_first_person ? 0.0 : (-this + -1.3093431418)"
+						]
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 127.6796)",
+							"variable.is_first_person ? 0.0 : (-this + 21.2771)",
+							"variable.is_first_person ? 0.0 : (-this + 75.7033)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.4962442539)",
+							"variable.is_first_person ? 0.0 : (-this + -1.4823720134)",
+							"variable.is_first_person ? 0.0 : (-this + -0.6570559308)"
+						]
+					}
+				},
+				"bow_bend": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							2.5004,
+							-9.6393,
+							-112.7463
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.2891342532,
+							-0.0815892937,
+							0.0069996481
+						]
+					}
+				},
+				"violin_bend": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							72.7621,
+							-30.1997,
+							171.2474
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.3816568964,
+							-1.8865550199,
+							-1.8937152025
+						]
+					},
+					"scale": [
+						1.0,
+						1.0,
+						1.0
+					]
+				}
+			}
+		},
+		"animation.hrt.violin_loop": {
+			"loop": true,
+			"animation_length": 1.0,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -19.5179)",
+							"variable.is_first_person ? 0.0 : (-this + 23.7696)",
+							"variable.is_first_person ? 0.0 : (-this + 19.1826)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -19.52)",
+							"variable.is_first_person ? 0.0 : (-this + 23.77)",
+							"variable.is_first_person ? 0.0 : (-this + 19.18)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -19.5179)",
+							"variable.is_first_person ? 0.0 : (-this + 23.7696)",
+							"variable.is_first_person ? 0.0 : (-this + 19.1826)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 76.5323)",
+							"variable.is_first_person ? 0.0 : (-this + 35.6536)",
+							"variable.is_first_person ? 0.0 : (-this + 45.2828)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 76.53)",
+							"variable.is_first_person ? 0.0 : (-this + 35.65)",
+							"variable.is_first_person ? 0.0 : (-this + 45.28)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 76.5323)",
+							"variable.is_first_person ? 0.0 : (-this + 35.6536)",
+							"variable.is_first_person ? 0.0 : (-this + 45.2828)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.3915795396)",
+							"variable.is_first_person ? 0.0 : (-this + -1.8570799076)",
+							"variable.is_first_person ? 0.0 : (-this + -1.3093431418)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -0.39)",
+							"variable.is_first_person ? 0.0 : (-this + -1.86)",
+							"variable.is_first_person ? 0.0 : (-this + -1.31)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.3915795396)",
+							"variable.is_first_person ? 0.0 : (-this + -1.8570799076)",
+							"variable.is_first_person ? 0.0 : (-this + -1.3093431418)"
+						]
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 127.6796)",
+							"variable.is_first_person ? 0.0 : (-this + 21.2771)",
+							"variable.is_first_person ? 0.0 : (-this + 75.7033)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 115.1796)",
+							"variable.is_first_person ? 0.0 : (-this + 21.2771)",
+							"variable.is_first_person ? 0.0 : (-this + 75.7033)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 127.6796)",
+							"variable.is_first_person ? 0.0 : (-this + 21.2771)",
+							"variable.is_first_person ? 0.0 : (-this + 75.7033)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.4962442539)",
+							"variable.is_first_person ? 0.0 : (-this + -1.4823720134)",
+							"variable.is_first_person ? 0.0 : (-this + -0.6570559308)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.5)",
+							"variable.is_first_person ? 0.0 : (-this + -1.48)",
+							"variable.is_first_person ? 0.0 : (-this + -0.66)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.4962442539)",
+							"variable.is_first_person ? 0.0 : (-this + -1.4823720134)",
+							"variable.is_first_person ? 0.0 : (-this + -0.6570559308)"
+						]
+					}
+				},
+				"bow_bend": {
+					"rotation": {
+						"0.0": [
+							2.5004,
+							-9.6393,
+							-112.7463
+						],
+						"0.5": [
+							2.4681,
+							2.8491,
+							-112.2046
+						],
+						"1.0": [
+							2.5004,
+							-9.6393,
+							-112.7463
+						]
+					},
+					"position": {
+						"0.0": [
+							0.2891342532,
+							-0.0815892937,
+							0.0069996481
+						],
+						"0.5": [
+							0.29,
+							-0.08,
+							0.01
+						],
+						"1.0": [
+							0.2891342532,
+							-0.0815892937,
+							0.0069996481
+						]
+					}
+				},
+				"violin_bend": {
+					"rotation": {
+						"0.0": [
+							72.7621,
+							-30.1997,
+							171.2474
+						],
+						"0.5": [
+							72.76,
+							-30.2,
+							171.25
+						],
+						"1.0": [
+							72.7621,
+							-30.1997,
+							171.2474
+						]
+					},
+					"position": {
+						"0.0": [
+							0.3816568964,
+							-1.8865550199,
+							-1.8937152025
+						],
+						"0.5": [
+							0.38,
+							-1.89,
+							-1.89
+						],
+						"1.0": [
+							0.3816568964,
+							-1.8865550199,
+							-1.8937152025
+						]
+					},
+					"scale": [
+						0.9,
+						0.9,
+						0.9
+					]
+				}
+			}
+		},
+		"animation.hrt.violin_end": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -19.5179)",
+							"variable.is_first_person ? 0.0 : (-this + 23.7696)",
+							"variable.is_first_person ? 0.0 : (-this + 19.1826)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 76.5323)",
+							"variable.is_first_person ? 0.0 : (-this + 35.6536)",
+							"variable.is_first_person ? 0.0 : (-this + 45.2828)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.3915795396)",
+							"variable.is_first_person ? 0.0 : (-this + -1.8570799076)",
+							"variable.is_first_person ? 0.0 : (-this + -1.3093431418)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 127.6796)",
+							"variable.is_first_person ? 0.0 : (-this + 21.2771)",
+							"variable.is_first_person ? 0.0 : (-this + 75.7033)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.4962442539)",
+							"variable.is_first_person ? 0.0 : (-this + -1.4823720134)",
+							"variable.is_first_person ? 0.0 : (-this + -0.6570559308)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"bow_bend": {
+					"rotation": {
+						"0.0": [
+							2.5004,
+							-9.6393,
+							-112.7463
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.2891342532,
+							-0.0815892937,
+							0.0069996481
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"violin_bend": {
+					"rotation": {
+						"0.0": [
+							72.7621,
+							-30.1997,
+							171.2474
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.3816568964,
+							-1.8865550199,
+							-1.8937152025
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"scale": [
+						0.9,
+						0.9,
+						0.9
+					]
+				}
+			}
+		},
+		"animation.hrt.violin_bend_start": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -23.61)",
+							"variable.is_first_person ? 0.0 : (-this + 19.46)",
+							"variable.is_first_person ? 0.0 : (-this + 5.69)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"PLeftArm1": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							43.2437,
+							25.6838,
+							-36.0698
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							-1.4264187572,
+							-2.5121957821,
+							-0.6291721461
+						]
+					}
+				},
+				"PLeftArm2": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							32.5,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"PRightArm1": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							97.1692,
+							38.3457,
+							72.6353
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							-0.2340501132,
+							-0.5000163041,
+							-2.8037808976
+						]
+					}
+				},
+				"PRightArm2": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							42.5,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"bow_bend": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							-92.5
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"violin_bend": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							157.0019,
+							-60.8523,
+							103.4468
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							-0.8835679359,
+							-2.0243782685,
+							-1.2224645108
+						]
+					},
+					"scale": [
+						1.0,
+						1.0,
+						1.0
+					]
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + 24.56)",
+							"variable.is_first_person ? 0.0 : (-this + 7.89)",
+							"variable.is_first_person ? 0.0 : (-this + 14.69)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + 49.24)",
+							"variable.is_first_person ? 0.0 : (-this + 15.6)",
+							"variable.is_first_person ? 0.0 : (-this + 29.56)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + 74.08)",
+							"variable.is_first_person ? 0.0 : (-this + 23.03)",
+							"variable.is_first_person ? 0.0 : (-this + 44.51)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + 99.03)",
+							"variable.is_first_person ? 0.0 : (-this + 30.18)",
+							"variable.is_first_person ? 0.0 : (-this + 59.35)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 123.9)",
+							"variable.is_first_person ? 0.0 : (-this + 37.15)",
+							"variable.is_first_person ? 0.0 : (-this + 73.85)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + -0.047)",
+							"variable.is_first_person ? 0.0 : (-this + -0.103)",
+							"variable.is_first_person ? 0.0 : (-this + -0.563)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + -0.096)",
+							"variable.is_first_person ? 0.0 : (-this + -0.206)",
+							"variable.is_first_person ? 0.0 : (-this + -1.125)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + -0.145)",
+							"variable.is_first_person ? 0.0 : (-this + -0.308)",
+							"variable.is_first_person ? 0.0 : (-this + -1.687)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + -0.194)",
+							"variable.is_first_person ? 0.0 : (-this + -0.41)",
+							"variable.is_first_person ? 0.0 : (-this + -2.25)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -0.244)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.812)"
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + 12.54)",
+							"variable.is_first_person ? 0.0 : (-this + 4.95)",
+							"variable.is_first_person ? 0.0 : (-this + -7.29)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + 25.07)",
+							"variable.is_first_person ? 0.0 : (-this + 9.95)",
+							"variable.is_first_person ? 0.0 : (-this + -14.68)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + 37.57)",
+							"variable.is_first_person ? 0.0 : (-this + 15.02)",
+							"variable.is_first_person ? 0.0 : (-this + -22.14)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + 50.04)",
+							"variable.is_first_person ? 0.0 : (-this + 20.19)",
+							"variable.is_first_person ? 0.0 : (-this + -29.67)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + -0.285)",
+							"variable.is_first_person ? 0.0 : (-this + -0.502)",
+							"variable.is_first_person ? 0.0 : (-this + -0.126)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + -0.571)",
+							"variable.is_first_person ? 0.0 : (-this + -1.005)",
+							"variable.is_first_person ? 0.0 : (-this + -0.252)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + -0.856)",
+							"variable.is_first_person ? 0.0 : (-this + -1.507)",
+							"variable.is_first_person ? 0.0 : (-this + -0.378)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + -1.141)",
+							"variable.is_first_person ? 0.0 : (-this + -2.01)",
+							"variable.is_first_person ? 0.0 : (-this + -0.503)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -1.426)",
+							"variable.is_first_person ? 0.0 : (-this + -2.512)",
+							"variable.is_first_person ? 0.0 : (-this + -0.629)"
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt.violin_bend_loop": {
+			"loop": true,
+			"animation_length": 1.0,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -23.61)",
+							"variable.is_first_person ? 0.0 : (-this + 19.46)",
+							"variable.is_first_person ? 0.0 : (-this + 5.69)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -23.61)",
+							"variable.is_first_person ? 0.0 : (-this + 19.46)",
+							"variable.is_first_person ? 0.0 : (-this + 5.69)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -23.61)",
+							"variable.is_first_person ? 0.0 : (-this + 19.46)",
+							"variable.is_first_person ? 0.0 : (-this + 5.69)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"PLeftArm1": {
+					"rotation": {
+						"0.0": [
+							43.2437,
+							25.6838,
+							-36.0698
+						],
+						"0.5": [
+							43.24,
+							25.68,
+							-36.07
+						],
+						"1.0": [
+							43.2437,
+							25.6838,
+							-36.0698
+						]
+					},
+					"position": {
+						"0.0": [
+							-1.4264187572,
+							-2.5121957821,
+							-0.6291721461
+						],
+						"0.5": [
+							-1.43,
+							-2.51,
+							-0.63
+						],
+						"1.0": [
+							-1.4264187572,
+							-2.5121957821,
+							-0.6291721461
+						]
+					}
+				},
+				"PLeftArm2": {
+					"rotation": {
+						"0.0": [
+							32.5,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							32.5,
+							0.0,
+							0.0
+						],
+						"1.0": [
+							32.5,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"1.0": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"PRightArm1": {
+					"rotation": {
+						"0.0": [
+							97.1692,
+							38.3457,
+							72.6353
+						],
+						"0.5": [
+							72.1692,
+							38.3457,
+							72.6353
+						],
+						"1.0": [
+							97.1692,
+							38.3457,
+							72.6353
+						]
+					},
+					"position": {
+						"0.0": [
+							-0.2340501132,
+							-0.5000163041,
+							-2.8037808976
+						],
+						"0.5": [
+							-0.23,
+							-0.5,
+							-2.8
+						],
+						"1.0": [
+							-0.2340501132,
+							-0.5000163041,
+							-2.8037808976
+						]
+					}
+				},
+				"PRightArm2": {
+					"rotation": {
+						"0.0": [
+							42.5,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							57.5,
+							0.0,
+							0.0
+						],
+						"1.0": [
+							42.5,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"1.0": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"bow_bend": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							-92.5
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							-92.5
+						],
+						"1.0": [
+							0.0,
+							0.0,
+							-92.5
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"1.0": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"violin_bend": {
+					"rotation": {
+						"0.0": [
+							157.0019,
+							-60.8523,
+							103.4468
+						],
+						"0.5": [
+							157.0,
+							-60.85,
+							103.45
+						],
+						"1.0": [
+							157.0019,
+							-60.8523,
+							103.4468
+						]
+					},
+					"position": {
+						"0.0": [
+							-0.8835679359,
+							-2.0243782685,
+							-1.2224645108
+						],
+						"0.5": [
+							-0.88,
+							-2.02,
+							-1.22
+						],
+						"1.0": [
+							-0.8835679359,
+							-2.0243782685,
+							-1.2224645108
+						]
+					},
+					"scale": [
+						0.9,
+						0.9,
+						0.9
+					]
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 123.9)",
+							"variable.is_first_person ? 0.0 : (-this + 37.15)",
+							"variable.is_first_person ? 0.0 : (-this + 73.85)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + 120.91)",
+							"variable.is_first_person ? 0.0 : (-this + 37.09)",
+							"variable.is_first_person ? 0.0 : (-this + 74.03)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + 117.95)",
+							"variable.is_first_person ? 0.0 : (-this + 37.03)",
+							"variable.is_first_person ? 0.0 : (-this + 74.22)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + 115.0)",
+							"variable.is_first_person ? 0.0 : (-this + 36.98)",
+							"variable.is_first_person ? 0.0 : (-this + 74.43)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + 112.09)",
+							"variable.is_first_person ? 0.0 : (-this + 36.94)",
+							"variable.is_first_person ? 0.0 : (-this + 74.65)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 109.19)",
+							"variable.is_first_person ? 0.0 : (-this + 36.91)",
+							"variable.is_first_person ? 0.0 : (-this + 74.89)"
+						],
+						"0.6": [
+							"variable.is_first_person ? 0.0 : (-this + 112.09)",
+							"variable.is_first_person ? 0.0 : (-this + 36.94)",
+							"variable.is_first_person ? 0.0 : (-this + 74.65)"
+						],
+						"0.7": [
+							"variable.is_first_person ? 0.0 : (-this + 115.0)",
+							"variable.is_first_person ? 0.0 : (-this + 36.98)",
+							"variable.is_first_person ? 0.0 : (-this + 74.43)"
+						],
+						"0.8": [
+							"variable.is_first_person ? 0.0 : (-this + 117.95)",
+							"variable.is_first_person ? 0.0 : (-this + 37.03)",
+							"variable.is_first_person ? 0.0 : (-this + 74.22)"
+						],
+						"0.9": [
+							"variable.is_first_person ? 0.0 : (-this + 120.91)",
+							"variable.is_first_person ? 0.0 : (-this + 37.09)",
+							"variable.is_first_person ? 0.0 : (-this + 74.03)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 123.9)",
+							"variable.is_first_person ? 0.0 : (-this + 37.15)",
+							"variable.is_first_person ? 0.0 : (-this + 73.85)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.244)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.812)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + -0.243)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.811)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + -0.243)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.81)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + -0.242)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.81)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + -0.241)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.809)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -0.24)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.808)"
+						],
+						"0.6": [
+							"variable.is_first_person ? 0.0 : (-this + -0.241)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.809)"
+						],
+						"0.7": [
+							"variable.is_first_person ? 0.0 : (-this + -0.242)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.81)"
+						],
+						"0.8": [
+							"variable.is_first_person ? 0.0 : (-this + -0.243)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.81)"
+						],
+						"0.9": [
+							"variable.is_first_person ? 0.0 : (-this + -0.243)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.811)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.244)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.812)"
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.46)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.46)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.6": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.46)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.7": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.8": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.9": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -1.426)",
+							"variable.is_first_person ? 0.0 : (-this + -2.512)",
+							"variable.is_first_person ? 0.0 : (-this + -0.629)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + -1.427)",
+							"variable.is_first_person ? 0.0 : (-this + -2.512)",
+							"variable.is_first_person ? 0.0 : (-this + -0.629)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + -1.428)",
+							"variable.is_first_person ? 0.0 : (-this + -2.511)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + -1.429)",
+							"variable.is_first_person ? 0.0 : (-this + -2.511)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + -1.429)",
+							"variable.is_first_person ? 0.0 : (-this + -2.51)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -1.43)",
+							"variable.is_first_person ? 0.0 : (-this + -2.51)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.6": [
+							"variable.is_first_person ? 0.0 : (-this + -1.429)",
+							"variable.is_first_person ? 0.0 : (-this + -2.51)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.7": [
+							"variable.is_first_person ? 0.0 : (-this + -1.429)",
+							"variable.is_first_person ? 0.0 : (-this + -2.511)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.8": [
+							"variable.is_first_person ? 0.0 : (-this + -1.428)",
+							"variable.is_first_person ? 0.0 : (-this + -2.511)",
+							"variable.is_first_person ? 0.0 : (-this + -0.63)"
+						],
+						"0.9": [
+							"variable.is_first_person ? 0.0 : (-this + -1.427)",
+							"variable.is_first_person ? 0.0 : (-this + -2.512)",
+							"variable.is_first_person ? 0.0 : (-this + -0.629)"
+						],
+						"1.0": [
+							"variable.is_first_person ? 0.0 : (-this + -1.426)",
+							"variable.is_first_person ? 0.0 : (-this + -2.512)",
+							"variable.is_first_person ? 0.0 : (-this + -0.629)"
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt.violin_bend_end": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -23.61)",
+							"variable.is_first_person ? 0.0 : (-this + 19.46)",
+							"variable.is_first_person ? 0.0 : (-this + 5.69)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"PLeftArm1": {
+					"rotation": {
+						"0.0": [
+							43.2437,
+							25.6838,
+							-36.0698
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-1.4264187572,
+							-2.5121957821,
+							-0.6291721461
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"PLeftArm2": {
+					"rotation": {
+						"0.0": [
+							32.5,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"PRightArm1": {
+					"rotation": {
+						"0.0": [
+							97.1692,
+							38.3457,
+							72.6353
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-0.2340501132,
+							-0.5000163041,
+							-2.8037808976
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"PRightArm2": {
+					"rotation": {
+						"0.0": [
+							42.5,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"bow_bend": {
+					"rotation": {
+						"0.0": [
+							0.0,
+							0.0,
+							-92.5
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"violin_bend": {
+					"rotation": {
+						"0.0": [
+							157.0019,
+							-60.8523,
+							103.4468
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-0.8835679359,
+							-2.0243782685,
+							-1.2224645108
+						],
+						"0.5": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"scale": [
+						0.9,
+						0.9,
+						0.9
+					]
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 123.9)",
+							"variable.is_first_person ? 0.0 : (-this + 37.15)",
+							"variable.is_first_person ? 0.0 : (-this + 73.85)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + 99.03)",
+							"variable.is_first_person ? 0.0 : (-this + 30.18)",
+							"variable.is_first_person ? 0.0 : (-this + 59.35)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + 74.08)",
+							"variable.is_first_person ? 0.0 : (-this + 23.03)",
+							"variable.is_first_person ? 0.0 : (-this + 44.51)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + 49.24)",
+							"variable.is_first_person ? 0.0 : (-this + 15.6)",
+							"variable.is_first_person ? 0.0 : (-this + 29.56)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + 24.56)",
+							"variable.is_first_person ? 0.0 : (-this + 7.89)",
+							"variable.is_first_person ? 0.0 : (-this + 14.69)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -0.244)",
+							"variable.is_first_person ? 0.0 : (-this + -0.51)",
+							"variable.is_first_person ? 0.0 : (-this + -2.812)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + -0.194)",
+							"variable.is_first_person ? 0.0 : (-this + -0.41)",
+							"variable.is_first_person ? 0.0 : (-this + -2.25)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + -0.145)",
+							"variable.is_first_person ? 0.0 : (-this + -0.308)",
+							"variable.is_first_person ? 0.0 : (-this + -1.687)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + -0.096)",
+							"variable.is_first_person ? 0.0 : (-this + -0.206)",
+							"variable.is_first_person ? 0.0 : (-this + -1.125)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + -0.047)",
+							"variable.is_first_person ? 0.0 : (-this + -0.103)",
+							"variable.is_first_person ? 0.0 : (-this + -0.563)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + 62.47)",
+							"variable.is_first_person ? 0.0 : (-this + 25.47)",
+							"variable.is_first_person ? 0.0 : (-this + -37.25)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + 50.04)",
+							"variable.is_first_person ? 0.0 : (-this + 20.19)",
+							"variable.is_first_person ? 0.0 : (-this + -29.67)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + 37.57)",
+							"variable.is_first_person ? 0.0 : (-this + 15.02)",
+							"variable.is_first_person ? 0.0 : (-this + -22.14)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + 25.07)",
+							"variable.is_first_person ? 0.0 : (-this + 9.95)",
+							"variable.is_first_person ? 0.0 : (-this + -14.68)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + 12.54)",
+							"variable.is_first_person ? 0.0 : (-this + 4.95)",
+							"variable.is_first_person ? 0.0 : (-this + -7.29)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					},
+					"position": {
+						"0.0": [
+							"variable.is_first_person ? 0.0 : (-this + -1.426)",
+							"variable.is_first_person ? 0.0 : (-this + -2.512)",
+							"variable.is_first_person ? 0.0 : (-this + -0.629)"
+						],
+						"0.1": [
+							"variable.is_first_person ? 0.0 : (-this + -1.141)",
+							"variable.is_first_person ? 0.0 : (-this + -2.01)",
+							"variable.is_first_person ? 0.0 : (-this + -0.503)"
+						],
+						"0.2": [
+							"variable.is_first_person ? 0.0 : (-this + -0.856)",
+							"variable.is_first_person ? 0.0 : (-this + -1.507)",
+							"variable.is_first_person ? 0.0 : (-this + -0.378)"
+						],
+						"0.3": [
+							"variable.is_first_person ? 0.0 : (-this + -0.571)",
+							"variable.is_first_person ? 0.0 : (-this + -1.005)",
+							"variable.is_first_person ? 0.0 : (-this + -0.252)"
+						],
+						"0.4": [
+							"variable.is_first_person ? 0.0 : (-this + -0.285)",
+							"variable.is_first_person ? 0.0 : (-this + -0.502)",
+							"variable.is_first_person ? 0.0 : (-this + -0.126)"
+						],
+						"0.5": [
+							"variable.is_first_person ? 0.0 : (-this + -0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)",
+							"variable.is_first_person ? 0.0 : (-this + 0.0)"
+						]
+					}
+				}
+			}
+		}
+	}
+}

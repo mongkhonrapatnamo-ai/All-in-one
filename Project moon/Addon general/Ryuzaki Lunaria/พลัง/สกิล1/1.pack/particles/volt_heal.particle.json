@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:volt_heal",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/volt_heal_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 4
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.3
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": ["(0.3 + variable.particle_random_1 * 0.75) * math.cos(variable.particle_random_2 * 360)", "0.9 + variable.particle_random_3 * 1.0", "(0.3 + variable.particle_random_1 * 0.75) * math.sin(variable.particle_random_2 * 360)"],
+				"direction": [0, 1, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.65, 1.0)"
+			},
+			"minecraft:particle_initial_speed": "math.random(1.4, 2.6)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 1.6
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.55 + variable.particle_random_4 * 0.42", "0.55 + variable.particle_random_4 * 0.42"],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 12,
+					"texture_height": 12,
+					"uv": [0, 0],
+					"uv_size": [12, 12]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": ["(v.particle_age / v.particle_lifetime >= 1.00) ? 0.941 : ((v.particle_age / v.particle_lifetime >= 0.50) ? math.lerp(0.961, 0.941, (v.particle_age / v.particle_lifetime - 0.50) / 0.50) : (v.particle_age / v.particle_lifetime >= 0.50) ? 0.961 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.941, 0.961, (v.particle_age / v.particle_lifetime - 0.00) / 0.50) : 0.941))", "(v.particle_age / v.particle_lifetime >= 1.00) ? 0.863 : ((v.particle_age / v.particle_lifetime >= 0.50) ? math.lerp(0.945, 0.863, (v.particle_age / v.particle_lifetime - 0.50) / 0.50) : (v.particle_age / v.particle_lifetime >= 0.50) ? 0.945 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.894, 0.945, (v.particle_age / v.particle_lifetime - 0.00) / 0.50) : 0.894))", "(v.particle_age / v.particle_lifetime >= 1.00) ? 0.000 : ((v.particle_age / v.particle_lifetime >= 0.50) ? math.lerp(0.439, 0.000, (v.particle_age / v.particle_lifetime - 0.50) / 0.50) : (v.particle_age / v.particle_lifetime >= 0.50) ? 0.439 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.659, 0.439, (v.particle_age / v.particle_lifetime - 0.00) / 0.50) : 0.659))", 1]
+			}
+		}
+	}
+}

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "mb.na.yk_s1": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/yume_katana_s1_cut1400",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.yk_s2": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/yume_katana_s2_cut600",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "mb.na.yk_s3": {
+      "category": "player",
+      "max_distance": 24.0,
+      "__use_legacy_max_distance": true,
+      "sounds": [
+        {
+          "name": "sounds/mb/na/yume_katana_s3_cut600",
+          "volume": 0.4,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

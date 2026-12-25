@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - Onimaru Kunitsuna [BP]",
+    "description": "Epic Fight katana + wardrobe",
+    "uuid": "b8847523-7eb9-45b6-a7e6-d361d80f8bcd",
+    "version": [
+      1,
+      0,
+      65
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "73bc9066-5a4a-4792-bc39-5a950aa0d8c2",
+      "version": [
+        1,
+        0,
+        65
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "844f7c70-ae5a-4734-ad4b-0287c217dd02",
+      "version": [
+        1,
+        0,
+        65
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Wardrobe menu (ย้ายมาจาก Clothes-Ex)"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

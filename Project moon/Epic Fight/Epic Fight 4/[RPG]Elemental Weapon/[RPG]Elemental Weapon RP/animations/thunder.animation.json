@@ -1,0 +1,454 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.thunder.chidori": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 5.25,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.75": [43.49069, 11.00072, 10.26078],
+						"2.9": [43.49, 11, 10.26],
+						"3.0": [17.34907, -12.53648, -1.46864]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.75": [0, -3, -8],
+						"2.9": [0, -3, -8],
+						"3.0": [0, -1, -3]
+					}
+				},
+				"RightArm": {
+					"rotation": {
+						"0.5": [0, 0, 0],
+						"0.75": [-59.65473, -14.76689, -2.66399],
+						"2.9": [-59.65, -14.77, -2.66],
+						"3.0": [-87.63885, 18.94654, 10.76936]
+					},
+					"position": {
+						"0.5": [0, 0, 0],
+						"0.75": [0.97284, -1.97776, -3.33797],
+						"2.9": [0.97, -1.98, -3.34]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.5": [0, 0, 0],
+						"0.75": [-27.40216, 26.66839, 40.88579],
+						"2.9": [-27.4, 26.67, 40.89],
+						"3.0": [60.06484, 18.99735, 7.46982]
+					},
+					"position": {
+						"0.5": [0, 0, 0],
+						"0.75": [-2.21183, -1.60795, -1.23382],
+						"2.9": [-2.21, -1.61, -1.23],
+						"3.0": [-0.21, -1.61, -1.23]
+					}
+				},
+				"meh": {
+					"rotation": [0, 0, 0],
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.8333": [-5, 0, 0],
+						"2.85": [-5, 0, 0],
+						"3.0167": [-5, 8, -2]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"0.9": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"0.9833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.05": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.1167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.2": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.3": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.35": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.3833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.45": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.5333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.6": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.6667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.7167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.75": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.8": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.85": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.9": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"1.95": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.0167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.1": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.1667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.2333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.2833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.3167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.3667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.4167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.4667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.5": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.5667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.65": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.7167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.7833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.8667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.9167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"2.9667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.0167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.0667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.1333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.2167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.2833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.35": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.4": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.4333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.4833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.5333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.5833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.6167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.6833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.7667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.8333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.9": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.95": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"3.9833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.0333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.0833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.1333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.1833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.3333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.4": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.4667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.5167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.55": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.6": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.65": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.7": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.7333": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.8": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.8833": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"4.95": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.0167": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.0667": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.1": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.15": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.2": {
+					"effect": "cidori",
+					"locator": "meh"
+				},
+				"5.25": {
+					"effect": "cidori",
+					"locator": "meh"
+				}
+			}
+		},
+		"animation.thunder.idle": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": [-74.29906, -31.77203, 47.57094]
+				},
+				"LeftArm": {
+					"rotation": [-141.64145, 25.56373, -58.30496]
+				}
+			}
+		},
+		"animation.thunder.sneak_walk": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": [-64.71336, -20.20435, 26.01349]
+				},
+				"LeftArm": {
+					"rotation": [-65.70495, 25.01686, -25.31665]
+				},
+				"root_item": {
+					"rotation": [179.65875, 0.0835, -177.52481]
+				}
+			}
+		},
+		"animation.thunder.run": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"Body": {
+					"rotation": [25, 0, 0],
+					"position": [0, -2.53571, -5.43785]
+				},
+				"RightArm": {
+					"rotation": [59.79887, -3.45533, 6.66067]
+				},
+				"LeftArm": {
+					"rotation": [44.79887, 3.45533, -6.66067]
+				}
+			}
+		},
+		"animation.thunder.walk": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": [-1.58383, -1.10677, 6.60184]
+				},
+				"LeftArm": {
+					"rotation": [0, 0, -5]
+				}
+			}
+		},
+		"animation.thunder.sneak": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": [-76.42125, -11.14485, 38.66901]
+				},
+				"LeftArm": {
+					"rotation": [-77.43147, 12.27659, -43.64293]
+				},
+				"root_item": {
+					"rotation": [179.65875, 0.0835, -177.52481]
+				}
+			}
+		}
+	}
+}

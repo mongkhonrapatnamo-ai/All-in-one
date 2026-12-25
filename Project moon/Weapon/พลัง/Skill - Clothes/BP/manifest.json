@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "สกิลตัวละคร ผูกกับโมเดลที่เลือก by Moonveil bunny",
+    "name": "Moonveil bunny - Skill BP",
+    "uuid": "287ead09-04bf-427c-bd13-fc9d06156811",
+    "version": [
+      0,
+      0,
+      103
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "ขอบคุณที่ใช้บริการนะคะ by Moonveil bunny",
+      "type": "data",
+      "uuid": "d8e03389-2086-4e8f-9a72-f24ac92479e4",
+      "version": [
+        0,
+        0,
+        103
+      ]
+    },
+    {
+      "description": "ระบบสกิล",
+      "type": "script",
+      "uuid": "ecbd7026-5d3f-4f78-9d60-e0f5fb3baa82",
+      "version": [
+        0,
+        0,
+        103
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "03ba041b-44fa-459d-bf93-0542f5e69c39",
+      "version": [
+        0,
+        0,
+        103
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny"
+    ]
+  }
+}

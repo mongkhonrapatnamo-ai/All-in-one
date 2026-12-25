@@ -1,0 +1,83 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "ewings:demon_wings",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false
+        },
+        "component_groups": { "despawn": { "minecraft:instant_despawn": {} } },
+        "components": {
+            "minecraft:type_family": { "family": [ "demon_wings", "inanimate" ] },
+            "minecraft:environment_sensor": {
+                "triggers": [
+                    {
+                        "event": "demon_wings_0",
+                        "filters": {
+                            "test": "has_biome_tag",
+                            "value": "crimson_forest"
+                        }
+                    },
+                    {
+                        "event": "demon_wings_1",
+                        "filters": {
+                            "test": "has_biome_tag",
+                            "value": "warped_forest"
+                        }
+                    },
+                    {
+                        "event": "demon_wings_2",
+                        "filters": {
+                            "test": "is_biome",
+                            "value": "the_end"
+                        }
+                    },
+                    {
+                        "event": "despawn",
+                        "filters": {
+                            "any": [
+                                {
+                                    "test": "has_biome_tag",
+                                    "operator": "not",
+                                    "value": "crimson_forest"
+                                },
+                                {
+                                    "test": "has_biome_tag",
+                                    "operator": "not",
+                                    "value": "warped_forest"
+                                },
+                                {
+                                    "test": "is_biome",
+                                    "operator": "not",
+                                    "value": "the_end"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "events": {
+            "despawn": { "add": { "component_groups": [ "despawn" ] } },
+            "demon_wings_0": {
+                "sequence": [
+                    { "queue_command": { "command": "loot spawn ~~~ loot \"wings/demon_wings_0\"" } },
+                    { "add": { "component_groups": [ "despawn" ] } }
+                ]
+            },
+            "demon_wings_1": {
+                "sequence": [
+                    { "queue_command": { "command": "loot spawn ~~~ loot \"wings/demon_wings_1\"" } },
+                    { "add": { "component_groups": [ "despawn" ] } }
+                ]
+            },
+            "demon_wings_2": {
+                "sequence": [
+                    { "queue_command": { "command": "loot spawn ~~~ loot \"wings/demon_wings_2\"" } },
+                    { "add": { "component_groups": [ "despawn" ] } }
+                ]
+            }
+        }
+    }
+}

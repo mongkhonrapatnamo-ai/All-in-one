@@ -1,0 +1,82 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.grimoir.loop": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"alf": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"1.0": [0, 2, 0],
+						"2.0": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.grimoir.tpp": {
+			"loop": "hold_on_last_frame"
+		},
+		"animation.grimoir.attack": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": {
+						"0.0": [-3.91686, 57.4145, 85.35435],
+						"0.2083": [-34.6722, -48.23324, -38.34161]
+					}
+				}
+			}
+		},
+		"animation.grimoir.gp": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": {
+						"0.0": [-152.5, 0, 0],
+						"0.25": [-30, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.grimoir.skill1": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5417,
+			"override_previous_animation": true,
+			"bones": {
+				"RightArm": {
+					"rotation": {
+						"0.0": [-90, -72.5, 0],
+						"0.2917": [-90, 37.5, 0],
+						"0.4583": [0, 90, 90]
+					}
+				},
+				"LeftArm": {
+					"rotation": {
+						"0.1667": [0, 0, 0],
+						"0.3333": [30, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.grimoir.fpp": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"Head": {
+					"position": [115.99501, 108.88673, 86.31245]
+				},
+				"alf": {
+					"rotation": [34.06391, -63.86971, -104.61147],
+					"position": [0.35598, -8.69639, 11.60159]
+				},
+				"bone": {
+					"position": [0, 0, -121]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,53 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.fairy_wings",
+				"texture_width": 48,
+				"texture_height": 100,
+				"visible_bounds_width": 9,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 15, -1]
+				},
+				{
+					"name": "rightWingA",
+					"parent": "body",
+					"pivot": [0, 10, 2],
+					"cubes": [
+						{"origin": [0, -10, 2], "size": [48, 50, 0], "uv": [0, 0], "mirror": true}
+					]
+				},
+				{
+					"name": "rightWingB",
+					"parent": "body",
+					"pivot": [1, 10, 2],
+					"cubes": [
+						{"origin": [0, -10, 2], "size": [48, 50, 0], "uv": [0, 50], "mirror": true}
+					]
+				},
+				{
+					"name": "leftWingA",
+					"parent": "body",
+					"pivot": [0, 10, 2],
+					"cubes": [
+						{"origin": [-48, -10, 2], "size": [48, 50, 0], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "leftWingB",
+					"parent": "body",
+					"pivot": [-1, 10, 2],
+					"cubes": [
+						{"origin": [-48, -10, 2], "size": [48, 50, 0], "uv": [0, 50]}
+					]
+				}
+			]
+		}
+	]
+}

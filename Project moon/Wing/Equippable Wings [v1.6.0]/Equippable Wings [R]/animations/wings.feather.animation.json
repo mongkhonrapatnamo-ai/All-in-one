@@ -1,0 +1,528 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.wings.feather.default": {
+			"loop": true
+		},
+		"animation.wings.feather.idle": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1,
+			"bones": {
+				"body": {
+					"scale": 1.2
+				},
+				"leftWingA": {
+					"rotation": [0, -12.5, 7.5],
+					"position": [0, 0, -1]
+				},
+				"leftWingB": {
+					"rotation": [-7.5, -7.5, -47.5]
+				},
+				"leftWingC": {
+					"rotation": [0, 0, 27.5]
+				},
+				"lfc0": {
+					"rotation": [0, 0, -32.5]
+				},
+				"lfc1": {
+					"rotation": [0, 0, -55]
+				},
+				"lfc3": {
+					"rotation": [0, -2.5, 2.5]
+				},
+				"lfa0": {
+					"rotation": [0, 0, -10]
+				},
+				"lfa1": {
+					"rotation": [0, 0, -17.5]
+				},
+				"lfa2": {
+					"rotation": [0, 0, -25]
+				},
+				"lfb3": {
+					"rotation": [0, 0, -2.5]
+				},
+				"lfb0": {
+					"rotation": [0, 0, 20]
+				},
+				"lfb1": {
+					"rotation": [0, 0, 15]
+				},
+				"lfb2": {
+					"rotation": [0, 0, 12.5]
+				},
+				"lfc2": {
+					"rotation": [0, 0, -72.5]
+				},
+				"rightWingA": {
+					"rotation": [0, 12.5, -7.5],
+					"position": [0, 0, -1]
+				},
+				"rightWingB": {
+					"rotation": [-7.5, 7.5, 47.5]
+				},
+				"rightWingC": {
+					"rotation": [0, 0, -27.5]
+				},
+				"rfc0": {
+					"rotation": [0, 0, 32.5]
+				},
+				"rfc1": {
+					"rotation": [0, 0, 55]
+				},
+				"rfc2": {
+					"rotation": [0, 0, 72.5]
+				},
+				"rfc3": {
+					"rotation": [0, 2.5, -2.5]
+				},
+				"rfb0": {
+					"rotation": [0, 0, -20]
+				},
+				"rfb1": {
+					"rotation": [0, 0, -15]
+				},
+				"rfb2": {
+					"rotation": [0, 0, -12.5]
+				},
+				"rfb3": {
+					"rotation": [0, 0, 2.5]
+				},
+				"rfa0": {
+					"rotation": [0, 0, 10]
+				},
+				"rfa1": {
+					"rotation": [0, 0, 17.5]
+				},
+				"rfa2": {
+					"rotation": [0, 0, 25]
+				}
+			}
+		},
+		"animation.wings.feather.glide": {
+			"loop": true,
+			"bones": {
+				"lfc0": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"lfc1": {
+					"rotation": ["-math.sin(q.anim_time * 360) * 0.25", 0, 0]
+				},
+				"lfc3": {
+					"rotation": [0, "math.sin(q.anim_time * 360) * 1 - 5", 0]
+				},
+				"lfa2": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb3": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb0": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb1": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb2": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfc2": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"rfc0": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"rfc1": {
+					"rotation": ["-math.sin(q.anim_time * 360) * 0.25", 0, 0]
+				},
+				"rfc2": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"rfc3": {
+					"rotation": [0, "-math.sin(q.anim_time * 360) * 1 + 5", 0]
+				},
+				"rfb0": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfb1": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfb2": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfb3": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfa2": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"leftWingB": {
+					"rotation": [0, -10, 0]
+				},
+				"rightWingC": {
+					"rotation": [0, 10, 0]
+				},
+				"leftWingA": {
+					"rotation": [0, 0, "(60 * (math.max(q.head_x_rotation(0),0) / 90))"]
+				},
+				"rightWingA": {
+					"rotation": [0, 0, "-(60 * (math.max(q.head_x_rotation(0),0) / 90))"]
+				}
+			}
+		},
+		"animation.wings.feather.fall": {
+			"loop": true,
+			"bones": {
+				"leftWingA": {
+					"rotation": ["26.0762 - this", "-21.7693 - this", "4.0947 - this"],
+					"position": [0, 0, -1]
+				},
+				"leftWingB": {
+					"rotation": ["35 - this", "-7.5 - this", "-47.5 - this"]
+				},
+				"leftWingC": {
+					"rotation": ["15 - this", "10 - this", "27.5 - this"]
+				},
+				"lfc0": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"lfc1": {
+					"rotation": ["-math.sin(q.anim_time * 360) * 0.25", 0, 0]
+				},
+				"lfc3": {
+					"rotation": [0, "math.sin(q.anim_time * 360) * 1", 0]
+				},
+				"lfa2": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb3": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb0": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb1": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfb2": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"lfc2": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"rightWingA": {
+					"rotation": ["26.0762 - this", "21.7693 - this", "-4.0947 - this"],
+					"position": [0, 0, -1]
+				},
+				"rightWingB": {
+					"rotation": ["35 - this", "7.5 - this", "47.5 - this"]
+				},
+				"rightWingC": {
+					"rotation": ["15 - this", "-10 - this", "-27.5 - this"]
+				},
+				"rfc0": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"rfc1": {
+					"rotation": ["-math.sin(q.anim_time * 360) * 0.25", 0, 0]
+				},
+				"rfc2": {
+					"rotation": ["math.sin(q.anim_time * 360) * 1", 0, 0]
+				},
+				"rfc3": {
+					"rotation": [0, "-math.sin(q.anim_time * 360) * 1", 0]
+				},
+				"rfb0": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfb1": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfb2": {
+					"rotation": ["Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfb3": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"rfa2": {
+					"rotation": ["-Math.sin(q.anim_time * (180 * 8)) * 0.75", 0, 0]
+				},
+				"body": {
+					"position": [0, 0, 2]
+				}
+			}
+		},
+		"animation.wings.feather.fold": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.707,
+			"bones": {
+				"leftWingA": {
+					"rotation": [-5.76112, -16.50973, 58.02693],
+					"position": [0, 1, -1]
+				},
+				"leftWingB": {
+					"rotation": [-19.85037, -9.6107, -128.22182]
+				},
+				"leftWingC": {
+					"rotation": [19.71975, -3.40487, 139.40804],
+					"position": [0, -0.8, 0]
+				},
+				"lfa0": {
+					"rotation": [0, 0, -27.5]
+				},
+				"lfa1": {
+					"rotation": [0, 0, -45]
+				},
+				"lfa2": {
+					"rotation": [-9.85108, -1.72794, -54.85108]
+				},
+				"lfb0": {
+					"rotation": [10, 0, 71.5],
+					"position": [0, 0, 0.01]
+				},
+				"lfb1": {
+					"rotation": [0, 0, 95]
+				},
+				"lfb2": {
+					"rotation": [0, 0, 80]
+				},
+				"lfb3": {
+					"rotation": [0, 0, 65]
+				},
+				"lfc0": {
+					"rotation": [0, 0, -45],
+					"position": [0, 0, 0.1]
+				},
+				"lfc1": {
+					"rotation": [0, 0, -62.5],
+					"position": [0, 0, 0.01]
+				},
+				"lfc2": {
+					"rotation": [0, 0, -82.5],
+					"position": [0, 0, 0.01]
+				},
+				"lfc3": {
+					"rotation": [0, 0, 0]
+				},
+				"rightWingA": {
+					"rotation": [-5.76111, 16.50973, -58.02688],
+					"position": [0, 1, -1]
+				},
+				"rightWingB": {
+					"rotation": [-19.85039, 9.61066, 128.22181]
+				},
+				"rightWingC": {
+					"rotation": [19.71975, 3.40487, -139.40804],
+					"position": [0, -0.8, 0]
+				},
+				"body": {
+					"scale": 1.2
+				},
+				"rfc0": {
+					"rotation": [0, 0, 45],
+					"position": [0, 0, 0.1]
+				},
+				"rfc1": {
+					"rotation": [0, 0, 62.5],
+					"position": [0, 0, 0.01]
+				},
+				"rfc2": {
+					"rotation": [0, 0, 82.5],
+					"position": [0, 0, 0.01]
+				},
+				"rfc3": {
+					"rotation": [0, 0, 0]
+				},
+				"rfb0": {
+					"rotation": [10, 0, -71.5],
+					"position": [0, 0, 0.01]
+				},
+				"rfb1": {
+					"rotation": [0, 0, -92.5]
+				},
+				"rfb2": {
+					"rotation": [0, 0, -80]
+				},
+				"rfb3": {
+					"rotation": [0, 0, -65]
+				},
+				"rfa0": {
+					"rotation": [0, 0, 27.5]
+				},
+				"rfa1": {
+					"rotation": [0, 0, 45]
+				},
+				"rfa2": {
+					"rotation": [-9.85108, 1.72794, 54.85108]
+				}
+			}
+		},
+		"animation.wings.feather.flap": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"leftWingA": {
+					"rotation": {
+						"0.0": [-7.5, "-75 + 20", 0],
+						"0.5": [7.5, "0 + 20", 0],
+						"1.0": [-7.5, "-75 + 20", 0]
+					}
+				},
+				"leftWingB": {
+					"rotation": {
+						"0.0": ["-5 + 7.5", "22.5 + 7.5", 0],
+						"0.0833": ["0 + 7.5", "-35 + 7.5", 0],
+						"0.5": ["-7.5 + 7.5", "20 + 7.5", 0],
+						"0.5833": ["-22.5 + 7.5", "45 + 7.5", 0],
+						"1.0": ["-5 + 7.5", "22.5 + 7.5", 0]
+					}
+				},
+				"leftWingC": {
+					"rotation": {
+						"0.0": [12.5, 32, 0],
+						"0.0833": [12.5, 32, 0],
+						"0.1667": [0, -35, 0],
+						"0.5": [0, 0, 0],
+						"0.5833": [12.5, 12.5, 0],
+						"0.6667": [12.5, 32, 0],
+						"1.0": [12.5, 32, 0]
+					}
+				},
+				"rightWingA": {
+					"rotation": {
+						"0.0": [-7.5, "75 - 20", 0],
+						"0.5": [7.5, "0 - 20", 0],
+						"1.0": [-7.5, "75 - 20", 0]
+					}
+				},
+				"rightWingB": {
+					"rotation": {
+						"0.0": ["-5 + 7.5", "-22.5 - 7.5", 0],
+						"0.0833": ["0 + 7.5", "35 - 7.5", 0],
+						"0.5": ["-7.5 + 7.5", "-20 - 7.5", 0],
+						"0.5833": ["-20 + 7.5", "-45 - 7.5", 0],
+						"1.0": ["-5 + 7.5", "-22.5 - 7.5", 0]
+					}
+				},
+				"rightWingC": {
+					"rotation": {
+						"0.0": [20, -22.5, 0],
+						"0.0833": [12.5, -12.5, 0],
+						"0.1667": [0, 35, 0],
+						"0.5": [0, 0, 0],
+						"0.5833": [12.5, -12.5, 0],
+						"0.6667": [12.5, -32.5, 0],
+						"1.0": [20, -22.5, 0]
+					}
+				}
+			}
+		},
+		"animation.wings.feather.hover": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"leftWingA": {
+					"rotation": {
+						"0.0": [-7.5, "-75 + 20", 0],
+						"0.5": [7.5, "0 + 5", 0],
+						"1.0": [-7.5, "-75 + 20", 0]
+					}
+				},
+				"leftWingB": {
+					"rotation": {
+						"0.0": ["-5 + 7.5 + 25", "22.5 + 7.5", 0],
+						"0.0833": ["0 + 7.5 + 25", "-35 + 7.5", 0],
+						"0.5": ["-7.5 + 7.5 + 25", "20 + 7.5", 0],
+						"0.5833": ["-22.5 + 7.5 + 25", "45 + 7.5", 0],
+						"1.0": ["-5 + 7.5 + 25", "22.5 + 7.5", 0]
+					}
+				},
+				"leftWingC": {
+					"rotation": {
+						"0.0": ["12.5 + 5", 32, 0],
+						"0.0833": ["12.5 + 5", 32, 0],
+						"0.1667": [5, -35, 0],
+						"0.5": [5, 0, 0],
+						"0.5833": ["12.5 + 5", 12.5, 0],
+						"0.6667": ["12.5 + 5", 32, 0],
+						"1.0": ["12.5 + 5", 32, 0]
+					}
+				},
+				"rightWingA": {
+					"rotation": {
+						"0.0": [-7.5, "75 - 20", 0],
+						"0.5": [7.5, "0 - 5", 0],
+						"1.0": [-7.5, "75 - 20", 0]
+					}
+				},
+				"rightWingB": {
+					"rotation": {
+						"0.0": ["-5 + 7.5 + 25", "-22.5 - 7.5", 0],
+						"0.0833": ["0 + 7.5 + 25", "35 - 7.5", 0],
+						"0.5": ["-7.5 + 7.5 + 25", "-20 - 7.5", 0],
+						"0.5833": ["-20 + 7.5 + 25", "-45 - 7.5", 0],
+						"1.0": ["-5 + 7.5 + 25", "-22.5 - 7.5", 0]
+					}
+				},
+				"rightWingC": {
+					"rotation": {
+						"0.0": ["20 + 5", -22.5, 0],
+						"0.0833": ["12.5 + 5", -12.5, 0],
+						"0.1667": [5, 35, 0],
+						"0.5": [5, 0, 0],
+						"0.5833": ["12.5 + 5", -12.5, 0],
+						"0.6667": ["12.5 + 5", -32.5, 0],
+						"1.0": ["20 + 5", -22.5, 0]
+					}
+				},
+				"body": {
+					"position": {
+						"0.0": [0, 0, -0.5],
+						"0.5": [0, 0, 0],
+						"1.0": [0, 0, -0.5]
+					}
+				},
+				"lfc2": {
+					"rotation": {
+						"0.0": [0, 20, 0],
+						"0.1667": [0, 20, 0],
+						"0.25": [0, -20, 0],
+						"0.5833": [0, -20, 0],
+						"0.6667": [0, 20, 0],
+						"1.0": [0, 20, 0]
+					}
+				},
+				"lfc3": {
+					"rotation": {
+						"0.0": [0, 15, 0],
+						"0.1667": [0, 15, 0],
+						"0.25": [0, -15, 0],
+						"0.5833": [0, -15, 0],
+						"0.6667": [0, 15, 0],
+						"1.0": [0, 15, 0]
+					}
+				},
+				"rfc2": {
+					"rotation": {
+						"0.0": [0, -20, 0],
+						"0.1667": [0, -20, 0],
+						"0.25": [0, 20, 0],
+						"0.5833": [0, 20, 0],
+						"0.6667": [0, -20, 0],
+						"1.0": [0, -20, 0]
+					}
+				},
+				"rfc3": {
+					"rotation": {
+						"0.0": [0, -15, 0],
+						"0.1667": [0, -15, 0],
+						"0.25": [0, 15, 0],
+						"0.5833": [0, 15, 0],
+						"0.6667": [0, -15, 0],
+						"1.0": [0, -15, 0]
+					}
+				}
+			}
+		}
+	}
+}

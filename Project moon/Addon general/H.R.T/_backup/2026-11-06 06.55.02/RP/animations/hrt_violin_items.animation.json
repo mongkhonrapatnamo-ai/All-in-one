@@ -1,0 +1,174 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt_violin.first_person": {
+			"loop": true,
+			"bones": {
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin": {
+					"rotation": [
+						-0.0,
+						-0.0,
+						0.0
+					],
+					"position": [
+						-0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_start": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin": {
+					"rotation": {
+						"0.0": [
+							-0.0,
+							-0.0,
+							0.0
+						],
+						"0.5": [
+							-0.0,
+							-0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							-0.0,
+							0.0,
+							0.0
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_loop": {
+			"loop": true,
+			"animation_length": 1.0,
+			"bones": {
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin": {
+					"rotation": [
+						-0.0,
+						-0.0,
+						0.0
+					],
+					"position": [
+						-0.0,
+						0.0,
+						0.0
+					]
+				},
+				"violin_bow": {
+					"position": {
+						"0.0": [
+							-0.0,
+							-0.0,
+							-0.0
+						],
+						"0.25": [
+							-1.916,
+							-2.308,
+							-0.017
+						],
+						"0.75": [
+							1.916,
+							2.308,
+							0.017
+						],
+						"1.0": [
+							-0.0,
+							-0.0,
+							-0.0
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_end": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin": {
+					"rotation": {
+						"0.0": [
+							-0.0,
+							-0.0,
+							0.0
+						],
+						"0.5": [
+							-0.0,
+							-0.0,
+							0.0
+						]
+					},
+					"position": {
+						"0.0": [
+							-0.0,
+							0.0,
+							0.0
+						],
+						"0.5": [
+							-0.0,
+							0.0,
+							0.0
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt_violin.third_person": {
+			"loop": true,
+			"bones": {
+				"violin": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.hrt_violin.hide_third_person": {
+			"loop": true,
+			"bones": {
+				"violin": {
+					"scale": 0
+				},
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

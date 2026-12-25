@@ -1,0 +1,257 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt_violin.first_person": {
+			"loop": true,
+			"bones": {
+				"violin": {
+					"rotation": [
+						10.723,
+						-137.5875,
+						185.2912
+					],
+					"position": [
+						-4.39963,
+						-4.51468,
+						1.12293
+					]
+				},
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin-back": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_offhand": {
+			"loop": true,
+			"bones": {
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"violin-back": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.third_person_offhand": {
+			"loop": true,
+			"bones": {
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"violin-back": {
+					"rotation": [
+						-14.7128,
+						-2.6852,
+						-12.2127
+					],
+					"position": [
+						5.0,
+						8.69333,
+						-2.32937
+					]
+				},
+				"violin_bow2": {
+					"rotation": [
+						-0.1324,
+						-0.0017,
+						-13.9995
+					],
+					"position": [
+						-3.13568,
+						0.32867,
+						1.0293
+					]
+				},
+				"violin_hold": {
+					"rotation": [
+						-15.0,
+						0.0,
+						0.0
+					],
+					"position": [
+						-6.0,
+						-9.0203,
+						-0.8458
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_start": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"violin": {
+					"rotation": [
+						10.723,
+						-137.5875,
+						185.2912
+					],
+					"position": [
+						-4.39963,
+						-4.51468,
+						1.12293
+					]
+				},
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin-back": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_loop": {
+			"loop": true,
+			"animation_length": 1.0,
+			"bones": {
+				"violin": {
+					"rotation": [
+						10.723,
+						-137.5875,
+						185.2912
+					],
+					"position": [
+						-4.39963,
+						-4.51468,
+						1.12293
+					]
+				},
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin-back": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"violin_bow": {
+					"position": {
+						"0.0": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"0.25": [
+							-1.916,
+							-2.308,
+							-0.017
+						],
+						"0.75": [
+							1.916,
+							2.308,
+							0.017
+						],
+						"1.0": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				}
+			}
+		},
+		"animation.hrt_violin.first_person_end": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.5,
+			"bones": {
+				"violin": {
+					"rotation": [
+						10.723,
+						-137.5875,
+						185.2912
+					],
+					"position": [
+						-4.39963,
+						-4.51468,
+						1.12293
+					]
+				},
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				},
+				"violin-back": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.third_person": {
+			"loop": true,
+			"bones": {
+				"violin_hold": {
+					"scale": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			}
+		},
+		"animation.hrt_violin.hide_third_person": {
+			"loop": true,
+			"bones": {
+				"violin_hold": {
+					"scale": 0
+				},
+				"hrt_idle_bow_bend": {
+					"scale": 0
+				},
+				"hrt_idle_violin_bend": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

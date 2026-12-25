@@ -1,0 +1,42 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:crim",
+			"materials": {
+				"default": "enderman",
+				"enchanted": "enderman"
+			},
+			"textures": {
+				"default": "textures/entity/attachable/crim",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.crimson",
+				"on_back": "geometry.crimson_back"
+			},
+			"animations": {
+				"hold_first_person": "animation.crimson.fpp",
+				"hold_third_person": "animation.crimson.tpp",
+				"back": "animation.evo.back"
+			},
+			"scripts": {
+				"animate": [
+			{
+				"hold_first_person": "c.is_first_person"
+			},
+			{
+				"hold_third_person": "!c.is_first_person"
+		    },
+			{
+				"back": "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:crim')"
+			}
+		]
+	},
+			"render_controllers": [
+				{"controller.render.default" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:crim')"},
+				{"controller.render.on_back" : "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:crim')"}
+			]
+		}
+	}
+}

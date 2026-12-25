@@ -1,0 +1,37 @@
+{
+    "format_version": "1.12",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "crafting:reer"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "n n",
+            "C#C",
+            "NBN"
+        ],
+        "key": {
+            "#": {
+                "item": "minecraft:netherite_spear"
+            },
+            "C": {
+                "item": "element:blood"
+            },
+            "N": {
+                "item": "element:blood"
+            },
+            "n": {
+                "item": "minecraft:netherite_ingot"
+            },
+            "B": {
+                "item": "minecraft:breeze_rod"
+            }
+        },
+        "result": {
+            "item": "rex:crim",
+            "count": 1
+        }
+    }
+}

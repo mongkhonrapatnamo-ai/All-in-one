@@ -1,0 +1,815 @@
+attack_leaf1
+/playsound items.wind_slash1 @a[r=30]
+/playanimation @s animation.leaf.slash1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:leaf_slash ~ ~ ~
+/tag @s add tian
+/damage @e[r=5,tag=!tian,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove tian
+
+attack_leaf2
+/playsound items.wind_slash2 @a[r=30]
+/playanimation @s animation.leaf.slash2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:leaf_slash ~ ~ ~
+/tag @s add tian
+/damage @e[r=5,tag=!tian,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove tian
+
+attack_leaf3
+/playsound items.wind_slash3 @a[r=30]
+/particle rex:leaf_slash ~ ~ ~
+/playanimation @s animation.leaf.slash3
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add tian
+/damage @e[r=5,tag=!tian,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove tian
+
+attack_leaf4
+/playsound items.wind_slash4 @a[r=30]
+/particle rex:leaf_slash ~ ~ ~
+/playanimation @s animation.leaf.slash4
+/execute as @s at @s run scriptevent no:backward2
+/tag @s add tian
+/summon rex:basic ^^1^1 facing ^^^1000
+/damage @e[r=5,tag=!tian,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+
+attack_grav1
+/playsound items.gravslash1 @a[r=30]
+/playanimation @s animation.grav.attack1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:grav_slash ~ ~ ~
+/tag @s add gravo
+/damage @e[r=5,tag=!gravo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove gravo
+
+attack_grav2
+/playsound items.gravslash2 @a[r=30]
+/playanimation @s animation.grav.attack2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:grav_slash ~ ~ ~
+/tag @s add gravo
+/damage @e[r=5,tag=!gravo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove gravo
+
+attack_grav3
+/playsound items.gravslash3 @a[r=30]
+/playanimation @s animation.grav.attack3
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add gravo
+/damage @e[r=5,tag=!gravo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove gravo
+
+attack_grav4
+/playsound items.gravslash4 @a[r=30]
+/particle rex:impek ~ ~ ~
+/particle rex:gravity2~ ~ ~
+/tag @s add gravo
+/effect @e[r=6,tag=!gravo] slowness 3 6 true
+/damage @e[r=5,tag=!gravo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove gravo
+
+attack_loght1
+/playsound items.loghtslash1 @a[r=30]
+/playanimation @s animation.loght.attack1
+/particle rex:loght_slash ~ ~ ~
+/tag @s add loghto
+/execute as @s at @s run scriptevent no:forward1
+/damage @e[r=5,tag=!loghto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove loghto
+
+attack_loght2
+/playsound items.loghtslash2 @a[r=30]
+/playanimation @s animation.loght.attack2
+/tag @s add loghto
+/execute as @s at @s run scriptevent no:forward1
+/damage @e[r=5,tag=!loghto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove loghto
+
+attack_loght3
+/playsound items.loghtslash3 @a[r=30]
+/playanimation @s animation.loght.attack3
+/tag @s add loghto
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:basic1 ~ ~ ~
+/damage @e[r=5,tag=!loghto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove loghto
+
+attack_loght4
+/playsound items.loghtslash4 @a[r=30]
+/playanimation @s animation.loght.attack4
+/tag @s add loghto
+/camerashake add @s 0.5 0.5 positional
+/tag @s add lot
+/execute as @s at @s run scriptevent no:backward2
+/particle rex:ptlight ~ ~ ~5
+/particle rex:ptlight ~ ~ ~-5
+/particle rex:ptlight ~5 ~ ~
+/particle rex:ptlight ~-5 ~ ~
+/execute as @s anchored feet run summon rex:ex ~~~ facing ^^^1000
+/effect @e[r=6,tag=!loghto] slowness 3 6 true
+/damage @e[r=5,tag=!loghto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove loghto
+
+attack_bluf1
+/playsound items.blufb1 @a[r=30]
+/playanimation @s animation.bluf.attack1
+/particle rex:bluf_slash ~ ~ ~
+/tag @s add blufo
+/execute at @s[tag=mode] run particle rex:modebasic ^^1^1
+/execute as @s at @s run scriptevent no:forward1
+/execute at @s[tag=mode] run summon rex:jembu1 ^^^ facing ^^^1000
+/particle rex:blupch2 ~ ~ ~
+/damage @e[r=5,tag=!blufo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove blufo
+
+attack_bluf2
+/playsound items.blufb2 @a[r=30]
+/playanimation @s animation.bluf.attack2
+/tag @s add blufo
+/execute at @s[tag=mode] run particle rex:modebasic ^^1^1
+/execute as @s at @s run scriptevent no:forward1
+/execute at @s[tag=mode] run summon rex:jembu2 ^^^ facing ^^^1000
+/particle rex:blupch2 ~ ~ ~
+/damage @e[r=5,tag=!blufo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove blufo
+
+attack_bluf3
+/playsound items.blufskill22 @a[r=30]
+/playanimation @s animation.bluf.attack3
+/tag @s add blufo
+/execute at @s[tag=mode] run particle rex:modebasic ^^1^1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:blupch2 ~ ~ ~
+/damage @e[r=5,tag=!blufo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove blufo
+
+attack_bluf4
+/playsound items.blufb4 @a[r=30]
+/playanimation @s animation.bluf.attack4
+/tag @s add blufo
+/tag @s add jancok
+/particle rex:blupch2 ~ ~ ~
+/execute at @s[tag=!mode] run summon rex:bsc ^^^ facing ^^^1000
+/execute as @s at @s run scriptevent no:forward3
+/execute at @s[tag=mode] run summon rex:bonar ^^^0.4 facing ^^^1000
+/execute at @s[tag=mode] run particle rex:modebasic ^^1^1
+/camerashake add @s 0.5 0.5 positional
+/damage @e[r=5,tag=!blufo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove blufo
+
+attack_mun1
+/playsound items.munslash1 @a[r=30]
+/playanimation @s animation.mun.attack1
+/particle rex:mun_slash ~ ~ ~
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:munslash
+/tag @s add muno
+/particle rex:kdip
+/damage @e[r=5,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove muno
+
+attack_mun2
+/playsound items.munslash2 @a[r=30]
+/playanimation @s animation.mun.attack2
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add muno
+/particle rex:kdip
+/particle rex:munslash
+/damage @e[r=5,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove muno
+
+attack_mun3
+/playsound items.munslash3 @a[r=30]
+/playanimation @s animation.mun.attack3
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add muno
+/tag @e[r=4,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] add jfg
+/execute at @e[r=4,tag=jfg] run particle rex:muntajam
+/effect @e[r=4,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] slowness 3 3 true
+/tag @e[r=4,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] add pusing
+/particle rex:kdip
+/damage @e[r=4,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove muno
+
+attack_mun4
+/playsound items.munslash4 @a[r=30]
+/playanimation @s animation.mun.attack2
+/execute as @s at @s run scriptevent no:backward2
+/tag @s add muno
+/tag @e[tag=pusing] add miaw
+/tag @s add sss
+/summon rex:slashmun ^^1.5^1 facing ^^^1000
+/particle rex:munslash
+/particle rex:munslash1
+/particle rex:kdip
+/camerashake add @s 0.5 0.5 positional
+/damage @e[r=5,tag=!muno,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove sss
+/tag @s remove muno
+
+attack_grimo1
+/playsound items.cursh @a[r=30]
+/playanimation @s animation.grimoir.attack
+/tag @s add aa
+/summon rex:bredet ^^^ facing ^^^1000
+/summon rex:grimshot ^^0.8^0.5 facing ^^^1000
+
+attack_magma1
+/playsound items.magmaslash1 @a[r=30]
+/playanimation @s animation.magma.attack1
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add magmao
+/particle rex:kdipmag
+/damage @e[r=5,tag=!magmao,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove magmao
+
+attack_magma2
+/playsound items.magmaslash2 @a[r=30]
+/playanimation @s animation.magma.attack2
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add magmao
+/particle rex:kdipmag
+/damage @e[r=5,tag=!magmao,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove magmao
+
+attack_magma3
+/playsound items.magmaslash3 @a[r=30]
+/playanimation @s animation.magma.attack3
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add magmao
+/particle rex:kdipmag
+/damage @e[r=4,tag=!magmao,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove magmao
+
+attack_magma4
+/playsound items.magmaslash4 @a[r=30]
+/playanimation @s animation.magma.attack4
+/camerashake add @s 0.5 0.5 positional
+/execute as @s at @s run scriptevent no:backward2
+/tag @s add magmao
+/particle rex:kdipmag
+/particle rex:lavakeh
+/summon rex:col ~~~ facing ^^^1000
+/effect @e[r=4,tag=!magmao,family=!real] levitation 1 10
+/tag @e[r=5,tag=!magmao,family=!real,type=!item,type=!armor_stand,type=!xp_orb] add kebakaran
+/damage @e[r=5,tag=!magmao,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove magmao
+
+attack_plaguevo1
+/playsound items.plaguevo1 @a[r=30]
+/playanimation @s animation.plaguevo.attack1
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add plaguevoo
+/particle rex:kdiplag
+/particle rex:sekul
+/damage @e[r=5,tag=!plaguevoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove plaguevoo
+
+attack_plaguevo2
+/playsound items.plaguevo2 @a[r=30]
+/playanimation @s animation.plaguevo.attack2
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add plaguevoo
+/particle rex:kdiplag
+/particle rex:sekul
+/damage @e[r=5,tag=!plaguevoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove plaguevoo
+
+attack_plaguevo3
+/playsound items.plaguevo3 @a[r=30]
+/playanimation @s animation.plaguevo.attack3
+/tag @s add plaguevoo
+/scoreboard players set @s tac 2
+/particle rex:kdiplag
+/particle rex:poislash3
+/particle rex:sekul
+/damage @e[r=4,tag=!plaguevoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove plaguevoo
+
+attack_plaguevo4
+/playsound items.plaguevo4 @a[r=30]
+/playanimation @s animation.plaguevo.attack4
+/camerashake add @s 0.5 0.5 positional
+/tag @s add plaguevoo
+/particle rex:kdiplag
+/particle rex:poi
+/particle rex:sekul
+/particle rex:danjo
+/particle rex:sekulebar
+/damage @e[r=8,tag=!plaguevoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove plaguevoo
+
+attack_darkn1
+/playsound items.darknslash1 @a[r=30]
+/playanimation @s animation.darkness.attack1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:dakam
+/tag @s add darkoo
+/damage @e[r=5,tag=!darkoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove darkoo
+
+attack_darkn2
+/playsound items.darknslash2 @a[r=30]
+/particle rex:dakam
+/playanimation @s animation.darkness.attack2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:dakam
+/tag @s add darkoo
+/damage @e[r=5,tag=!darkoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove darkoo
+
+attack_darkn3
+/playsound items.darknslash3 @a[r=30]
+/playanimation @s animation.darkness.attack3
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:dakam
+/tag @s add darkoo
+/damage @e[r=4,tag=!darkoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove darkoo
+
+attack_darkn4
+/playsound items.darknslash3 @a[r=30]
+/playanimation @s animation.darkness.attack4
+/execute as @s at @s run scriptevent no:forward1
+/camerashake add @s 0.5 0.5 positional
+/particle rex:dakam
+/tag @s add darkoo
+/damage @e[r=8,tag=!darkoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove darkoo
+
+attack_earth1
+/playsound items.earthslash1 @a[r=30]
+/playanimation @s animation.earth.attack1
+/execute as @s at @s run scriptevent no:forward1
+/summon rex:mango ~~~ facing ^^^1000
+/particle rex:sanda
+/particle rex:sand
+/tag @s add earthoo
+/damage @e[r=5,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove earthoo
+
+attack_earth2
+/playsound items.earthslash2 @a[r=30]
+/particle rex:sanda
+/particle rex:sand
+/execute as @s at @s run scriptevent no:forward1
+/playanimation @s animation.earth.attack2
+/summon rex:mango ~~~ facing ^^^1000
+/tag @s add earthoo
+/damage @e[r=5,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove earthoo
+
+attack_earth3
+/playsound items.earthslash3 @a[r=30]
+/playanimation @s animation.earth.attack3
+/camerashake add @s 0.3 0.3 positional
+/particle rex:sanda
+/particle rex:sand
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:sandsa
+/particle rex:sandimpas
+/tag @s add earthoo
+/damage @e[r=4,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove earthoo
+
+attack_earth4
+/playsound items.earthslash4 @a[r=30]
+/playanimation @s animation.earth.attack4
+/camerashake add @s 0.5 0.5 positional
+/summon rex:spuik ~~~ facing ^^^1000
+/particle rex:sanda
+/particle rex:sand
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:sands
+/particle rex:sandimpas
+/particle rex:sanduar
+/summon rex:pec
+/particle rex:retaksan
+/particle rex:ground
+/tag @s add earthoo
+/execute as @s at @s positioned ^^^1 run damage @e[r=2,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s
+/execute as @s at @s positioned ^^^2 run damage @e[r=2,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s
+/execute as @s at @s positioned ^^^3 run damage @e[r=2,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s
+/execute as @s at @s positioned ^^^4 run damage @e[r=2,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s
+/execute as @s at @s positioned ^^^5 run damage @e[r=2,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s
+/execute as @s at @s positioned ^^^6 run damage @e[r=2,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 12 entity_attack entity @s
+/damage @e[r=8,tag=!earthoo,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove earthoo
+
+attack_thunder1
+/playsound items.evo1 @a[r=30]
+/playanimation @s animation.evo.attack1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:ptrfirediluk~~~
+/tag @s add as
+/damage @e[r=5,tag=!as,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove as
+
+attack_thunder2
+/playsound items.evo1 @a[r=30]
+/playanimation @s animation.evo.attack2
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add as
+/particle rex:ptrfirediluk~~~
+/damage @e[r=5,tag=!as,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove as
+
+attack_thunder3
+/playsound items.tret2 @a[r=30]
+/particle rex:ptrfirediluk~~~
+/tag @s add as
+/playanimation @s animation.evo.attack4
+/particle rex:ptimp
+/particle rex:ptrfirediluk~~~
+/effect @s speed 1 4 true
+/damage @e[r=5,tag=!as,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove as
+
+attack_thunder4
+/playsound items.evo2 @a[r=30]
+/tag @s add as
+/playanimation @s animation.evo.attack3
+/particle rex:ptrfirediluk~~~
+/execute as @s at @s run scriptevent no:forward8
+/particle rex:ptrimpact~~~
+/particle rex:slashis~~~
+/effect @e[r=5,tag=!as] slowness 2 2 true
+/damage @e[r=5,tag=!as,type=!item,type=!armor_stand,type=!xp_orb] 7 entity_attack entity @s
+/tag @s remove as
+
+attack_crim1
+/playsound items.crim1 @a[r=30]
+/tag @s add crimj
+/playanimation @s animation.crimson.attack1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:crimledd ~ ~ ~
+/execute at @e[r=3,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:drh ~ ~1 ~
+/damage @e[r=5,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove crimj
+
+attack_crim2
+/playsound items.crim2 @a[r=30]
+/tag @s add crimj
+/playanimation @s animation.crimson.attack2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:crimledd ~ ~ ~
+/execute at @e[r=3,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:drh ~ ~1 ~
+/damage @e[r=5,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove crimj
+
+attack_crim3
+/playsound items.crim3 @a[r=30]
+/tag @s add crimj
+/execute at @e[r=3,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:drh ~ ~1 ~
+/playanimation @s animation.crimson.attack3
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:crimledd ~ ~ ~
+/damage @e[r=5,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove crimj
+
+attack_crim4
+/playsound items.crim4 @a[r=30]
+/tag @s add crimj
+/particle rex:crimled ~ ~ ~
+/playanimation @s animation.crimson.attack4
+/execute as @s at @s run scriptevent no:forward3
+/execute at @e[r=3,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:drh ~ ~1 ~
+/tag @e[r=3,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb,family=!damage] add bocor
+/damage @e[r=5,tag=!crimj,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+
+attack_api1
+/playsound items.flameslash1 @a[r=30]
+/playanimation @s animation.api.attack1
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:apasi
+/tag @s add apio
+/damage @e[r=5,tag=!apio,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove apio
+
+attack_api2
+/playsound items.flameslash2 @a[r=30]
+/playanimation @s animation.api.attack2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:apasi
+/tag @s add apio
+/damage @e[r=5,tag=!apio,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove apio
+
+attack_api3
+/playsound items.flameslash3 @a[r=30]
+/playanimation @s animation.api.attack3
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:apasi
+/tag @s add apio
+/damage @e[r=4,tag=!apio,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove apio
+
+attack_api4
+/playsound items.flameslash4 @a[r=30]
+/playanimation @s animation.api.attack4
+/execute as @s at @s run scriptevent no:forward3
+/camerashake add @s 0.5 0.5 positional
+/particle rex:apasi
+/tag @s add apio
+/particle rex:apasi
+/tag @s remove apio
+
+attack_trid1
+/playsound items.tridslash1 @a[r=30]
+/playanimation @s animation.trid.attack1
+/execute as @s at @s run scriptevent no:forward3
+/particle rex:watai
+/tag @s add trido
+/damage @e[r=5,tag=!trido,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove trido
+
+attack_trid2
+/playsound items.tridslash2 @a[r=30]
+/playanimation @s animation.trid.attack2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:watai
+/tag @s add trido
+/damage @e[r=5,tag=!trido,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove trido
+
+attack_trid3
+/playsound items.tridslash3 @a[r=30]
+/playanimation @s animation.trid.attack3
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:watai
+/tag @s add trido
+/damage @e[r=4,tag=!trido,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove trido
+
+attack_trid4
+/playsound items.tridslash4 @a[r=30]
+/tag @s add trido
+/playanimation @s animation.trid.attack4
+/execute as @s at @s run scriptevent no:upforward2
+/damage @e[r=5,tag=!trido,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/camerashake add @s 0.5 0.5 positional
+/execute at @s positioned ^^3^3 run summon rex:waternaik
+/execute at @s positioned ^^3^5 run summon rex:waternaik
+/execute at @s positioned ^^3^8 run summon rex:waternaik
+/particle rex:watai
+/particle rex:drip
+/particle rex:hitwata
+/particle rex:apasi
+/tag @s remove trido
+
+attack_gret1
+/playsound items.zdevslash1 @a[r=30]
+/playanimation @s animation.gret.attack1
+/particle rex:gretpix
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:gretledd
+/tag @s add greto
+/execute at @e[r=5,tag=!greto,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:dev ~ ~ ~
+/damage @e[r=5,tag=!greto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove greto
+
+attack_gret2
+/playsound items.zdevslash2 @a[r=30]
+/particle rex:gretpix
+/playanimation @s animation.gret.attack2
+/execute as @s at @s run scriptevent no:forward1
+/particle rex:gretledd
+/tag @s add greto
+/execute at @e[r=5,tag=!greto,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:dev ~ ~ ~
+/damage @e[r=5,tag=!greto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove greto
+
+attack_gret3
+/playsound items.zdevslash3 @a[r=30]
+/playanimation @s animation.gret.attack3
+/particle rex:gretpix
+/particle rex:gretledd
+/execute as @s at @s run scriptevent no:forward1
+/tag @s add greto
+/execute at @e[r=5,tag=!greto,type=!item,type=!armor_stand,type=!xp_orb] run particle rex:dev ~ ~ ~
+/damage @e[r=5,tag=!greto,type=!item,type=!armor_stand,type=!xp_orb] 8 entity_attack entity @s
+/tag @s remove greto
+
+attack_gret4
+/playsound items.zdevslash4 @a[r=30]
+/ playanimation @s animation.gret.attack4
+/particle rex:gretpix
+/particle rex:gretpix
+/execute as @s at @s run scriptevent no:forward3
+/camerashake add @s 0.5 0.5 positional
+/tag @s add greto
+
+
+"attack_shado1": {
+                    "on_entry": [
+                        "/playsound items.impsemua @a[r=30]",
+                        "/execute as @s at @s run scriptevent no:forward1",
+                        "/particle rex:crowright~~~",
+                        "/playsound items.shadoslash1 @a[r=30]",
+                        "/particle rex:shadon",
+                        "/particle rex:shadopix~~~",
+                        "/playanimation @s animation.shado.attack1",
+                        "/tag @s add shudo",
+                        "/execute at @e[r=4,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hittajni",
+                        "/damage @e[r=5,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/tag @s remove shudo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado2": {
+                    "on_entry": [
+                        "/playsound items.impsemua @a[r=30]",
+                        "/playanimation @s animation.shado.attack2",
+                        "/particle rex:crowleft~~~",
+                        "/playsound items.shadoslash2 @a[r=30]",
+                        "/particle rex:shadon",
+                        "/particle rex:shadopix~~~",
+                        "/execute as @s at @s run scriptevent no:forward1",
+                        "/tag @s add shudo",
+                        "/damage @e[r=5,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute at @e[r=4,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hittajni",
+                        "/tag @s remove shudo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado3": {
+                    "on_entry": [
+                        "/playsound items.basicaw @a[r=30]",
+                        "/execute as @s at @s run scriptevent no:upforward3",
+                        "/tag @s add shudo",
+                        "/particle rex:shadon",
+                        "/playsound items.shadoslash3 @a[r=30]",
+                        "/particle rex:shadopix~~~",
+                        "/playanimation @s animation.shado.attack3",
+                        "/execute at @e[r=4,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hittajni",
+                        "/damage @e[r=4,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/tag @s remove shudo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado4": "variable.attack_time && query.scoreboard('attack_delay') <=25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado4": {
+                    "on_entry": [
+                        "/playsound items.shadoslash2 @a[r=30]",
+                        "/execute as @s at @s run scriptevent no:forward6",
+                        "/camerashake add @s 0.5 0.5 positional",
+                        "/particle rex:shadon",
+                        "/particle rex:shadopix~~~",
+                        "/particle rex:crowled",
+                        "/playsound items.shadoslash4 @a[r=30]",
+                        "/playanimation @s animation.shado.attack4",
+                        "/tag @s add shudo",
+                        "/execute at @e[r=4,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hittajni",
+                        "/damage @e[r=5,tag=!shudo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/tag @s remove shudo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn1": {
+                    "on_entry": [
+                        "/playsound items.impsemua @a[r=30]",
+                        "/execute as @s at @s run scriptevent no:forward1",
+                        "/playsound items.cambuk @a[r=30]",
+                        "/particle rex:thornledaka",
+                        "/playanimation @s animation.thorn.attack1",
+                        "/tag @s add thodo",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run damage @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run execute at @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/tag @s remove thodo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn2": {
+                    "on_entry": [
+                        "/playsound items.impsemua @a[r=30]",
+                        "/playanimation @s animation.thorn.attack2",
+                        "/particle rex:thornledaka",
+                        "/execute as @s at @s run scriptevent no:forward1",
+                        "/playsound items.cambuk @a[r=30]",
+                        "/tag @s add thodo",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run damage @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run execute at @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/tag @s remove thodo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn3": {
+                    "on_entry": [
+                        "/playsound items.basicaw @a[r=30]",
+                        "/execute as @s at @s run scriptevent no:forward1",
+                        "/particle rex:thornledaka",
+                        "/playsound items.cambuk @a[r=30]",
+                        "/tag @s add thodo",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run damage @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/playanimation @s animation.thorn.attack3",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run execute at @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/tag @s remove thodo"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn4": "variable.attack_time && query.scoreboard('attack_delay') <=25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn4": {
+                    "on_entry": [
+                        "/execute as @s at @s run scriptevent no:forward2",
+                        "/particle rex:thornledaka",
+                        "/camerashake add @s 0.5 0.5 positional",
+                        "/playsound items.cambuk @a[r=30]",
+                        "/playanimation @s animation.thorn.attack4",
+                        "/tag @s add thodo",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run damage @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run damage @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 entity_attack entity @s",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run execute at @e[r=3,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run execute at @e[r=2,tag=!thodo,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/tag @s remove thodo"
+                    ],

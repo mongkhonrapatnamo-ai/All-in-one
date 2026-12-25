@@ -1,0 +1,33 @@
+// สร้างโดย tools/bow_aim_look.py — ง้างธนู: ตัวหันตามกล้อง (PRoot ซ้าย-ขวา / PWaist ก้ม-เงยรอบแกนตั้งฉากทิศเล็ง / head หักล้าง mb.head_look)
+// เล่นต่อท้ายท่าง้างใน mb_arm_layer.ac.json state hold_bw — แก้ท่าง้างแล้วถ้า PRoot ท่ายืนไม่ใช่ -52.5 ให้แก้ STAND_YAW ในสคริปต์
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.bow_aim_look": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"rotation": [
+						0,
+						"(q.target_y_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						0
+					]
+				},
+				"PWaist": {
+					"rotation": [
+						"v.mb_bw_pose == 0.0 ? -math.atan2(-math.sin((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) * 0.60876, math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) + (1 - math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1)))) * 0.62941) : (q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						"v.mb_bw_pose == 0.0 ? math.asin((1 - math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1)))) * 0.48296) : 0",
+						"v.mb_bw_pose == 0.0 ? math.atan2(-math.sin((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) * 0.79335, math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) + (1 - math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1)))) * 0.37059) : 0"
+					]
+				},
+				"head": {
+					"rotation": [
+						"-(q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						"-(q.target_y_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						0
+					]
+				}
+			}
+		}
+	}
+}

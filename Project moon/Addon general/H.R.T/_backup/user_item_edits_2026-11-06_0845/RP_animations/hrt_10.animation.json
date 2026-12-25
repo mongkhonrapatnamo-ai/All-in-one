@@ -1,0 +1,30 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.hrt_10.first_person": {
+			"loop": true,
+			"bones": {
+				"hrt_right": {
+					"rotation": [5.0429, -7.4713, -0.6574],
+					"position": [0, 2, 8]
+				},
+				"hrt_left": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.hrt_10.third_person": {
+			"loop": true,
+			"bones": {
+				"hrt_right": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"hrt_left": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0, 0]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mb_empty",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 1,
+        "visible_bounds_height": 1,
+        "visible_bounds_offset": [0, 0, 0]
+      },
+      // ต้องมี bones อย่างน้อย 1 อัน (ไม่มีลูกบาศก์) ไม่งั้นบางเวอร์ชันจะไม่รับ geometry เปล่า
+      "bones": [
+        {
+          "name": "mb_empty",
+          "pivot": [0, 0, 0]
+        }
+      ]
+    }
+  ]
+}

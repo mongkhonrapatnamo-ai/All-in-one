@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.na_bow_main_only": {
+      "loop": true,
+      "bones": {
+        "bow-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_bow_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_bow_invis": {
+      "loop": true,
+      "bones": {
+        "bow-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

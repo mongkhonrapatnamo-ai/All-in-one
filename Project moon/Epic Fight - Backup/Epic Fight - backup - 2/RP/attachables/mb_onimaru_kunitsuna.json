@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:onimaru_kunitsuna",
+
+      "materials": {
+        "default": "entity_alphatest"
+      },
+
+      "textures": {
+        // 16x16 โปร่งใสล้วน — คู่กับ geometry.mb_empty
+        "default": "textures/entity/mb_empty",
+        // UV ของดาบ (ไฟล์เดียวกับที่โมเดลตัวละครใช้)
+        "katana": "textures/entity/epicfight_player"
+      },
+
+      "geometry": {
+        // เปิดโหมดต่อสู้ -> ซ่อนไอเทมในมือ ไม่งั้นจะมีดาบซ้อนกันสองเล่ม
+        // (ดาบเล่มจริงถูกวาดอยู่ในโมเดลตัวละครแล้ว โดย controller.render.mb_player_sword)
+        "default": "geometry.mb_empty",
+        // ปิดโหมดต่อสู้ -> โมเดล Epic Fight ไม่ถูกวาดเลย เลยต้องเอาดาบมาใส่มือให้
+        // สร้างจาก poly_mesh ใบเดียวกับในโมเดลตัวละคร แค่ย้ายจุดมือมาไว้ที่ origin
+        "katana": "geometry.mb_katana_item"
+      },
+
+      // ================================================================
+      //  ทำไมเงื่อนไขถึงเขียนกลับด้าน (ใช้ v.mb_normal_mode ไม่ใช่ !v.mb_enable)
+      // ================================================================
+      //  ยังไม่มีหลักฐานว่า attachable อ่านตัวแปรของ "ผู้ถือ" ได้ไหม
+      //  (ทั้ง Titanfall 200+ ไฟล์ และ Clothes ไม่มีใครใส่เงื่อนไขใน attachable เลย)
+      //
+      //  เลยเลือกขั้วของตัวแปรให้ "ค่าเริ่มต้น 0" = พฤติกรรมเดิมที่ใช้ได้อยู่แล้ว
+      //    - ถ้าอ่านตัวแปรของผู้ถือได้   -> v.mb_normal_mode สลับตามโหมด ทำงานถูกทั้งสองทาง
+      //    - ถ้าอ่านไม่ได้ (scope แยก)  -> ค้างที่ 0 -> วาด mb_empty ตลอด = เหมือนเดิมเป๊ะ
+      //  ไม่มีทางแย่ลงกว่าเดิม ไม่ต้องพึ่ง scripts ใน attachable ด้วย
+      //
+      //  (ถ้าเขียนเป็น "!v.mb_enable" แทน ค่าเริ่มต้น 0 จะแปลว่า "โหมดปกติ"
+      //   -> ดาบจะโผล่ในมือตลอดเวลา ซ้อนกับดาบในโมเดล = แย่กว่าเดิม)
+      "render_controllers": [
+        {
+          "controller.render.mb_default": "!v.mb_normal_mode"
+        },
+        {
+          "controller.render.mb_sword_item": "v.mb_normal_mode"
+        }
+      ]
+    }
+  }
+}

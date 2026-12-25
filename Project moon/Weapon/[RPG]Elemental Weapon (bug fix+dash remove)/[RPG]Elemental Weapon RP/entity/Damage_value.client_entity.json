@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rex:damage_value",
+      "materials": {
+        "entity": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/target_dummy/target_dummy"
+      },
+      "geometry": {
+        "default": "geometry.empty_model"
+      },
+      "render_controllers": [
+        "controller.render.speaki"
+      ],
+      "spawn_egg": {
+        "texture": "target_dummy_item"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_5a1061e3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CDC",
+      "ABA",
+      "CDC"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:wither_skeleton_skull",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:book",
+        "data": 0
+      },
+      "C": {
+        "item": "element:cursed",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:netherite_ingot",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:grimo",
+      "count": 1
+    }
+  }
+}

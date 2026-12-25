@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:greton",
+			"materials": {
+				"default": "enderman",
+				"enchanted": "enderman"
+			},
+			"textures": {
+				"default": "textures/entity/attachable/gretons",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.gretons"
+			},
+			"animations": {
+				"hold_first_person": "animation.greton.fpp",
+				"hold_third_person": "animation.gretons.tpp"
+			},
+			"scripts": {
+				"animate": [
+			{
+				"hold_first_person": "c.is_first_person"
+			},
+			{
+				"hold_third_person": "!c.is_first_person"
+		    }
+		]
+	},
+			"render_controllers": [
+				{"controller.render.default" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:greton')"}
+			]
+		}
+	}
+}

@@ -1,0 +1,103 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.smoke.fpp": {
+			"loop": true,
+			"bones": {
+				"sssu": {
+					"rotation": [-23.58597, 53.19978, -68.56593],
+					"position": [-3.93858, 2.10374, 0.38823]
+				}
+			}
+		},
+		"animation.smoke.tpp": {
+			"loop": "hold_on_last_frame"
+		},
+		"animation.smoke.idle": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"RightLeg": {
+					"rotation": [0, 0, 7.5]
+				},
+				"LeftLeg": {
+					"rotation": [-12.5, 0, -5]
+				},
+				"Body": {
+					"rotation": [-5, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"LeftArm": {
+					"rotation": [0, 0, -12.5]
+				},
+				"Head": {
+					"rotation": [5, 0, 0]
+				},
+				"RightArm": {
+					"rotation": [-222.96641, 2.11089, -24.91643],
+					"position": [-0.12214, -1.45346, 0.38963]
+				}
+			}
+		},
+		"animation.smoke.sneak": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"RightLeg": {
+					"rotation": [0, 0, 5]
+				},
+				"LeftLeg": {
+					"rotation": [0, 0, -5]
+				},
+				"LeftArm": {
+					"rotation": [-56.65712, 30.32448, 12.2921],
+					"position": [-1.6119, 1.01401, -3.06163]
+				},
+				"RightArm": {
+					"rotation": [-46.81328, -22.91934, -15.62633]
+				}
+			}
+		},
+		"animation.smoke.sneak_walk": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"LeftArm": {
+					"rotation": [-56.65712, 30.32448, 12.2921],
+					"position": [-1.6119, 1.01401, -3.06163]
+				},
+				"RightArm": {
+					"rotation": [-46.81328, -22.91934, -15.62633]
+				}
+			}
+		},
+		"animation.smoke.walk": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"LeftArm": {
+					"rotation": [0, 0, -10]
+				},
+				"RightArm": {
+					"rotation": [0, 0, 15]
+				}
+			}
+		},
+		"animation.smoke.run": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"LeftArm": {
+					"rotation": [7.5, 0, -5]
+				},
+				"RightArm": {
+					"rotation": [7.5, 0, 7.5]
+				},
+				"sssu": {
+					"position": [0, 3.98478, 0.34862],
+					"scale": [0.8, 1, 0.7]
+				}
+			}
+		}
+	}
+}

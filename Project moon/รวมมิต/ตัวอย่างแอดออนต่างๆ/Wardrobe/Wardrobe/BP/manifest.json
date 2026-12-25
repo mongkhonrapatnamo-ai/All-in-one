@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "ตู้เสื้อผ้า - Moonveil bunny",
+    "name": "Wardrobe BP",
+    "uuid": "7c5ce428-e1d1-489f-9b05-0173e9dc2a1e",
+    "version": [
+      0,
+      0,
+      39
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Clothes",
+      "type": "data",
+      "uuid": "93efe78f-f179-4000-ad45-ae612b272e53",
+      "version": [
+        0,
+        0,
+        39
+      ]
+    },
+    {
+      "type": "script",
+      "uuid": "d497c0d7-06f4-4d2e-93e0-3b54e8683d7a",
+      "version": [
+        0,
+        0,
+        39
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0e696caa-318d-4e1a-b3aa-158ec8c3abfd",
+      "version": [
+        0,
+        0,
+        39
+      ]
+    },
+    {
+      "version": "2.7.0",
+      "module_name": "@minecraft/server"
+    },
+    {
+      "version": "2.0.0",
+      "module_name": "@minecraft/server-ui"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny "
+    ],
+    "url": "https://addonsmaker.com/"
+  }
+}

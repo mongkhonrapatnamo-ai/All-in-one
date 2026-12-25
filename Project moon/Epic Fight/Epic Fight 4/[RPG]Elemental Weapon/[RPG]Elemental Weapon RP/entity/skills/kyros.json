@@ -1,0 +1,50 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "rex:kyros",
+            "materials": {
+                "default": "enderman"
+            },
+            "textures": {
+                "kyros": "textures/entity/skills/vulkran"
+            },
+            "geometry": {
+                "kyros": "geometry.vulkran"
+            },
+            "animations": {
+                "controller_basic": "controller.animation.kyros_basic",
+                "look_at_target_default": "animation.humanoid.look_at_target.default",
+                "idle": "animation.vulkran.idle",
+                "walk": "animation.vulkran.walk",
+                "run": "animation.vulkran.run"
+            },
+            "scripts": {
+                "animate": [
+                    "controller_basic",
+                    "look_at_target_default"
+                ]
+            },
+            "sound_effects": {
+                "slish1": "items.slish1",
+                "slish2": "items.slish2",
+                "geprek": "items.geprek",
+                "sebgeprek": "items.sebgeprek",
+                "tornado": "items.tornado",
+                "acang1": "items.acang",
+                "tornado1": "items.tornado1"
+            },
+            "particle_effects": {
+                "magmaslash1s": "rex:magmaslash2s",
+                "magmaslash1ss": "rex:magmaslash1ss",
+                "magmaslash2s": "rex:magmaslash1s",
+                "apisls": "rex:apisls",
+                "apislss": "rex:apislss",
+                "apises": "rex:apises"
+            },
+            "render_controllers": [
+                "controller.render.kyros"
+            ]
+        }
+    }
+}

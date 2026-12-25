@@ -1,0 +1,141 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.model.hug_doll": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"position": [0, 2, 0.75]
+				},
+				"PRightArm1": {
+					"rotation": [-37.1112, -13.1455, -7.7862]
+				},
+				"PRightArm2": {
+					"rotation": [0, 0, -50]
+				},
+				"PLeftArm1": {
+					"rotation": [-30.6512, 16.2435, 11.5213]
+				},
+				"PLeftArm2": {
+					"rotation": [-4.9245, -0.8672, 45.0373]
+				},
+				"head": {
+					"rotation": [12.5, 0, 0]
+				}
+			}
+		},
+		"animation.model.hold_doll": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [0, 0, 0],
+					"position": [-0.15, 0.42642, -2.81915]
+				},
+				"PRightArm1": {
+					"rotation": [-43.643, -12.2766, -12.5684]
+				},
+				"PRightArm2": {
+					"rotation": [0, 0, 0]
+				},
+				"PLeftArm1": {
+					"rotation": [-43.6431, 12.2765, 12.5684],
+					"position": [0, 0, 0]
+				},
+				"PLeftArm2": {
+					"rotation": [0, 0, 0]
+				},
+				"head": {
+					"rotation": [0, 0, 0]
+				}
+			}
+		},
+		"animation.model.doll_start": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.3333,
+			"bones": {
+				"bone": {
+					"rotation": [0, 0, 0],
+					"position": {
+						"0.0": [-0.15, 0.42642, -2.81915],
+						"0.3333": [0, 2, 0.75]
+					}
+				},
+				"PRightArm1": {
+					"rotation": {
+						"0.0": [-43.643, -12.2766, -12.5684],
+						"0.3333": [-37.1112, -13.1455, -7.7862]
+					}
+				},
+				"PRightArm2": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.3333": [0, 0, -50]
+					}
+				},
+				"PLeftArm1": {
+					"rotation": {
+						"0.0": [-43.6431, 12.2765, 12.5684],
+						"0.3333": [-30.6512, 16.2435, 11.5213]
+					},
+					"position": [0, 0, 0]
+				},
+				"PLeftArm2": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.3333": [-4.9245, -0.8672, 45.0373]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.3333": [12.5, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.model.doll_end": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.3333,
+			"bones": {
+				"bone": {
+					"rotation": [0, 0, 0],
+					"position": {
+						"0.0": [0, 2, 0.75],
+						"0.3333": [-0.15, 0.42642, -2.81915]
+					}
+				},
+				"PRightArm1": {
+					"rotation": {
+						"0.0": [-37.1112, -13.1455, -7.7862],
+						"0.3333": [-43.643, -12.2766, -12.5684]
+					}
+				},
+				"PRightArm2": {
+					"rotation": {
+						"0.0": [0, 0, -50],
+						"0.3333": [0, 0, 0]
+					}
+				},
+				"PLeftArm1": {
+					"rotation": {
+						"0.0": [-30.6512, 16.2435, 11.5213],
+						"0.3333": [-43.6431, 12.2765, 12.5684]
+					},
+					"position": [0, 0, 0]
+				},
+				"PLeftArm2": {
+					"rotation": {
+						"0.0": [-4.9245, -0.8672, 45.0373],
+						"0.3333": [0, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": [12.5, 0, 0],
+						"0.3333": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

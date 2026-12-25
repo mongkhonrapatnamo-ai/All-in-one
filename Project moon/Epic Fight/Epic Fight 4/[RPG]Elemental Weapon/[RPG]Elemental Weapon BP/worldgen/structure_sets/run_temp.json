@@ -1,0 +1,21 @@
+{
+    "format_version": "1.21.20",
+    "minecraft:structure_set": {
+        "description": {
+            "identifier": "rex:ruin_templeset"
+        },
+        "structures": [
+            {
+                "structure": "rex:ruin_temple",
+                "weight": 4
+            }
+        ],
+        "placement": {
+            "type": "minecraft:random_spread",
+            "salt": 28347095,
+            "spread_type": "linear",
+            "separation": 4,
+            "spacing": 100
+        }
+    }
+}

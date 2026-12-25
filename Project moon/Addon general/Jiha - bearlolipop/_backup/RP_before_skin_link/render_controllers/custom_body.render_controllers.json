@@ -1,0 +1,167 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true,
+          "body": "!((query.property('skin128:body_type') == 2 || query.mark_variant == 2 || query.is_item_name_any('slot.armor.chest', 'skin128:waist')) || (query.property('skin128:body_type') == 3 || query.mark_variant == 3 || query.is_item_name_any('slot.armor.chest', 'skin128:sixpack_waist')) || ((query.property('skin128:s_waist_type') == 1 && query.property('skin128:square_chest_type') != 2 && query.property('emotesize:breast_type') == 0 && query.property('skin128:body_type') != 2 && query.property('skin128:body_type') != 3) || query.property('skin128:body_type') == 4 || query.property('skin128:body_type') == 10 || query.mark_variant == 4 || query.mark_variant == 10 || query.is_item_name_any('slot.armor.feet', 'skin128:s_waist') || query.is_item_name_any('slot.armor.legs', 'skin128:s_waist')) || (query.property('skin128:square_chest_type') == 2 || query.property('skin128:body_type') == 6 || query.property('skin128:body_type') == 12 || query.mark_variant == 6 || query.mark_variant == 12 || query.is_item_name_any('slot.armor.chest', 'skin128:square_chest_waist')) || (query.property('emotesize:breast_type') == 1 || query.property('skin128:body_type') == 7 || query.property('skin128:body_type') == 13 || query.mark_variant == 7 || query.mark_variant == 13 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_small') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_small')) || (query.property('emotesize:breast_type') == 2 || query.property('skin128:body_type') == 8 || query.property('skin128:body_type') == 14 || query.mark_variant == 8 || query.mark_variant == 14 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_medium') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_medium')) || (query.property('emotesize:breast_type') == 3 || query.property('skin128:body_type') == 9 || query.property('skin128:body_type') == 15 || query.mark_variant == 9 || query.mark_variant == 15 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_large') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_large')))",
+          "jacket": "!((query.property('skin128:body_type') == 2 || query.mark_variant == 2 || query.is_item_name_any('slot.armor.chest', 'skin128:waist')) || (query.property('skin128:body_type') == 3 || query.mark_variant == 3 || query.is_item_name_any('slot.armor.chest', 'skin128:sixpack_waist')) || ((query.property('skin128:s_waist_type') == 1 && query.property('skin128:square_chest_type') != 2 && query.property('emotesize:breast_type') == 0 && query.property('skin128:body_type') != 2 && query.property('skin128:body_type') != 3) || query.property('skin128:body_type') == 4 || query.property('skin128:body_type') == 10 || query.mark_variant == 4 || query.mark_variant == 10 || query.is_item_name_any('slot.armor.feet', 'skin128:s_waist') || query.is_item_name_any('slot.armor.legs', 'skin128:s_waist')) || (query.property('skin128:square_chest_type') == 2 || query.property('skin128:body_type') == 6 || query.property('skin128:body_type') == 12 || query.mark_variant == 6 || query.mark_variant == 12 || query.is_item_name_any('slot.armor.chest', 'skin128:square_chest_waist')) || (query.property('emotesize:breast_type') == 1 || query.property('skin128:body_type') == 7 || query.property('skin128:body_type') == 13 || query.mark_variant == 7 || query.mark_variant == 13 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_small') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_small')) || (query.property('emotesize:breast_type') == 2 || query.property('skin128:body_type') == 8 || query.property('skin128:body_type') == 14 || query.mark_variant == 8 || query.mark_variant == 14 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_medium') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_medium')) || (query.property('emotesize:breast_type') == 3 || query.property('skin128:body_type') == 9 || query.property('skin128:body_type') == 15 || query.mark_variant == 9 || query.mark_variant == 15 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_large') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_large')))"
+        }
+      ]
+    },
+    "controller.render.player.skin128.sixpack": {
+      "geometry": "Geometry.sixpack",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('skin128:body_type') == 1 || query.property('skin128:body_type') == 10 || query.property('skin128:body_type') == 11 || query.property('skin128:body_type') == 12 || query.property('skin128:body_type') == 13 || query.property('skin128:body_type') == 14 || query.property('skin128:body_type') == 15 || query.mark_variant == 1 || query.mark_variant == 10 || query.mark_variant == 11 || query.mark_variant == 12 || query.mark_variant == 13 || query.mark_variant == 14 || query.mark_variant == 15 || query.is_item_name_any('slot.armor.chest', 'skin128:sixpack')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.skin128.waist": {
+      "geometry": "Geometry.waist",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('skin128:body_type') == 2 || query.mark_variant == 2 || query.is_item_name_any('slot.armor.chest', 'skin128:waist')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.skin128.sixpack_waist": {
+      "geometry": "Geometry.sixpack_waist",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('skin128:body_type') == 3 || query.mark_variant == 3 || query.is_item_name_any('slot.armor.chest', 'skin128:sixpack_waist')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.skin128.s_waist": {
+      "geometry": "Geometry.s_waist",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "((query.property('skin128:s_waist_type') == 1 && query.property('skin128:square_chest_type') != 2 && query.property('emotesize:breast_type') == 0 && query.property('skin128:body_type') != 2 && query.property('skin128:body_type') != 3) || query.property('skin128:body_type') == 4 || query.property('skin128:body_type') == 10 || query.mark_variant == 4 || query.mark_variant == 10 || query.is_item_name_any('slot.armor.feet', 'skin128:s_waist') || query.is_item_name_any('slot.armor.legs', 'skin128:s_waist')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.skin128.square_chest": {
+      "geometry": "Geometry.square_chest",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('skin128:square_chest_type') == 1 || query.property('skin128:body_type') == 5 || query.property('skin128:body_type') == 11 || query.mark_variant == 5 || query.mark_variant == 11 || query.is_item_name_any('slot.armor.chest', 'skin128:square_chest')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.skin128.square_chest_waist": {
+      "geometry": "Geometry.square_chest_waist",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('skin128:square_chest_type') == 2 || query.property('skin128:body_type') == 6 || query.property('skin128:body_type') == 12 || query.mark_variant == 6 || query.mark_variant == 12 || query.is_item_name_any('slot.armor.chest', 'skin128:square_chest_waist')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.boob_small": {
+      "geometry": "Geometry.boob_small",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('emotesize:breast_type') == 1 || query.property('skin128:body_type') == 7 || query.property('skin128:body_type') == 13 || query.mark_variant == 7 || query.mark_variant == 13 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_small') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_small')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.boob_medium": {
+      "geometry": "Geometry.boob_medium",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('emotesize:breast_type') == 2 || query.property('skin128:body_type') == 8 || query.property('skin128:body_type') == 14 || query.mark_variant == 8 || query.mark_variant == 14 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_medium') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_medium')) && !query.is_first_person"
+        }
+      ]
+    },
+    "controller.render.player.boob_large": {
+      "geometry": "Geometry.boob_large",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "(query.property('emotesize:breast_type') == 3 || query.property('skin128:body_type') == 9 || query.property('skin128:body_type') == 15 || query.mark_variant == 9 || query.mark_variant == 15 || query.is_item_name_any('slot.armor.chest', 'emotesize:breast_large') || query.is_item_name_any('slot.weapon.offhand', 'emotesize:breast_large')) && !query.is_first_person"
+        }
+      ]
+    }
+  }
+}

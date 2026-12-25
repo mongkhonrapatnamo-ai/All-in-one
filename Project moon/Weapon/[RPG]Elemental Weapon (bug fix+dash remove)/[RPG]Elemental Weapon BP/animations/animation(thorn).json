@@ -1,0 +1,293 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.item.thorn": {
+            "animation_length": 5.4,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add vineslur",
+                    "/scoreboard players set @s antiattack 3",
+                    "/title @s actionbar §l§aVerdant Shackles",
+                    "/particle rex:thornpas",
+                    "/playsound items.thornroot @a[r=30]",
+                    "/playanimation @s animation.thorn.root"
+                ],
+                "0.1": [
+                    "/inputpermission set @s movement disabled",
+                    "/inputpermission set @s camera disabled"
+                ],
+                "1.17": [
+                    "/summon rex:vineshot ~~0.5~ facing ^^^1000"
+                ],
+                "2.6": [
+                    "/inputpermission set @s camera enabled",
+                    "/scoreboard players set @s antiattack 0",
+                    "/inputpermission set @s movement enabled"
+                ],
+                "5.3": [
+                    "/tag @s remove vineslur"
+                ],
+                "5.34": [
+                    "/scoreboard players set @s cd_thorn_hold 160"
+                ]
+            }
+        },
+        "animation.item.thorn1": {
+            "animation_length": 1.3,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/title @s actionbar §l§aThornlash Charge",
+                    "/scoreboard players set @s antiattack 3",
+                    "/tag @s add vinet",
+                    "/playsound items.jalan @a[r=30]",
+                    "/particle rex:thornpas"
+
+                ],
+                "0.15": [
+                    "/playanimation @s animation.thorn.muterdepan"
+                ],
+                "0.5":[
+                        "/playsound items.whip4 @a[r=30]",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^6 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^7 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^8 run damage @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^6 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^7 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^8 run effect @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                        "/execute as @s at @s anchored feet positioned ^^^2 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^3 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^4 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^5 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^6 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^7 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni",
+                        "/execute as @s at @s anchored feet positioned ^^^8 run execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni"
+                ],
+                "0.85": [
+                    "/execute as @s at @s run scriptevent no:forward12",
+                    "/tag @s add traino"
+                ],
+                "1.05": [
+                    "/damage @e[r=3.5,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 7 entity_attack entity @s",
+                    "/playsound items.whooshnat @a[r=30]",
+                    "/execute at @e[r=3,tag=!vinet,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] run particle rex:hithorni ~~~",
+                    "/tag @s remove vinet",
+                    "/tag @s remove traino",
+                    "/scoreboard players set @s antiattack 0",
+                    "/particle rex:gerga ~~~",
+                    "/particle rex:hithos"
+                ],
+                "1.2": [
+                    "/scoreboard players set @s cd_thorn_klikjump 120"
+                ]
+            }
+        },
+        "animation.item.thorn3": {
+            "animation_length": 5.5,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/playsound items.jalan @a[r=30]",
+                    "/scoreboard players set @s antiattack 3",
+                    "/particle rex:thornpas",
+                    "/tag @s add teruin",
+                    "/title @s actionbar §l§aThorn Slam",
+                    "/tag @s add vune"
+                ],
+                "0.1": [
+                    "/inputpermission set @s movement disabled"
+                ],
+                "0.75": [
+                    "/playanimation @s animation.thorn.serr"
+                ],
+                "1.0": [
+                    "/particle rex:thornpas",
+                    "/particle rex:lafledak"
+                ],
+                "1.92":[
+                    "/summon rex:dirtt ~~~ facing ^^^1000",
+                    "/tag @s remove teruin",
+                    "/summon rex:vinedirt ~~~ facing ^^^1000",
+                    "/camerashake add @s 1.5 0.5 positional"
+                ],
+                "1.95": [
+                    "/playsound items.earthslash2 @a[r=30]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^2 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^3 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^4 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^5 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^6 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^7 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^8 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^9 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^2 run effect @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^3 run effect @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^4 run effect @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^5 run effect @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^6 run effect @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^7 run effect @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^8 run effect @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^9 run effect @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 2 3 true"
+                ],
+                "2.45": [
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^2 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^3 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^4 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^5 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^6 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^7 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^8 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^9 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]"
+                ],
+                "2.95": [
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^2 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^3 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^4 run damage @e[r=3,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^5 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^6 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^7 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^8 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]",
+                    "/execute as @e[type=rex:vinedirt] at @s positioned ^^^9 run damage @e[r=4,tag=!vune,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 8 thorns entity @e[tag=vune,c=1]"
+                ],
+                "2.0":[
+                    "/scoreboard players set @s antiattack 0",
+                    "/inputpermission set @s movement enabled"
+                ],
+                "5.4": [
+                    "/tag @s remove vune"
+                ],
+                "5.45": [
+                    "/scoreboard players set @s cd_thorn_shiftjump 200"
+                ]
+            }
+        },
+        "animation.item.thorn2": {
+            "animation_length": 4.5,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/particle rex:thornpas",
+                    "/particle rex:healmut1",
+                    "/playsound items.heal @a[r=30]",
+                    "/scoreboard players set @s antiattack 3"
+                ],
+                "0.1": [
+                    "/inputpermission set @s movement disabled"
+                ],
+                "0.5":[
+                    "/title @s actionbar §l§aNature Embrace"
+                ],
+                "1.0": [
+                    "/tag @s add heali",
+                    "/summon rex:heal",
+                    "/effect @s regeneration 4 2 true",
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "1.2": [
+                    "/inputpermission set @s movement enabled"
+                ],
+                "4.3": [
+                    "/tag @s remove heali"
+                ],
+                "4.4": [
+                    "/scoreboard players set @s cd_thorn_shiftklik 180"
+                ]
+            }
+        },
+        "animation.item.thorn4": {
+            "animation_length": 18.7,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/title @s actionbar §l§aSanctum of the Eternal Garden",
+                    "/camera @s fade time 0.2 0.6 0.2 color 0 0 0",
+                    "/tp @s ~~~ ~ 0",
+                    "/particle rex:thornpas",
+                    "/particle rex:nataw3 ~~~",
+                    "/playsound items.kuchi2 @a[r=30]",
+                    "/playsound items.jalan @a[r=30]",
+                    "/tag @s add meksa",
+                    "/scoreboard players set @s antiattack 3"
+                ],
+                "0.1": [
+                    "/inputpermission set @s movement disabled",
+                    "/inputpermission set @s camera disabled"
+                ],
+                "0.9": [
+                    "/particle rex:thornpas",
+                    "/particle rex:nataw3 ~~~",
+                    "/particle rex:vinetitikplastik ~~~",
+                    "/playanimation @s animation.thorn.ulti"
+                ],
+                "1.0": [
+                    "/particle rex:thornpas",
+                    "/playsound items.natulti @a[r=40]",
+                    "/execute as @s at @s anchored feet run camera @s set minecraft:free pos ^^1.6^1.5 facing @s"
+                ],
+                "1.4": [
+                    "/particle rex:natmut"
+                ],
+                "2.5": [
+                    "/execute as @s at @s anchored feet run camera @s set minecraft:free pos ^^10^0.5 facing @s"
+                ],
+                "3.0":[
+                    "/particle rex:daunani ~~~",
+                    "/inputpermission set @s camera enabled",
+                    "/effect @e[r=25,tag=!meksa,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] blindness 4 1 true",
+                    "/effect @e[r=25,tag=!meksa,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] slowness 7 4 true"
+                ],
+                "3.5": [
+                    "/summon rex:venus"
+                ],
+                "4.0": [
+                    "/execute as @s at @s run scriptevent no:backward35",
+                    "/camera @s fade time 0.5 1.2 0.1 color 91 255 18",
+                    "/execute at @e[type=rex:venus] run particle rex:daunanig ~ ~ ~",
+                    "/execute at @e[type=rex:venus] run particle rex:vinetitikplastiks ~ ~ ~"
+                ],
+                "4.5": [
+                    "/playsound items.venusgro @a[r=50]"
+                ],
+                "5.0": [
+                    "/camera @s clear"
+                ],
+                "6.6": [
+                    "/execute as @e[type=rex:venus] at @s run summon rex:venustreat ~~19~",
+                    "/playsound items.venushap @a[r=50]",
+                    "/execute as @e[type=rex:venus] at @s run damage @e[r=5,tag=!meksa,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] 20 entity_attack entity @s",
+                    "/execute as @e[type=rex:venus] at @s run tag @e[r=25,tag=!meksa,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!real] add treat",
+                    "/execute as @e[type=rex:venus] at @s run camerashake add @a[r=50] 3 0.4 positional"
+                ],
+                "10.0": [
+                    "/scoreboard players set @s antiattack 0",
+                    "/inputpermission set @s movement enabled"
+                ],
+                "15.15": [
+                    "/playsound items.natbeam @a[r=50]"
+                ],
+                "16.15": [
+                    "/camerashake add @a[r=50] 1 3 positional"
+                ],
+                "18.15": [
+                    "/camera @s[r=40] fade time 0.2 0.8 0.5 color 221 225 0"
+                ],
+                "18.5": [
+                    "/tag @s remove meksa",
+                    "/tag @e remove treat"
+                ],
+                "18.6": [
+                    "/scoreboard players set @s cd_thorn_ulti 600"
+                ]
+            }
+        }
+    }
+}

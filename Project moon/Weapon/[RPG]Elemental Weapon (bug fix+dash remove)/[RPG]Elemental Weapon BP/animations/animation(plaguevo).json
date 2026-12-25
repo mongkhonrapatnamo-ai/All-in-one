@@ -1,0 +1,138 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.plaguevo": {
+      "animation_length": 1.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add joa",
+          "/playsound items.spread @a[r=30]",
+          "/scoreboard players set @s antiattack 3",
+          "/title @s actionbar §l§2Poison Spread",
+          "/playanimation @s animation.plaguevo.skill1"
+        ],
+        "0.1": [
+          "/particle rex:potionskill ~~0.3~"
+        ],
+        "0.3": [
+          "/effect @e[tag=!joa,r=8] poison 5 2 false",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "1.3": [
+          "/tag @s remove joa"
+        ],
+        "1.35": [
+          "/scoreboard players set @s cd_plaguevo_hold 120"
+        ]
+      }
+    },
+    "animation.item.plaguevo1": {
+      "animation_length": 1.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playsound items.dashuy @a[r=30]",
+						"/execute as @s at @s run scriptevent no:forward5",
+          "/tag @s add jur",
+          "/title @s actionbar §l§2Plague Dash",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:sekulbwh1",
+          "/particle rex:danjo",
+          "/playanimation @s animation.ice.mju"
+        ],
+        "0.7": [
+          "/tag @s remove jur",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "0.8": [
+          "/scoreboard players set @s cd_plaguevo_klikjump 80"
+        ]
+      }
+    },
+    "animation.item.plaguevo2": {
+      "animation_length": 13.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playsound items.ujanacid @a[r=30]",
+          "/title @s actionbar §l§2Acid Rain",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:acidsmok",
+          "/tag @s add nja",
+          "/effect @e[r=11,tag=!nja] slowness 2 2 false"
+        ],
+        "1.3": [
+          "/summon rex:rain",
+          "/particle rex:hujanacid"
+        ],
+        "4.0": [
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "13.4": [
+          "/tag @s remove nja"
+        ],
+        "13.45": [
+          "/scoreboard players set @s cd_plaguevo_shiftklik 300"
+        ]
+      }
+    },
+    "animation.item.plaguevo3": {
+      "animation_length": 2.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playanimation @s animation.plaguevo.skillompat",
+          "/tag @s add anpo",
+          "/particle rex:smog",
+          "/playsound items.dashuy @a[r=30]",
+          "/scoreboard players set @s antiattack 3",
+						"/execute as @s at @s run scriptevent no:backward6",
+          "/title @s actionbar §l§2Poison Throw"
+        ],
+        "0.7": [
+          "/summon rex:poti ~~1~ facing ^^^1000"
+        ],
+        "2.4": [
+          "/scoreboard players set @s antiattack 0",
+          "/tag @s remove anpo"
+        ],
+        "2.45": [
+          "/scoreboard players set @s cd_plaguevo_shiftjump 180"
+        ]
+      }
+    },
+    "animation.item.plaguevo4": {
+      "animation_length": 12.9,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §l§2Death Bringer",
+          "/effect @s speed 7 5 true",
+          "/scoreboard players set @s antiattack 3",
+          "/effect @s regeneration 7 2 true",
+          "/tag @s add nan",
+          "/particle rex:sm",
+          "/playsound items.deathbring @a[r=30]",
+          "/summon rex:jokes"
+        ],
+        "1.5": [
+          "/particle rex:smokuim"
+        ],
+        "1.8": [
+          "/summon rex:kepa",
+          "/particle rex:smoku"
+        ],
+        "5.5": [
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "12.8": [
+          "/tag @s remove nan"
+        ],
+        "12.85": [
+          "/scoreboard players set @s cd_plaguevo_ulti 600"
+        ]
+      }
+    }
+  }
+}

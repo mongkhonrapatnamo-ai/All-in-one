@@ -1,0 +1,27 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.klikjump_cd_a": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "klikjump_cd": "(query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:leaf') && v.attack_time && query.is_jumping && query.scoreboard('cd_leaf_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grav') && v.attack_time && query.is_jumping && query.scoreboard('cd_grav_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:loght') && v.attack_time && query.is_jumping && query.scoreboard('cd_loght_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:bluf') && v.attack_time && query.is_jumping && query.scoreboard('cd_bluf_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grimo') && v.attack_time && query.is_jumping && query.scoreboard('cd_grimo_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:mun') && v.attack_time && query.is_jumping && query.scoreboard('cd_mun_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:ice') && v.attack_time && query.is_jumping && query.scoreboard('cd_ice_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:earth') && v.attack_time && query.is_jumping && query.scoreboard('cd_earth_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magmar') && v.attack_time && query.is_jumping && query.scoreboard('cd_magmar_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo') && v.attack_time && query.is_jumping && query.scoreboard('cd_plaguevo_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thunder') && v.attack_time && query.is_jumping && query.scoreboard('cd_thunder_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:darkn') && v.attack_time && query.is_jumping && query.scoreboard('cd_darkn_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:crim') && v.attack_time && query.is_jumping && query.scoreboard('cd_crim_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:trid') && v.attack_time && query.is_jumping && query.scoreboard('cd_trid_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:api') && v.attack_time && query.is_jumping && query.scoreboard('cd_api_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:gret') && v.attack_time && query.is_jumping && query.scoreboard('cd_gret_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:greton') && v.attack_time && query.is_jumping && query.scoreboard('cd_greton_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:smoke') && v.attack_time && query.is_jumping && query.scoreboard('cd_smoke_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:soul') && v.attack_time && query.is_jumping && query.scoreboard('cd_soul_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado') && v.attack_time && query.is_jumping && query.scoreboard('cd_shado_klikjump') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thorn') && v.attack_time && query.is_jumping && query.scoreboard('cd_thorn_klikjump') >= 2) || query.scoreboard('cheat_mode') >= 1"
+                        }
+                    ]
+                },
+                "klikjump_cd": {
+                    "transitions": [
+                        {
+                            "default": "(query.all_animations_finished)"
+                        }
+                    ],
+                    "animations": [
+                        "klikjump_cd_animation"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+// สร้างโดย tools/build_noanim.py (แพ็กทำงาน EpicFight - YKatana - Scythe -> แอดออนไม่มีอนิเมชั่น)
+// ธนูในมือ: idle -> draw (กดค้าง) -> release (ปล่อยหลังง้าง >= 0.3 วิ) -> idle
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb.na_bow": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "bow_rest"
+          ],
+          "transitions": [
+            {
+              "draw": "q.main_hand_item_use_duration > 0.0 && c.item_slot == 'main_hand'"
+            }
+          ]
+        },
+        "draw": {
+          "animations": [
+            "bow_draw"
+          ],
+          "on_entry": [
+            "v.na_draw_t = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "release": "q.main_hand_item_use_duration <= 0.0 && q.life_time - v.na_draw_t >= 0.3"
+            },
+            {
+              "idle": "q.main_hand_item_use_duration <= 0.0 || c.item_slot != 'main_hand'"
+            }
+          ]
+        },
+        "release": {
+          "animations": [
+            "bow_release"
+          ],
+          "transitions": [
+            {
+              "draw": "q.main_hand_item_use_duration > 0.0 && c.item_slot == 'main_hand'"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

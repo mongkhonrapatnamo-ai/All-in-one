@@ -1,0 +1,99 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.trid.fpp": {
+			"loop": true,
+			"animation_length": 1.8222,
+			"bones": {
+				"time": {
+					"rotation": [-60.26948, -27.23259, -60.98244],
+					"position": [9.47257, -12.09969, 13.56559]
+				},
+				"ring": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8209": [0, -357.5, 0]
+					}
+				},
+				"ring2": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8209": [0, 270, 0]
+					}
+				},
+				"ring3": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8209": [0, -357.5, 0]
+					}
+				}
+			}
+		},
+		"animation.trid.tpp": {
+			"loop": true,
+			"animation_length": 1.8222,
+			"bones": {
+				"ring": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8": [0, -357.5, 0]
+					}
+				},
+				"ring2": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8": [0, 270, 0]
+					}
+				},
+				"ring3": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8": [0, -357.5, 0]
+					}
+				},
+				"tra": {
+					"position": {
+						"0.9": [0, 7, 0],
+						"1.8": [0, 4, 0]
+					}
+				},
+				"root": {
+					"position": [2296, 0, 0]
+				}
+			},
+			"particle_effects": {
+				"0.0": {
+					"effect": "watras",
+					"locator": "traa"
+				}
+			}
+		},
+		"animation.grav.fpp": {
+			"loop": true,
+			"animation_length": 1.8222,
+			"bones": {
+				"ring": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8209": [0, -357.5, 0]
+					}
+				},
+				"ring2": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8209": [0, 270, 0]
+					}
+				},
+				"ring3": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.8209": [0, -357.5, 0]
+					}
+				},
+				"time": {
+					"scale": [0.8, 0.8, 1]
+				}
+			}
+		}
+	}
+}

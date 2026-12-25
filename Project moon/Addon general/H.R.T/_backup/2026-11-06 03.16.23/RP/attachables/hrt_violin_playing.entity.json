@@ -1,0 +1,42 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "mb:hrt_11_violin_playing",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"default": "textures/attachables/hrt_violin_playing",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.hrt_violin_playing"
+			},
+			"animations": {
+				"first_person": "animation.hrt_violin_playing.first_person",
+				"third_person": "animation.hrt_violin_playing.third_person",
+				"start": "animation.hrt.violin_start.item",
+				"loop": "animation.hrt.violin_loop.item",
+				"play": "controller.animation.hrt_violin.item_play"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"first_person": "context.is_first_person"
+					},
+					{
+						"third_person": "!context.is_first_person"
+					},
+					{
+						"play": "!context.is_first_person"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.item_default"
+			]
+		}
+	}
+}

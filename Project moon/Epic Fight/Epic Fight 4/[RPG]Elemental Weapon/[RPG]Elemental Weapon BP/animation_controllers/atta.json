@@ -1,0 +1,1366 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.attack": {
+            "states": {
+                "default": {
+                    "on_entry": [
+                        "/tag @s remove no_delay"
+                    ],
+                    "on_exit": [
+                        "/tag @s add no_delay"
+                    ],
+                    "transitions": [
+                        {
+                            "default2": "variable.attack_time"
+                        }
+                    ]
+                },
+                "default2": {
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "antiattack1": "query.scoreboard('antiattack') >= 2 && variable.attack_time && !query.is_sneaking "
+                        },
+                        {
+                            "attack_leaf1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'leaf'"
+                        },
+                        {
+                            "attack_grav1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'grav'"
+                        },
+                        {
+                            "attack_loght1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'loght'"
+                        },
+                        {
+                            "attack_bluf1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'bluf'"
+                        },
+                        {
+                            "attack_mun1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && !query.is_sprinting && q.get_equipped_item_name == 'mun'"
+                        },
+                        {
+                            "attack_grimo1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && !query.is_sprinting && q.get_equipped_item_name == 'grimo'"
+                        },
+                        {
+                            "attack_magma1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'magmar'"
+                        },
+                        {
+                            "attack_plaguevo1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && !query.is_jumping && q.get_equipped_item_name == 'plaguevo'"
+                        },
+                        {
+                            "attack_darkn1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && !query.is_jumping && q.get_equipped_item_name == 'darkn'"
+                        },
+                        {
+                            "attack_earth1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && !query.is_jumping && q.get_equipped_item_name == 'earth'"
+                        },
+                        {
+                            "attack_thunder1": "variable.attack_time && !query.is_sneaking && query.scoreboard('antiattack') <= 2 && !query.is_jumping && q.get_equipped_item_name == 'thunder'"
+                        },
+                        {
+                            "attack_crim1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'crim'"
+                        },
+                        {
+                            "attack_api1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'api'"
+                        },
+                        {
+                            "attack_trid1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'trid'"
+                        },
+                        {
+                            "attack_gret1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'gret'"
+                        },
+                        {
+                            "attack_greton1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'greton'"
+                        },
+                        {
+                            "attack_shado1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'shado'"
+                        },
+                        {
+                            "attack_thorn1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'thorn'"
+                        },
+                        {
+                            "attack_sakura1": "variable.attack_time && !query.is_sneaking && !query.is_jumping && query.scoreboard('antiattack') <= 2 && q.get_equipped_item_name == 'sakura'"
+                        }
+                    ]
+                },
+                "antiattack1": {
+                    "on_entry": [
+                        "/title @s actionbar §cYou cant use basic attack right now!"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "antiattack2": "variable.attack_time && query.scoreboard('antiattack') >= 2"
+                        },
+                        {
+                            "default": "!variable.attack_time && query.scoreboard('antiattack') <= 2"
+                        }
+                    ]
+                },
+                "antiattack2": {
+                    "on_entry": [
+                        "/title @s actionbar §cYou cant use basic attack right now!"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "antiattack1": "variable.attack_time && query.scoreboard('antiattack') >= 2"
+                        },
+                        {
+                            "default": "!variable.attack_time && query.scoreboard('antiattack') <= 2"
+                        }
+                    ]
+                },
+                "attack_leaf1": {
+                    "on_entry": [
+						"/playanimation @s animation.leaf.slash1",
+						"/scoreboard players add @s leafm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_leaf2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_leaf2": {
+                    "on_entry": [
+                        "/playanimation @s animation.leaf.slash2",
+                        "/scoreboard players add @s leafm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_leaf3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_leaf3": {
+                    "on_entry": [
+                        "/playanimation @s animation.leaf.slash3",
+                        "/scoreboard players add @s leafm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_leaf4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_leaf4": {
+                    "on_entry": [
+                        "/playanimation @s animation.leaf.slash4",
+                        "/scoreboard players add @s leafm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_leaf1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_grav1": {
+                    "on_entry": [
+                        "/playanimation @s animation.grav.attack1",
+                        "/scoreboard players add @s gravm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_grav2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_grav2": {
+                    "on_entry": [
+                        "/playanimation @s animation.grav.attack2",
+                        "/scoreboard players add @s gravm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_grav3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_grav3": {
+                    "on_entry": [
+                        "/playanimation @s animation.grav.attack3",
+                        "/scoreboard players add @s gravm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_grav4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_grav4": {
+                    "on_entry": [
+                        "/playanimation @s animation.grav.attack4",
+                        "/scoreboard players add @s gravm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_grav1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_loght1": {
+                    "on_entry": [
+                        "/playanimation @s animation.loght.attack1",
+                        "/scoreboard players add @s loghtm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_loght2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_loght2": {
+                    "on_entry": [
+                        "/playanimation @s animation.loght.attack2",
+                        "/scoreboard players add @s loghtm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_loght3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_loght3": {
+                    "on_entry": [
+                        "/playanimation @s animation.loght.attack3",
+                        "/scoreboard players add @s loghtm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_loght4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_loght4": {
+                    "on_entry": [
+                        "/playanimation @s animation.loght.attack4",
+                        "/scoreboard players add @s loghtm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_loght1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_bluf1": {
+                    "on_entry": [
+                        "/playanimation @s animation.bluf.attack1",
+                        "/scoreboard players add @s blufm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_bluf2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_bluf2": {
+                    "on_entry": [
+                        "/playanimation @s animation.bluf.attack2",
+                        "/scoreboard players add @s blufm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_bluf3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_bluf3": {
+                    "on_entry": [
+                        "/playanimation @s animation.bluf.attack3",
+                        "/scoreboard players add @s blufm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_bluf4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_bluf4": {
+                    "on_entry": [
+                        "/playanimation @s animation.bluf.attack4",
+                        "/scoreboard players add @s blufm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_bluf1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_mun1": {
+                    "on_entry": [
+                        "/playanimation @s animation.mun.attack1",
+                        "/scoreboard players add @s munm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_mun2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_mun2": {
+                    "on_entry": [
+                        "/playanimation @s animation.mun.attack2",
+                        "/scoreboard players add @s munm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_mun3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_mun3": {
+                    "on_entry": [
+                        "/playanimation @s animation.mun.attack3",
+                        "/scoreboard players add @s munm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_mun4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_mun4": {
+                    "on_entry": [
+                        "/playanimation @s animation.mun.attack4",
+                        "/scoreboard players add @s munm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_mun1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_grimo1": {
+                    "on_entry": [
+                        "/playanimation @s animation.grimoir.attack",
+                        "/playsound items.cursh @a[r=30]",
+                        "/playanimation @s animation.grimoir.attack",
+                        "/tag @s add aa",
+                        "/summon rex:bredet ^^^ facing ^^^1000",
+                        "/summon rex:grimshot ^^0.8^0.5 facing ^^^1000"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_grimo1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_magma1": {
+                    "on_entry": [
+                        "/playanimation @s animation.magma.attack1",
+                        "/scoreboard players add @s magmam1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_magma2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_magma2": {
+                    "on_entry": [
+                        "/playanimation @s animation.magma.attack2",
+                        "/scoreboard players add @s magmam2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_magma3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_magma3": {
+                    "on_entry": [
+                        "/playanimation @s animation.magma.attack3",
+                        "/scoreboard players add @s magmam3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_magma4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_magma4": {
+                    "on_entry": [
+                        "/playanimation @s animation.magma.attack4",
+                        "/scoreboard players add @s magmam4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_magma1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_plaguevo1": {
+                    "on_entry": [
+                        "/playanimation @s animation.plaguevo.attack1",
+                        "/scoreboard players add @s plaguevom1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_plaguevo2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_plaguevo2": {
+                    "on_entry": [
+                        "/playanimation @s animation.plaguevo.attack2",
+                        "/scoreboard players add @s plaguevom2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_plaguevo3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_plaguevo3": {
+                    "on_entry": [
+                        "/playanimation @s animation.plaguevo.attack3",
+                        "/scoreboard players add @s plaguevom3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_plaguevo4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_plaguevo4": {
+                    "on_entry": [
+                        "/playanimation @s animation.plaguevo.attack4",
+                        "/scoreboard players add @s plaguevom4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_plaguevo1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_darkn1": {
+                    "on_entry": [
+                        "/playanimation @s animation.darkness.attack1",
+                        "/scoreboard players add @s darknm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_darkn2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_darkn2": {
+                    "on_entry": [
+                        "/playanimation @s animation.darkness.attack2",
+                        "/scoreboard players add @s darknm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_darkn3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_darkn3": {
+                    "on_entry": [
+                        "/playanimation @s animation.darkness.attack3",
+                        "/scoreboard players add @s darknm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_darkn4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_darkn4": {
+                    "on_entry": [
+                        "/playanimation @s animation.darkness.attack4",
+                        "/scoreboard players add @s darknm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_darkn1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_earth1": {
+                    "on_entry": [
+                        "/playanimation @s animation.earth.attack1",
+                        "/scoreboard players add @s earthm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_earth2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_earth2": {
+                    "on_entry": [
+                        "/playanimation @s animation.earth.attack2",
+                        "/scoreboard players add @s earthm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_earth3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_earth3": {
+                    "on_entry": [
+                        "/playanimation @s animation.earth.attack3",
+                        "/scoreboard players add @s earthm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_earth4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_earth4": {
+                    "on_entry": [
+                        "/playanimation @s animation.earth.attack4",
+                        "/scoreboard players add @s earthm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_earth1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thunder1": {
+                    "on_entry": [
+                        "/playanimation @s animation.evo.attack1",
+                        "/scoreboard players add @s thunderm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thunder2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 10"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thunder2": {
+                    "on_entry": [
+                        "/playanimation @s animation.evo.attack2",
+                        "/scoreboard players add @s thunderm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thunder3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 10"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thunder3": {
+                    "on_entry": [
+                        "/playanimation @s animation.evo.attack3",
+                        "/scoreboard players add @s thunderm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thunder4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 10"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thunder4": {
+                    "on_entry": [
+                        "/playanimation @s animation.evo.attack4",
+                        "/scoreboard players add @s thunderm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thunder1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 10"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_crim1": {
+                    "on_entry": [
+                        "/playanimation @s animation.crimson.attack1",
+                        "/scoreboard players add @s crimm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_crim2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_crim2": {
+                    "on_entry": [
+                        "/playanimation @s animation.crimson.attack2",
+                        "/scoreboard players add @s crimm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_crim3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_crim3": {
+                    "on_entry": [
+                        "/playanimation @s animation.crimson.attack3",
+                        "/scoreboard players add @s crimm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_crim4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_crim4": {
+                    "on_entry": [
+                        "/playanimation @s animation.crimson.attack4",
+                        "/scoreboard players add @s crimm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_crim1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_api1": {
+                    "on_entry": [
+                        "/playanimation @s animation.api.attack1",
+                        "/scoreboard players add @s apim1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_api2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_api2": {
+                    "on_entry": [
+                        "/playanimation @s animation.api.attack2",
+                        "/scoreboard players add @s apim2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_api3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_api3": {
+                    "on_entry": [
+                        "/playanimation @s animation.api.attack3",
+                        "/scoreboard players add @s apim3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_api4": "variable.attack_time && query.scoreboard('attack_delay') >= 10 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_api4": {
+                    "on_entry": [
+                        "/playanimation @s animation.api.attack4",
+                        "/scoreboard players add @s apim4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_api1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_trid1": {
+                    "on_entry": [
+                        "/playanimation @s animation.trid.attack1",
+                        "/scoreboard players add @s tridm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_trid2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_trid2": {
+                    "on_entry": [
+                        "/playanimation @s animation.trid.attack2",
+                        "/scoreboard players add @s tridm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_trid3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_trid3": {
+                    "on_entry": [
+                        "/playanimation @s animation.trid.attack3",
+                        "/scoreboard players add @s tridm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_trid4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_trid4": {
+                    "on_entry": [
+                        "/playanimation @s animation.trid.attack4",
+                        "/scoreboard players add @s tridm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_trid1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_gret1": {
+                    "on_entry": [
+                        "/playanimation @s animation.gret.attack1",
+                        "/scoreboard players add @s gretm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_gret2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_gret2": {
+                    "on_entry": [
+                        "/playanimation @s animation.gret.attack2",
+                        "/scoreboard players add @s gretm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_gret3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_gret3": {
+                    "on_entry": [
+                        "/playanimation @s animation.gret.attack3",
+                        "/scoreboard players add @s gretm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_gret4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_gret4": {
+                    "on_entry": [
+                        "/playanimation @s animation.gret.attack4",
+                        "/scoreboard players add @s gretm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_gret1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_greton1": {
+                    "on_entry": [
+                        "/playanimation @s animation.greton.attack1",
+                        "/scoreboard players add @s gretonm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_greton2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_greton2": {
+                    "on_entry": [
+                        "/playanimation @s animation.greton.attack2",
+                        "/scoreboard players add @s gretonm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_greton3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_greton3": {
+                    "on_entry": [
+                        "/playanimation @s animation.greton.attack3",
+                        "/scoreboard players add @s gretonm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_greton4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_greton4": {
+                    "on_entry": [
+                        "/playanimation @s animation.greton.attack4",
+                        "/scoreboard players add @s gretonm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_greton1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado1": {
+                    "on_entry": [
+                        "/playanimation @s animation.shado.attack1",
+                        "/scoreboard players add @s shadom1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado2": {
+                    "on_entry": [
+                        "/playanimation @s animation.shado.attack2",
+                        "/scoreboard players add @s shadom2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado3": {
+                    "on_entry": [
+                        "/playanimation @s animation.shado.attack3",
+                        "/scoreboard players add @s shadom3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado4": "variable.attack_time && query.scoreboard('attack_delay') <=25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_shado4": {
+                    "on_entry": [
+                        "/playanimation @s animation.shado.attack4",
+                        "/scoreboard players add @s shadom4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_shado1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn1": {
+                    "on_entry": [
+                        "/playanimation @s animation.thorn.attack1",
+                        "/scoreboard players add @s thornm1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 12"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn2": {
+                    "on_entry": [
+                        "/playanimation @s animation.thorn.attack2",
+                        "/scoreboard players add @s thornm2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn3": {
+                    "on_entry": [
+                        "/playanimation @s animation.thorn.attack3",
+                        "/scoreboard players add @s thornm3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn4": "variable.attack_time && query.scoreboard('attack_delay') <=25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_thorn4": {
+                    "on_entry": [
+                        "/playanimation @s animation.thorn.attack4",
+                        "/scoreboard players add @s thornm4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_thorn1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 24"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_sakura1": {
+                    "on_entry": [
+                        "/playanimation @s animation.sakura.attack1",
+                        "/scoreboard players add @s sakuram1 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_sakura2": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_sakura2": {
+                    "on_entry": [
+                        "/playanimation @s animation.sakura.attack2",
+                        "/scoreboard players add @s sakuram2 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_sakura3": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_sakura3": {
+                    "on_entry": [
+                        "/playanimation @s animation.sakura.attack3",
+                        "/scoreboard players add @s sakuram3 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_sakura4": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                },
+                "attack_sakura4": {
+                    "on_entry": [
+                        "/playanimation @s animation.sakura.attack4",
+                        "/scoreboard players add @s sakuram4 1"
+                    ],
+                    "on_exit": [
+                        "/scoreboard players set @s attack_delay 0"
+                    ],
+                    "transitions": [
+                        {
+                            "attack_sakura1": "variable.attack_time && query.scoreboard('attack_delay') <= 25 && query.scoreboard('attack_delay') >= 14"
+                        },
+                        {
+                            "default": "query.scoreboard('attack_delay') >= 25"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

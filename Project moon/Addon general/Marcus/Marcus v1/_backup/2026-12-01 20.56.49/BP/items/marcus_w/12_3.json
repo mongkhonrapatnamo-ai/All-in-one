@@ -1,0 +1,30 @@
+{
+	"format_version": "1.21.90",
+	"minecraft:item": {
+		"description": {
+			"identifier": "mb:marcus_w_12_3",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "marcus_w_12_3"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "ชุดตุ๊กตา Marcus (หลัง 2, ไหล่ 2, เอวขวา 1, เอวซ้าย 1)"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:hand_equipped": false,
+			"minecraft:allow_off_hand": true,
+			"minecraft:wearable": {
+				"slot": "slot.armor.chest",
+				"protection": 0
+			},
+			"minecraft:can_destroy_in_creative": false,
+			"minecraft:hover_text_color": "light_purple"
+		}
+	}
+}

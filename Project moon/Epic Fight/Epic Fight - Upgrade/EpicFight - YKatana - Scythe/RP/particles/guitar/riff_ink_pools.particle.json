@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:riff_ink_pools",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/guitar/riff_ink_pools_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_initialization": {
+				"creation_expression": "variable.mag = math.abs(variable.dir_x) + math.abs(variable.dir_z); variable.fx = variable.mag > 0.01 ? variable.dir_x : 0.0; variable.fz = variable.mag > 0.01 ? variable.dir_z : 1.0; variable.hl = math.sqrt(variable.fx * variable.fx + variable.fz * variable.fz); variable.hl = variable.hl > 0.01 ? variable.hl : 1.0; variable.fx = variable.fx / variable.hl; variable.fz = variable.fz / variable.hl; variable.rx = 0.0 - variable.fz; variable.rz = variable.fx;"
+			},
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 24
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1.6
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1.6
+			},
+			"minecraft:particle_motion_parametric": {
+				"relative_position": ["(variable.fx * math.cos((variable.particle_random_1 * 160 - 80)) + variable.rx * math.sin((variable.particle_random_1 * 160 - 80))) * (6.4 + variable.particle_random_3 * 1.6)", 0.03, "(variable.fz * math.cos((variable.particle_random_1 * 160 - 80)) + variable.rz * math.sin((variable.particle_random_1 * 160 - 80))) * (6.4 + variable.particle_random_3 * 1.6)"],
+				"rotation": "variable.particle_random_4 * 360"
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["(variable.particle_age > (variable.particle_random_1 * 0.26) + 0.30 ? 1.0 : 0.0) * (0.7 + variable.particle_random_2 * 0.9) * math.clamp((math.clamp(variable.particle_age - (variable.particle_random_1 * 0.26), 0, 9) - 0.30) / 0.10, 0, 1)", "(variable.particle_age > (variable.particle_random_1 * 0.26) + 0.30 ? 1.0 : 0.0) * (0.7 + variable.particle_random_2 * 0.9) * math.clamp((math.clamp(variable.particle_age - (variable.particle_random_1 * 0.26), 0, 9) - 0.30) / 0.10, 0, 1)"],
+				"facing_camera_mode": "emitter_transform_xz",
+				"uv": {
+					"texture_width": 64,
+					"texture_height": 64,
+					"uv": [0, 0],
+					"uv_size": [64, 64]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [1, 1, 1, "(variable.particle_age > (variable.particle_random_1 * 0.26) + 0.30 ? 1.0 : 0.0) * math.clamp(1 - (math.clamp(variable.particle_age - (variable.particle_random_1 * 0.26), 0, 9) - 0.9) / 0.45, 0, 1)"]
+			}
+		}
+	}
+}

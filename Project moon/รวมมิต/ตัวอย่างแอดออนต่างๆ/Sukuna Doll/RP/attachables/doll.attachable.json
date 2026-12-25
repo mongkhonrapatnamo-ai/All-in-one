@@ -1,0 +1,18 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "bunny:dinosaur",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/doll_empty"
+			},
+			"geometry": {
+				"default": "geometry.doll_empty"
+			},
+			"render_controllers": ["controller.render.item_default"]
+		}
+	}
+}

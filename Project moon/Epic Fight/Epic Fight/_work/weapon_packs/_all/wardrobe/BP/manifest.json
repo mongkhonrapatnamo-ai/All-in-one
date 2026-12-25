@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Epic Fight - All Weapons Wardrobe [BP]",
+    "description": "Epic Fight อาวุธครบทุกชิ้น + ตู้เสื้อผ้า (มีอนิเมชั่น) — ห้ามเปิดคู่กับ Epic Fight / ตู้เสื้อผ้าตัวอื่น",
+    "uuid": "8a8c9007-38f5-4b91-a0b1-0dc5d49f75f2",
+    "version": [
+      1,
+      0,
+      72
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ee94a88d-b00a-4336-b652-092438815cdd",
+      "version": [
+        1,
+        0,
+        72
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "18288254-5027-414c-b6d2-3b6145515a69",
+      "version": [
+        1,
+        0,
+        72
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore) + wardrobe + compat"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "142f57ed-8932-430d-8abb-cc9e4258ff26",
+      "version": [
+        1,
+        0,
+        72
+      ]
+    }
+  ]
+}

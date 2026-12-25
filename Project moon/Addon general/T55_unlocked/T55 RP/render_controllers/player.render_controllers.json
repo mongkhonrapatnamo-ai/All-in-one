@@ -1,0 +1,163 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "head": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_head'))"
+        },
+        {
+          "hat": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_head'))"
+        },
+        {
+          "helmet": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_head'))"
+        },
+        {
+          "body": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_body'))"
+        },
+        {
+          "jacket": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_body'))"
+        },
+        {
+          "bodyArmor": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_body'))"
+        },
+        {
+          "belt": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_body'))"
+        },
+        {
+          "rightArm": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "leftArm": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "rightSleeve": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "leftSleeve": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "rightArmArmor": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "leftArmArmor": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "rightLeg": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "leftLeg": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "rightPants": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "leftPants": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "rightLegging": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "leftLegging": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "rightBoot": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "leftBoot": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "rightSock": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        },
+        {
+          "leftSock": "!(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_legs'))"
+        }
+      ]
+    },
+    "controller.render.player.first_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "rightArm": "(query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map') && !(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "leftArm": "((query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))) && !(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "rightSleeve": "(query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map') && !(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        },
+        {
+          "leftSleeve": "((query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))) && !(q.equipped_item_any_tag('slot.armor.chest', 't55:hide_arms'))"
+        }
+      ]
+    }
+  }
+}

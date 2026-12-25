@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // ใช้กับ attachable ของดาบ ตอน "เปิดโหมดต่อสู้"
+    // -> วาด geometry.mb_empty = ซ่อนไอเทมในมือ เพราะดาบถูกวาดอยู่ในโมเดลตัวละครแล้ว
+    "controller.render.mb_default": {
+      "geometry": "geometry.default",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.default" ]
+    },
+
+    // ใช้กับ attachable ของดาบ ตอน "ปิดโหมดต่อสู้"
+    // -> ตอนนั้นโมเดล Epic Fight ไม่ถูกวาดเลย ถ้าไม่มีตัวนี้ถือดาบแล้วมือจะว่างเปล่า
+    // geometry.katana / texture.katana เป็นคีย์ที่ประกาศไว้ในไฟล์ attachable
+    "controller.render.mb_sword_item": {
+      "geometry": "geometry.katana",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.katana" ]
+    }
+  }
+}

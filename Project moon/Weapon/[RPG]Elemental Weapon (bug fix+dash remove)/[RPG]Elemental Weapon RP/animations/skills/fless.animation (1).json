@@ -1,0 +1,27 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.fless.nu": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.5,
+			"bones": {
+				"alka": {
+					"rotation": [0, 0, 0],
+					"position": {
+						"0.0": [0, 82, -1],
+						"0.25": [0, 3, -1],
+						"1.0": [0, 3, -1],
+						"1.25": [0, -75, -1]
+					}
+				},
+				"ah": {
+					"rotation": [0, 0, 0],
+					"position": {
+						"1.0": [0, 0, 0],
+						"1.25": [0, -75, 0]
+					}
+				}
+			}
+		}
+	}
+}

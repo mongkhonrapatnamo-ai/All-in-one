@@ -1,0 +1,32 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.na_yume_shirokane_main_only": {
+      "loop": true,
+      "bones": {
+        "scythe-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_yume_shirokane_back_only": {
+      "loop": true,
+      "bones": {
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.na_yume_shirokane_invis": {
+      "loop": true,
+      "bones": {
+        "scythe-offhand": {
+          "scale": 0
+        },
+        "katana-main": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

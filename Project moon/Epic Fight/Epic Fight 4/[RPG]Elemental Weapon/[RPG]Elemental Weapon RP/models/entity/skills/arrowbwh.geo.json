@@ -1,0 +1,56 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.arrowbwh",
+				"texture_width": 24,
+				"texture_height": 24,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 7,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 8, 0],
+					"rotation": [180, 0, 0],
+					"cubes": [
+						{
+							"origin": [-16.2926, -2.96619, 2.34993],
+							"size": [17.23258, 43.86474, 0],
+							"pivot": [-2.19322, 8, 3.91653],
+							"rotation": [0, -90, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [11, 21]}
+							}
+						},
+						{
+							"origin": [-16.2926, -44.99686, 2.34993],
+							"size": [17.23258, 62.96959, 0],
+							"pivot": [-2.19322, -14.92582, 3.91653],
+							"rotation": [0, -90, 0],
+							"uv": {
+								"north": {"uv": [13, 0], "uv_size": [11, 21]}
+							}
+						},
+						{
+							"origin": [-9.41486, -44.99686, -1.47104],
+							"size": [17.23258, 62.96959, 0],
+							"uv": {
+								"north": {"uv": [13, 0], "uv_size": [11, 21]}
+							}
+						},
+						{
+							"origin": [-9.39959, -2.96619, -1.5666],
+							"size": [17.23258, 43.86474, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [11, 21]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

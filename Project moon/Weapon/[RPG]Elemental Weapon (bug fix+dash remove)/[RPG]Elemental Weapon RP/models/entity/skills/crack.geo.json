@@ -1,0 +1,101 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.crack",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 53,
+				"visible_bounds_height": 1.5,
+				"visible_bounds_offset": [0, 0.25, 0]
+			},
+			"bones": [
+				{
+					"name": "curack",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-67.45, 3.548, -88.576],
+							"size": [133.152, 0, 133.152],
+							"uv": {
+								"up": {"uv": [16, 16], "uv_size": [-16, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "eh1",
+					"parent": "curack",
+					"pivot": [0, 0, -23],
+					"locators": {
+						"eh1": [0, 0, -23]
+					}
+				},
+				{
+					"name": "curack2",
+					"pivot": [0, 0, -108],
+					"cubes": [
+						{
+							"origin": [-67.45, 3.548, -196.576],
+							"size": [133.152, 0, 133.152],
+							"uv": {
+								"up": {"uv": [16, 16], "uv_size": [-16, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "eh2",
+					"parent": "curack2",
+					"pivot": [0, 0, -131],
+					"locators": {
+						"eh2": [0, 0, -131]
+					}
+				},
+				{
+					"name": "curack3",
+					"pivot": [0, 0, -228],
+					"cubes": [
+						{
+							"origin": [-67.45, 3.548, -316.576],
+							"size": [133.152, 0, 133.152],
+							"uv": {
+								"up": {"uv": [16, 16], "uv_size": [-16, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "eh3",
+					"parent": "curack3",
+					"pivot": [0, 0, -251],
+					"locators": {
+						"eh3": [0, 0, -251]
+					}
+				},
+				{
+					"name": "curack4",
+					"pivot": [0, 0, -340],
+					"cubes": [
+						{
+							"origin": [-67.45, 3.548, -428.576],
+							"size": [133.152, 0, 133.152],
+							"uv": {
+								"up": {"uv": [16, 16], "uv_size": [-16, -16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "eh4",
+					"parent": "curack4",
+					"pivot": [0, 0, -363],
+					"locators": {
+						"eh4": [0, 0, -363]
+					}
+				}
+			]
+		}
+	]
+}

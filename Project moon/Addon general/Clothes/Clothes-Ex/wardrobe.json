@@ -1,0 +1,38 @@
+{
+  "namespace": "bunny",
+  "menu_title": "ตู้เสื้อผ้า (Wardrobe)",
+  "categories": [
+    {
+      "id": "clothes",
+      "name": "§0§lชุด (Outfit)",
+      "kind": "skin",
+      "slot": "variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": []
+    },
+    {
+      "id": "head",
+      "name": "§0§lทรงผม (Hairstyle)",
+      "kind": "overlay",
+      "slot": "mark_variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": []
+    },
+    {
+      "id": "band",
+      "name": "§0§lที่คาดผม (Headband)",
+      "kind": "overlay",
+      "slot": "skin_id",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": []
+    }
+  ],
+  "models": {},
+  "textures": {}
+}

@@ -1,0 +1,27 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.ulti_cd_a": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "ulti_cd": "(query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:leaf') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_leaf_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grav') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_grav_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:loght') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_loght_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:bluf') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_bluf_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:grimo') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_grimo_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:mun') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_mun_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:ice') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_ice_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:earth') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_earth_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:magmar') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_magmar_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:plaguevo') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_plaguevo_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thunder') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_thunder_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:darkn') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_darkn_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:crim') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_crim_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:trid') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_trid_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:api') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_api_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:gret') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_gret_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:greton') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_greton_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:smoke') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_smoke_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:soul') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_soul_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_shado_ulti') >= 2) || (query.is_item_name_any('slot.weapon.mainhand', 0, 'rex:thorn') && query.is_sneaking && query.is_using_item && !variable.attack_time && query.scoreboard('cd_thorn_ulti') >= 2) || query.scoreboard('cheat_mode') >= 1"
+                        }
+                    ]
+                },
+                "ulti_cd": {
+                    "transitions": [
+                        {
+                            "default": "(query.all_animations_finished)"
+                        }
+                    ],
+                    "animations": [
+                        "ulti_cd_animation"
+                    ]
+                }
+            }
+        }
+    }
+}

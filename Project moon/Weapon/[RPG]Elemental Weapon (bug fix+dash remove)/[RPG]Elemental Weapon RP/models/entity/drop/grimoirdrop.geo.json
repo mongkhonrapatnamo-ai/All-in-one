@@ -1,0 +1,116 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.grimoirdrop",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [0, 0.5, 0]
+			},
+			"bones": [
+				{
+					"name": "bone",
+					"pivot": [0.81898, 3.86806, 1.23769],
+					"rotation": [123.08976, 45.72169, 125.35308]
+				},
+				{
+					"name": "sampul",
+					"parent": "bone",
+					"pivot": [0.81898, 3.86806, 1.23769],
+					"cubes": [
+						{
+							"origin": [-4.40902, 3.86806, 0.66169],
+							"size": [6.58, 9.4, 0.94],
+							"pivot": [2.17098, 8.56806, 1.13169],
+							"rotation": [0, 45, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [14, 20]},
+								"east": {"uv": [30, 21], "uv_size": [2, 20]},
+								"south": {"uv": [15, 0], "uv_size": [14, 20]},
+								"west": {"uv": [33, 21], "uv_size": [2, 20]},
+								"up": {"uv": [0, 42], "uv_size": [14, 2]},
+								"down": {"uv": [15, 44], "uv_size": [14, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "sampul2",
+					"parent": "bone",
+					"pivot": [1.24198, 3.86806, 0.20369],
+					"rotation": [0, -37.5, 0],
+					"cubes": [
+						{
+							"origin": [-4.41665, 3.86806, -0.47197],
+							"size": [6.58, 9.4, 0.94],
+							"pivot": [2.12165, 8.56806, 0.83727],
+							"rotation": [0, -6.5, 0],
+							"uv": {
+								"north": {"uv": [0, 21], "uv_size": [14, 20]},
+								"east": {"uv": [36, 21], "uv_size": [2, 20]},
+								"south": {"uv": [15, 21], "uv_size": [14, 20]},
+								"west": {"uv": [39, 21], "uv_size": [2, 20]},
+								"up": {"uv": [42, 21], "uv_size": [14, 2]},
+								"down": {"uv": [42, 26], "uv_size": [14, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "kertasdlm3",
+					"parent": "bone",
+					"pivot": [1.28898, 3.86806, 1.23769],
+					"rotation": [0, 7.5, 0],
+					"cubes": [
+						{
+							"origin": [-4.87362, 4.05606, 0.54415],
+							"size": [6.58, 9.118, 0],
+							"pivot": [1.28898, 3.86806, 0.29769],
+							"rotation": [0, -35.5, 0],
+							"uv": {
+								"north": {"uv": [30, 0], "uv_size": [14, 20]}
+							}
+						}
+					]
+				},
+				{
+					"name": "kertasdlm2",
+					"parent": "bone",
+					"pivot": [0.81898, 3.86806, 1.23769],
+					"rotation": [0, 22.5, 0],
+					"cubes": [
+						{
+							"origin": [-4.80625, 4.05606, 1.17094],
+							"size": [6.58, 9.118, 0],
+							"pivot": [2.12165, 8.56806, 0.83727],
+							"rotation": [0, -17, 0],
+							"uv": {
+								"north": {"uv": [30, 0], "uv_size": [14, 20]}
+							}
+						}
+					]
+				},
+				{
+					"name": "kertasdlm",
+					"parent": "bone",
+					"pivot": [0.81898, 3.86806, 1.23769],
+					"rotation": [0, -22.5, 0],
+					"cubes": [
+						{
+							"origin": [-5.33802, 4.05606, 0.76769],
+							"size": [6.58, 9.118, 0],
+							"pivot": [0.81898, 3.86806, 0.29769],
+							"rotation": [0, 57.5, 0],
+							"uv": {
+								"north": {"uv": [30, 0], "uv_size": [14, 20]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

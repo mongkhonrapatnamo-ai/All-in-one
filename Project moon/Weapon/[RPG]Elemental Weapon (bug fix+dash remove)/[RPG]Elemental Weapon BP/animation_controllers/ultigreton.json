@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.items.ultigreton": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "greton_use": "(query.get_equipped_item_name == 'greton') && (query.is_sneaking) && (query.is_using_item) && !query.scoreboard('cd_greton_ulti') >= 1 || query.scoreboard('cheat_mode') >= 1"
+            }
+          ],
+          "on_exit": [
+            "/tag @p remove custom"
+          ]
+        },
+        "greton_use": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "greton_finished"
+          ]
+        }
+      }
+    }
+  }
+}

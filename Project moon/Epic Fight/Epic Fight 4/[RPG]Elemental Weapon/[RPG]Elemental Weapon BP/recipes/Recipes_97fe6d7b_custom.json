@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_2e080323"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "AAA",
+      "BCB",
+      "DDD"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:beacon",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:diamond_sword",
+        "data": 0
+      },
+      "C": {
+        "item": "rex:zeus",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:diamond_block",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:trulig",
+      "count": 1
+    }
+  }
+}

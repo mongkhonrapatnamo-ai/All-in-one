@@ -1,0 +1,27 @@
+{
+	"format_version": "1.21.90",
+	"minecraft:item": {
+		"description": {
+			"identifier": "mb:marcus_doll",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "marcus_doll"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "ตุ๊กตา Marcus"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:hand_equipped": false,
+			"minecraft:allow_off_hand": true,
+			"minecraft:can_destroy_in_creative": false,
+			"minecraft:glint": true,
+			"minecraft:hover_text_color": "light_purple"
+		}
+	}
+}

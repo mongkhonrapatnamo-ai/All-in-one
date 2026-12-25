@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rex:sandrebig",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "sand1": "textures/entity/skills/sandres/sand11",
+        "sand2": "textures/entity/skills/sandres/sand22",
+        "sand3": "textures/entity/skills/sandres/sand66",
+        "sand4": "textures/entity/skills/sandres/sand77",
+        "sand5": "textures/entity/skills/sandres/sand88",
+        "sand6": "textures/entity/skills/sandres/sand99",
+        "sand7": "textures/entity/skills/sandres/sand55",
+        "sand8": "textures/entity/skills/sandres/sand55",
+        "sand9": "textures/entity/skills/sandres/sand55"
+      },
+      "geometry": {
+        "sand": "geometry.sandrebig"
+      },
+      "scripts": {
+        "animate": [
+          "move",
+          {
+              "move": "query.is_moving"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.sandre.new"
+      },
+      "render_controllers": [
+        "controller.render.sand"
+      ]
+    }
+  }
+}

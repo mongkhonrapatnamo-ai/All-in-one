@@ -1,0 +1,52 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// ตัวห่อชั้นนอก (player.entity.json เรียกตัวนี้ตัวเดียว) — init คั่นไว้เพราะ initial_state ไม่สร้างตัวคุมท่าลูก
+// c.mb_body / c.mb_fx ทำงานในมุมมองที่ 1 ด้วย (ไม่มีอะไรวาด แต่ state ไม่รีเซ็ตตอนสลับมุมมอง และเสียงตี/สกิลยังดัง)
+// ลำดับในลิสต์สำคัญ: เลเยอร์แขน/ขา/เสียง ต้องอยู่หลัง c.mb_body
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_root": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        },
+        "default": {
+          "animations": [
+            {
+              "root": "v.is_first_person || v.is_paperdoll"
+            },
+            {
+              "c.mb_body": "!v.is_paperdoll"
+            },
+            {
+              "c.mb_arm": "!v.is_first_person && !v.is_paperdoll"
+            },
+            {
+              "c.mb_leg": "!v.is_first_person && !v.is_paperdoll"
+            },
+            {
+              "c.mb_fx": "!v.is_paperdoll"
+            },
+            {
+              "mb.atk_face": "!v.is_first_person && !v.is_paperdoll"
+            },
+            {
+              "mb.head_look": "!v.is_first_person && !v.is_paperdoll && !q.is_sleeping"
+            },
+            {
+              "mb.item_hold": "!v.is_first_person && !v.is_paperdoll && v.mb_gw < 0.5"
+            },
+            {
+              "mb.swim_pose": "!v.is_first_person && !v.is_paperdoll"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

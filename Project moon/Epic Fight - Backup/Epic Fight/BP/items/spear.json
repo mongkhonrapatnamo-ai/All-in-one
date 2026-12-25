@@ -1,0 +1,27 @@
+{
+  // ฟอร์แมตเดียวกับ mb:onimaru_kunitsuna เป๊ะ ๆ
+  "format_version": "1.20.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:spear",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mb_spear",
+      "minecraft:display_name": {
+        "value": "Spear"
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 9,
+      "minecraft:enchantable": {
+        "value": 14,
+        "slot": "sword"
+      }
+    }
+  }
+}

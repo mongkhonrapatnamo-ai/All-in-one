@@ -1,0 +1,352 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "minecraft:player",
+            "is_spawnable": false,
+            "is_summonable": false,
+            "is_experimental": false,
+            "scripts": {
+                "animate": [
+                    "attack",
+                    "grimo_lari",
+                    "thunder_lari",
+                    "items",
+                    "use",
+                    "ultigreton",
+                    "klikjump",
+                    "shiftjump",
+                    "shift",
+                    "shiftklik",
+                    "ulti",
+                    "hold_cd",
+                    "klikjump_cd",
+                    "shiftjump_cd",
+                    "shiftklik_cd",
+                    "ulti_cd"
+                ]
+            },
+            "animations": {
+                "attack": "controller.animation.attack",
+                "thunder_lari": "controller.animation.thunderun",
+                "grimo_lari": "controller.animation.batm1",
+                "items": "controller.animation.items.leaf",
+                "use": "controller.animation.items.leaf_use",
+                "klikjump": "controller.animation.items.klikjump",
+                "shiftjump": "controller.animation.items.shiftjump",
+                "shiftklik": "controller.animation.items.shiftklik",
+                "ultigreton": "controller.animation.items.ultigreton",
+                "ulti": "controller.animation.items.ulti",
+                "hold_cd": "controller.animation.hold_cd_a",
+                "klikjump_cd": "controller.animation.klikjump_cd_a",
+                "shiftjump_cd": "controller.animation.shiftjump_cd_a",
+                "shiftklik_cd": "controller.animation.shiftklik_cd_a",
+                "ulti_cd": "controller.animation.ulti_cd_a",
+                "leaf_finished": "animation.item.leaf",
+                "leaf_finished1": "animation.item.leaf1",
+                "leaf_finished2": "animation.item.leaf2",
+                "leaf_finished3": "animation.item.leaf3",
+                "leaf_finished4": "animation.item.leaf4",
+                "grav_finished": "animation.item.grav",
+                "grav_finished1": "animation.item.grav1",
+                "grav_finished2": "animation.item.grav2",
+                "grav_finished3": "animation.item.grav3",
+                "grav_finished4": "animation.item.grav4",
+                "loght_finished": "animation.item.loght",
+                "loght_finished1": "animation.item.loght1",
+                "loght_finished2": "animation.item.loght2",
+                "loght_finished3": "animation.item.loght3",
+                "loght_finished4": "animation.item.loght4",
+                "bluf_finished": "animation.item.bluf",
+                "bluf_finished1": "animation.item.bluf1",
+                "bluf_finished2": "animation.item.bluf2",
+                "bluf_finished3": "animation.item.bluf3",
+                "bluf_finished4": "animation.item.bluf4",
+                "mun_finished": "animation.item.mun",
+                "mun_finished1": "animation.item.mun1",
+                "mun_finished2": "animation.item.mun2",
+                "mun_finished3": "animation.item.mun3",
+                "mun_finished4": "animation.item.mun4",
+                "magma_finished": "animation.item.magma",
+                "magma_finished1": "animation.item.magma1",
+                "magma_finished2": "animation.item.magma2",
+                "magma_finished3": "animation.item.magma3",
+                "magma_finished4": "animation.item.magma4",
+                "grimo_finished": "animation.item.grimo",
+                "grimo_finished1": "animation.item.grimo1",
+                "grimo_finished2": "animation.item.grimo2",
+                "grimo_finished3": "animation.item.grimo3",
+                "grimo_finished4": "animation.item.grimo4",
+                "thunder_run": "animation.item.thunderun",
+                "ice_finished": "animation.item.ice",
+                "ice_finished1": "animation.item.ice1",
+                "ice_finished2": "animation.item.ice2",
+                "ice_finished3": "animation.item.ice3",
+                "ice_finished4": "animation.item.ice4",
+                "smoke_finished": "animation.item.smoke",
+                "smoke_finished1": "animation.item.smoke1",
+                "smoke_finished2": "animation.item.smoke2",
+                "smoke_finished3": "animation.item.smoke3",
+                "smoke_finished4": "animation.item.smoke4",
+                "earth_finished": "animation.item.earth",
+                "earth_finished1": "animation.item.earth1",
+                "earth_finished2": "animation.item.earth2",
+                "earth_finished3": "animation.item.earth3",
+                "earth_finished4": "animation.item.earth4",
+                "darkn_finished": "animation.item.darkn",
+                "darkn_finished1": "animation.item.darkn1",
+                "darkn_finished2": "animation.item.darkn2",
+                "darkn_finished3": "animation.item.darkn3",
+                "darkn_finished4": "animation.item.darkn4",
+                "plaguevo_finished": "animation.item.plaguevo",
+                "plaguevo_finished1": "animation.item.plaguevo1",
+                "plaguevo_finished2": "animation.item.plaguevo2",
+                "plaguevo_finished3": "animation.item.plaguevo3",
+                "plaguevo_finished4": "animation.item.plaguevo4",
+                "thunder_finished": "animation.item.thunder",
+                "thunder_finished1": "animation.item.thunder1",
+                "thunder_finished2": "animation.item.thunder2",
+                "thunder_finished3": "animation.item.thunder3",
+                "thunder_finished4": "animation.item.thunder4",
+                "crim_finished": "animation.item.crim",
+                "crim_finished1": "animation.item.crim1",
+                "crim_finished2": "animation.item.crim2",
+                "crim_finished3": "animation.item.crim3",
+                "crim_finished4": "animation.item.crim4",
+                "crim_finishedshift": "animation.item.crimshift",
+                "api_finished": "animation.item.api",
+                "api_finished1": "animation.item.api1",
+                "api_finished2": "animation.item.api2",
+                "api_finished3": "animation.item.api3",
+                "api_finished4": "animation.item.api4",
+                "trid_finished": "animation.item.trid",
+                "trid_finished1": "animation.item.trid1",
+                "trid_finished2": "animation.item.trid2",
+                "trid_finished3": "animation.item.trid3",
+                "trid_finished4": "animation.item.trid4",
+                "gret_finished": "animation.item.gret",
+                "gret_finished1": "animation.item.gret1",
+                "gret_finished2": "animation.item.gret2",
+                "gret_finished3": "animation.item.gret3",
+                "gret_finished4": "animation.item.gret4",
+                "soul_finished": "animation.item.soul",
+                "soul_finished1": "animation.item.soul1",
+                "soul_finished2": "animation.item.soul2",
+                "soul_finished3": "animation.item.soul3",
+                "soul_finished4": "animation.item.soul4",
+                "shado_finished": "animation.item.shado",
+                "shado_finished1": "animation.item.shado1",
+                "shado_finished2": "animation.item.shado2",
+                "shado_finished3": "animation.item.shado3",
+                "shado_finished4": "animation.item.shado4",
+                "thorn_finished": "animation.item.thorn",
+                "thorn_finished1": "animation.item.thorn1",
+                "thorn_finished2": "animation.item.thorn2",
+                "thorn_finished3": "animation.item.thorn3",
+                "thorn_finished4": "animation.item.thorn4",
+                "mun_finishedrun": "animation.item.munrun",
+                "greton_finished": "animation.item.greton",
+                "shift": "controller.animation.items.shift",
+                "hold_cd_animation": "animation.hold_cd",
+                "klikjump_cd_animation": "animation.klikjump_cd",
+                "shiftjump_cd_animation": "animation.shiftjump_cd",
+                "shiftklik_cd_animation": "animation.shiftklik_cd",
+                "ulti_cd_animation": "animation.ulti_cd"
+            }
+        },
+        "component_groups": {
+            "minecraft:add_bad_omen": {
+                "minecraft:spell_effects": {
+                    "add_effects": [
+                        {
+                            "effect": "bad_omen",
+                            "duration": 6000,
+                            "display_on_screen_animation": true
+                        }
+                    ]
+                },
+                "minecraft:timer": {
+                    "time": [
+                        0,
+                        0
+                    ],
+                    "looping": false,
+                    "time_down_event": {
+                        "event": "minecraft:clear_add_bad_omen",
+                        "target": "self"
+                    }
+                }
+            },
+            "minecraft:clear_bad_omen_spell_effect": {
+                "minecraft:spell_effects": {}
+            },
+            "minecraft:raid_trigger": {
+                "minecraft:raid_trigger": {
+                    "triggered_event": {
+                        "event": "minecraft:remove_raid_trigger",
+                        "target": "self"
+                    }
+                },
+                "minecraft:spell_effects": {
+                    "remove_effects": "bad_omen"
+                }
+            }
+        },
+        "components": {
+            "minecraft:experience_reward": {
+                "on_death": "Math.Min(query.player_level * 7, 100)"
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "player"
+                ]
+            },
+            "minecraft:is_hidden_when_invisible": {},
+            "minecraft:loot": {
+                "table": "loot_tables/empty.json"
+            },
+            "minecraft:collision_box": {
+                "width": 0.6,
+                "height": 1.8
+            },
+            "minecraft:can_climb": {},
+            "minecraft:movement": {
+                "value": 0.1
+            },
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:attack": {
+                "damage": 1
+            },
+            "minecraft:player.saturation": {
+                "value": 20
+            },
+            "minecraft:player.exhaustion": {
+                "value": 0,
+                "max": 4
+            },
+            "minecraft:player.level": {
+                "value": 0,
+                "max": 24791
+            },
+            "minecraft:player.experience": {
+                "value": 0,
+                "max": 1
+            },
+            "minecraft:breathable": {
+                "total_supply": 15,
+                "suffocate_time": -1,
+                "inhale_time": 3.75,
+                "generates_bubbles": false
+            },
+            "minecraft:nameable": {
+                "always_show": true,
+                "allow_name_tag_renaming": false
+            },
+            "minecraft:physics": {},
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:insomnia": {
+                "days_until_insomnia": 3
+            },
+            "minecraft:rideable": {
+                "seat_count": 2,
+                "family_types": [
+                    "parrot_tame"
+                ],
+                "pull_in_entities": true,
+                "seats": [
+                    {
+                        "position": [
+                            0.4,
+                            -0.2,
+                            -0.1
+                        ],
+                        "min_rider_count": 0,
+                        "max_rider_count": 0,
+                        "lock_rider_rotation": 0
+                    },
+                    {
+                        "position": [
+                            -0.4,
+                            -0.2,
+                            -0.1
+                        ],
+                        "min_rider_count": 1,
+                        "max_rider_count": 2,
+                        "lock_rider_rotation": 0
+                    }
+                ]
+            },
+            "minecraft:scaffolding_climber": {},
+            "minecraft:environment_sensor": {
+                "triggers": {
+                    "filters": {
+                        "all_of": [
+                            {
+                                "test": "has_mob_effect",
+                                "subject": "self",
+                                "value": "bad_omen"
+                            },
+                            {
+                                "test": "is_in_village",
+                                "subject": "self",
+                                "value": true
+                            }
+                        ]
+                    },
+                    "event": "minecraft:trigger_raid"
+                }
+            }
+        },
+        "events": {
+            "minecraft:gain_bad_omen": {
+                "add": {
+                    "component_groups": [
+                        "minecraft:add_bad_omen"
+                    ]
+                }
+            },
+            "minecraft:clear_add_bad_omen": {
+                "remove": {
+                    "component_groups": [
+                        "minecraft:add_bad_omen"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "minecraft:clear_bad_omen_spell_effect"
+                    ]
+                }
+            },
+            "minecraft:trigger_raid": {
+                "add": {
+                    "component_groups": [
+                        "minecraft:raid_trigger"
+                    ]
+                }
+            },
+            "minecraft:remove_raid_trigger": {
+                "remove": {
+                    "component_groups": [
+                        "minecraft:raid_trigger"
+                    ]
+                }
+            }
+        }
+    }
+}

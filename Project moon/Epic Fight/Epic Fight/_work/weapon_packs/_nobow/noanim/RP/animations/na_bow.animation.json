@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.na_lance_raise": {
+      "loop": true,
+      "bones": {
+        "katana-main-1": {
+          "rotation": [
+            -0.0,
+            0.0,
+            180.0
+          ]
+        }
+      }
+    },
+    "animation.mb.na_shield_block": {
+      "loop": true,
+      "bones": {
+        "rightarm": {
+          "rotation": [
+            "variable.is_first_person ? 0.0 : -20.0",
+            "variable.is_first_person ? 0.0 : -30.0",
+            "variable.is_first_person ? 0.0 : -25.0"
+          ]
+        }
+      }
+    },
+    "animation.mb.na_shield_block_item": {
+      "loop": true,
+      "bones": {
+        "katana-main-1": {
+          "rotation": [
+            57.50142,
+            21.46902,
+            -33.12427
+          ]
+        }
+      }
+    }
+  }
+}

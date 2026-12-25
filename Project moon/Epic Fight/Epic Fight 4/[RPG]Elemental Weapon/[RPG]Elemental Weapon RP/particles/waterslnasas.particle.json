@@ -1,0 +1,53 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:waterslnasas",
+			"basic_render_parameters": {
+				"material": "particles_add",
+				"texture": "textures/particle/bub"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 100,
+				"max_particles": 1000
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 10
+			},
+			"minecraft:emitter_shape_disc": {
+				"offset": ["math.random(0.5,-0.5)", "math.random(-2,0)", "math.random(0.5,-0.5)"],
+				"radius": 1,
+				"direction": ["math.random(8,-8)", 2, "math.random(8,-8)"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.rrandom(1,2)"
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(180,-180)",
+				"rotation_rate": 1
+			},
+			"minecraft:particle_initial_speed": 120,
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": ["math.random(5,-5)", 0.1, "math.random(5,-5)"]
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["1+ (variable.particle_age * 10)", "1 + (variable.particle_age * 10)"],
+				"facing_camera_mode": "rotate_xyz"
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "variable.particle_age",
+					"gradient": {
+						"0.0": "#80D2F4FF",
+						"0.16": "#780FCFFF",
+						"0.52": "#7587C1FF",
+						"0.92": "#0AA9B6FF",
+						"1.27": "#00FFFFFF"
+					}
+				}
+			}
+		}
+	}
+}

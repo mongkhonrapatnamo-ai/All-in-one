@@ -1,0 +1,45 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.marcus_dolls": {
+			"geometry": "Geometry.marcus_doll",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.marcus_doll"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"marcus_back_1": "math.mod(query.property('mb:marcus_a'), 2) == 1"
+				},
+				{
+					"marcus_back_2": "math.mod(query.property('mb:marcus_b'), 2) == 1"
+				},
+				{
+					"marcus_shoulder_1": "math.mod(math.floor(query.property('mb:marcus_a') / 2), 2) == 1"
+				},
+				{
+					"marcus_shoulder_2": "math.mod(math.floor(query.property('mb:marcus_b') / 2), 2) == 1"
+				},
+				{
+					"marcus_hip_r_1": "math.mod(math.floor(query.property('mb:marcus_a') / 4), 2) == 1"
+				},
+				{
+					"marcus_hip_r_2": "math.mod(math.floor(query.property('mb:marcus_b') / 4), 2) == 1"
+				},
+				{
+					"marcus_hip_l_1": "math.mod(math.floor(query.property('mb:marcus_a') / 8), 2) == 1"
+				},
+				{
+					"marcus_hip_l_2": "math.mod(math.floor(query.property('mb:marcus_b') / 8), 2) == 1"
+				}
+			]
+		}
+	}
+}

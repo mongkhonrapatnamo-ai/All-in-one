@@ -1,0 +1,46 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:bow_s2_launch_glow",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/bow_s2_launch_glow_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 2
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 1.2, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.28
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["(0.5 + variable.particle_random_1 * 0.4) * (1 - (variable.particle_age / variable.particle_lifetime) * 0.4)", "(0.5 + variable.particle_random_1 * 0.4) * (1 - (variable.particle_age / variable.particle_lifetime) * 0.4)"],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 64,
+					"texture_height": 64,
+					"uv": [0, 0],
+					"uv_size": [64, 64]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "(variable.particle_age / variable.particle_lifetime)",
+					"gradient": {
+						"0.0": "#FFF0D2FF",
+						"0.4": "#CCA95CFF",
+						"1.0": "#00FF5FB2"
+					}
+				}
+			}
+		}
+	}
+}

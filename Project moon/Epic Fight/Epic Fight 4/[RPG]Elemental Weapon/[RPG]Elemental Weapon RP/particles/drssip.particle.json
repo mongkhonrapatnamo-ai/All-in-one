@@ -1,0 +1,130 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "custom:ocean_hand",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particle/particles"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_manual": {}
+    },
+    "particle_emitters": {
+      "palm": {
+        "emitter_shape": {
+          "shape": "circle",
+          "radius": 1.2
+        },
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.0 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.2, 0.2],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.3, 0.6, 1.0, 0.7]
+        }
+      },
+
+      "finger1": {
+        "emitter_shape": {
+          "shape": "line",
+          "direction": [0, 1, 0],
+          "length": 2.0
+        },
+        "position": [ -0.6, 0, 0.3 ],
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.5 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.15, 0.15],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.2, 0.7, 1.0, 0.9]
+        }
+      },
+      "finger2": {
+        "emitter_shape": {
+          "shape": "line",
+          "direction": [0, 1, 0],
+          "length": 2.2
+        },
+        "position": [ -0.2, 0, 0.4 ],
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.5 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.15, 0.15],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.2, 0.7, 1.0, 0.9]
+        }
+      },
+      "finger3": {
+        "emitter_shape": {
+          "shape": "line",
+          "direction": [0, 1, 0],
+          "length": 2.3
+        },
+        "position": [ 0.2, 0, 0.4 ],
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.5 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.15, 0.15],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.2, 0.7, 1.0, 0.9]
+        }
+      },
+      "finger4": {
+        "emitter_shape": {
+          "shape": "line",
+          "direction": [0, 1, 0],
+          "length": 2.0
+        },
+        "position": [ 0.6, 0, 0.3 ],
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.5 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.15, 0.15],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.2, 0.7, 1.0, 0.9]
+        }
+      },
+
+      "thumb": {
+        "emitter_shape": {
+          "shape": "line",
+          "direction": [0.6, 1, 0],
+          "length": 1.5
+        },
+        "position": [ -0.9, 0, -0.2 ],
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.2 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.15, 0.15],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.2, 0.6, 1.0, 0.9]
+        }
+      },
+
+      "wrist": {
+        "emitter_shape": {
+          "shape": "cylinder",
+          "radius": 0.6,
+          "height": 1.0
+        },
+        "position": [0, -0.8, 0],
+        "particle": {
+          "minecraft:particle_lifetime_expression": { "max_lifetime": 1.5 },
+          "minecraft:particle_appearance_billboard": {
+            "size": [0.18, 0.18],
+            "facing_camera_mode": "lookat_xyz"
+          },
+          "minecraft:particle_color": [0.25, 0.65, 1.0, 0.6]
+        }
+      }
+    }
+  }
+}

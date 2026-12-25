@@ -1,0 +1,14 @@
+{
+	"format_version": "1.16.0",
+	"animations": {
+		"animation.rotates": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"cok": {
+					"rotation": ["query.target_x_rotation", "query.target_y_rotation", 0]
+				}
+			}
+		}
+	}
+}

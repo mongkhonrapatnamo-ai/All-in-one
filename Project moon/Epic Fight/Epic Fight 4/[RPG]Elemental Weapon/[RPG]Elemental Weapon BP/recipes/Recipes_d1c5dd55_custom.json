@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "recipes_c53c3096"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "A B",
+      " C ",
+      "D  "
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:sculk_shrieker",
+        "data": 0
+      },
+      "B": {
+        "item": "minecraft:calibrated_sculk_sensor",
+        "data": 0
+      },
+      "C": {
+        "item": "minecraft:netherite_block",
+        "data": 0
+      },
+      "D": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      }
+    },
+    "result": {
+      "item": "rex:staff",
+      "count": 1
+    }
+  }
+}

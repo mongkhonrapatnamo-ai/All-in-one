@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "rubina:gg",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/rubina/models/gg",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.rubina.gg",
+        "hidden": "geometry.rubina.empty"
+      },
+      "render_controllers": [
+        "controller.render.rubina.gg"
+      ],
+      "animations": {
+        "aw_hs_flap": "animation.rubina.gg.aw_hs_flap",
+        "aw_hs_lat": "animation.rubina.gg.aw_hs_lat",
+        "aw_eye": "animation.rubina.gg.aw_eye",
+        "aw_cape": "animation.rubina.gg.aw_cape",
+        "aw_cape2": "animation.rubina.gg.aw_cape2"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.aw_in_hand = c.item_slot == 'main_hand' || c.item_slot == 'off_hand';"
+        ],
+        "animate": [
+          "aw_hs_flap",
+          "aw_hs_lat",
+          "aw_eye",
+          "aw_cape",
+          "aw_cape2"
+        ]
+      }
+    }
+  }
+}

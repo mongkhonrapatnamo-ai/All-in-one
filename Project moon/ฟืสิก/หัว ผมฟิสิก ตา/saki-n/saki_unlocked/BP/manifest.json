@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Saki BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "7cacb611-4969-4fa7-9e4c-5c4c15cc5652",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "Behavior",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "uuid": "0eab6a8b-9911-44ac-a2ad-94e3b1e087c5",
+      "type": "data"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "554ea170-0a90-4d30-af80-54b4e3adb8e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

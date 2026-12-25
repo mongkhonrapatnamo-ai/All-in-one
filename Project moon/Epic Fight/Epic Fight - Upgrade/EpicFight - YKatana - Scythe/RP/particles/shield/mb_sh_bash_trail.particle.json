@@ -1,0 +1,70 @@
+// สร้างโดย tools/build_shield_fx.py — โล่ Aegis ตีพิเศษ (แก้ในสคริปต์แล้วรันใหม่)
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "mb:sh_bash_trail",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/bow/mb_bow_streak"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.mag = math.sqrt(v.dir_x * v.dir_x + v.dir_z * v.dir_z); v.fx = v.mag > 0.01 ? v.dir_x / v.mag : 0.0; v.fz = v.mag > 0.01 ? v.dir_z / v.mag : 1.0;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 14
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          "(v.particle_random_1 - 0.5) * 1.1 * v.fz",
+          "(v.particle_random_2 - 0.5) * 1.6",
+          "-(v.particle_random_1 - 0.5) * 1.1 * v.fx"
+        ],
+        "direction": [
+          "v.fx",
+          "0",
+          "v.fz"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.22, 0.38)"
+      },
+      "minecraft:particle_initial_speed": "math.random(2, 5)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 5
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "1.1 + v.particle_random_4 * 0.9",
+          "0.065 + v.particle_random_4 * 0.04"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "uv": {
+          "texture_width": 64,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            64,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "math.lerp(1.0, 1.0, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(0.85, 0.25, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(0.8, 0.22, (v.particle_age / v.particle_lifetime))",
+          "math.lerp(0.75, 0.0, (v.particle_age / v.particle_lifetime))"
+        ]
+      }
+    }
+  }
+}

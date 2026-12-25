@@ -1,0 +1,56 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "loki BP",
+    "description": "ค้อนดำทำเป็นเท่ - ใส่ช่องโล่หรือมือ: วิ่งเร็ว + กระโดดสูง, ถือค้อนมือขวาพร้อมท่ายืน/เดิน",
+    "uuid": "070cf10d-bd30-47f6-aabd-217308591e83",
+    "version": [
+      1,
+      0,
+      29
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ]
+  },
+  "modules": [
+    {
+      "description": "loki BP",
+      "type": "data",
+      "uuid": "e289b007-4a2e-4719-8de7-ceb345a1c9f7",
+      "version": [
+        1,
+        0,
+        29
+      ]
+    },
+    {
+      "description": "Speed + Jump Boost while held",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "6f0959f5-01fe-47d2-866b-4c31f2b02177",
+      "version": [
+        1,
+        0,
+        29
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ae23fed2-51d8-4ff3-bc25-e6f2b61ac524",
+      "version": [
+        1,
+        0,
+        29
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "rex:sri",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/hitapi"
+			}
+		},
+		"events": {
+			"event": {
+				"particle_effect": {
+					"effect": "rex:apinyeb1",
+					"type": "emitter"
+				}
+			},
+			"event1": {
+				"particle_effect": {
+					"effect": "rex:flamepch1",
+					"type": "emitter"
+				}
+			},
+			"event2": {
+				"particle_effect": {
+					"effect": "rex:ledakan2",
+					"type": "emitter"
+				}
+			},
+			"event3": {
+				"particle_effect": {
+					"effect": "rex:awale",
+					"type": "emitter"
+				}
+			},
+			"event4": {
+				"particle_effect": {
+					"effect": "rex:tajam",
+					"type": "emitter"
+				}
+			},
+			"event5": {
+				"particle_effect": {
+					"effect": "rex:apinyeb",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 4,
+				"max_particles": 100
+			},
+			"minecraft:emitter_lifetime_looping": {
+				"active_time": 10
+			},
+			"minecraft:emitter_lifetime_events": {
+				"creation_event": ["event1", "event3", "event4", "event5"],
+				"timeline": {
+					"0.30": "event",
+					"3.50": "event2"
+				}
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1
+			},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0.2, 0.2],
+				"facing_camera_mode": "rotate_xyz",
+				"uv": {
+					"texture_width": 16,
+					"texture_height": 16,
+					"uv": [0, 0],
+					"uv_size": [16, 16]
+				}
+			}
+		}
+	}
+}

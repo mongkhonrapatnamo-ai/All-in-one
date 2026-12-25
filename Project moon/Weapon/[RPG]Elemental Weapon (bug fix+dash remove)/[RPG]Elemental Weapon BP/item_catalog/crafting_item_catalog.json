@@ -1,0 +1,75 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "equipment",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "rex:leaf",
+              "name": "rex:itemGroup.name.elemental_weapon"
+            },
+            "items": [
+              "rex:leaf",
+              "rex:grav",
+              "rex:loght",
+              "rex:bluf",
+              "rex:grimo",
+              "rex:mun",
+              "rex:ice",
+              "rex:earth",
+              "rex:magmar",
+              "rex:plaguevo",
+              "rex:thunder",
+              "rex:darkn",
+              "rex:crim",
+              "rex:trid",
+              "rex:api",
+              "rex:gret",
+              "rex:greton",
+              "rex:smoke",
+              "rex:soul",
+              "rex:shado",
+              "rex:thorn"
+            ]
+          }
+        ]
+      },
+      {
+        "category_name": "nature",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "element:wind",
+              "name": "rex:itemGroup.name.elemental_fragments"
+            },
+            "items": [
+              "element:wind",
+              "element:fire",
+              "element:thunders",
+              "element:water",
+              "element:soull",
+              "element:earths",
+              "element:gravity",
+              "element:light",
+              "element:blood",
+              "element:cursed",
+              "element:moon",
+              "element:devil",
+              "element:plague",
+              "element:magmas",
+              "element:blufire",
+              "element:ices",
+              "element:darkness",
+              "element:blood",
+              "element:smoked",
+              "element:shadow",
+              "element:nature"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

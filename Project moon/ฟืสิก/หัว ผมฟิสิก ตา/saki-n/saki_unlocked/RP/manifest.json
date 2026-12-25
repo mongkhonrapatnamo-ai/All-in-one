@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Saki RP",
+    "description": "Moonveil bunny RP",
+    "uuid": "73e84927-1493-4268-90f5-f6530cef31d0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      16,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "makebytppslimskin",
+      "type": "resources",
+      "uuid": "f8186405-de09-4b1a-9843-299231677180",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "07330534-21d3-4e64-a78e-7faf90e48b38",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

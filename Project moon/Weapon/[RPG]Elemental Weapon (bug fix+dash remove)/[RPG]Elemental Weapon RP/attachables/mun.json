@@ -1,0 +1,42 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:mun",
+			"materials": {
+				"default": "enderman",
+				"enchanted": "enderman"
+			},
+			"textures": {
+				"default": "textures/entity/attachable/mun",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.mun",
+				"on_back": "geometry.mun_back"
+			},
+			"animations": {
+				"hold_first_person": "animation.mun.fpp",
+				"hold_third_person": "animation.mun.tpp",
+				"back": "animation.mun.back"
+			},
+			"scripts": {
+				"animate": [
+			{
+				"hold_first_person": "c.is_first_person"
+			},
+			{
+				"hold_third_person": "!c.is_first_person"
+		    },
+			{
+				"back": "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:mun')"
+			}
+		]
+	},
+			"render_controllers": [
+				{"controller.render.default" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:mun')"},
+				{"controller.render.on_back" : "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:mun')"}
+			]
+		}
+	}
+}

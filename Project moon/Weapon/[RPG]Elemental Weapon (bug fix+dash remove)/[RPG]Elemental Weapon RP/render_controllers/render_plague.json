@@ -1,0 +1,38 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.plaguevo": {
+			"arrays": {
+				"textures": {
+				  "array.frames": [
+					"texture.plag_0",
+					"texture.plag_1",
+			    	"texture.plag_2",
+		        	"texture.plag_3",
+			    	"texture.plag_4",
+			        "texture.plag_5",
+			    	"texture.plag_6",
+			        "texture.plag_7",
+			    	"texture.plag_8",
+			    	"texture.plag_9",
+		        	"texture.plag_10",
+			    	"texture.plag_11",
+			        "texture.plag_12",
+			    	"texture.plag_13"
+				  ]
+				}
+			  },
+			"geometry": "geometry.default",
+			"materials": [
+				{
+					"*": "variable.is_enchanted ? material.enchanted : material.default"
+				}
+			],
+			"textures": [ "temp.life_time = query.life_time * 8.0; return array.frames[temp.life_time];", "texture.enchanted" ]
+	}
+}
+}
+}	}
+	}
+}
+}

@@ -1,0 +1,32 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.new2": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 2.5833,
+			"bones": {
+				"beveled_cuboid6": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [0, 0, -10],
+						"0.4583": [0, 90, -110]
+					}
+				},
+				"beveled_cuboid8": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [0, 0, 10],
+						"0.4583": [0, -90, 117.5]
+					}
+				},
+				"bone14": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [-4, 0, 0],
+						"0.4583": [-18, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,55 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "mb:prison_o1",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/particles"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 20
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.05
+			},
+			"minecraft:emitter_shape_disc": {
+				"radius": 8,
+				"plane_normal": "y",
+				"surface_only": false,
+				"direction": "outwards"
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "Math.random(1, 3)"
+			},
+			"minecraft:particle_initial_speed": "Math.random(0.5, 2)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 0.49
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(variable.particle_random_1 * 0.5 + 0.5) * 0.3",
+					"(variable.particle_random_1 * 0.5 + 0.5) * 0.3"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 128,
+					"texture_height": 128,
+					"flipbook": {
+						"base_UV": [56, 88],
+						"size_UV": [8, 8],
+						"step_UV": [-8, 0],
+						"frames_per_second": 8,
+						"max_frame": 8,
+						"stretch_to_lifetime": true
+					}
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [1, 0, 0, 1]
+			}
+		}
+	}
+}

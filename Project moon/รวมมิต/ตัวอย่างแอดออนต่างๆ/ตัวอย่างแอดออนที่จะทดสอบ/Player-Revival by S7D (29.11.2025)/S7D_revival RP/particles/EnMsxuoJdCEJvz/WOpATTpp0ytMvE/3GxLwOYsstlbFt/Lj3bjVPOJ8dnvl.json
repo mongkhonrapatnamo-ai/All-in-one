@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "revival:revived_particle",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particles/revived_particle"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "variable.particle_size = Math.random(0.07, 0.14); variable.drift_x = Math.random(-0.3, 0.3); variable.drift_z = Math.random(-0.3, 0.3); variable.bob_speed = Math.random(2, 5); variable.lifetime = Math.random(1.5, 2.5); variable.rise_speed = Math.random(0.2, 0.5); variable.fade_start = variable.lifetime * 0.7; variable.grow_multiplier = Math.random(1.3, 1.8);"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "variable.lifetime"
+      },
+      "minecraft:particle_initial_speed": "Math.random(0.05, 0.15)",
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "variable.drift_x * variable.particle_age + Math.sin(variable.particle_age * variable.bob_speed) * 0.2",
+          "variable.particle_age * variable.rise_speed + Math.sin(variable.particle_age * 3) * 0.15",
+          "variable.drift_z * variable.particle_age + Math.cos(variable.particle_age * variable.bob_speed) * 0.2"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "variable.particle_size * (1.0 + (variable.particle_age / variable.lifetime) * (variable.grow_multiplier - 1.0)) * (1 + Math.sin(variable.particle_age * 4) * 0.02)",
+          "variable.particle_size * (1.0 + (variable.particle_age / variable.lifetime) * (variable.grow_multiplier - 1.0)) * (1 + Math.sin(variable.particle_age * 4) * 0.02)"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "1.0",
+          "1.0",
+          "1.0",
+          "variable.particle_age < variable.fade_start ? 1.0 : 1.0 - ((variable.particle_age - variable.fade_start) / (variable.lifetime - variable.fade_start))"
+        ]
+      }
+    }
+  }
+}

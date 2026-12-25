@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "ขอบคุณที่ใช้บริการนะคะ by Moonveil bunny ",
+    "name": "Clothes BP",
+    "uuid": "adfecb1c-473c-47bb-83b7-cb5da6851602",
+    "version": [
+      0,
+      0,
+      18
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "Clothes",
+      "type": "data",
+      "uuid": "5cb8e06f-4d3f-4a36-97bc-5b476878211c",
+      "version": [
+        0,
+        0,
+        18
+      ]
+    },
+    {
+      "type": "script",
+      "uuid": "5d863191-c5bb-475c-ae4a-57bc716f30e5",
+      "version": [
+        0,
+        0,
+        18
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "774e62ad-377f-4bba-b32f-8092c3c312d7",
+      "version": [
+        0,
+        0,
+        18
+      ]
+    },
+    {
+      "version": "2.7.0",
+      "module_name": "@minecraft/server"
+    },
+    {
+      "version": "2.0.0",
+      "module_name": "@minecraft/server-ui"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil bunny "
+    ],
+    "url": "https://addonsmaker.com/"
+  }
+}

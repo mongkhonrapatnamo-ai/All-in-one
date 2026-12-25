@@ -1,0 +1,131 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.breast.walk": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "a": "query.is_moving && !query.is_sprinting && !variable.is_first_person && !query.is_in_water" }
+					],
+					"blend_transition": 0.1
+				},
+				"a": {
+					"animations": ["breast_walk"],
+					"transitions": [
+						{ "default": "!query.is_moving" }
+					],
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.breast.run": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "a": "query.is_sprinting && !variable.is_first_person && !query.is_in_water" }
+					],
+					"blend_transition": 0.1
+				},
+				"a": {
+					"animations": ["breast_run"],
+					"transitions": [
+						{ "default": "!query.is_sprinting" }
+					],
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.breast.jump": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "a": "query.vertical_speed > 0.1 && !query.is_on_ground && !variable.is_first_person" }
+					],
+					"blend_transition": 0.1
+				},
+				"a": {
+					"animations": ["breast_jump"],
+					"transitions": [
+						{ "default": "query.is_on_ground" }
+					],
+					"blend_transition": 1.2
+				}
+			}
+		},
+		"controller.animation.breast.sneak": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "a": "query.is_sneaking && !variable.is_first_person" }
+					],
+					"blend_transition": 0.1
+				},
+				"a": {
+					"animations": ["breast_sneak"],
+					"transitions": [
+						{ "default": "!query.is_sneaking" }
+					],
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.breast.unsneak": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "a": "!query.is_sneaking && !variable.is_first_person && query.is_alive" }
+					],
+					"blend_transition": 0.1
+				},
+				"a": {
+					"animations": ["breast_stop"],
+					"transitions": [
+						{ "default": "query.is_sneaking" }
+					],
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.breast.stop": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "a": "!query.is_moving && !variable.is_first_person && query.is_alive" }
+					],
+					"blend_transition": 0.1
+				},
+				"a": {
+					"animations": ["breast_stop"],
+					"transitions": [
+						{ "default": "query.is_moving" }
+					],
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.breast.fall": {
+			"states": {
+				"default": {
+					"transitions": [
+						{ "falling": "query.vertical_speed < -0.15 && !query.is_on_ground && !query.is_gliding && !query.is_in_water && !variable.is_first_person" }
+					],
+					"blend_transition": 3.0
+				},
+				"falling": {
+					"animations": ["breast_fall"],
+					"transitions": [
+						{ "landing": "query.is_on_ground" }
+					],
+					"blend_transition": 0.3
+				},
+				"landing": {
+					"animations": ["breast_sneak"],
+					"transitions": [
+						{ "default": "true" }
+					],
+					"blend_transition": 1.0
+				}
+			}
+		}
+	}
+}

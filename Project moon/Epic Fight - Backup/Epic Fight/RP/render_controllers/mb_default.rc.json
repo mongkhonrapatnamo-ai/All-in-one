@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // ใช้กับ attachable ของดาบ ตอน "เปิดโหมดต่อสู้"
+    // -> วาด geometry.mb_empty = ซ่อนไอเทมในมือ เพราะดาบถูกวาดอยู่ในโมเดลตัวละครแล้ว
+    "controller.render.mb_default": {
+      "geometry": "geometry.default",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.default" ]
+    },
+
+    // ใช้กับ attachable ของดาบ ตอน "ปิดโหมดต่อสู้"
+    // -> ตอนนั้นโมเดล Epic Fight ไม่ถูกวาดเลย ถ้าไม่มีตัวนี้ถือดาบแล้วมือจะว่างเปล่า
+    // geometry.katana / texture.katana เป็นคีย์ที่ประกาศไว้ในไฟล์ attachable
+    // ใช้กับ attachable ของหอก ตอน "ปิดโหมดต่อสู้" (แพตเทิร์นเดียวกับ mb_sword_item)
+    "controller.render.mb_spear_item": {
+      "geometry": "geometry.spear",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.spear" ]
+    },
+
+    // ==================================================================
+    //  ไอเทม vanilla ในมือ (attachables/mb_item_*.json ทั้ง 182 ไฟล์ใช้ตัวนี้)
+    // ==================================================================
+    //  แยกโมเดลตามมุมมอง จะได้จูนแต่ละมุมมองใน Blockbench แยกไฟล์กันได้
+    //    มุมมองที่ 1 -> models/entity/mb_held_item_fp.geo.json  + animation.mb.held_item_fp
+    //    มุมมองที่ 3 -> models/entity/mb_held_item.geo.json     + animation.mb.held_item_tp
+    //  เปิดไฟล์ไหนใน Blockbench + เล่นอนิเมชั่นคู่ของมัน = เห็นเหมือนในเกมเป๊ะ
+    //
+    //  q.is_first_person = คิวรีของเกม (documentation/Molang.html:
+    //  "Returns 1.0 if the entity is being rendered in first person mode")
+    //  ส่วน material/texture ลอกจาก controller.render.item_default ของเกม (มีเอฟเฟกต์เอนชานต์)
+    "controller.render.mb_held_item": {
+      "geometry": "q.is_first_person ? Geometry.first_person : Geometry.default",
+      "materials": [
+        { "*": "variable.is_enchanted ? material.enchanted : material.default" }
+      ],
+      "textures": [ "texture.default", "texture.enchanted" ]
+    },
+
+    "controller.render.mb_sword_item": {
+      "geometry": "geometry.katana",
+      "materials": [
+        { "*": "material.default" }
+      ],
+      "textures": [ "texture.katana" ]
+    }
+  }
+}

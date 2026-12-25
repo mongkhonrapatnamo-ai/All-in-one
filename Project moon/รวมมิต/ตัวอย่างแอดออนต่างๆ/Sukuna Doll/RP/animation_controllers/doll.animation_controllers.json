@@ -1,0 +1,54 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.doll.pose": {
+			"initial_state": "hold",
+			"states": {
+				"hold": {
+					"animations": [
+						"dl.hold_doll"
+					],
+					"blend_transition": 0.1,
+					"transitions": [
+						{
+							"start": "query.is_using_item"
+						}
+					]
+				},
+				"start": {
+					"animations": [
+						"dl.doll_start"
+					],
+					"blend_transition": 0.05,
+					"transitions": [
+						{
+							"hug": "query.all_animations_finished && !query.is_using_item"
+						}
+					]
+				},
+				"hug": {
+					"animations": [
+						"dl.hug_doll"
+					],
+					"blend_transition": 0.1,
+					"transitions": [
+						{
+							"end": "query.is_using_item"
+						}
+					]
+				},
+				"end": {
+					"animations": [
+						"dl.doll_end"
+					],
+					"blend_transition": 0.05,
+					"transitions": [
+						{
+							"hold": "query.all_animations_finished && !query.is_using_item"
+						}
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,649 @@
+{
+ "_note": "Arm bones copied from the user's Epic Fight pack (EpicFight - YKatana - Scythe/RP/models/entity/core/EpicFight_body.geo.json, geometry.mb_player_body) on 6 Nov 2026 - used for the bent-arm violin animation only",
+ "texture_width": 64,
+ "texture_height": 64,
+ "bones": [
+  {
+   "name": "PRightArm1",
+   "parent": "rightArm",
+   "pivot": [
+    -5.01324,
+    22,
+    0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -7.01324,
+      17,
+      -2
+     ],
+     "size": [
+      3,
+      7,
+      4
+     ],
+     "uv": {
+      "north": {
+       "uv": [
+        44,
+        20
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "east": {
+       "uv": [
+        40,
+        20
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        20
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "west": {
+       "uv": [
+        48,
+        20
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "up": {
+       "uv": [
+        44,
+        16
+       ],
+       "uv_size": [
+        4,
+        4
+       ]
+      },
+      "down": {
+       "uv": [
+        44,
+        29
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    },
+    {
+     "origin": [
+      -7.01324,
+      18,
+      -2
+     ],
+     "size": [
+      3,
+      6,
+      4
+     ],
+     "inflate": 0.25,
+     "uv": {
+      "north": {
+       "uv": [
+        44,
+        36
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "east": {
+       "uv": [
+        40,
+        36
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        36
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "west": {
+       "uv": [
+        48,
+        36
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "up": {
+       "uv": [
+        44,
+        32
+       ],
+       "uv_size": [
+        4,
+        4
+       ]
+      },
+      "down": {
+       "uv": [
+        60,
+        4
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "PRightArm2",
+   "parent": "PRightArm1",
+   "pivot": [
+    -6.01324,
+    18,
+    -1
+   ],
+   "cubes": [
+    {
+     "origin": [
+      -7.01324,
+      12,
+      -2
+     ],
+     "size": [
+      3,
+      7,
+      4
+     ],
+     "inflate": -0.01,
+     "uv": {
+      "north": {
+       "uv": [
+        44,
+        25
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "east": {
+       "uv": [
+        40,
+        25
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        25
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "west": {
+       "uv": [
+        48,
+        25
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "up": {
+       "uv": [
+        44,
+        28
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      },
+      "down": {
+       "uv": [
+        48,
+        20
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    },
+    {
+     "origin": [
+      -7.01324,
+      12,
+      -2
+     ],
+     "size": [
+      3,
+      6,
+      4
+     ],
+     "inflate": 0.24,
+     "uv": {
+      "north": {
+       "uv": [
+        44,
+        42
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "east": {
+       "uv": [
+        40,
+        42
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        42
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "west": {
+       "uv": [
+        48,
+        42
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "up": {
+       "uv": [
+        60,
+        0
+       ],
+       "uv_size": [
+        4,
+        4
+       ]
+      },
+      "down": {
+       "uv": [
+        48,
+        42
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "PLeftArm1",
+   "parent": "leftArm",
+   "pivot": [
+    5,
+    22,
+    0
+   ],
+   "cubes": [
+    {
+     "origin": [
+      4,
+      17,
+      -2
+     ],
+     "size": [
+      3,
+      7,
+      4
+     ],
+     "uv": {
+      "north": {
+       "uv": [
+        36,
+        52
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "east": {
+       "uv": [
+        32,
+        52
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "south": {
+       "uv": [
+        44,
+        52
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "west": {
+       "uv": [
+        40,
+        52
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "up": {
+       "uv": [
+        36,
+        48
+       ],
+       "uv_size": [
+        4,
+        4
+       ]
+      },
+      "down": {
+       "uv": [
+        40,
+        61
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    },
+    {
+     "origin": [
+      4,
+      18,
+      -2
+     ],
+     "size": [
+      3,
+      6,
+      4
+     ],
+     "inflate": 0.25,
+     "uv": {
+      "north": {
+       "uv": [
+        52,
+        52
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "east": {
+       "uv": [
+        48,
+        52
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "south": {
+       "uv": [
+        60,
+        52
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "west": {
+       "uv": [
+        56,
+        52
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "up": {
+       "uv": [
+        52,
+        48
+       ],
+       "uv_size": [
+        4,
+        4
+       ]
+      },
+      "down": {
+       "uv": [
+        60,
+        4
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "PLeftArm2",
+   "parent": "PLeftArm1",
+   "pivot": [
+    6,
+    18,
+    -1
+   ],
+   "cubes": [
+    {
+     "origin": [
+      4,
+      12,
+      -2
+     ],
+     "size": [
+      3,
+      7,
+      4
+     ],
+     "inflate": -0.01,
+     "uv": {
+      "north": {
+       "uv": [
+        36,
+        57
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "east": {
+       "uv": [
+        32,
+        57
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "south": {
+       "uv": [
+        44,
+        57
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "west": {
+       "uv": [
+        40,
+        57
+       ],
+       "uv_size": [
+        4,
+        7
+       ]
+      },
+      "up": {
+       "uv": [
+        36,
+        60
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      },
+      "down": {
+       "uv": [
+        40,
+        52
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    },
+    {
+     "origin": [
+      4,
+      12,
+      -2
+     ],
+     "size": [
+      3,
+      6,
+      4
+     ],
+     "inflate": 0.24,
+     "uv": {
+      "north": {
+       "uv": [
+        52,
+        58
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "east": {
+       "uv": [
+        48,
+        58
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "south": {
+       "uv": [
+        60,
+        58
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "west": {
+       "uv": [
+        56,
+        58
+       ],
+       "uv_size": [
+        4,
+        6
+       ]
+      },
+      "up": {
+       "uv": [
+        60,
+        0
+       ],
+       "uv_size": [
+        4,
+        4
+       ]
+      },
+      "down": {
+       "uv": [
+        56,
+        58
+       ],
+       "uv_size": [
+        4,
+        -4
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

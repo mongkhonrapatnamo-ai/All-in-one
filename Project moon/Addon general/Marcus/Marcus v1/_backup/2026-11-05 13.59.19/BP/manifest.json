@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Marcus BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "dab30708-0c59-4c00-8bbb-1aaced21c779",
+    "version": [
+      1,
+      0,
+      2
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "description": "Moonveil bunny BP",
+      "type": "data",
+      "uuid": "d1b25c4a-8540-4728-a5c7-3c466e1c6078",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "description": "Marcus doll menu",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "069f68ca-8770-42ef-b2da-37f9ee34802d",
+      "version": [
+        1,
+        0,
+        2
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "fef60973-bb28-439e-9d95-013badf17070",
+      "version": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

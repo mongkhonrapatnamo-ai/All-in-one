@@ -1,0 +1,29 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.moon_rapier.attack": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"attack": "c.is_first_person && c.owning_entity->v.attack_time > 0.0"
+						}
+					]
+				},
+				"attack": {
+					"animations": [
+						{
+							"attack_first_person": "c.is_first_person"
+						}
+					],
+					"transitions": [
+						{
+							"default": "q.all_animations_finished && c.owning_entity->v.attack_time <= 0.0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

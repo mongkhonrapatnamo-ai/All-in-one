@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "bunny:barabellzzz_worn",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/pamobile/bunny_barabellzzz",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        // bone แรกของโมเดลชื่อ "head" -> Bedrock จับคู่ชื่อ bone กับโมเดลผู้เล่นให้เอง
+        // เกาะกระดูกจริง ดีเลย์ 0 ไม่ต้อง teleport อะไรตามทุก tick
+        //
+        // โมเดลผู้เล่นที่ถูกแอดออนอื่นเปลี่ยน (เช่น Epic Fight) ต้องมี bone ชื่อ head ด้วย
+        // ไม่งั้นหูจะหลุดไปกองอยู่ที่ปลายเท้า - ดู EpicFight_body.geo.json ที่แก้ไว้แล้ว
+        "default": "geometry.bunny_barabellzzz"
+      },
+      "animations": {
+        "idle": "animation.new3",
+        "fold": "animation.new2"
+      },
+      "scripts": {
+        // ---------------------------------------------------------------
+        //  เดิมทุกเงื่อนไขผูกกับ variable.in_hand ที่เช็กแค่ "ช่องมือหลัก"
+        //  แต่ตัวที่ใส่อยู่จริงนั่งอยู่ในช่องมือรอง -> in_hand เป็น 0 ตลอด
+        //  -> ไม่มีอนิเมชั่นตัวไหนได้เล่นเลย หูเลยแข็งทื่อค้างท่า bind pose
+        //
+        //  attachable จะถูกสร้างก็ต่อเมื่อไอเท็มอยู่ในช่องอุปกรณ์/มืออยู่แล้ว
+        //  เลยไม่ต้องเช็กช่องซ้ำ เหลือแค่แยกมุมมองที่หนึ่ง/ที่สาม
+        // ---------------------------------------------------------------
+        "animate": [
+          {
+            "idle": "!c.is_first_person"
+          },
+          {
+            // ย่อตัว -> หูพับลง (ทับบน idle เพราะค่าการหมุนของสองอนิเมชั่นบวกกัน)
+            "fold": "!c.is_first_person && q.is_sneaking"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "resource_pack_name": "epicfight",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "mb_onimaru_kunitsuna": {
+      "textures": "textures/item/onimaru_kunitsuna"
+    },
+    // ไอคอนชั่วคราว — สร้างจากไอคอนดาบแล้วย้อมสีให้แยกออกจากกัน
+    // จะวาดใหม่ทับไฟล์ textures/item/combat_toggle.png เมื่อไหร่ก็ได้
+    "mb_combat_toggle": {
+      "textures": "textures/item/combat_toggle"
+    },
+
+    // ไอคอนหอก — ตอนนี้ใช้เท็กซ์เจอร์โมเดลไปก่อน วาดไอคอน 16x16 ทับได้ที่
+    // textures/item/spear.png เมื่อไหร่ก็ได้ ไม่ต้องแก้ไฟล์นี้
+    "mb_spear": {
+      "textures": "textures/item/spear"
+    },
+
+    // ---- ตู้เสื้อผ้า (ย้ายมาจากแอดออน Clothes-Ex) ----
+    "bunny_wardrobe": {
+      "textures": "textures/items/wardrobe"
+    }
+  }
+}

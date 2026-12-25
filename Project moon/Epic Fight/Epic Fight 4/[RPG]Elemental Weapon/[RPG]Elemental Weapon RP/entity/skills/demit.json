@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rex:demit",
+      "materials": {
+        "default": "enderman"
+      },
+      "textures": {
+        "default": "textures/entity/skills/demitglow"
+      },
+      "geometry": {
+        "default": "geometry.tangandemit"
+      },
+      "sound_effects": {
+        "zdevslash2": "items.zdevslash2",
+        "zdevslash3": "items.zdevslash3"
+      },
+      "scripts": {
+        "animate": [
+          "move",
+          {
+              "move": "query.is_alive"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.tangandemit.new"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

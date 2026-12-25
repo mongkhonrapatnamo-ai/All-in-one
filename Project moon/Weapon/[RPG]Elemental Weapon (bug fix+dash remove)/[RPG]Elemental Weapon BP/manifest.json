@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§lBP [RPG] §uElemental §lWeapon Addon (Bug fix)",
+    "description": "Created by REXOES. Subscribe to REXOES on YouTube.",
+    "uuid": "9a108dff-d040-42da-9d71-031f65b17fc6",
+    "version": [
+      1,
+      5,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "REXOES"
+    ]
+  },
+  "modules": [
+    {
+      "description": "Behavior Pack for [RPG] Elemental Weapon (Nature update+lore)",
+      "type": "data",
+      "uuid": "64ae07c4-a708-4ff9-83a8-39e3dcda5170",
+      "version": [
+        1,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "778ead30-b8f3-442c-808b-f830ef3a5784",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        5,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0a9a6f55-e65a-421b-8606-cc4e81d355bb",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.3.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

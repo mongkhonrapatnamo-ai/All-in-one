@@ -1,0 +1,21 @@
+{
+	"format_version": "1.10.0",
+	"render_controllers": {
+		"controller.render.doll_body": {
+			"geometry": "geometry.doll_body",
+			"materials": [
+				{ "*": "material.default" }
+			],
+			"textures": ["texture.default"],
+			"is_hurt_color": {}
+		},
+		"controller.render.doll_model": {
+			"geometry": "geometry.doll_model",
+			"materials": [
+				{ "*": "material.default" }
+			],
+			"textures": ["texture.doll"],
+			"is_hurt_color": {}
+		}
+	}
+}

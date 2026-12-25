@@ -1,0 +1,53 @@
+// สร้างโดย tools/build_noanim.py (แพ็กทำงาน EpicFight - YKatana - Scythe -> แอดออนไม่มีอนิเมชั่น)
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:yume_katana",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/yume_katana",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.na_yume_katana"
+      },
+      "animations": {
+        "f_main": "animation.katana-epicfight.katana-f-main-hand",
+        "t_main": "animation.katana-epicfight.katana-t-main-hand",
+        "f_off": "animation.katana-epicfight.katana-f-off-hand",
+        "t_off": "animation.katana-epicfight.katana-t-off-hand",
+        "off_hide": "animation.mb.katana_off_hide",
+        "invis": "animation.mb.katana_invis"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "f_main": "c.is_first_person && c.item_slot == 'main_hand'"
+          },
+          {
+            "t_main": "!c.is_first_person && c.item_slot == 'main_hand'"
+          },
+          {
+            "f_off": "c.is_first_person && c.item_slot != 'main_hand'"
+          },
+          {
+            "t_off": "!c.is_first_person && c.item_slot != 'main_hand'"
+          },
+          {
+            "off_hide": "c.item_slot != 'main_hand'"
+          },
+          {
+            "invis": "q.is_invisible"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mb_weapon"
+      ]
+    }
+  }
+}

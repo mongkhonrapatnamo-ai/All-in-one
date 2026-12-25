@@ -1,0 +1,25 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.modelslim.eye": {
+			"loop": true,
+			"animation_length": 3,
+			"bones": {
+				"eye": {
+					"position": {
+						"0.0": [9, 0.3, 0],
+						"1.1667": [9, 0.3, 0],
+						"1.5": [9, -0.3, 0],
+						"1.8333": [9, 0.3, 0]
+					}
+				},
+				"napap": {
+					"position": [-9, 1.1, 0]
+				}
+			}
+		},
+		"animation.modelslim.new": {
+			"loop": true
+		}
+	}
+}

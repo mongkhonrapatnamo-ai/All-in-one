@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "rex:shado",
+			"materials": {
+				"default": "entity_alphatest",
+				"enchanted": "entity_alphatest_glint"
+			},
+			"textures": {
+				"frame_0": "textures/entity/attachable/shado/shado1",
+				"frame_1": "textures/entity/attachable/shado/shado2",
+				"frame_2": "textures/entity/attachable/shado/shado3",
+				"frame_3": "textures/entity/attachable/shado/shado4",
+				"frame_4": "textures/entity/attachable/shado/shado5",
+				"enchanted": "textures/misc/enchanted_item_glint"
+			},
+			"geometry": {
+				"default": "geometry.shado",
+				"on_back": "geometry.shado_back"
+			},
+			"animations": {
+				"hold_first_person": "animation.shado.fpp",
+				"hold_third_person": "animation.shado.tpp",
+				"back": "animation.shado_back"
+			},
+			"scripts": {
+				"animate": [
+			{
+				"hold_first_person": "c.is_first_person"
+			},
+			{
+				"hold_third_person": "!c.is_first_person"
+		    }
+		]
+	},
+			"render_controllers": [
+				{"controller.render.default" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado')"},
+				{"controller.render.magma" : "q.is_item_name_any('slot.weapon.mainhand', 0, 'rex:shado')"},
+				{"controller.render.animated_on_back" : "q.is_item_name_any('slot.weapon.offhand', 0, 'rex:shado')"}
+			]
+		}
+	}
+}

@@ -1,0 +1,60 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.mango",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 10,
+				"visible_bounds_height": 6,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "bone",
+					"pivot": [0, 14, -46],
+					"rotation": [-90, 0, 0],
+					"cubes": [
+						{
+							"origin": [-43.69872, 7.27712, -47.68072],
+							"size": [53.78304, 127.73472, 0],
+							"pivot": [-16.8072, 45.93368, -47.68072],
+							"rotation": [0, -90, -15],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [48, 64]}
+							}
+						},
+						{
+							"origin": [-26.89152, 7.27712, -64.48792],
+							"size": [53.78304, 127.73472, 0],
+							"pivot": [0, 45.93368, -64.48792],
+							"rotation": [165, 0, 180],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [48, 64]}
+							}
+						},
+						{
+							"origin": [-26.89152, 7.27712, -29.1928],
+							"size": [53.78304, 127.73472, 0],
+							"pivot": [0, 45.93368, -29.1928],
+							"rotation": [-165, 0, 180],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [48, 64]}
+							}
+						},
+						{
+							"origin": [-10.08432, 7.27712, -47.68072],
+							"size": [53.78304, 127.73472, 0],
+							"pivot": [16.8072, 45.93368, -47.68072],
+							"rotation": [0, -90, 15],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [48, 64]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

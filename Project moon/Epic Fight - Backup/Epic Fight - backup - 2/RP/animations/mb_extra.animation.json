@@ -1,0 +1,51 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.head_look": {
+			"loop": true,
+			"bones": {
+				"PHead": {
+					"rotation": ["q.target_x_rotation * 1.0", "q.target_y_rotation * 1.0", 0]
+				}
+			}
+		},
+
+		// ===================== เอียงตัวตอนว่ายน้ำ / คลาน =====================
+		//  ท่าว่ายน้ำของ Epic Fight เป็นท่า "ยืนตรงแล้วสาวแขน" เพราะทุกคลิป
+		//  กด PRoot ไว้ที่ 0 หมด  ตัวเลยลอยตั้งฉากกับพื้นน้ำ
+		//  ตัวนี้เลยมาหมุน PRoot ให้นอนราบหันตามสายตา เหมือนว่ายน้ำปกติของเกม
+		//
+		//  *** สูตรทั้งก้อนก๊อปมาจาก vanilla animation.player.swim ตรง ๆ ***
+		//  (เทียบได้จาก Addon general/Clothes/Clothes-Ex/RP/animations/player.animation.json
+		//   ซึ่งเป็นไฟล์ vanilla ที่เขาก๊อปมาทั้งดุ้น)
+		//  ของ vanilla ใส่ไว้ที่ bone ชื่อ "root" ซึ่ง pivot [0,0,0]
+		//  PRoot ของเราก็ pivot [0,0,0] เหมือนกันเป๊ะ -> ใช้เลขชุดเดียวกันได้เลย
+		//
+		//  variable.swim_amount เอนจินไล่ให้เอง 0 -> 1 ตอนเข้าท่านอนราบ
+		//  และ 1 -> 0 ตอนออก  เลยได้การเอียงเข้า/ออกแบบนุ่ม ๆ ฟรี ๆ
+		//  ค่านี้เป็น 1 ทั้งตอน "ว่ายน้ำ" และตอน "คลานลอดช่องสูงบล็อกเดียว"
+		//  -> คลานก็เอียงตามให้อัตโนมัติ ไม่ต้องเขียนเพิ่ม
+		//
+		//  ปิดได้ที่ v.mb_swim_pitch ใน player.entity.json (ตั้ง 0)
+		//  ถ้าตัวจมหัวโผล่ไม่พอดี ให้ขยับเลข 3.0 (สูง-ต่ำ) กับ 9.0 (หน้า-หลัง)
+		//  ส่วน 24.0 คือความสูงตัวผู้เล่น ไม่ควรแตะ
+		// =====================================================================
+		"animation.mb.swim_pose": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"rotation": [
+						"variable.swim_amount * (90 + query.target_x_rotation) * variable.mb_swim_pitch",
+						0.0,
+						0.0
+					],
+					"position": [
+						0.0,
+						"(math.sin(query.target_x_rotation) * 24.0 + 3.0) * variable.swim_amount * variable.mb_swim_pitch",
+						"(math.cos(query.target_x_rotation) * 24.0 + 9.0) * variable.swim_amount * variable.mb_swim_pitch"
+					]
+				}
+			}
+		}
+	}
+}

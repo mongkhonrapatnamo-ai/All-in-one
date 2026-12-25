@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§l§4Man Hunt",
+    "description": "ผู้ล่า vs ผู้ถูกล่า — ผู้ล่าจะเห็นพิกัดของผู้ถูกล่าทุก ๆ 5 นาที",
+    "uuid": "005a3cdc-17d1-4afc-b4ab-6caa2ca5f5c0",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "c085f9d8-82d8-40c9-b5a4-811d86d22920",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.demon_spear.hold_main_hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"scale": 1
+				},
+				"bone2": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.demon_spear.hold_off_hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"scale": 0
+				},
+				"bone2": {
+					"rotation": [180, 0, 79.9998],
+					"scale": 1
+				}
+			}
+		},
+		"animation.demon_spear.f1-main-hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [74.3619, 5.7071, -64.1461],
+					"position": [7.12842, 1.35488, 9.26368]
+				},
+				"bone2": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.demon_spear.f1-off-hand": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"scale": 0
+				},
+				"bone2": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

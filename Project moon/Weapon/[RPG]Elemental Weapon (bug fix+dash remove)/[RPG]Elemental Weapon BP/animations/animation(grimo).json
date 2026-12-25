@@ -1,0 +1,141 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.item.grimo": {
+      "animation_length": 1.4,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add abb",
+          "/playanimation @s animation.grimoir.skill1",
+          "/title @s actionbar §l§4Multi Curse",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:grimbwh1",
+          "/playsound items.whdark @a[r=30]",
+          "/summon rex:batt~~~ facing ^^^1000",
+          "/summon rex:batt~~~ facing ^450^^1000",
+          "/summon rex:batt~~~ facing ^-450^^1000",
+          "/summon rex:batt~~~ facing ^225^^1000",
+          "/summon rex:batt~~~ facing ^-225^^1000"
+        ],
+        "0.8": [
+          "/particle rex:grimbwh",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "1.3": [
+          "/tag @s remove abb",
+          "/scoreboard players set @s cd_grimo_hold 180"
+        ]
+      }
+    },
+    "animation.item.grimo1": {
+      "animation_length": 1.3,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/playanimation @s animation.grimoir.gp",
+          "/title @s actionbar §l§4Devil Stomp",
+          "/scoreboard players set @s antiattack 3",
+          "/summon rex:fless ~~-0.6~ facing ^^^1000",
+          "/particle rex:kdip",
+          "/tag @s add gju"
+        ],
+        "0.25": [
+          "/particle rex:retakl ~~-1~",
+          "/particle rex:grimbwh ~~-1~",
+          "/playsound items.stom @a[r=40]",
+          "/damage @e[r=8,tag=!gju,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] 11 entity_attack entity @s",
+          "/effect @e[r=8,tag=!gju] slowness 2 5 true"
+        ],
+        "0.7": [
+          "/particle rex:grimbwh ~~~",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "1.2": [
+          "/tag @s remove gju",
+          "/scoreboard players set @s cd_grimo_klikjump 140"
+        ]
+      }
+    },
+    "animation.item.grimo2": {
+      "animation_length": 5.6,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/tag @s add amater",
+          "/title @s actionbar §l§4Cursed Flame",
+          "/scoreboard players set @s antiattack 3",
+          "/playsound items.blackawal @a[r=40]",
+          "/particle rex:grimbwh1",
+          "/particle rex:grimmsk"
+        ],
+        "1.0": [
+          "/summon rex:apihitam ~~~",
+          "/particle rex:grimbwh",
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "5.4": [
+          "/tag @s remove amater"
+        ],
+        "5.5": [
+          "/scoreboard players set @s cd_grimo_shiftklik 240"
+        ]
+      }
+    },
+    "animation.item.grimo4": {
+      "animation_length": 40.5,
+      "loop": false,
+      "timeline": {
+        "0.0": [
+          "/title @s actionbar §l§4Cursed Area",
+          "/playsound items.gurimua @a[r=40]",
+          "/scoreboard players set @s antiattack 3",
+          "/particle rex:juju ~~0.2~",
+          "/tag @s add matau",
+          "/effect @e[r=20,tag=!matau] slowness 12 4 true",
+          "/effect @e[r=20,tag=!matau] mining_fatigue 12 3 true",
+          "/effect @s resistance 17 2 true",
+          "/particle rex:rdbul",
+          "/tag @e[r=80,tag=!matau,type=!item,type=!armor_stand,type=xp_orb] add matam"
+        ],
+        "0.1": [
+          "/inputpermission set @s movement disabled"
+        ],
+        "11.0": [
+          "/particle rex:grimohdblast",
+          "/inputpermission set @s movement enabled", 
+          "/playsound items.awaa2 @a[r=40]",
+          "/playsound items.grimul @a[r=40]",
+          "/tag @e[r=80,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb] add matam",
+          "/particle rex:grimoultfix",
+          "/effect @e[r=80,tag=!matau] slowness 30 2 true",
+          "/effect @e[r=80,tag=!matau] blindness 10 3 true",
+          "/summon rex:wuth",
+          "/execute as @e[tag=matam] at @s run summon rex:mata ~~5~6 facing @s",
+          "/execute as @e[tag=matam] at @s run summon rex:mata ~~5~-6 facing @s",
+          "/execute as @e[tag=matam] at @s run summon rex:mata ~-6~5~ facing @s",
+          "/execute as @e[tag=matam] at @s run summon rex:mata ~6~5~ facing @s"
+        ],
+        "21.5": [
+          "/execute as @e[type=rex:wuth] at @s run execute at @e[r=80,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run particle rex:grimbim",
+          "/playsound items.grimbim @a[r=40]",
+          "/execute as @e[type=rex:wuth] at @s run execute at @e[r=80,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run damage @e[r=2,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] 12 entity_attack"
+        ],
+        "26.5": [
+          "/execute as @e[type=rex:wuth] at @s run execute at @e[r=80,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run particle rex:grimbim",
+          "/playsound items.grimbim @a[r=40]",
+          "/execute as @e[type=rex:wuth] at @s run execute at @e[r=80,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] run damage @e[r=2,tag=!matau,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj] 12 entity_attack"
+        ],
+        "29.0": [
+          "/scoreboard players set @s antiattack 0"
+        ],
+        "40.0": [
+          "/tag @e remove matau"
+        ],
+        "40.4": [
+          "/scoreboard players set @s cd_grimo_ulti 800"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.kyros_ultimate": {
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"kyros_ultimate": "query.mark_variant != 150 && query.mark_variant != 2 && query.mark_variant != 4 && query.mark_variant != 50 && query.is_alive && query.mark_variant != 3 && query.is_alive && query.mark_variant != 5 && query.is_alive && query.has_target"
+						}
+					]
+				},
+				"kyros_ultimate": {
+					"animations": [
+						"kyros_ultimate"
+					]
+				}
+			}
+		},
+		"controller.animation.kyros_doombringer": {
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"kyros_attack": "query.mark_variant == 1"
+						},
+						{
+							"kyros_normal_punch": "query.mark_variant == 6"
+						},
+						{
+							"kyros_barrage": "query.mark_variant == 3"
+						},
+						{
+							"kyros_chasing": "query.mark_variant == 4 && query.mark_variant != 150 && query.mark_variant != 160"
+						},
+						{
+							"kyros_volcanic_punch": "query.mark_variant == 5"
+						},
+						{
+							"kyros_ultimate": "query.mark_variant == 160"
+						},
+						{
+							"kyros_uppercut": "query.mark_variant == 50 && query.mark_variant != 150 && query.mark_variant != 160"
+						}
+					]
+				},
+				"kyros_attack": {
+					"animations": [
+						"kyros_attack"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 1"
+						}
+					]
+				},
+				"kyros_normal_punch": {
+					"animations": [
+						"kyros_normal_punch"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 6"
+						}
+					]
+				},
+				"kyros_uppercut": {
+					"animations": [
+						"kyros_uppercut"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 50"
+						}
+					]
+				},
+				"kyros_barrage": {
+					"animations": [
+						"kyros_barrage"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 3"
+						}
+					]
+				},
+				"kyros_chasing": {
+					"animations": [
+						"kyros_chasing"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 4"
+						}
+					]
+				},
+				"kyros_volcanic_punch": {
+					"animations": [
+						"kyros_volcanic_punch"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 5"
+						}
+					]
+				},
+				"kyros_ultimate": {
+					"animations": [
+						"kyros_ultimate"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 160"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.kyros_doombringer_dead": {
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"dead": "query.mark_variant == 20"
+						}
+					]
+				},
+				"dead": {
+					"animations": [
+						"dead"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant != 20"
+						}
+					]
+				}
+			}
+		}
+	}
+}

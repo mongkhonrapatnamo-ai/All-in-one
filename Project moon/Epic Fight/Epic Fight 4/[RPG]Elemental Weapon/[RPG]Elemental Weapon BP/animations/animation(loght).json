@@ -1,0 +1,227 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.item.loght": {
+            "animation_length": 5.4,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add ran",
+                    "/scoreboard players set @s antiattack 3",
+                    "/particle rex:tai3",
+                    "/title @s actionbar §l§eHeavenly Chain",
+                    "/particle rex:tai2~~~",
+                    "/playsound items.hujan1 @a[r=30]",
+                    "/playanimation @s animation.grav.skill1",
+                    "/tag @e[r=7,tag=!ran,c=5] add tai5",
+                    "/effect @e[r=7,tag=!ran,c=5] slowness 7 10 true"
+                ],
+                "0.55": [
+                    "/execute at @e[r=7,c=5,tag=!ran] run summon rex:ran ~~~ facing ^^^1000",
+                    "/scoreboard players set @s antiattack 0",
+                    "/playsound items.chuan @a[r=30]"
+                ],
+                "5.3": [
+                    "/tag @e remove tai5"
+                ],
+                "5.35": [
+                    "/tag @s remove ran",
+                    "/scoreboard players set @s cd_loght_hold 140"
+                ]
+            }
+        },
+        "animation.item.loght1": {
+            "animation_length": 1.3,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/camerashake add @s 0.3 0.5 positional",
+                    "/tag @s add sexj",
+                    "/effect @s resistance 2 4 true",
+                    "/particle rex:lightblink",
+                    "/tag @s add ghy",
+                    "/tag @e[r=6,tag=!ghy] add blur",
+                    "/execute as @s at @s run scriptevent no:forward5",
+                    "/playsound items.tele @a[r=30]"
+                ],
+                "0.5": [
+                    "/particle rex:lightblink",
+                    "/playsound items.tele @a[r=30]",
+                    "/execute as @s at @s run scriptevent no:forward5",
+                    "/tag @e[r=7,tag=!ghy] add blur"
+                ],
+                "0.7": [
+                    "/particle rex:lightblink",
+                    "/playsound items.tele @a[r=30]",
+                    "/execute as @s at @s run scriptevent no:forward5",
+                    "/tag @e[r=7,tag=!ghy] add blur"
+                ],
+                "1.0": [
+                    "/particle rex:lightblink",
+                    "/execute as @s at @s run scriptevent no:forward5",
+                    "/playsound items.tele @a[r=30]",
+                    "/tag @e[r=7,tag=!ghy] add blur"
+                ],
+                "1.2": [
+                    "/tag @s remove ghy",
+                    "/tag @s remove sexj",
+                    "/scoreboard players set @s cd_loght_klikjump 60"
+                ]
+            }
+        },
+        "animation.item.loght2": {
+            "animation_length": 8.5,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add jaws",
+                    "/particle rex:circleawal",
+                    "/scoreboard players set @s antiattack 3",
+                    "/tag @s add chy",
+                    "/particle tes:circc",
+                    "/camerashake add @s 0.3 0.5 positional",
+                    "/playanimation @s animation.grav.skill2",
+                    "/title @s actionbar §l§eRain Of Glory",
+                    "/summon rex:jaws ^^^ facing^^^1000",
+                    "/playsound items.hujan1 @a[r=30]"
+                ],
+                "1.25": [
+                    "/playsound items.hujan2 @a[r=30]",
+                    "/scoreboard players set @s antiattack 0"
+                ],
+                "8.4": [
+                    "/tag @s remove chy"
+                ],
+                "8.45": [
+                    "/tag @s remove jaws",
+                    "/scoreboard players set @s cd_loght_shiftklik 340"
+                ]
+            }
+        },
+        "animation.item.loght3": {
+            "animation_length": 4.5,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/tag @s add cerm",
+                    "/title @s actionbar §l§eReflective Smash",
+                    "/scoreboard players set @s antiattack 3",
+                    "/tag @s add chy",
+                    "/particle rex:tai3",
+                    "/playsound items.hujan1 @a[r=30]",
+                    "/execute as @s at @s anchored feet run summon rex:cermin1 ^3^2^4 facing @s"
+                ],
+                "0.2": [
+                    "/execute as @s at @s anchored feet run summon rex:cermin2 ^-3^5^8 facing @s",
+                    "/playsound items.hujan1 @a[r=30]"
+                ],
+                "0.3": [
+                    "/execute as @s at @s anchored feet run summon rex:cermin3 ^6^8^12 facing @s",
+                    "/playsound items.hujan1 @a[r=30]"
+                ],
+                "0.4": [
+                    "/execute as @s at @s anchored feet run summon rex:cermin4 ^-6^11^16 facing @s",
+                    "/playsound items.hujan1 @a[r=30]"
+                ],
+                "0.5": [
+                    "/execute as @s at @s anchored feet run summon rex:cermin5 ^9^14^20 facing @s",
+                    "/playsound items.hujan1 @a[r=30]"
+                ],
+                "1.0": [
+                    "/particle rex:lightblink",
+                    "/playsound items.lasi @a[r=30]",
+                    "/tp @s @e[type=rex:cermin1]"
+                ],
+                "1.1": [
+                    "/particle rex:lightblink",
+                    "/playsound items.lasi @a[r=30]",
+                    "/tp @s @e[type=rex:cermin2]"
+                ],
+                "1.2": [
+                    "/particle rex:lightblink",
+                    "/playsound items.lasi @a[r=30]",
+                    "/tp @s @e[type=rex:cermin3]"
+                ],
+                "1.3": [
+                    "/particle rex:lightblink",
+                    "/playsound items.lasi @a[r=30]",
+                    "/tp @s @e[type=rex:cermin4]"
+                ],
+                "1.4": [
+                    "/particle rex:lightblink",
+                    "/playsound items.lasi @a[r=30]",
+                    "/tp @s @e[type=rex:cermin5]"
+                ],
+                "1.6": [
+                    "/tag @s remove chy",
+                    "/playsound items.lasi @a[r=30]",
+                    "/tp @s @e[r=30,c=1,family=!cermin,tag=!cerm,type=!item,type=!armor_stand,type=!xp_orb,family=!damage,family=!proj]",
+                    "/particle rex:cerm1~~~",
+                    "/particle rex:cerm2~~~",
+                    "/particle rex:tai1",
+                    "/camerashake add @s 1 1 positional",
+                    "/particle rex:retakl",
+                    "/damage @e[r=6,tag=!cerm,family=!cermin] 15 entity_attack entity @s",
+                    "/effect @e[r=6,tag=!cerm,family=!cermin] slowness 2 5 true",
+                    "/particle rex:lightbeam~~~"
+                ],
+                "1.7": [
+                    "/playsound items.duarlight @a[r=30]",
+                    "/scoreboard players set @s antiattack 0" 
+                ],
+                "4.4": [
+                    "/tag @s remove cerm",
+                    "/kill @e[family=cermin]"
+                ],
+                "4.45": [
+                    "/scoreboard players set @s cd_loght_shiftjump 200"
+                ]
+            }
+        },
+        "animation.item.loght4": {
+            "animation_length": 10.5,
+            "loop": false,
+            "timeline": {
+                "0.0": [
+                    "/title @s actionbar §l§eSummon Divine Sword",
+                    "/scoreboard players set @s antiattack 3",
+                    "/camerashake add @s 0.3 0.5 positional",
+                    "/tag @s add baby",
+                    "/playsound items.chuan @a[r=30]",
+                    "/tag @e[r=7,tag=!baby] add ranch",
+                    "/summon rex:ban ~~~",
+                    "/tag @e[r=7,tag=!baby] add tai5",
+                    "/effect @e[r=7,tag=!baby] slowness 20 10 true"
+                ],
+                "0.5": [
+                    "/execute at @e[r=7,c=1,tag=!baby,type=!rex:ban] run summon rex:rn ~~~ facing ^^^1000"
+                ],
+                "1.3": [
+                    "/execute at @e[type=rex:ban] run particle rex:circlet ~~50~",
+                    "/execute as @s at @s run scriptevent no:backward35",
+                    "/scoreboard players set @s antiattack 0",
+                    "/particle rex:lightblink",
+                    "/execute at @e[type=rex:ban] run particle rex:circlebeam ~~~"
+                ],
+                "1.5": [
+                    "/playsound items.whis @a[r=30]"
+                ],
+                "5.0": [
+                    "/execute at @e[type=rex:ban] run summon rex:loged ~~50~"
+                ],
+                "7.0": [
+                    "/tag @e remove ranch",
+                    "/tag @e remove tai5"
+                ],
+                "10.1": [
+                    "/kill @e[type=rex:rn]",
+                    "/kill @e[type=rex:ban]",
+                    "/tag @s remove baby"
+                ],
+                "10.4": [
+                    "/scoreboard players set @s cd_loght_ulti 700"
+                ]
+            }
+        }
+    }
+}

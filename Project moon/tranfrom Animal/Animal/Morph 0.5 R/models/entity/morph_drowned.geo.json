@@ -1,0 +1,60 @@
+/*{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+		"identifier": "geometry.morph.drowned",
+		"parent": "geometry.zombie.drowned"
+	  },
+	  "bones": [
+      {
+          "name": "hat",
+          "parent": "head",
+          "pivot": [ 0.0, 24.0, 0.0 ],
+          "cubes": [
+            {
+              "origin": [ -4.0, 24.0, -4.0 ],
+              "size": [ 8.0, 8.0, 8.0 ],
+              "uv": [ 32, 0 ],
+              "inflate": 1.0
+            }
+          ]
+        }
+      ]
+	}
+  ]
+}*/
+{
+  "format_version": "1.8.0",
+  "geometry.morph.drowned:geometry.zombie.drowned": {
+	"bones": [
+      {
+          "name": "hat",
+          "parent": "head",
+          "pivot": [ 0.0, 24.0, 0.0 ],
+          "cubes": [
+            {
+              "origin": [ -4.0, 24.0, -4.0 ],
+              "size": [ 8.0, 8.0, 8.0 ],
+              "uv": [ 32, 0 ],
+              "inflate": 1.0
+            }
+          ]
+        },
+		{
+          "name": "rightItem",
+          "pivot": [ -16, 14.5, 1 ],
+          "neverRender": true,
+          "parent": "rightArm"
+        },
+		{
+          "name": "leftItem",
+          "pivot": [ 16.0, 15.0, 1.0 ],
+          "neverRender": true,
+          "parent": "leftArm"
+        }
+    ]
+	
+	
+  }
+}

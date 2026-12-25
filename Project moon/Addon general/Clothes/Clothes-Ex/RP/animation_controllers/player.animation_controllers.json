@@ -1,0 +1,339 @@
+{
+	"format_version" : "1.10.0",
+	"animation_controllers" : {
+		"controller.animation.player.first_person_attack" : {
+			"initial_state" : "default",
+			"states" : {
+				"default" : {
+					"animations" : [ 
+					{ "first_person_attack_rotation": "!(query.variant==1||query.variant==2||query.variant==3||query.variant==4||query.variant==6||query.variant==7||query.variant==8||query.variant==9)" },
+                    { "humanoid_first_person_attack_rotation": "query.variant==1||query.variant==2||query.variant==3||query.variant==4||query.variant==6||query.variant==7||query.variant==17" }
+					],
+					"transitions" : [
+						{
+							"vr_attack" : "variable.is_using_vr"
+						}
+					]
+				},
+				"vr_attack" : {
+					"animations" : [ "first_person_vr_attack_rotation" ],
+					"transitions" : [
+						{
+							"default" : "!variable.is_using_vr"
+						}
+					]
+				}
+			}
+		},
+		
+		"controller.animation.player.root" : {
+			"initial_state" : "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"first_person": "variable.is_first_person && variable.is_normal_player"
+						},
+						{
+							"third_person": "!variable.is_first_person && variable.is_normal_player"
+						},
+						{
+							"humanoid_first_person": "variable.is_first_person && variable.is_humanoid"
+						},
+						{
+							"humanoid_third_person": "!variable.is_first_person && variable.is_humanoid"
+						},
+						{
+							"humanoid_third_person_1_0": "!variable.is_first_person && (query.variant==3 || query.variant==4 || query.variant==21)"
+						},
+						{
+							"creeper_third_person": "!variable.is_first_person && query.variant==9"
+						},
+						{
+							"blaze_third_person": "!variable.is_first_person && query.variant==10"
+						},
+						{
+							"animal_third_person": "!variable.is_first_person && (query.variant==11||query.variant==12||query.variant==13||query.variant==14)"
+						},
+						{
+							"iron_golem_third_person": "!variable.is_first_person && query.variant==15"
+						},
+						{
+							"villager_third_person": "!variable.is_first_person && (query.variant==16||query.variant==18)"
+						},
+						{
+							"evoker_third_person": "!variable.is_first_person && query.variant==19"
+						},
+						{
+							"vindicator_third_person": "!variable.is_first_person && query.variant==20"
+						},
+						{
+							"paperdoll": "variable.is_paperdoll"
+						},
+						{
+							"map_player": "variable.map_face_icon"
+						}
+					]
+				},
+				"first_person": {
+					"animations": [
+						"first_person_swap_item",
+						{ "first_person_attack_controller": "variable.attack_time > 0.0f && query.get_equipped_item_name != 'map'" },
+						"first_person_base_pose",
+						{ "first_person_empty_hand": "query.get_equipped_item_name(0, 1) != 'map'" },
+						{ "first_person_walk": "variable.bob_animation" },
+						{ "first_person_map_controller": "(query.get_equipped_item_name(0, 1) == 'map' || query.get_equipped_item_name('off_hand') == 'map')" },
+						{ "first_person_crossbow_equipped": "query.get_equipped_item_name == 'crossbow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)" }
+					],
+					"transitions": [
+						{ "default": "!variable.is_first_person||!variable.is_normal_player" }
+					]
+				},
+				"map_player": {
+					"transitions": [
+						{
+							"default": "!variable.map_face_icon"
+						}
+					]
+				},
+				"paperdoll": {
+					"animations": [ "humanoid_base_pose", "look_at_target_ui", "move.arms", "move.legs", "cape" ],
+					"transitions": [
+						{
+							"default": "!variable.is_paperdoll"
+						}
+					]
+				},
+				"third_person": {
+					"animations": [
+						"humanoid_base_pose",
+						{ "look_at_target": "!query.is_sleeping" },
+						"move.arms",
+						"move.legs",
+						"cape",
+						{ "riding.arms": "query.is_riding" },
+						{
+							"riding.legs": "query.is_riding"
+						},
+						"holding",
+						{ "brandish_spear": "variable.is_brandishing_spear" },
+						{ "charging": "query.is_charging" },
+						{ "sneaking": "query.is_sneaking && !query.is_sleeping" },
+						"bob",
+						{ "damage_nearby_mobs": "variable.damage_nearby_mobs" },
+						{ "bow_and_arrow": "query.has_target" },
+						{ "swimming": "variable.swim_amount > 0.0" },
+						{ "swimming.legs": "variable.swim_amount > 0.0" },
+						{ "use_item_progress": "( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 ) && !variable.is_brandishing_spear" },
+						{ "sleeping": "query.is_sleeping && query.is_alive" },
+						{ "attack.positions": "variable.attack_time >= 0.0" },
+						{ "attack.rotations": "variable.attack_time >= 0.0" },
+						{ "shield_block_main_hand": "query.blocking && query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'" },
+						{ "shield_block_off_hand": "query.blocking && query.get_equipped_item_name('off_hand') == 'shield'" },
+						{ "crossbow_controller": "query.get_equipped_item_name == 'crossbow'" },
+						{ "third_person_bow_equipped": "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||!variable.is_normal_player"
+						}
+					]
+				},
+				"humanoid_first_person": {
+					"animations": [
+						"first_person_swap_item",
+						{ "first_person_attack_controller": "variable.attack_time > 0.0f && query.get_equipped_item_name != 'map'" },
+						"first_person_base_pose",
+						{ "zombie_first_person_empty_hand": "!variable.is_holding_left&&!variable.is_holding_right&&query.variant!=5&&query.variant!=8" },
+						{ "first_person_map_controller": "(query.get_equipped_item_name(0, 1) == 'map' || query.get_equipped_item_name('off_hand') == 'map')" },
+						{ "first_person_crossbow_equipped": "query.get_equipped_item_name == 'crossbow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)" }
+					],
+					"transitions": [
+						{
+							"default": "!variable.is_first_person||!variable.is_humanoid"
+						}
+					]
+				},
+				"humanoid_third_person": {
+					"animations": [
+						"humanoid_base_pose",
+						{ "look_at_target": "!query.is_sleeping" },
+						{ "move.arms": "query.variant!=5" },
+						{ "move.legs": "query.variant!=5" },
+						"cape",
+						{ "riding.arms": "query.is_riding" },
+						{
+							"riding.legs": "query.is_riding"
+						},
+						"holding",
+						{ "brandish_spear": "variable.is_brandishing_spear" },
+						{ "charging": "query.is_charging" },
+						{ "humanoid_sneaking": "query.is_sneaking && !query.is_sleeping" },
+						"bob",
+						{ "damage_nearby_mobs": "variable.damage_nearby_mobs" },
+						{ "bow_and_arrow": "query.has_target" },
+						{ "humanoid_swimming": "variable.swim_amount > 0.0" },
+						{ "use_item_progress": "( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 ) && !variable.is_brandishing_spear" },
+						{ "humanoid_sleeping": "query.is_sleeping && query.is_alive" },
+						{ "attack.positions": "variable.attack_time >= 0.0" },
+						{ "attack.rotations": "variable.attack_time >= 0.0" },
+						{ "shield_block_main_hand": "query.blocking && query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'" },
+						{ "shield_block_off_hand": "query.blocking && query.get_equipped_item_name('off_hand') == 'shield'" },
+						{ "crossbow_controller": "query.get_equipped_item_name == 'crossbow'" },
+						{ "third_person_bow_equipped": "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)" },
+						{ "zombie_attack_bare_hand": "variable.is_holding_left != 1.0 && query.variant!= 5 && query.variant!=8" },
+						{ "enderman_pose": "query.variant==5" },
+						{ "enderman_limbs": "query.variant==5" },
+						{ "enderman_carrying": "query.variant==5" },
+						{ "enderman_move": "query.variant==5" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||!variable.is_humanoid"
+						}
+					]
+				},
+
+				"humanoid_third_person_1_0": {
+					"animations": [
+						"humanoid_base_pose_1_0",
+						{ "look_at_target": "!query.is_sleeping" },
+						"move_1_0",
+						{ "riding.arms_1_0": "query.is_riding" },
+						{ "riding.legs_1_0": "query.is_riding" },
+						"holding_1_0",
+						{ "brandish_spear_1_0": "variable.is_brandishing_spear" },
+						{ "charging_1_0": "query.is_charging" },
+						{ "humanoid_sneaking_1_0": "query.is_sneaking && !query.is_sleeping" },
+						"bob_1_0",
+						{ "damage_nearby_mobs_1_0": "variable.damage_nearby_mobs" },
+						{ "bow_and_arrow": "query.has_target" },
+						{ "drowned_swimming": "variable.swim_amount > 0.0" },
+						{ "use_item_progress_1_0": "( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 ) && !variable.is_brandishing_spear" },
+						{ "humanoid_sleeping": "query.is_sleeping && query.is_alive" },
+						{ "attack.positions": "variable.attack_time >= 0.0" },
+						{ "attack.rotations": "variable.attack_time >= 0.0" },
+						{ "shield_block_main_hand": "query.blocking && query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'" },
+						{ "shield_block_off_hand": "query.blocking && query.get_equipped_item_name('off_hand') == 'shield'" },
+						{ "crossbow_controller": "query.get_equipped_item_name == 'crossbow'" },
+						{ "third_person_bow_equipped": "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)" },
+						{ "zombie_attack_bare_hand": "variable.is_holding_left != 1.0 && query.variant!= 5 && query.variant!=8 && query.variant!=21" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||(query.variant!=3 && query.variant!=4 && query.variant!=21)"
+						}
+					]
+				},
+
+				"creeper_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						"creeper_legs"
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||query.variant!=9"
+						}
+					]
+				},
+
+				"blaze_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						"blaze_move"
+					],
+					"particle_effects": [
+						{
+							"effect": "charged_flames"
+						}
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||query.variant!=10"
+						}
+					]
+				},
+
+				"animal_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						{ "cow_setup": "query.variant==11" },
+						{ "pig_setup": "query.variant==12" },
+						{ "sheep_setup": "query.variant==13" },
+						{ "chicken_setup": "query.variant==14" },
+						{ "animal_walk": "query.modified_move_speed&&(query.variant==11||query.variant==12||query.variant==13)" },
+						{ "chicken_walk": "query.modified_move_speed&&query.variant==14" },
+						{ "grazing": "query.variant==13&&query.is_sneaking" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||(query.variant!=11&&query.variant!=12&&query.variant!=13&&query.variant!=14)"
+						}
+					]
+				},
+
+				"iron_golem_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						"ig_move",
+						"ig_walk",
+						{ "ig_attack": "variable.attack_time > 0.0" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||query.variant!=15"
+						}
+					]
+				},
+
+				"villager_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						"villager_general",
+						{ "villager_move" : "query.modified_move_speed" },
+						{ "villager_sleeping" : "query.is_sleeping && query.is_alive" },
+						{ "witch_general" : "query.variant==18" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||(query.variant!=16 && query.variant!=18)"
+						}
+					]
+				},
+
+				"evoker_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						{ "look_at_target_swimming" : "query.is_swimming" },
+						"evoker_general",
+						{ "villager_move" : "query.modified_move_speed" },
+						{ "villager_sleeping" : "query.is_sleeping && query.is_alive" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||query.variant!=19"
+						}
+					]
+				},
+				"vindicator_third_person": {
+					"animations": [
+						{ "look_at_target": "!query.is_sleeping" },
+						{ "look_at_target_swimming" : "query.is_swimming" },
+						"vindicator_base",
+						{ "vindicator_walk" : "query.modified_move_speed" },
+						{ "humanoid_sneaking_1_0": "query.is_sneaking && !query.is_sleeping" },
+						{ "humanoid_sleeping": "query.is_sleeping && query.is_alive" },
+						{ "vindicator_attack": "variable.attack_time >= 0.0" }
+					],
+					"transitions": [
+						{
+							"default": "variable.is_first_person||query.variant!=20"
+						}
+					]
+				}
+
+			}
+		}
+	}
+}

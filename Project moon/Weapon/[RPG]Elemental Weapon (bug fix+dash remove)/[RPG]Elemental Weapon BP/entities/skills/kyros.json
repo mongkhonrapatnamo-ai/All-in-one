@@ -1,0 +1,844 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "rex:kyros",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "is_experimental": false,
+            "scripts": {
+                "animate": [
+                    "controller",
+                    "controller1",
+                    "controller2"
+                ]
+            },
+            "animations": {
+                "controller": "controller.animation.kyros_doombringer",
+                "controller1": "controller.animation.kyros_doombringer_dead",
+                "controller2": "controller.animation.kyros_ultimate",
+                "dead": "animation.kyros.death",
+                "kyros_barrage": "animation.kyros.barrage",
+                "kyros_chasing": "animation.kyros.chasing",
+                "kyros_attack": "animation.kyros.attack",
+                "kyros_ultimate": "animation.kyros.ultimate",
+                "kyros_normal_punch": "animation.kyros.normal_punch",
+                "kyros_volcanic_punch": "animation.kyros.volcanic_punch"
+            }
+        },
+        "component_groups": {
+            "kyros_death": {
+                "minecraft:mark_variant": {
+                    "value": 20
+                }
+            },
+            "kyros_despawn": {
+                "minecraft:despawn": {}
+            },
+            "kyros_spawn": {
+                "minecraft:timer": {
+                    "time": 3.1,
+                    "time_down_event": {
+                        "event": "kyros_post_spawn"
+                    }
+                },
+                "minecraft:mark_variant": {
+                    "value": 100
+                }
+            },
+            "no_anim": {
+                "minecraft:mark_variant": {
+                    "value": 9
+                }
+            },
+            "attack_cooldown": {
+                "minecraft:mark_variant": {
+                    "value": 15
+                },
+                "minecraft:timer": {
+                    "time": 0.5,
+                    "time_down_event": {
+                        "event": "attack_mode"
+                    }
+                }
+            },
+            "attack_mode": {
+                "minecraft:target_nearby_sensor": {
+                    "inside_range": 10,
+                    "outside_range": 10.1,
+                    "must_see": true,
+                    "filters": {
+                        "none_of": [
+                            {
+                                "test": "is_family",
+                                "subject": "other",
+                                "value": "proj"
+                            },
+                            {
+                                "test": "is_family",
+                                "subject": "other",
+                                "value": "damage"
+                            }
+                        ]
+                    },
+                    "on_inside_range": {
+                        "event": "attack",
+                        "target": "self"
+                    },
+                    "on_outside_range": {
+                        "event": "ranged",
+                        "target": "self"
+                    }
+                },
+                "minecraft:mark_variant": {
+                    "value": 8
+                }
+            },
+            "kyros_spawn2": {
+                "minecraft:timer": {
+                    "time": 0.1,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                },
+                "minecraft:mark_variant": {
+                    "value": 99
+                }
+            },
+            "kyros_attack": {
+                "minecraft:mark_variant": {
+                    "value": 1
+                },
+                "minecraft:timer": {
+                    "time": 2.6,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 40,
+                    "probability": 1
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 0.5,
+                    "track_target": true,
+                    "reach_multiplier": 1
+                }
+            },
+            "kyros_volcanic_punch": {
+                "minecraft:mark_variant": {
+                    "value": 5
+                },
+                "minecraft:timer": {
+                    "time": 4.6,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 40,
+                    "probability": 1
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 1,
+                    "track_target": true,
+                    "reach_multiplier": 1
+                }
+            },
+            "kyros_normal_punch": {
+                "minecraft:mark_variant": {
+                    "value": 6
+                },
+                "minecraft:timer": {
+                    "time": 2.6,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 40,
+                    "probability": 1
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 0.3,
+                    "track_target": true,
+                    "reach_multiplier": 1
+                }
+            },
+            "kyros_brake": {
+                "minecraft:mark_variant": {
+                    "value": 7
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:movement": {
+                    "value": 0.15
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 40,
+                    "probability": 1
+                },
+                "minecraft:timer": {
+                    "time": 0.3,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                }
+            },
+            "kyros_ultimate": {
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:mark_variant": {
+                    "value": 160
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 1,
+                    "look_distance": 65,
+                    "probability": 1
+                },
+                "minecraft:timer": {
+                    "time": 5.9,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 0.3,
+                    "track_target": true,
+                    "reach_multiplier": 1
+                }
+            },
+            "kyros_ultimate2": {
+                "minecraft:mark_variant": {
+                    "value": 150
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 300,
+                    "probability": 1
+                },
+                "minecraft:timer": {
+                    "time": 15.9,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                }
+            },
+            "kyros_barrage": {
+                "minecraft:mark_variant": {
+                    "value": 3
+                },
+                "minecraft:timer": {
+                    "time": 6.5,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                }
+            },
+            "kyros_uppercut": {
+                "minecraft:mark_variant": {
+                    "value": 50
+                },
+                "minecraft:timer": {
+                    "time": 3.2,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 40,
+                    "probability": 1
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 1,
+                    "track_target": true,
+                    "reach_multiplier": 1
+                }
+            },
+            "kyros_chasing": {
+                "minecraft:mark_variant": {
+                    "value": 4
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:movement.basic": {},
+                "minecraft:movement": {
+                    "value": 1
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true,
+                    "can_walk": true,
+                    "avoid_damage_blocks": false,
+                    "can_path_over_lava": false
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 40,
+                    "probability": 1
+                },
+                "minecraft:behavior.melee_attack": {
+                    "priority": 3,
+                    "speed_multiplier": 0.5,
+                    "track_target": true,
+                    "reach_multiplier": 1
+                },
+                "minecraft:target_nearby_sensor": {
+                    "inside_range": 6,
+                    "must_see": true,
+                    "filters": {
+                        "none_of": [
+                            {
+                                "test": "is_family",
+                                "subject": "other",
+                                "value": "proj"
+                            },
+                            {
+                                "test": "is_family",
+                                "subject": "other",
+                                "value": "damage"
+                            }
+                        ]
+                    },
+                    "on_inside_range": {
+                        "event": "chasing_attack",
+                        "target": "self"
+                    }
+                },
+                "minecraft:timer": {
+                    "time": 5,
+                    "time_down_event": {
+                        "event": "kyros:no_anim"
+                    }
+                }
+            },
+            "kyros_movement2": {
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:jump.static": {},
+                "minecraft:can_climb": {},
+                "minecraft:movement": {
+                    "value": 1
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 20,
+                    "probability": 2
+                },
+                "minecraft:behavior.look_at_player": {
+                    "priority": 5,
+                    "look_distance": 20,
+                    "probability": 0.3
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true
+                },
+                "minecraft:physics": {
+                    "has_gravity": true,
+                    "has_collision": true
+                },
+                "minecraft:behavior.float": {
+                    "priority": 8
+                }
+            },
+            "kyros_movement3": {
+                "minecraft:jump.static": {},
+                "minecraft:can_climb": {},
+                "minecraft:movement.basic": {},
+                "minecraft:movement": {
+                    "value": 1
+                },
+                "minecraft:follow_range": {
+                    "value": 72
+                }
+            },
+            "kyros_movement4": {
+                "minecraft:follow_range": {
+                    "value": 72
+                },
+                "minecraft:jump.static": {},
+                "minecraft:can_climb": {},
+                "minecraft:movement.basic": {},
+                "minecraft:movement": {
+                    "value": 1
+                },
+                "minecraft:behavior.random_look_around": {
+                    "priority": 4
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 80,
+                    "probability": 2
+                },
+                "minecraft:behavior.look_at_player": {
+                    "priority": 5,
+                    "look_distance": 10,
+                    "probability": 1
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "can_walk": true,
+                    "avoid_damage_blocks": false,
+                    "can_path_over_lava": false
+                },
+                "minecraft:physics": {
+                    "has_gravity": true,
+                    "has_collision": true
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 4,
+                    "speed_multiplier": 0.5
+                },
+                "minecraft:behavior.float": {
+                    "priority": 8
+                }
+            },
+            "kyros_movement": {
+                "minecraft:follow_range": {
+                    "value": 60
+                },
+                "minecraft:jump.static": {},
+                "minecraft:can_climb": {},
+                "minecraft:movement.basic": {},
+                "minecraft:movement": {
+                    "value": 1
+                },
+                "minecraft:behavior.random_look_around": {
+                    "priority": 4
+                },
+                "minecraft:behavior.look_at_target": {
+                    "priority": 6,
+                    "look_distance": 60,
+                    "probability": 2
+                },
+                "minecraft:behavior.look_at_player": {
+                    "priority": 5,
+                    "look_distance": 10,
+                    "probability": 1
+                },
+                "minecraft:navigation.walk": {
+                    "can_path_over_water": true,
+                    "avoid_water": true,
+                    "can_walk": true,
+                    "avoid_damage_blocks": false,
+                    "can_path_over_lava": false
+                },
+                "minecraft:physics": {
+                    "has_gravity": true,
+                    "has_collision": true
+                },
+                "minecraft:behavior.random_stroll": {
+                    "priority": 4,
+                    "speed_multiplier": 0.5
+                },
+                "minecraft:behavior.float": {
+                    "priority": 8
+                }
+            }
+        },
+        "components": {
+            "minecraft:collision_box": {
+                "width": 3.5,
+                "height": 7
+            },
+            "minecraft:boss": {
+                "name": "§l§6Kyros The Blazing Commander",
+                "hud_range": 64
+            },
+            "minecraft:attack": {
+                "damage": 2
+            },
+            "minecraft:breathable": {
+                "total_supply": 15,
+                "suffocate_time": 0,
+                "breathes_air": true,
+                "breathes_water": false
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "on_damage": {
+                            "filters": {
+                                "any_of": [
+                                    {
+                                        "test": "is_block",
+                                        "subject": "block",
+                                        "operator": "==",
+                                        "value": "cactus"
+                                    },
+                                    {
+                                        "test": "is_block",
+                                        "subject": "block",
+                                        "operator": "==",
+                                        "value": "sweet_berry"
+                                    },
+                                    {
+                                        "test": "has_damage",
+                                        "subject": "self",
+                                        "operator": "==",
+                                        "value": "fall"
+                                    },
+                                    {
+                                        "test": "has_damage",
+                                        "subject": "self",
+                                        "operator": "==",
+                                        "value": "block_explosion"
+                                    }
+                                ]
+                            }
+                        },
+                        "deals_damage": false
+                    },
+                    {
+                        "on_damage": {
+                            "filters": {
+                                "any_of": [
+                                    {
+                                        "test": "has_component",
+                                        "subject": "self",
+                                        "operator": "==",
+                                        "value": "minecraft:is_stunned"
+                                    }
+                                ]
+                            }
+                        },
+                        "deals_damage": false
+                    }
+                ]
+            },
+            "minecraft:loot": {
+                "table": "loot_tables/entities/kyros_loot.json"
+            },
+            "minecraft:experience_reward": {
+                "on_death": "1000"
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "kyros",
+                    "monster",
+                    "boss"
+                ]
+            },
+            "minecraft:on_death": {
+                "event": "kyros_death",
+                "target": "self"
+            },
+            "minecraft:health": {
+                "value": 1200,
+                "max": 1200,
+                "min": 0
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:movement": {
+                "value": 0.5
+            },
+            "minecraft:behavior.random_stroll": {
+                "priority": 6,
+                "speed_multiplier": 0.5
+            },
+            "minecraft:behavior.melee_attack": {
+                "priority": 4,
+                "speed_multiplier": 1,
+                "track_target": true,
+                "reach_multiplier": 0
+            },
+            "minecraft:physics": {},
+            "minecraft:behavior.nearest_attackable_target": {
+                "priority": 1,
+                "reselect_targets": true,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "any_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "player"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "monster"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "villager"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "soul"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "irongolem"
+                                }
+                            ]
+                        },
+                        "max_dist": 64,
+                        "must_see": true
+                    }
+                ]
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 7,
+                "look_distance": 10,
+                "probability": 0.02
+            },
+            "minecraft:scale": {
+                "value": 1.55
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 2
+            },
+            "minecraft:knockback_resistance": {
+                "value": 999
+            },
+            "minecraft:fire_immune": true,
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            }
+        },
+        "events": {
+            "chasing_attack": {
+                "add": {
+                    "component_groups": [
+                        "kyros_brake"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "kyros_chasing"
+                    ]
+                }
+            },
+            "kyros_brake": {
+                "add": {
+                    "component_groups": [
+                        "kyros_normal_punch"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "kyros_chasing"
+                    ]
+                }
+            },
+            "kyros_no_fly": {
+                "add": {
+                    "component_groups": [
+                        "kyros_movement"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "kyros_movement2"
+                    ]
+                }
+            },
+            "kyros_death": {
+                "add": {
+                    "component_groups": [
+                        "kyros_death"
+                    ]
+                }
+            },
+            "kyros_despawn": {
+                "add": {
+                    "component_groups": [
+                        "kyros_despawn"
+                    ]
+                }
+            },
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": [
+                        "kyros_spawn"
+                    ]
+                }
+            },
+            "kyros_post_spawn": {
+                "remove": {
+                    "component_groups": [
+                        "kyros_spawn",
+                        "kyros_spawn2"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "kyros_movement",
+                        "attack_mode",
+                        "kyros_spawn2"
+                    ]
+                }
+            },
+            "ranged": {
+                "randomize": [
+                    {
+                        "weight": 9,
+                        "add": {
+                            "component_groups": [
+                                "kyros_chasing"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "attack_mode",
+                                "kyros_movement",
+                                "attack_cooldown"
+                            ]
+                        }
+                    },
+                    {
+                        "weight": 2,
+                        "add": {
+                            "component_groups": [
+                                "kyros_ultimate"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "attack_mode",
+                                "kyros_movement",
+                                "attack_cooldown"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "attack": {
+                "randomize": [
+                    {
+                        "weight": 7,
+                        "add": {
+                            "component_groups": [
+                                "kyros_attack"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "attack_mode",
+                                "kyros_movement",
+                                "attack_cooldown"
+                            ]
+                        }
+                    },
+                    {
+                        "weight": 7,
+                        "add": {
+                            "component_groups": [
+                                "kyros_normal_punch"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "attack_mode",
+                                "attack_cooldown"
+                            ]
+                        }
+                    },
+                    {
+                        "weight": 3,
+                        "add": {
+                            "component_groups": [
+                                "kyros_barrage"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "attack_mode",
+                                "kyros_movement",
+                                "attack_cooldown"
+                            ]
+                        }
+                    },
+                    {
+                        "weight": 3,
+                        "add": {
+                            "component_groups": [
+                                "kyros_volcanic_punch"
+                            ]
+                        },
+                        "remove": {
+                            "component_groups": [
+                                "attack_mode",
+                                "kyros_movement",
+                                "attack_cooldown"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "attack_mode": {
+                "remove": {
+                    "component_groups": [
+                        "kyros_attack",
+                        "no_anim",
+                        "attack_cooldown"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "attack_mode",
+                        "kyros_movement"
+                    ]
+                }
+            },
+            "kyros:no_anim": {
+                "add": {
+                    "component_groups": [
+                        "attack_cooldown",
+                        "kyros_movement"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "kyros_movement2",
+                        "kyros_ultimate2",
+                        "kyros_attack",
+                        "kyros_barrage",
+                        "kyros_chasing",
+                        "kyros_uppercut",
+                        "kyros_normal_punch",
+                        "kyros_brake",
+                        "kyros_volcanic_punch",
+                        "kyros_ultimate",
+                        "kyros_movement4",
+                        "kyros_movement3"
+                    ]
+                }
+            }
+        }
+    }
+}

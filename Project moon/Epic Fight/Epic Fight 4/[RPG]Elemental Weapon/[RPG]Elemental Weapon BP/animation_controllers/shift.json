@@ -1,0 +1,121 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.items.shift": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "leaf_useshift": "(query.get_equipped_item_name == 'leaf') && (query.is_sneaking)"
+            },
+            {
+              "grav_useshift": "(query.get_equipped_item_name == 'grav') && (query.is_sneaking)"
+            },
+            {
+              "loght_useshift": "(query.get_equipped_item_name == 'loght') && (query.is_sneaking)"
+            },
+            {
+              "bluf_useshift": "(query.get_equipped_item_name == 'bluf') && (query.is_sneaking)"
+            },
+            {
+              "mun_useshift": "(query.get_equipped_item_name == 'mun') && (query.is_sneaking)"
+            },
+            {
+              "magma_useshift": "(query.get_equipped_item_name == 'magmar') && (query.is_sneaking)"
+            },
+            {
+              "ice_useshift": "(query.get_equipped_item_name == 'ice') && (query.is_sneaking)"
+            },
+            {
+              "crim_useshift": "(query.get_equipped_item_name == 'crim') && (query.is_sneaking) && query.scoreboard('nani') >= 2 "
+            }
+          ],
+          "on_exit": [
+            "/tag @p remove custom"
+          ]
+        },
+        "leaf_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "leaf_finishedshift"
+          ]
+        },
+        "grav_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "grav_finishedshift"
+          ]
+        },
+        "loght_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "loght_finishedshift"
+          ]
+        },
+        "bluf_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "bluf_finishedshift"
+          ]
+        },
+        "mun_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "mun_finishedshift"
+          ]
+        },
+        "magma_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "magma_finishedshift"
+          ]
+        },
+        "ice_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "ice_finishedshift"
+          ]
+        },
+        "crim_useshift": {
+          "transitions": [
+            {
+              "default": "(query.all_animations_finished)"
+            }
+          ],
+          "animations": [
+            "crim_finishedshift"
+          ]
+        }
+      }
+    }
+  }
+}

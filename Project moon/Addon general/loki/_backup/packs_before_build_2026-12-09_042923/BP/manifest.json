@@ -1,0 +1,56 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "loki BP",
+    "description": "Moonveil bunny BP",
+    "uuid": "984ff043-cf60-47f8-8e01-dde01a94f106",
+    "version": [
+      1,
+      0,
+      25
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ]
+  },
+  "modules": [
+    {
+      "description": "loki BP",
+      "type": "data",
+      "uuid": "03573367-3c95-44aa-a7de-35256a8e392e",
+      "version": [
+        1,
+        0,
+        25
+      ]
+    },
+    {
+      "description": "Moonveil bunny BP",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "b474c8db-2326-4afa-8e3e-945dab409d3d",
+      "version": [
+        1,
+        0,
+        25
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6acf90a7-ca28-4d2a-9811-0e057d3215f7",
+      "version": [
+        1,
+        0,
+        25
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

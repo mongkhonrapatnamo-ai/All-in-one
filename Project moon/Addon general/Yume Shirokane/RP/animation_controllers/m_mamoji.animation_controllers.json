@@ -1,0 +1,283 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.player.root": {
+      "initial_state": "first_person",
+      "states": {
+        "first_person": {
+          "animations": [
+            "first_person_base_pose",
+            "first_person_breathing_bob",
+            {
+              "first_person_swap_item": "!query.blocking"
+            },
+            {
+              "first_person_shield_block": "query.blocking"
+            },
+            {
+              "first_person_attack_controller": "variable.attack_time > 0.0 && query.get_equipped_item_name != 'filled_map' && !variable.melee_spear_equipped"
+            },
+            {
+              "first_person_empty_hand": "query.get_equipped_item_name(0, 1) != 'filled_map'"
+            },
+            {
+              "first_person_walk": "variable.bob_animation"
+            },
+            {
+              "first_person_map_controller": "query.get_equipped_item_name(0, 1) == 'filled_map' || query.get_equipped_item_name('off_hand') == 'filled_map'"
+            },
+            {
+              "first_person_crossbow_equipped": "query.get_equipped_item_name == 'crossbow' && variable.item_use_normalized > 0.0 && variable.item_use_normalized < 1.0"
+            },
+            {
+              "first_person_melee_spear_controller": "variable.melee_spear_equipped"
+            }
+          ],
+          "transitions": [
+            {
+              "paperdoll": "variable.is_paperdoll"
+            },
+            {
+              "map_player": "variable.map_face_icon"
+            },
+            {
+              "third_person": "!variable.is_first_person"
+            }
+          ]
+        },
+        "map_player": {
+          "transitions": [
+            {
+              "paperdoll": "variable.is_paperdoll"
+            },
+            {
+              "first_person": "variable.is_first_person"
+            },
+            {
+              "third_person": "!variable.map_face_icon && !variable.is_first_person"
+            }
+          ]
+        },
+        "paperdoll": {
+          "animations": [
+            "humanoid_base_pose",
+            "look_at_target_ui",
+            "move.arms",
+            "move.legs",
+            "cape"
+          ],
+          "transitions": [
+            {
+              "first_person": "!variable.is_paperdoll && variable.is_first_person"
+            },
+            {
+              "map_player": "variable.map_face_icon"
+            },
+            {
+              "third_person": "!variable.is_paperdoll && !variable.is_first_person"
+            }
+          ]
+        },
+        "third_person": {
+          "animations": [
+            "humanoid_base_pose",
+            {
+              "look_at_target": "!query.is_sleeping && !query.is_emoting"
+            },
+            "move.arms",
+            "move.legs",
+            "cape",
+            {
+              "riding.root": "query.is_riding"
+            },
+            {
+              "riding.arms": "query.is_riding"
+            },
+            {
+              "riding.legs": "query.is_riding"
+            },
+            "holding",
+            {
+              "brandish_spear": "variable.is_brandishing_spear"
+            },
+            {
+              "holding_spyglass": "variable.is_holding_spyglass"
+            },
+            {
+              "charging": "query.is_charging"
+            },
+            {
+              "sneaking": "query.is_sneaking && !query.is_sleeping"
+            },
+            {
+              "bob": "!variable.is_holding_spyglass && !variable.is_tooting_goat_horn && !variable.is_using_brush"
+            },
+            {
+              "damage_nearby_mobs": "variable.damage_nearby_mobs"
+            },
+            {
+              "swimming": "variable.swim_amount > 0.0 && !variable.melee_spear_equipped"
+            },
+            {
+              "swimming.no_right_arm": "variable.swim_amount > 0.0 && variable.melee_spear_equipped"
+            },
+            {
+              "swimming.legs": "variable.swim_amount > 0.0"
+            },
+            {
+              "crawling": "query.is_crawling && !variable.melee_spear_equipped"
+            },
+            {
+              "crawling.no_right_arm": "query.is_crawling && variable.melee_spear_equipped"
+            },
+            {
+              "crawling.legs": "query.is_crawling"
+            },
+            {
+              "use_item_progress": "( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 ) && !variable.is_brandishing_spear && !variable.is_holding_spyglass && !variable.is_tooting_goat_horn && !variable.is_using_brush && !query.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow')"
+            },
+            {
+              "sleeping": "query.is_sleeping && query.is_alive"
+            },
+            {
+              "attack.positions": "variable.attack_time >= 0.0 && !variable.melee_spear_equipped && !variable.mamoji_hold"
+            },
+            {
+              "attack.rotations": "variable.attack_time >= 0.0 && !variable.melee_spear_equipped && !variable.mamoji_hold"
+            },
+            {
+              "shield_block_main_hand": "query.blocking && query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'"
+            },
+            {
+              "shield_block_off_hand": "query.blocking && query.get_equipped_item_name('off_hand') == 'shield'"
+            },
+            {
+              "crossbow_controller": "query.get_equipped_item_name == 'crossbow'"
+            },
+            {
+              "third_person_bow_equipped": "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)"
+            },
+            {
+              "tooting_goat_horn": "variable.is_tooting_goat_horn"
+            },
+            {
+              "holding_brush": "query.get_equipped_item_name == 'brush'"
+            },
+            {
+              "brushing": "variable.is_using_brush"
+            },
+            {
+              "holding_heavy_core": "query.is_item_name_any('slot.weapon.mainhand', 'minecraft:heavy_core')"
+            },
+            {
+              "third_person_melee_spear_controller": "variable.melee_spear_equipped"
+            },
+            {
+              "m_mamoji_attack_controller": "variable.mamoji_hold"
+            }
+          ],
+          "transitions": [
+            {
+              "paperdoll": "variable.is_paperdoll"
+            },
+            {
+              "first_person": "variable.is_first_person"
+            },
+            {
+              "map_player": "variable.map_face_icon"
+            }
+          ]
+        }
+      }
+    },
+    // ============ คอมโบ 3 ไม้ของดาบ Yume Shirokane ============
+    //  ตัวแปรทั้งหมดคำนวณใน pre_animation ของ entity/player.entity.json
+    //   - v.mamoji_fire  = สั่งออกท่า (กดตีครั้งใหม่ที่ยังไม่ถูกใช้ ภายใน 0.3 วิ)
+    //   - v.mamoji_hold  = ถือดาบอยู่ในมือหลัก
+    //   - v.mamoji_combo = ตีไม้ที่เท่าไหร่ไปแล้ว (0/1/2)
+    //   - v.mamoji_st    = เวลาที่ท่าปัจจุบันเริ่มเล่น
+    //
+    //  ออกจาก state ด้วย "เวลา" ไม่ใช่ v.attack_time <= 0 เพราะกดรัวเร็ว ๆ
+    //  attack_time จะไม่กลับเป็น 0 -> ค้างอยู่ไม้เดิม คอมโบไม่เดิน
+    //  ความยาวที่ใช้เทียบ = animation_length จริงใน m_mamoji_attack.animation.json
+    "controller.animation.m_mamoji.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            // ไม้ 1 รับทั้งกรณีเริ่มคอมโบใหม่ และกรณีคอมโบหมดอายุ (ห่างเกิน 1.5 วิ)
+            // ต้องอยู่บนสุด เพราะ transition ตัวแรกที่เป็นจริงชนะ
+            {
+              "attack_1": "variable.mamoji_fire && (variable.mamoji_combo == 0 || (query.life_time - variable.mamoji_last_hit) > 1.5)"
+            },
+            {
+              "attack_2": "variable.mamoji_fire && variable.mamoji_combo == 1"
+            },
+            {
+              "attack_3": "variable.mamoji_fire && variable.mamoji_combo == 2"
+            }
+          ]
+        },
+        "attack_1": {
+          "animations": [
+            "m_mamoji_attack_1"
+          ],
+          "blend_transition": 0.1,
+          "on_entry": [
+            "variable.mamoji_combo = 1.0;",
+            "variable.mamoji_st = query.life_time;",
+            // ทำเครื่องหมายว่ากดครั้งนี้ถูกใช้แล้ว -> กดทีเดียวไม่ยิงรัว 1-2-3 รวด
+            "variable.mamoji_used_t = variable.mamoji_sw_t;"
+          ],
+          "on_exit": [
+            "variable.mamoji_last_hit = query.life_time;"
+          ],
+          "transitions": [
+            {
+              "default": "(query.life_time - variable.mamoji_st) >= 0.2083 || !variable.mamoji_hold"
+            }
+          ]
+        },
+        "attack_2": {
+          "animations": [
+            "m_mamoji_attack_2"
+          ],
+          "blend_transition": 0.1,
+          "on_entry": [
+            "variable.mamoji_combo = 2.0;",
+            "variable.mamoji_st = query.life_time;",
+            "variable.mamoji_used_t = variable.mamoji_sw_t;"
+          ],
+          "on_exit": [
+            "variable.mamoji_last_hit = query.life_time;"
+          ],
+          "transitions": [
+            {
+              "default": "(query.life_time - variable.mamoji_st) >= 0.25 || !variable.mamoji_hold"
+            }
+          ]
+        },
+        "attack_3": {
+          "animations": [
+            "m_mamoji_attack_3"
+          ],
+          "blend_transition": 0.1,
+          "on_entry": [
+            // ไม้สุดท้าย -> รีเซ็ตคอมโบกลับไปเริ่มไม้ 1
+            "variable.mamoji_combo = 0.0;",
+            "variable.mamoji_st = query.life_time;",
+            "variable.mamoji_used_t = variable.mamoji_sw_t;"
+          ],
+          "on_exit": [
+            "variable.mamoji_last_hit = query.life_time;"
+          ],
+          "transitions": [
+            {
+              "default": "(query.life_time - variable.mamoji_st) >= 0.50 || !variable.mamoji_hold"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

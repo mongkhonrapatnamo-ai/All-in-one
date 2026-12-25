@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "Moonveil bunny BP",
+    "name": "Shield BP",
+    "uuid": "a875c6c1-5467-4b10-b662-c42854d91a32",
+    "version": [
+      1,
+      4,
+      11
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "description": "behavior",
+      "type": "data",
+      "uuid": "4c9b2481-539a-4955-be6e-cd3427c3033e",
+      "version": [
+        1,
+        4,
+        11
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "d5266c30-9555-4339-9e3b-fbb19507536b",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        4,
+        11
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ]
+}

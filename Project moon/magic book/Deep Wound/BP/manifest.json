@@ -1,0 +1,46 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Deep Wound BP",
+		"description": "Moonveil bunny BP",
+		"uuid": "6e5cc86e-1c78-2cf4-fdfb-6f5829072775",
+		"version": [1, 0, 2],
+		"min_engine_version": [1, 21, 0]
+	},
+	"metadata": {
+		"authors": ["WardenBlast Studios"],
+		"generated_with": {
+			"blockbench_entity_wizard": ["1.8.3"]
+		}
+	},
+	"modules": [
+		{
+			"description": "Moonveil bunny BP",
+			"version": [1, 0, 0],
+			"uuid": "7af3f617-1879-5df6-e69b-67d565525dfc",
+			"type": "data"
+		},
+		{
+			"description": "Moonveil bunny Gameplay Script",
+			"language": "javascript",
+			"type": "script",
+			"uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+			"version": [1, 0, 0],
+			"entry": "scripts/main.js"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "09af496a-d6b0-c0e5-97ff-f64daedd894a",
+			"version": [1, 0, 0]
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "1.14.0"
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "1.3.0"
+		}
+	]
+}

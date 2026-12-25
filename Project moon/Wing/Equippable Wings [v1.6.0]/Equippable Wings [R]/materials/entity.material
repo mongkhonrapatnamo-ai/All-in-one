@@ -1,0 +1,11 @@
+{
+    "materials": {
+        "version": "1.0.0",
+        "wings:entity": {
+            "+states": [ "Blending", "DisableCulling", "DisableDepthWrite", "DisableAlphaWrite" ]
+        },
+        "wings_glow:wings": {
+            "+defines": [ "ALPHA_TEST", "USE_EMISSIVE" ]
+        }
+    }
+}
