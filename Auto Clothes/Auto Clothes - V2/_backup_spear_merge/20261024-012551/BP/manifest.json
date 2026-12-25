@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "EpicFight-Wardrobe [BP]",
+    "description": "Epic Fight (katana / axe / dual daggers + skills) + ตู้เสื้อผ้าในตัว — แอดออนเดียว",
+    "uuid": "9dfc85fb-1942-4949-8522-fb5ad68bfb57",
+    "version": [
+      1,
+      0,
+      66
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "29efd3b7-dc73-43fb-9306-d5591c946c11",
+      "version": [
+        1,
+        0,
+        66
+      ],
+      "description": ""
+    },
+    {
+      "type": "script",
+      "uuid": "8f65775b-80fe-407c-9004-2be51788e54c",
+      "version": [
+        1,
+        0,
+        66
+      ],
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "description": "Epic Fight scripts (skills / combo / lore) + wardrobe + compat"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "a5b5d103-359f-49d1-8f05-3ac1f398d8b6",
+      "version": [
+        1,
+        0,
+        66
+      ]
+    }
+  ]
+}

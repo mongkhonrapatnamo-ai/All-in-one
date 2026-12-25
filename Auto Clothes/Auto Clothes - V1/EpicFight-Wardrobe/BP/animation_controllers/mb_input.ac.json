@@ -1,0 +1,97 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    // ================== ตัวจับปุ่มกดสกิล (ฝั่ง BP) ==================
+    //  สคริปต์อ่านปุ่ม "ตี" (คลิกซ้ายลอย ๆ ไม่โดนอะไร) เองไม่ได้
+    //  -> ใช้ animation controller ของเกมจับให้ แล้วติด tag ส่งต่อให้สคริปต์
+    //     (แพตเทิร์นเดียวกับ [RPG]Elemental Weapon: shiftklik / shiftjump / hold)
+    //
+    //  ตารางปุ่ม — ทั้งสามอาวุธใช้ชุดเดียวกัน (ยกมาจาก Epic Fight 4; ดาบยาวเพิ่ม 17 ก.ย. รอบค่ำ)
+    //     สกิล 1 = ย่อ + ตี
+    //     สกิล 2 = ย่อ + กดค้าง (คลิกขวาค้าง)
+    //     สกิล 3 = ย่อ + กระโดด
+    //
+    //  ลำดับใน transitions สำคัญ: ตัวที่เป็นจริง "แวบเดียว" (ตี / กระโดด) ต้องมาก่อน
+    //  ตัวที่เป็นจริง "ค้างยาว" (กดค้าง) ไม่งั้นพอเริ่มกดค้างแล้วจะกดอย่างอื่นไม่ติดเลย
+    //
+    //  variable.attack_time = ความคืบหน้าท่าเหวี่ยงแขน (เอกสาร Molang ของเกมระบุไว้)
+    //  ใส่ ?? 0.0 กันไว้ เพราะ "อ่านตัวแปรที่ยังไม่ถูกตั้งค่า" = error แล้ว Molang ทั้งก้อนหยุดทำงาน
+    //
+    //  ทดสอบสกิลแยกเดี่ยว ๆ ได้ด้วยการพิมพ์เอง:  /tag @s add mbc_axe1
+    "controller.animation.mb_input": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            { "axe_1": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:axe') && q.is_sneaking && (variable.attack_time ?? 0.0) > 0.0" },
+            { "axe_3": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:axe') && q.is_sneaking && q.is_jumping" },
+            { "axe_2": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:axe') && q.is_sneaking && q.is_using_item" },
+
+            { "dag_1": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:dagger') && q.is_sneaking && (variable.attack_time ?? 0.0) > 0.0" },
+            { "dag_3": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:dagger') && q.is_sneaking && q.is_jumping" },
+            { "dag_2": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:dagger') && q.is_sneaking && q.is_using_item" },
+
+            { "kat_1": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:onimaru_kunitsuna') && q.is_sneaking && (variable.attack_time ?? 0.0) > 0.0" },
+            { "kat_3": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:onimaru_kunitsuna') && q.is_sneaking && q.is_jumping" },
+            { "kat_2": "q.is_item_name_any('slot.weapon.mainhand', 0, 'mb:onimaru_kunitsuna') && q.is_sneaking && q.is_using_item" }
+          ]
+        },
+
+        "axe_1": {
+          "on_entry": [ "/tag @s add mbc_axe1" ],
+          "transitions": [ { "default": "(variable.attack_time ?? 0.0) <= 0.0" } ]
+        },
+        "axe_2": {
+          "on_entry": [ "/tag @s add mbc_axe2" ],
+          "transitions": [ { "default": "!q.is_using_item" } ]
+        },
+        "axe_3": {
+          "on_entry": [ "/tag @s add mbc_axe3" ],
+          "transitions": [ { "default": "!q.is_jumping" } ]
+        },
+
+        "dag_1": {
+          "on_entry": [ "/tag @s add mbc_dagger1" ],
+          "transitions": [ { "default": "(variable.attack_time ?? 0.0) <= 0.0" } ]
+        },
+        "dag_2": {
+          "on_entry": [ "/tag @s add mbc_dagger2" ],
+          "transitions": [ { "default": "!q.is_using_item" } ]
+        },
+        "dag_3": {
+          "on_entry": [ "/tag @s add mbc_dagger3" ],
+          "transitions": [ { "default": "!q.is_jumping" } ]
+        },
+
+        "kat_1": {
+          "on_entry": [ "/tag @s add mbc_katana1" ],
+          "transitions": [ { "default": "(variable.attack_time ?? 0.0) <= 0.0" } ]
+        },
+        "kat_2": {
+          "on_entry": [ "/tag @s add mbc_katana2" ],
+          "transitions": [ { "default": "!q.is_using_item" } ]
+        },
+        "kat_3": {
+          "on_entry": [ "/tag @s add mbc_katana3" ],
+          "transitions": [ { "default": "!q.is_jumping" } ]
+        }
+      }
+    },
+
+    // ================== ตัวจับ "คลิกตี" ทุกครั้ง (18 ก.ย. ค่ำ) ==================
+    //  ติด tag mbs_swing หนึ่งครั้งต่อการเหวี่ยงแขน -> scripts/combo.js นับคอมโบซ้ำฝั่ง server
+    //  (ขวานไม้ 3 ฟาดพื้น = ดาเมจหมู่ + กระเด็น) — ไม่สนว่าย่อหรือไม่ ไม่เกี่ยวกับสกิล
+    "controller.animation.mb_swing": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [ { "swing": "(variable.attack_time ?? 0.0) > 0.0" } ]
+        },
+        "swing": {
+          "on_entry": [ "/tag @s add mbs_swing" ],
+          "transitions": [ { "default": "(variable.attack_time ?? 0.0) <= 0.0" } ]
+        }
+      }
+    }
+  }
+}

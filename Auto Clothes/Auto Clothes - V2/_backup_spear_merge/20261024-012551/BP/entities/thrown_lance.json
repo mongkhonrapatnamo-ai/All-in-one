@@ -1,0 +1,53 @@
+// สร้างโดย tools/build_lance_throw.py — หอก Lance ตอนบิน — ชนบล็อก = ปัก (stick_in_ground แบบตรีศูลของเกม) แล้วสคริปต์เปลี่ยนเป็น mb:lance_stuck
+// ดาเมจ / โดนตัวแล้วเด้งตกพื้น ทำใน BP/scripts/skills/lance_throw.js
+// runtime arrow = เกมหมุนทิศตามที่บิน (q.target_x/y_rotation แบบลูกธนู)
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mb:thrown_lance",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "runtime_identifier": "minecraft:arrow"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 0.5
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "stick_in_ground": {
+            "shake_time": 0
+          }
+        },
+        "gravity": 0.1,
+        "power": 2.5,
+        "inertia": 0.99,
+        "liquid_inertia": 0.99,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "anchor": 1,
+        "offset": [
+          0,
+          -0.1,
+          0
+        ],
+        "hit_sound": "item.trident.hit",
+        "hit_ground_sound": "item.trident.hit_ground"
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "mb_lance"
+        ]
+      }
+    }
+  }
+}

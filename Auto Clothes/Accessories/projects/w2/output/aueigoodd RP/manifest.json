@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "aueigoodd RP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "29c0f24d-7f34-449b-aae9-6d63791469e3",
+    "version": [
+      1,
+      0,
+      104
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "414b62e5-6d30-48c2-a451-3d8e87b9903a",
+      "version": [
+        1,
+        0,
+        104
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3c40ff6c-0d2e-4d98-aea6-e670763f2700",
+      "version": [
+        1,
+        0,
+        104
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

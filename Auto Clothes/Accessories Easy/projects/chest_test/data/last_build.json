@@ -1,0 +1,1289 @@
+{
+  "summary": {
+    "time": 1795066892.1714797,
+    "reason": "play",
+    "ok": true,
+    "items": 5,
+    "built": 5,
+    "errors": [],
+    "scan_warnings": [],
+    "version": [
+      1,
+      0,
+      37
+    ],
+    "mcaddon": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\output\\ทดสอบโมเดลอก.mcaddon",
+    "seconds": 0.95,
+    "wardrobe": 3,
+    "locked": {
+      "id": "b4c1979fee13453d",
+      "names": 103
+    },
+    "counts": {
+      "ok": 5,
+      "warn": 0,
+      "error": 0,
+      "disabled": 0
+    },
+    "chest": {
+      "status": "ok",
+      "file": "chestV2.bbmodel"
+    }
+  },
+  "results": {
+    "test_necklace": {
+      "id": "test_necklace",
+      "full_id": "chest_test:test_necklace",
+      "kind": "boots",
+      "kind_label": "รองเท้า",
+      "type_label": "boots",
+      "group": "armor",
+      "rel": "boots/test_necklace.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\boots\\test_necklace.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ลูกบาศก์งอตามอก 6) — ไฟล์ Blockbench ไม่ถูกแก้"
+        },
+        {
+          "level": "fix",
+          "msg": "👗 ใส่ชุดในตู้เสื้อผ้าทับส่วนตัว -> ส่วนนั้นของไอเทมนี้ซ่อนเอง (ไม่วาดทับกัน · ค่าป้องกันยังอยู่)"
+        }
+      ],
+      "status": "ok",
+      "name": "ทดสอบ สร้อยคอ+จี้ (ไอเทม)",
+      "script": null,
+      "icon_key": "chest_test_test_necklace",
+      "render_controller": [
+        "controller.render.chest_test.test_necklace",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ],
+          "part_visibility": [
+            {
+              "*": true
+            },
+            {
+              "body": "!v.aw_wdh_body"
+            },
+            {
+              "test_necklace_necklace": "!v.aw_wdh_body"
+            }
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "ทดสอบ สร้อยคอ+จี้ (ไอเทม)",
+        "enabled": true,
+        "durability": 429,
+        "repair_items": [
+          "minecraft:diamond"
+        ],
+        "enchantable": true,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 3,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 12.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [],
+      "hide_parts": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 6,
+          "moved": 0,
+          "points": 0,
+          "hair": 0,
+          "rigid": 0,
+          "tilt": 0
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/chest_test/icons/test_necklace",
+      "smooth": false,
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      }
+    },
+    "test_chest_bow": {
+      "id": "test_chest_bow",
+      "full_id": "chest_test:test_chest_bow",
+      "kind": "chestplate",
+      "kind_label": "เสื้อ/เกราะอก",
+      "type_label": "chest",
+      "group": "armor",
+      "rel": "chest/test_chest_bow.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\chest\\test_chest_bow.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ดันทั้งชิ้นไม่ยืด 1 ชิ้น เอียงตามความลาดของอก 1 ชิ้น) — ไฟล์ Blockbench ไม่ถูกแก้"
+        },
+        {
+          "level": "fix",
+          "msg": "👗 ใส่ชุดในตู้เสื้อผ้าทับส่วนตัว -> ส่วนนั้นของไอเทมนี้ซ่อนเอง (ไม่วาดทับกัน · ค่าป้องกันยังอยู่)"
+        }
+      ],
+      "status": "ok",
+      "name": "Test chest bow",
+      "script": null,
+      "icon_key": "chest_test_test_chest_bow",
+      "render_controller": [
+        "controller.render.chest_test.test_chest_bow",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ],
+          "part_visibility": [
+            {
+              "*": true
+            },
+            {
+              "body": "!v.aw_wdh_body"
+            },
+            {
+              "test_chest_bow_chest_bow": "!v.aw_wdh_body"
+            }
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "Test chest bow",
+        "enabled": true,
+        "durability": 528,
+        "repair_items": [
+          "minecraft:diamond"
+        ],
+        "enchantable": true,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 8,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 12.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [],
+      "hide_parts": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 0,
+          "moved": 0,
+          "points": 0,
+          "hair": 0,
+          "rigid": 1,
+          "tilt": 1
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/chest_test/icons/test_chest_bow",
+      "smooth": false,
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      }
+    },
+    "chest_hair_ribbon_test_chest_bow": {
+      "id": "chest_hair_ribbon_test_chest_bow",
+      "full_id": "chest_test:chest_hair_ribbon_test_chest_bow",
+      "kind": "chestplate",
+      "kind_label": "เสื้อ/เกราะอก",
+      "type_label": "chest",
+      "group": "armor",
+      "rel": "chest/hair ribbon/test_chest_bow.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\chest\\hair ribbon\\test_chest_bow.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ดันทั้งชิ้นไม่ยืด 1 ชิ้น เอียงตามความลาดของอก 1 ชิ้น) — ไฟล์ Blockbench ไม่ถูกแก้"
+        },
+        {
+          "level": "fix",
+          "msg": "👗 ใส่ชุดในตู้เสื้อผ้าทับส่วนตัว -> ส่วนนั้นของไอเทมนี้ซ่อนเอง (ไม่วาดทับกัน · ค่าป้องกันยังอยู่)"
+        }
+      ],
+      "status": "ok",
+      "name": "Test chest bow",
+      "script": null,
+      "icon_key": "chest_test_chest_hair_ribbon_test_chest_bow",
+      "render_controller": [
+        "controller.render.chest_test.chest_hair_ribbon_test_chest_bow",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ],
+          "part_visibility": [
+            {
+              "*": true
+            },
+            {
+              "body": "!v.aw_wdh_body"
+            },
+            {
+              "chest_hair_ribbon_test_chest_bow_chest_bow": "!v.aw_wdh_body"
+            }
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "Test chest bow",
+        "enabled": true,
+        "durability": 528,
+        "repair_items": [
+          "minecraft:diamond"
+        ],
+        "enchantable": true,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 8,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 12.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [],
+      "hide_parts": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 0,
+          "moved": 0,
+          "points": 0,
+          "hair": 0,
+          "rigid": 1,
+          "tilt": 1
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/chest_test/icons/chest_hair_ribbon_test_chest_bow",
+      "smooth": false,
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      }
+    },
+    "hat_test_chest_bow": {
+      "id": "hat_test_chest_bow",
+      "full_id": "chest_test:hat_test_chest_bow",
+      "kind": "helmet",
+      "kind_label": "หมวก",
+      "type_label": "hat",
+      "group": "armor",
+      "rel": "hat/test_chest_bow.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\hat\\test_chest_bow.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ดันทั้งชิ้นไม่ยืด 1 ชิ้น เอียงตามความลาดของอก 1 ชิ้น) — ไฟล์ Blockbench ไม่ถูกแก้"
+        },
+        {
+          "level": "fix",
+          "msg": "👗 ใส่ชุดในตู้เสื้อผ้าทับส่วนตัว -> ส่วนนั้นของไอเทมนี้ซ่อนเอง (ไม่วาดทับกัน · ค่าป้องกันยังอยู่)"
+        }
+      ],
+      "status": "ok",
+      "name": "ทดสอบ โบว์กลางอก (ไอเทม)",
+      "script": null,
+      "icon_key": "chest_test_hat_test_chest_bow",
+      "render_controller": [
+        "controller.render.chest_test.hat_test_chest_bow",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ],
+          "part_visibility": [
+            {
+              "*": true
+            },
+            {
+              "body": "!v.aw_wdh_body"
+            },
+            {
+              "hat_test_chest_bow_chest_bow": "!v.aw_wdh_body"
+            }
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "ทดสอบ โบว์กลางอก (ไอเทม)",
+        "enabled": true,
+        "durability": 363,
+        "repair_items": [
+          "minecraft:diamond"
+        ],
+        "enchantable": true,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 3,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 12.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [],
+      "hide_parts": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 0,
+          "moved": 0,
+          "points": 0,
+          "hair": 0,
+          "rigid": 1,
+          "tilt": 1
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/chest_test/icons/hat_test_chest_bow",
+      "smooth": false,
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      }
+    },
+    "test_hair_ribbon": {
+      "id": "test_hair_ribbon",
+      "full_id": "chest_test:test_hair_ribbon",
+      "kind": "leggings",
+      "kind_label": "กางเกง",
+      "type_label": "pants",
+      "group": "armor",
+      "rel": "pants/test_hair_ribbon.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\pants\\test_hair_ribbon.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ผมวางบนอก 10 ชิ้น, ลูกบาศก์งอตามอก 10) — ไฟล์ Blockbench ไม่ถูกแก้"
+        },
+        {
+          "level": "info",
+          "msg": "group 'hair_bow' ชื่อเหมือนผม แต่ไม่มีปล้องซ้อนข้างใน -> ไม่ขยับ (อยากให้ปลิว: ใน Blockbench ลากปล้อง part1, part2 ... ไปซ้อนไว้ใน group นี้)"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์ (โซ่ bone): 2 กลุ่ม 10 ปล้อง — hair_ribbon_l, hair_ribbon_r"
+        },
+        {
+          "level": "fix",
+          "msg": "👗 ใส่ชุดในตู้เสื้อผ้าทับส่วนตัว / หัว -> ส่วนนั้นของไอเทมนี้ซ่อนเอง (ไม่วาดทับกัน · ค่าป้องกันยังอยู่)"
+        }
+      ],
+      "status": "ok",
+      "name": "ทดสอบ โบว์ผม+ริบบิ้นยาว (ไอเทม)",
+      "script": null,
+      "icon_key": "chest_test_test_hair_ribbon",
+      "render_controller": [
+        "controller.render.chest_test.test_hair_ribbon",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ],
+          "part_visibility": [
+            {
+              "*": true
+            },
+            {
+              "body": "!v.aw_wdh_body"
+            },
+            {
+              "head": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_hair_ribbon_r": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_r1": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_r2": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_r3": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_r4": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_r5": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_hair_ribbon_l": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_l1": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_l2": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_l3": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_l4": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_ribbon_l5": "!v.aw_wdh_head"
+            },
+            {
+              "test_hair_ribbon_hair_bow": "!v.aw_wdh_head"
+            }
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "ทดสอบ โบว์ผม+ริบบิ้นยาว (ไอเทม)",
+        "enabled": true,
+        "durability": 495,
+        "repair_items": [
+          "minecraft:diamond"
+        ],
+        "enchantable": true,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 6,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 12.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [],
+      "hide_parts": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 10,
+          "moved": 0,
+          "points": 0,
+          "hair": 10,
+          "rigid": 0,
+          "tilt": 0
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/chest_test/icons/test_hair_ribbon",
+      "smooth": false,
+      "chain": {
+        "hair": 2,
+        "links": 10,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      }
+    }
+  },
+  "wardrobe": {
+    "body_test_chest_bow": {
+      "id": "body_test_chest_bow",
+      "cat": "body",
+      "cat_label": "ชุดตกแต่ง",
+      "rel": "body/test_chest_bow.bbmodel",
+      "skin_png": false,
+      "smooth_ok": true,
+      "settings_path": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\wardrobe\\body\\test_chest_bow.wardrobe.json",
+      "report": [
+        {
+          "level": "warn",
+          "msg": "เครื่องนี้ไม่มี OpenCV/numpy — ย่อรูป/ตาเรืองแสง/กระพริบตา ใช้ไม่ได้"
+        },
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ดันทั้งชิ้นไม่ยืด 1 ชิ้น เอียงตามความลาดของอก 1 ชิ้น) — ไฟล์ Blockbench ไม่ถูกแก้"
+        }
+      ],
+      "status": "warn",
+      "name": "Test chest bow",
+      "folder": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\wardrobe\\body",
+      "texture_path": null,
+      "settings": {
+        "name": "Test chest bow",
+        "enabled": true,
+        "model": "auto",
+        "mode": "auto",
+        "max_texture": 1024,
+        "chest_fit": "auto",
+        "eyes": {
+          "glow": false,
+          "glow_strength": 70,
+          "blink": false,
+          "blink_every": 4.0,
+          "blink_time": 0.15,
+          "regions": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 20.0
+        },
+        "hide_parts": [],
+        "glow_alpha": false,
+        "follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "physics": "auto",
+        "physics_strength": 1.0,
+        "animations": {},
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "include_hidden": false,
+        "keep_hidden": []
+      },
+      "_arr_regions": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 0,
+          "moved": 0,
+          "points": 0,
+          "hair": 0,
+          "rigid": 1,
+          "tilt": 1
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "covers": [
+        "body"
+      ],
+      "outfit_ext": [],
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      },
+      "icon": "textures/chest_test/wardrobe/icons/body_test_chest_bow"
+    },
+    "extra_test_necklace": {
+      "id": "extra_test_necklace",
+      "cat": "extra",
+      "cat_label": "อื่น ๆ",
+      "rel": "extra/test_necklace.bbmodel",
+      "skin_png": false,
+      "smooth_ok": true,
+      "settings_path": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\wardrobe\\extra\\test_necklace.wardrobe.json",
+      "report": [
+        {
+          "level": "warn",
+          "msg": "เครื่องนี้ไม่มี OpenCV/numpy — ย่อรูป/ตาเรืองแสง/กระพริบตา ใช้ไม่ได้"
+        },
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ลูกบาศก์งอตามอก 6) — ไฟล์ Blockbench ไม่ถูกแก้"
+        }
+      ],
+      "status": "warn",
+      "name": "ทดสอบ สร้อยคอ+จี้ (ตู้)",
+      "folder": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\wardrobe\\extra",
+      "texture_path": null,
+      "settings": {
+        "name": "ทดสอบ สร้อยคอ+จี้ (ตู้)",
+        "enabled": true,
+        "model": "auto",
+        "mode": "auto",
+        "max_texture": 1024,
+        "chest_fit": "auto",
+        "eyes": {
+          "glow": false,
+          "glow_strength": 70,
+          "blink": false,
+          "blink_every": 4.0,
+          "blink_time": 0.15,
+          "regions": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 20.0
+        },
+        "hide_parts": [],
+        "glow_alpha": false,
+        "follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "physics": "auto",
+        "physics_strength": 1.0,
+        "animations": {},
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "include_hidden": false,
+        "keep_hidden": []
+      },
+      "_arr_regions": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 6,
+          "moved": 0,
+          "points": 0,
+          "hair": 0,
+          "rigid": 0,
+          "tilt": 0
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "covers": [],
+      "outfit_ext": [],
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      },
+      "icon": "textures/chest_test/wardrobe/icons/extra_test_necklace"
+    },
+    "head_test_hair_ribbon": {
+      "id": "head_test_hair_ribbon",
+      "cat": "head",
+      "cat_label": "หัว / ทรงผม",
+      "rel": "head/test_hair_ribbon.bbmodel",
+      "skin_png": false,
+      "smooth_ok": true,
+      "settings_path": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\wardrobe\\head\\test_hair_ribbon.wardrobe.json",
+      "report": [
+        {
+          "level": "warn",
+          "msg": "เครื่องนี้ไม่มี OpenCV/numpy — ย่อรูป/ตาเรืองแสง/กระพริบตา ใช้ไม่ได้"
+        },
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel"
+        },
+        {
+          "level": "fix",
+          "msg": "🍒 ฟิกกับโมเดลอก: ชิ้นที่อยู่หน้าอกถูกดันออกไปอยู่บนผิวอก ไม่โดนอกทับ (ผมวางบนอก 10 ชิ้น, ลูกบาศก์งอตามอก 10) — ไฟล์ Blockbench ไม่ถูกแก้"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์ (โซ่ bone): 2 กลุ่ม 10 ปล้อง"
+        },
+        {
+          "level": "fix",
+          "msg": "ฟิสิกส์อัตโนมัติจากชื่อ bone (cape/hair/tail/...): แกว่ง 1 ชิ้น"
+        }
+      ],
+      "status": "warn",
+      "name": "ทดสอบ โบว์ผม+ริบบิ้นยาว (ตู้)",
+      "folder": "E:\\Auto Clothes\\Accessories Easy\\projects\\chest_test\\Moonveil Bunny\\wardrobe\\head",
+      "texture_path": null,
+      "settings": {
+        "name": "ทดสอบ โบว์ผม+ริบบิ้นยาว (ตู้)",
+        "enabled": true,
+        "model": "auto",
+        "mode": "auto",
+        "max_texture": 1024,
+        "chest_fit": "auto",
+        "eyes": {
+          "glow": false,
+          "glow_strength": 70,
+          "blink": false,
+          "blink_every": 4.0,
+          "blink_time": 0.15,
+          "regions": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 20.0
+        },
+        "hide_parts": [],
+        "glow_alpha": false,
+        "follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "physics": "auto",
+        "physics_strength": 1.0,
+        "animations": {},
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "include_hidden": false,
+        "keep_hidden": []
+      },
+      "_arr_regions": [],
+      "chest_fit": {
+        "mode": "wrap",
+        "stat": {
+          "cubes": 10,
+          "moved": 0,
+          "points": 0,
+          "hair": 10,
+          "rigid": 0,
+          "tilt": 0
+        }
+      },
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "covers": [
+        "head"
+      ],
+      "outfit_ext": [],
+      "chain": {
+        "hair": 2,
+        "links": 10,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      },
+      "icon": "textures/chest_test/wardrobe/icons/head_test_hair_ribbon"
+    }
+  }
+}

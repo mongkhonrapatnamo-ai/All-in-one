@@ -1,0 +1,54 @@
+// หมวดในตู้เสื้อผ้า: ชื่อ (label) ตั้งอะไรก็ได้ · type = ติดส่วนไหนของตัว (skin/head/body/back/extra)
+// folder = โฟลเดอร์ใน wardrobe/ ที่เก็บชุดของหมวดนี้ · ลำดับในไฟล์ = ลำดับในเมนูในเกม · แก้ในเว็บได้
+{
+ "categories": [
+  {
+   "id": "skin",
+   "label": "สกิน HD",
+   "type": "skin",
+   "folder": "skin"
+  },
+  {
+   "id": "head",
+   "label": "หัว / ทรงผม",
+   "type": "head",
+   "folder": "head"
+  },
+  {
+   "id": "body",
+   "label": "ชุดตกแต่ง",
+   "type": "body",
+   "folder": "body"
+  },
+  {
+   "id": "back",
+   "label": "หลัง (ผ้าคลุม/ปีก)",
+   "type": "back",
+   "folder": "back"
+  },
+  {
+   "id": "extra",
+   "label": "อื่น ๆ",
+   "type": "extra",
+   "folder": "extra"
+  },
+  {
+   "id": "head2",
+   "label": "กิ๊บ / โบว์",
+   "type": "head",
+   "folder": "head2"
+  },
+  {
+   "id": "head3",
+   "label": "ยันต์ / กระดาษ",
+   "type": "head",
+   "folder": "head3"
+  },
+  {
+   "id": "head4",
+   "label": "อีโมท",
+   "type": "head",
+   "folder": "head4"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "head": "!(((q.equipped_item_any_tag('slot.armor.head', 'autoclothes:hide_head')) || (q.is_alive && q.property('autoclothes:fw_head') == 1)) || (q.is_alive && q.property('autoclothes:wd_head') == 3 || q.is_alive && q.property('autoclothes:wd_head') == 5 || q.is_alive && q.property('autoclothes:wd_head') == 6 || q.is_alive && q.property('autoclothes:wd_head') == 19 || q.is_alive && q.property('autoclothes:wd_head') == 20 || q.is_alive && q.property('autoclothes:wd_head') == 21 || q.is_alive && q.property('autoclothes:wd_head') == 22 || q.is_alive && q.property('autoclothes:wd_head') == 24 || q.is_alive && q.property('autoclothes:wd_head') == 25 || q.is_alive && q.property('autoclothes:wd_head') == 26 || q.is_alive && q.property('autoclothes:wd_head') == 27 || q.is_alive && q.property('autoclothes:wd_head') == 30 || q.is_alive && q.property('autoclothes:wd_head') == 43 || q.is_alive && q.property('autoclothes:wd_head') == 47 || q.is_alive && q.property('autoclothes:wd_head') == 48 || q.is_alive && q.property('autoclothes:wd_head') == 49 || q.is_alive && q.property('autoclothes:wd_head') == 51 || q.is_alive && q.property('autoclothes:wd_head') == 53))"
+        },
+        {
+          "hat": "!(((q.equipped_item_any_tag('slot.armor.head', 'autoclothes:hide_head')) || (q.is_alive && q.property('autoclothes:fw_head') == 1)) || (q.is_alive && q.property('autoclothes:wd_head') == 3 || q.is_alive && q.property('autoclothes:wd_head') == 5 || q.is_alive && q.property('autoclothes:wd_head') == 6 || q.is_alive && q.property('autoclothes:wd_head') == 19 || q.is_alive && q.property('autoclothes:wd_head') == 20 || q.is_alive && q.property('autoclothes:wd_head') == 21 || q.is_alive && q.property('autoclothes:wd_head') == 22 || q.is_alive && q.property('autoclothes:wd_head') == 24 || q.is_alive && q.property('autoclothes:wd_head') == 25 || q.is_alive && q.property('autoclothes:wd_head') == 26 || q.is_alive && q.property('autoclothes:wd_head') == 27 || q.is_alive && q.property('autoclothes:wd_head') == 30 || q.is_alive && q.property('autoclothes:wd_head') == 43 || q.is_alive && q.property('autoclothes:wd_head') == 47 || q.is_alive && q.property('autoclothes:wd_head') == 48 || q.is_alive && q.property('autoclothes:wd_head') == 49 || q.is_alive && q.property('autoclothes:wd_head') == 51 || q.is_alive && q.property('autoclothes:wd_head') == 53))"
+        },
+        {
+          "helmet": "!(((q.equipped_item_any_tag('slot.armor.head', 'autoclothes:hide_head')) || (q.is_alive && q.property('autoclothes:fw_head') == 1)) || (q.is_alive && q.property('autoclothes:wd_head') == 3 || q.is_alive && q.property('autoclothes:wd_head') == 5 || q.is_alive && q.property('autoclothes:wd_head') == 6 || q.is_alive && q.property('autoclothes:wd_head') == 19 || q.is_alive && q.property('autoclothes:wd_head') == 20 || q.is_alive && q.property('autoclothes:wd_head') == 21 || q.is_alive && q.property('autoclothes:wd_head') == 22 || q.is_alive && q.property('autoclothes:wd_head') == 24 || q.is_alive && q.property('autoclothes:wd_head') == 25 || q.is_alive && q.property('autoclothes:wd_head') == 26 || q.is_alive && q.property('autoclothes:wd_head') == 27 || q.is_alive && q.property('autoclothes:wd_head') == 30 || q.is_alive && q.property('autoclothes:wd_head') == 43 || q.is_alive && q.property('autoclothes:wd_head') == 47 || q.is_alive && q.property('autoclothes:wd_head') == 48 || q.is_alive && q.property('autoclothes:wd_head') == 49 || q.is_alive && q.property('autoclothes:wd_head') == 51 || q.is_alive && q.property('autoclothes:wd_head') == 53))"
+        }
+      ]
+    }
+  }
+}

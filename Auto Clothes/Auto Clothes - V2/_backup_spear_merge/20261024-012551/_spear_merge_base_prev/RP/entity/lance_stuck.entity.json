@@ -1,0 +1,29 @@
+// สร้างโดย tools/build_lance_throw.py — หอก Lance ที่ปักอยู่ — เอียงตาม property mb:yaw / mb:pitch
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mb:lance_stuck",
+      "geometry": {
+        "default": "geometry.mb_lance_stuck"
+      },
+      "animations": {
+        "stuck": "animation.mb.lance_stuck"
+      },
+      "scripts": {
+        "animate": [
+          "stuck"
+        ]
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/attachables/lance"
+      },
+      "render_controllers": [
+        "controller.render.mb_projectile"
+      ]
+    }
+  }
+}

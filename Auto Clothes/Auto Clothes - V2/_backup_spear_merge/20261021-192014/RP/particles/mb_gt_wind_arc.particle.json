@@ -1,0 +1,63 @@
+// สร้างโดย tools/build_guitar_fx.py — เคียวกีต้า particle สีขาว (แก้ในสคริปต์แล้วรันใหม่)
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "mb:gt_wind_arc",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/mb_gt_wind_arc"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 18,
+        "max_particles": 8
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.62
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          0,
+          "math.random(0.45, 1.05) - 0.75",
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.14, 0.2)"
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0, 360)",
+        "rotation_rate": "math.random(-240, 240)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "2.5 + v.particle_random_4 * 0.5 + (v.particle_age / v.particle_lifetime) * 0.35",
+          "2.5 + v.particle_random_4 * 0.5 + (v.particle_age / v.particle_lifetime) * 0.35"
+        ],
+        "facing_camera_mode": "emitter_transform_xz",
+        "uv": {
+          "texture_width": 256,
+          "texture_height": 256,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            256,
+            256
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          "math.clamp((v.particle_age / v.particle_lifetime) * 6.0, 0, 1) * (1.0 - (v.particle_age / v.particle_lifetime)) * 0.9"
+        ]
+      }
+    }
+  }
+}

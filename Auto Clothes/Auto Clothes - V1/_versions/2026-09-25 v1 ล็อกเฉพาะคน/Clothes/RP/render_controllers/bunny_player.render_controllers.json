@@ -1,0 +1,168 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.first_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(query.variant, 0, 5)]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.skin_1",
+            "Texture.skin_2",
+            "Texture.skin_3",
+            "Texture.skin_4",
+            "Texture.skin_5"
+          ]
+        }
+      }
+    },
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(query.variant, 0, 5)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "head": "!((math.clamp(query.mark_variant, 0, 3)) == 2 || (math.clamp(query.skin_id, 0, 2)) == 1 || (math.clamp(query.skin_id, 0, 2)) == 2)"
+        },
+        {
+          "hat": "!((math.clamp(query.mark_variant, 0, 3)) == 2 || (math.clamp(query.skin_id, 0, 2)) == 1 || (math.clamp(query.skin_id, 0, 2)) == 2)"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.skin_1",
+            "Texture.skin_2",
+            "Texture.skin_3",
+            "Texture.skin_4",
+            "Texture.skin_5"
+          ]
+        }
+      }
+    },
+    "controller.render.bunny.wd_accessories": {
+      "arrays": {
+        "textures": {
+          "Array.accessories_tex": [
+            "Texture.default",
+            "Texture.accessories_1",
+            "Texture.accessories_2",
+            "Texture.accessories_3"
+          ]
+        },
+        "geometries": {
+          "Array.accessories_geo": [
+            "Geometry.accessories_m1",
+            "Geometry.accessories_m1",
+            "Geometry.accessories_m2",
+            "Geometry.accessories_m3"
+          ]
+        }
+      },
+      "geometry": "Array.accessories_geo[math.clamp(query.mark_variant, 0, 3)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.accessories_tex[math.clamp(query.mark_variant, 0, 3)]"
+      ]
+    },
+    "controller.render.bunny.wd_head": {
+      "arrays": {
+        "textures": {
+          "Array.head_tex": [
+            "Texture.default",
+            "Texture.head_1",
+            "Texture.head_2"
+          ]
+        },
+        "geometries": {
+          "Array.head_geo": [
+            "Geometry.head_m1",
+            "Geometry.head_m1",
+            "Geometry.head_m1"
+          ]
+        }
+      },
+      "geometry": "Array.head_geo[math.clamp(query.skin_id, 0, 2)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.head_tex[math.clamp(query.skin_id, 0, 2)]"
+      ]
+    }
+  }
+}

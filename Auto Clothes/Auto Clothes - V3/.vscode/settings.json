@@ -1,0 +1,17 @@
+{
+  // ให้ VS Code รู้จักไฟล์ตั้งค่าไอเทม: มีคำอธิบายภาษาไทย + กด Ctrl+Space ดูตัวเลือก + ขีดเส้นแดงถ้าพิมพ์ผิด
+  "files.associations": {
+    "*.item.json": "jsonc",
+    "config.json": "jsonc"
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["*.item.json"],
+      "url": "./app/schema/item.schema.json"
+    }
+  ],
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "editor.formatOnSave": false
+}

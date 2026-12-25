@@ -1,0 +1,40 @@
+// สร้างโดย tools/build_weapons5.py — Gothic Sword: มือหลัก = ตัวละครวาดเอง (mb_player_gothic) / มือซ้าย = เก็บ (mb_gothic_attach)
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:gothic_sword",
+      "item": {
+        "mb:gothic_sword": "query.owner_identifier == 'minecraft:player'"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/gothic",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.mb_gothic_attach"
+      },
+      "animations": {
+        "t_off": "animation.katana-epicfight.katana-t-off-hand",
+        "hide": "animation.mb.katana_back_hide"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "t_off": "!c.is_first_person && c.item_slot != 'main_hand'"
+          },
+          {
+            "hide": "q.is_invisible || c.is_first_person || c.item_slot == 'main_hand'"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mb_weapon"
+      ]
+    }
+  }
+}

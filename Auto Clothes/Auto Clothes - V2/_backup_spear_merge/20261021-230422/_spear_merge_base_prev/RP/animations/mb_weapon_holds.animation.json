@@ -1,0 +1,103 @@
+// สร้างโดย tools/build_attach_geo.py — ห้ามแก้มือ (แก้ตาราง FP_OFF_POSE / รายชื่อ bone ในสคริปต์แล้วรันใหม่)
+// คลิป scale 0/1 ของ attachable ขวาน/มีดคู่/คาตานะ (ซ่อนทีละชุด) + ท่าขวานมุมมองที่ 1 มือซ้าย (axe_fp_off)
+// เงื่อนไขว่าคลิปไหนเล่นตอนไหนอยู่ใน RP/attachables/mb_axe.json, mb_dagger.json, mb_onimaru_kunitsuna.json
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.axe_off_hide": {
+			"loop": true,
+			"bones": {
+				"axe-main": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.axe_invis": {
+			"loop": true,
+			"bones": {
+				"axe-main": {
+					"scale": 0
+				},
+				"axe-offhand": {
+					"scale": 0
+				},
+				"axe-fp-off": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.axe_fp_off": {
+			"loop": true,
+			"bones": {
+				"axe-fp-off": {
+					"rotation": [-6.8835, -60.3953, 51.9651],
+					"position": [-9.17142, -12.07716, 10.60954]
+				},
+				"axe-offhand": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.axe_fp_off_hide": {
+			"loop": true,
+			"bones": {
+				"axe-fp-off": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.dagger_off_hide": {
+			"loop": true,
+			"bones": {
+				"dagger-main": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_2": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_1": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_2": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.dagger_invis": {
+			"loop": true,
+			"bones": {
+				"dagger-main": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_2": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_1": {
+					"scale": 0
+				},
+				"dagger-main__main_dagger_body_2": {
+					"scale": 0
+				},
+				"dagger-offhand": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.dagger_fp_hide": {
+			"loop": true,
+			"bones": {
+				"dagger-offhand": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.mb.katana_back_hide": {
+			"loop": true,
+			"bones": {
+				"katana-offhand-body": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,14 @@
+// สร้างโดย tools/build_dark_spear.py — ซ่อนหอกสะพายหลังตอนถือมือหลัก/มุมมองที่ 1
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.spear_invis": {
+      "loop": true,
+      "bones": {
+        "spear-offhand": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

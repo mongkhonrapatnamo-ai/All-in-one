@@ -1,0 +1,200 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.autoclothes.wd.head_zmaddies",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24.0,
+                2.5
+              ],
+              "size": [
+                9,
+                2.0,
+                0
+              ],
+              "uv": [
+                8,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_back_c1",
+          "parent": "head",
+          "pivot": [
+            0.5,
+            24.0,
+            2.5
+          ]
+        },
+        {
+          "name": "hair_back_c1_1",
+          "parent": "hair_back_c1",
+          "pivot": [
+            0.5,
+            24.0,
+            2.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                20,
+                2.5
+              ],
+              "size": [
+                9,
+                4.0,
+                0
+              ],
+              "uv": [
+                8,
+                31.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1",
+          "parent": "head",
+          "pivot": [
+            -0.5,
+            32.0,
+            -4.5
+          ]
+        },
+        {
+          "name": "hair_front_c1_1",
+          "parent": "hair_front_c1",
+          "pivot": [
+            -0.5,
+            32.0,
+            -4.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                28.666666666666668,
+                -4.5
+              ],
+              "size": [
+                13,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                5,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1_2",
+          "parent": "hair_front_c1_1",
+          "pivot": [
+            -0.5,
+            28.6667,
+            -4.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                25.333333333333332,
+                -4.5
+              ],
+              "size": [
+                13,
+                3.3333333333333357,
+                0
+              ],
+              "uv": [
+                5,
+                21.33333
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1_3",
+          "parent": "hair_front_c1_2",
+          "pivot": [
+            -0.5,
+            25.3333,
+            -4.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                22,
+                -4.5
+              ],
+              "size": [
+                13,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                5,
+                24.66667
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

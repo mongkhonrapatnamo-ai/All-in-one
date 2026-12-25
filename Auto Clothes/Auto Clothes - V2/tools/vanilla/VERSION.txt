@@ -1,0 +1,6 @@
+vanilla player files extracted from the installed game
+game: Microsoft.MinecraftUWP_1.26.5101.0_x64__8wekyb3d8bbwe
+player.entity.json: vanilla_1.21.130
+player.render_controllers.json: vanilla_1.21.30
+player.bp.json: vanilla_1.26.30
+refresh with:  python tools/build.py --sync-vanilla

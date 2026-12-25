@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "namespace": "mb",
+  "skin": {
+    "property": "mb:wd_skin",
+    "max": 32,
+    "texture": "textures/wardrobe/skin_{i}"
+  },
+  "overlays": [
+    {
+      "property": "mb:wd_1",
+      "mode_property": "mb:wd_1m",
+      "max": 64,
+      "geometry": "geometry.wd_c1_{i}",
+      "texture": "textures/wardrobe/c1_{i}"
+    },
+    {
+      "property": "mb:wd_2",
+      "mode_property": "mb:wd_2m",
+      "max": 32,
+      "geometry": "geometry.wd_c2_{i}",
+      "texture": "textures/wardrobe/c2_{i}"
+    },
+    {
+      "property": "mb:wd_3",
+      "mode_property": "mb:wd_3m",
+      "max": 32,
+      "geometry": "geometry.wd_c3_{i}",
+      "texture": "textures/wardrobe/c3_{i}"
+    }
+  ],
+  "modes": {
+    "0": "ลายของชิ้นเอง (Array.wdK_tex)",
+    "1": "ตามลายตัว = ชุดที่ใส่อยู่ หรือสกินผู้เล่น",
+    "2": "สกินผู้เล่นเสมอ"
+  },
+  "skeleton": [
+    {
+      "name": "PRoot",
+      "pivot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "root",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "PRoot"
+    },
+    {
+      "name": "waist",
+      "pivot": [
+        0,
+        12,
+        0
+      ],
+      "parent": "root"
+    },
+    {
+      "name": "PWaist",
+      "pivot": [
+        0,
+        12,
+        0
+      ],
+      "parent": "waist"
+    },
+    {
+      "name": "body",
+      "pivot": [
+        0,
+        24,
+        0
+      ],
+      "parent": "PWaist"
+    },
+    {
+      "name": "PBody1",
+      "pivot": [
+        0,
+        12,
+        0
+      ],
+      "parent": "body"
+    },
+    {
+      "name": "PBody2",
+      "pivot": [
+        0,
+        18,
+        0
+      ],
+      "parent": "PBody1"
+    },
+    {
+      "name": "rightArm",
+      "pivot": [
+        -5,
+        22,
+        0
+      ],
+      "parent": "PBody2"
+    },
+    {
+      "name": "PRightArm1",
+      "pivot": [
+        -5.01324,
+        22,
+        0
+      ],
+      "parent": "rightArm"
+    },
+    {
+      "name": "PRightArm2",
+      "pivot": [
+        -6.01324,
+        18,
+        -1
+      ],
+      "parent": "PRightArm1"
+    },
+    {
+      "name": "leftArm",
+      "pivot": [
+        5,
+        22,
+        0
+      ],
+      "parent": "PBody2"
+    },
+    {
+      "name": "PLeftArm1",
+      "pivot": [
+        5,
+        22,
+        0
+      ],
+      "parent": "leftArm"
+    },
+    {
+      "name": "PLeftArm2",
+      "pivot": [
+        6,
+        18,
+        -1
+      ],
+      "parent": "PLeftArm1"
+    },
+    {
+      "name": "PHead",
+      "pivot": [
+        0,
+        24,
+        0
+      ],
+      "parent": "PBody2"
+    },
+    {
+      "name": "head",
+      "pivot": [
+        0,
+        24,
+        0
+      ],
+      "parent": "PHead"
+    },
+    {
+      "name": "rightLeg",
+      "pivot": [
+        -1.9,
+        12,
+        0
+      ],
+      "parent": "root"
+    },
+    {
+      "name": "PRightLeg1",
+      "pivot": [
+        -1.9,
+        12,
+        0
+      ],
+      "parent": "rightLeg"
+    },
+    {
+      "name": "PRightLeg2",
+      "pivot": [
+        -2,
+        6,
+        -0.5
+      ],
+      "parent": "PRightLeg1"
+    },
+    {
+      "name": "leftLeg",
+      "pivot": [
+        1.9,
+        12,
+        0
+      ],
+      "parent": "root"
+    },
+    {
+      "name": "PLeftLeg1",
+      "pivot": [
+        1.9,
+        12,
+        0
+      ],
+      "parent": "leftLeg"
+    },
+    {
+      "name": "PLeftLeg2",
+      "pivot": [
+        2,
+        6,
+        -0.5
+      ],
+      "parent": "PLeftLeg1"
+    }
+  ],
+  "attach": {
+    "root": "PRoot",
+    "waist": "PWaist",
+    "body": "PBody2",
+    "head": "head",
+    "hat": "head",
+    "rightArm": "PRightArm1",
+    "leftArm": "PLeftArm1",
+    "rightLeg": "PRightLeg1",
+    "leftLeg": "PLeftLeg1",
+    "rightItem": "PRightArm2",
+    "leftItem": "PLeftArm2",
+    "cape": "PBody2"
+  },
+  "note": "วาง RP ของตู้เสื้อผ้าเหนือ Epic Fight ในโลก / ต้องมี BP Epic Fight (property อยู่ที่นั่น)",
+  "hide": {
+    "property": "mb:wd_hide",
+    "bits": {
+      "head": 1,
+      "body": 2,
+      "arms": 4,
+      "legs": 8
+    }
+  }
+}

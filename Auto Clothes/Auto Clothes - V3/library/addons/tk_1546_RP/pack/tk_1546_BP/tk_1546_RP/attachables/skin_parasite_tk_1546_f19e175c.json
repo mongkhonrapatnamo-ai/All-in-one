@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aerastudio:skin_parasite_tk_1546_f19e175c",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/aerastudio_skin/skin_parasite_tk_1546_f19e175c",
+        "model": "textures/models/aerastudio_model/skin_parasite_tk_1546_f19e175c_model"
+      },
+      "geometry": {
+        "head": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c.head",
+        "default": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c_custom",
+        "frontHair": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c.hair.front",
+        "backHair": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c.hair.back",
+        "customModel": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c_custom"
+      },
+      "render_controllers": [
+        "controller.render.aerastudio_ca7c4a.skin.head",
+        "controller.render.aerastudio_ca7c4a.custom.model",
+        "controller.render.aerastudio_ca7c4a.skin.hair.front",
+        "controller.render.aerastudio_ca7c4a.skin.hair.back"
+      ],
+      "animations": {
+        "cariel_first_person_hold": "animation.cariel.first_person_hold",
+        "hunter_parasitesap_caminar": "animation.hunter_parasitesap.caminar"
+      },
+      "scripts": {
+        "animate": [
+          "cariel_first_person_hold",
+          "hunter_parasitesap_caminar"
+        ]
+      }
+    }
+  }
+}

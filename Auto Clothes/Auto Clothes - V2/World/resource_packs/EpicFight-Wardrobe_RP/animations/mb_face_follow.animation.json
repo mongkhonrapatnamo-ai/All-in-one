@@ -1,0 +1,52 @@
+// สร้างโดย tools/face_follow.py — atk_face: ตีแล้วตัวหันตามกล้อง (mb_root) / ln_aim_look: ง้างหอก Lance ตัวหันตามจุดที่เล็ง (hold_ln)
+// แก้ท่าถือหอกแล้วถ้า PRoot ท่ายืนไม่ใช่ +22.5 ให้แก้ LANCE_YAW ในสคริปต์
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.atk_face": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"rotation": [
+						0,
+						"(q.target_y_rotation * v.mb_face_w)",
+						0
+					]
+				},
+				"head": {
+					"rotation": [
+						0,
+						"-(q.target_y_rotation * v.mb_face_w)",
+						0
+					]
+				}
+			}
+		},
+		"animation.mb.ln_aim_look": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"rotation": [
+						0,
+						"(q.target_y_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						0
+					]
+				},
+				"PWaist": {
+					"rotation": [
+						"-math.atan2(-math.sin((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) * math.cos(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)), math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) + (1 - math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1)))) * math.sin(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)) * math.sin(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)))",
+						"math.asin((1 - math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1)))) * math.sin(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)) * math.cos(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)))",
+						"math.atan2(-math.sin((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) * math.sin(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)), math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))) + (1 - math.cos((q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1)))) * math.cos(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)) * math.cos(((v.mb_walk || v.mb_run || v.mb_sneak) ? 0 : -22.5)))"
+					]
+				},
+				"head": {
+					"rotation": [
+						"-(q.target_x_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						"-(q.target_y_rotation * math.clamp((q.life_time - v.mb_sh) / 0.3, 0, 1))",
+						0
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,76 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.dagger-epicfight.dagger-f-off-hand": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.dagger-epicfight.dagger-f-main-hand": {
+			"loop": true,
+			"bones": {
+				"main-dagger-1": {
+					"rotation": [0, 30, 0],
+					"position": [0, 5, 0]
+				},
+				"main-dagger-2": {
+					"rotation": [0, 27.5, 0],
+					"position": [0, 5, 0]
+				},
+				"PRoot": {
+					"rotation": [0, 0, 0],
+					"position": [-12.72792, 12.67949, 1.10931]
+				},
+				"PBody1": {
+					"rotation": [-7.5284, 4.9571, -0.6542],
+					"position": [0, 0, 0]
+				},
+				"PBody2": {
+					"rotation": [12.5, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"PRightArm1": {
+					"rotation": [13.9906, -22.6578, -47.8639],
+					"position": [7.31647, -30.7117, -1.12284],
+					"scale": 1
+				},
+				"PRightArm2": {
+					"rotation": [-57.5, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"PLeftArm1": {
+					"rotation": [248.4052, 62.5774, 180.2925],
+					"position": [6.23735, -18.85853, -19.75984],
+					"scale": 1
+				},
+				"PLeftArm2": {
+					"rotation": [-45, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"PRightLeg1": {
+					"rotation": [0.3482, 7.7139, 0.9609],
+					"position": [0, 0, 0]
+				},
+				"PRightLeg2": {
+					"rotation": [12.5, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"PLeftLeg1": {
+					"rotation": [-22.5, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"PLeftLeg2": {
+					"rotation": [20, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"PHead": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0.25, 0]
+				}
+			}
+		}
+	}
+}

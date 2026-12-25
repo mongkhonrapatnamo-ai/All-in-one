@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0709">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AddonWeb 2">
+<title>AddonWeb 2 · ใช้ง่าย</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="easy.css">
+</head>
+<!--
+  เว็บ 2 (E:\Auto Clothes\Accessories Easy) — หน้าตาจัดใหม่ให้ใช้ง่าย (18 พ.ย. 2026)
+  โค้ดเบื้องหลังเหมือนเว็บ 1 ทุกไฟล์ (app.js, wardrobe_ui.js, chest_ui.js ...) — ต่างแค่หน้านี้ + easy.css + easy.js
+  ห้ามเปลี่ยน id ของปุ่ม/ช่อง (สคริปต์ใช้ id เดียวกับเว็บ 1)
+-->
+<body class="easy">
+<!-- พื้นหลัง (รูป/gif/คลิป ที่ตั้งใน ✨ ตกแต่ง) -->
+<div id="bgLayer" class="bg-layer" aria-hidden="true"></div>
+
+<!-- ═══════════ แถบบน: ชื่อ + ปุ่มหลัก 3 ปุ่ม + เมนูเพิ่มเติม ═══════════ -->
+<header class="top">
+  <div class="brand">
+    <span class="logo">M</span>
+    <div>
+      <div class="title">AddonWeb <span class="easy-tag" title="เว็บ 2 = หน้าตาจัดใหม่ · เว็บ 1 (หน้าตาเดิม) อยู่ที่ E:\Auto Clothes\Accessories">เว็บ 2</span>
+        <span id="addonName" class="muted"></span></div>
+      <div id="buildStatus" class="status muted">กำลังโหลด...</div>
+    </div>
+  </div>
+  <div class="actions" id="finish">
+    <button id="btnGame" class="primary local-only" title="สร้างแอดออนล่าสุด + โลกทดสอบ แล้วเปิด Minecraft ให้เลย">🎮 ทดสอบในเกม</button>
+    <button id="btnDownload" class="primary" title="ดาวน์โหลดไฟล์ .mcaddon ล่าสุด (เปิดไฟล์ในเครื่องที่มี Minecraft = นำเข้าเกม)">⬇ ดาวน์โหลดแอดออน</button>
+    <button id="btnBuild" title="สร้างแอดออนใหม่ตอนนี้ (ปกติไม่ต้องกด — ปุ่มทดสอบ/ดาวน์โหลดใช้ของล่าสุด)">⟳ สร้างใหม่</button>
+    <div class="more" id="moreMenu">
+      <button id="btnMore" aria-haspopup="true" aria-expanded="false" title="ปุ่มอื่น ๆ">☰ เพิ่มเติม</button>
+      <div class="more-pop hidden" id="morePop" role="menu">
+        <button id="btnSettings" title="ชื่อแอดออน, ไอคอนแอดออน (หน้าปก), ล็อกเจ้าของ, ที่อยู่โฟลเดอร์">⚙ ตั้งค่าแอดออน <small>ชื่อ · ไอคอน · ล็อก</small></button>
+        <button id="btnImport" class="local-only" title="เปิดไฟล์ .mcaddon ให้ Minecraft นำเข้า (ใช้ตอนจะเอาไปใช้จริง/แจกเพื่อน)">▶ นำเข้า Minecraft <small>ใช้จริง / แจกเพื่อน</small></button>
+        <button id="btnModels" class="local-only" title="เปิดโฟลเดอร์โมเดล">📁 เปิดโฟลเดอร์โมเดล</button>
+        <button id="btnCode" class="local-only" title="เปิดทั้งโปรเจกต์ใน VS Code">✎ เปิดใน VS Code</button>
+        <a id="btnHelp" class="btnlink" href="help.html" target="_blank" rel="noopener" title="วิธีใช้เว็บ (มือถือ/คอม)">❓ วิธีใช้</a>
+        <a id="btnAccount" class="btnlink public-only" href="/auth#account" title="ชื่อผู้ใช้ / อีเมล / เปลี่ยนรหัสผ่าน / ออกจากระบบ">👤 บัญชี</a>
+        <button id="btnFx" title="ตกแต่งหน้าเว็บ: พื้นหลัง, หัวใจ/กะโหลกตามเมาส์, แมวเด้ง">✨ ตกแต่งหน้าเว็บ</button>
+        <button id="btnGuide" type="button" title="โชว์กล่องวิธีใช้ 5 ขั้นอีกครั้ง">🧭 โชว์วิธีใช้ 5 ขั้น</button>
+      </div>
+    </div>
+  </div>
+  <!-- ตกแต่งหน้าเว็บ (อยู่ในหน้าเดียวกัน ไม่เปิดหน้าต่างใหม่) -->
+  <div id="fxPanel" class="fx-panel hidden">
+    <div class="fx-row"><b>ตามเมาส์</b>
+      <div class="seg" id="fxTrail"><button data-v="off">ปิด</button><button data-v="hearts" class="on">❤ หัวใจ</button><button data-v="skulls">💀 กะโหลก</button><button data-v="both">ทั้งคู่</button></div>
+    </div>
+    <div class="fx-row"><b>แมวเด้งตอนกดแท็บ</b>
+      <div class="seg" id="fxCat"><button data-v="on" class="on">เปิด</button><button data-v="off">ปิด</button></div>
+    </div>
+    <div class="fx-row"><b>ประกายไฟในจอโมเดล</b>
+      <div class="seg" id="fxEmber"><button data-v="on" class="on">เปิด</button><button data-v="off">ปิด</button></div>
+    </div>
+    <div class="fx-row"><b>พื้นหลัง</b>
+      <button id="fxBgPick">🖼 เลือกรูป / GIF / คลิป</button>
+      <button id="fxBgClear">ลบพื้นหลัง</button>
+      <input type="file" id="fxBgFile" accept=".gif,.png,.jpg,.jpeg,.webp,.mp4,.webm" hidden>
+    </div>
+    <div class="fx-row"><b>ความชัดพื้นหลัง</b><input type="range" id="fxBgOpacity" min="5" max="100" value="60"></div>
+    <div class="muted" style="font-size:12px">พื้นหลังเก็บในเครื่อง (data/) · คลิปจะหยุดเล่นเองตอนสลับไปหน้าต่างอื่น (ประหยัดเครื่อง)</div>
+  </div>
+</header>
+
+<!-- ═══════════ ขั้นตอน 1-5 (easy.js): กดแล้วพาไปที่ส่วนนั้น · ✓ = เสร็จ · กรอบสว่าง = ทำต่อตรงนี้ ═══════════ -->
+<nav id="steps" class="steps" aria-label="ขั้นตอนการทำแอดออน">
+  <button class="step" data-step="1" data-go="projectBar"><span class="sn">1</span><span class="st"><b>เลือกตู้</b><small id="st1">ตู้ = แอดออน 1 ชุด</small></span></button>
+  <button class="step" data-step="2" data-go="chestCard"><span class="sn">2</span><span class="st"><b>โมเดลอก</b><small id="st2">ไม่ใส่ก็ได้</small></span></button>
+  <button class="step" data-step="3" data-go="addBox"><span class="sn">3</span><span class="st"><b>ใส่ของ</b><small id="st3">ลากไฟล์มาวาง</small></span></button>
+  <button class="step" data-step="4" data-go="itemListWrap"><span class="sn">4</span><span class="st"><b>ตั้งค่าชิ้น</b><small id="st4">คลิกชิ้นในรายการ</small></span></button>
+  <button class="step" data-step="5" data-go="finish"><span class="sn">5</span><span class="st"><b>ทดสอบ / ดาวน์โหลด</b><small id="st5">ปุ่มขวาบน</small></span></button>
+</nav>
+<div id="guide" class="guide hidden">
+  <b>วิธีใช้ใน 5 ขั้น</b>
+  <ol>
+    <li><b>เลือกตู้</b> — ตู้ = แอดออน 1 ชุด (ทำหลายแอดออนแยกกันได้)</li>
+    <li><b>โมเดลอก</b> — มีอกสำหรับสกิน? ลากใส่ช่อง 🍒 (ไม่มีก็ข้ามได้) ของทุกชิ้นจะฟิตตามอกเอง</li>
+    <li><b>ใส่ของ</b> — เลือก 🗡 ไอเทม หรือ 👗 ตู้เสื้อผ้า แล้วลากไฟล์ Blockbench มาวาง</li>
+    <li><b>ตั้งค่าชิ้น</b> — คลิกชิ้นในรายการ ดูผลตรวจ / ตั้งค่าทางขวา</li>
+    <li><b>ทดสอบ</b> — กด 🎮 ทดสอบในเกม หรือ ⬇ ดาวน์โหลดแอดออน (ขวาบน)</li>
+  </ol>
+  <button id="guideOk" class="primary" type="button">เข้าใจแล้ว</button>
+</div>
+
+<!-- ═══════════ ① ตู้ (projects.js) — แต่ละตู้ = แอดออนแยก ═══════════ -->
+<div id="projectBar" class="projectbar local-only hidden">
+  <div class="pb-main">
+    <div class="pb-dot" id="pbDot">1</div>
+    <div style="min-width:0">
+      <div class="pb-label"><span class="sn sm">1</span> ตู้ที่กำลังแก้ (ตู้ = แอดออน 1 ชุด)</div>
+      <div class="pb-name" id="pbName"></div>
+      <div class="pb-sub" id="pbSub"></div>
+    </div>
+  </div>
+  <div class="pb-side">
+    <select id="pbSelect" title="สลับไปตู้อื่น (โปรแกรมเริ่มใหม่ 1-2 วินาที)"></select>
+    <button id="pbNew" title="สร้างตู้ใหม่ = แอดออนใหม่ มีโฟลเดอร์โมเดล/ตั้งค่า/ไอดีของตัวเอง">➕ ตู้ใหม่</button>
+    <button id="pbWeb1" type="button" title="ดึงตู้จากเว็บ 1 (หน้าตาเดิม) มาไว้เว็บนี้ — เว็บ 1 ไม่ถูกแก้">📥 ดึงจากเว็บ 1</button>
+    <button id="pbRename" title="เปลี่ยนชื่อตู้นี้ (ชื่อแอดออนในเกมเปลี่ยนตาม)">✎ ชื่อ</button>
+    <button id="pbDelete" class="danger" title="ย้ายตู้ไปถังขยะ (projects_trash) กู้คืนได้">🗑</button>
+  </div>
+  <div id="web1Panel" class="web1-panel hidden">
+    <div class="web1-head"><b>📥 ดึงตู้จากเว็บ 1</b> <span class="muted" id="web1Path"></span>
+      <button id="web1Close" class="right-btn" type="button" title="ปิด">✕</button></div>
+    <div class="muted web1-note">ใช้ตอนไปทำงานต่อในเว็บ 1 แล้วอยากได้ของล่าสุดมาเว็บนี้ · เว็บ 1 ไม่ถูกแก้ ·
+      ตู้ที่มีอยู่แล้วในเว็บนี้: ของเดิมถูกย้ายไปเก็บใน <code>backups\import_…</code> ก่อน (ไม่ลบทิ้ง)</div>
+    <div id="web1List"></div>
+  </div>
+</div>
+
+<main class="layout">
+  <!-- ═══════════ ซ้าย: ② โมเดลอก · ③ ใส่ของ + รายการ ═══════════ -->
+  <aside class="panel left" id="leftPanel">
+    <!-- ② ช่องโมเดลอก (chest_ui.js) -->
+    <div class="sec-head"><span class="sn">2</span> โมเดลอก <span class="muted sec-sub">ไม่ใส่ก็ได้</span></div>
+    <div id="chestCard" class="chest-card">
+      <div class="chest-top">
+        <b>🍒 อกของสกิน</b><span id="chestBadge" class="badge chest-badge"></span>
+        <button id="chestView" title="ดูโมเดลอกบนหุ่น 3D">👁 ดู</button>
+        <button id="chestDel" class="danger" title="เอาโมเดลอกออก (สำรองไว้ก่อน ย้อนกลับได้ที่ ↩ ย้อนกลับ ด้านล่าง)">🗑</button>
+      </div>
+      <div id="chestFile" class="muted chest-file"></div>
+      <div id="chestDrop" class="drop chest-drop" tabindex="0">ลาก <b>โมเดลอก</b> 1 ไฟล์มาวาง (.bbmodel / .geo.json)<br>
+        <span class="muted">เฉพาะ "อก" — โบว์ / สร้อย / ชุด / ผม ใส่ที่ขั้น 3 ด้านล่าง แล้วจะฟิตตามอกนี้เอง</span></div>
+      <input id="chestInput" type="file" accept=".bbmodel,.json" hidden>
+      <details id="chestMore"><summary>⚙ ตั้งค่าอก + ผลตรวจ</summary>
+        <div id="chestForm"></div>
+        <div id="chestReport" class="chest-report"></div>
+      </details>
+    </div>
+
+    <!-- ③ ใส่ของ -->
+    <div class="sec-head" id="addBox"><span class="sn">3</span> ใส่ของ</div>
+    <div class="tabs mode-tabs" id="modeTabs">
+      <button data-m="items" class="on" title="ของที่ถือ/สวมในช่องเกราะ (หมวก เสื้อ อาวุธ ...)">🗡 ไอเทม <span id="countBadge" class="badge"></span></button>
+      <button data-m="wardrobe" title="ชุดที่เปลี่ยนผ่านเมนูตู้เสื้อผ้าในเกม (สกิน HD, ทรงผม, ชุด ...)">👗 ตู้เสื้อผ้า <span id="wdBadge" class="badge"></span></button>
+    </div>
+    <div class="mode-help muted" id="modeHelp">🗡 ไอเทม = ของที่ถือ/สวมในช่องเกราะ · 👗 ตู้เสื้อผ้า = ชุดที่เปลี่ยนผ่านเมนูในเกม</div>
+    <div class="upload">
+      <label>ใส่ในหมวด
+        <select id="upFolder"></select>
+      </label>
+      <div id="drop" class="drop drop-big" tabindex="0">
+        ⬇ ลากไฟล์ <b>.bbmodel</b> <b>.json</b> <b>.png</b> มาวางตรงนี้<br>
+        <span class="muted">หรือคลิกเพื่อเลือกไฟล์ · ลากทั้งโฟลเดอร์ได้</span>
+      </div>
+      <input id="upInput" type="file" multiple accept=".json,.png,.bbmodel,.lua" hidden>
+      <details class="adv">
+        <summary>ตัวเลือกเพิ่ม (โฟลเดอร์ย่อย · โมเดลเปล่า · ล้างทั้งหมด)</summary>
+        <label>โฟลเดอร์ย่อยใหม่ (ไม่ใส่ก็ได้)
+          <input id="upSub" placeholder="เช่น dagger" maxlength="40">
+        </label>
+        <button id="btnBlank" title="สร้างไฟล์ Blockbench ที่มีแต่โครงตัวละคร ไว้ใส่ชิ้นต่อเอง">➕ สร้างโมเดลเปล่า (ไว้ทำใน Blockbench)</button>
+        <div class="hint muted local-only">หรือก๊อปไฟล์ใส่โฟลเดอร์ <code>Moonveil Bunny</code> เองก็ได้ — โปรแกรมเห็นเองใน 2 วินาที</div>
+        <button id="btnClearAll" class="danger" title="ลบโมเดลทุกชิ้นออกจากโฟลเดอร์โมเดล (สำรองไว้ก่อน ย้อนกลับได้)">🧹 ล้างโมเดลทั้งหมด</button>
+      </details>
+    </div>
+    <div id="scanWarnings"></div>
+    <div class="list-head" id="itemListWrap"><span class="sn sm">4</span> รายการของ <span class="muted">— คลิกชิ้นเพื่อดู / ตั้งค่า</span></div>
+    <div id="itemList" class="item-list"></div>
+    <div id="wdList" class="item-list hidden"></div>
+    <div id="wdMenuIcon" class="wd-menu-icon hidden">
+      <img id="wdMenuPreview" alt="ไอคอนตู้เสื้อผ้า">
+      <div class="wd-menu-text"><b>ไอคอนตู้เสื้อผ้า</b><span class="muted">ไอเทมที่กดเปิดเมนูในเกม</span></div>
+      <button id="wdMenuPick" title="เลือกรูปจากเครื่อง (png/jpg/webp) ย่อให้พอดีเอง">🖼 เปลี่ยน</button>
+      <button id="wdMenuReset" title="กลับเป็นไอคอนเริ่มต้น">↺</button>
+      <input type="file" id="wdMenuFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    </div>
+    <details id="wdCats" class="wd-cats hidden">
+      <summary><b>📂 หมวดในตู้เสื้อผ้า</b> <span class="muted">ตั้งชื่อ/เพิ่มหมวดได้เอง</span></summary>
+      <div id="wdCatRows"></div>
+      <div class="wd-cat-add">
+        <input id="wdCatName" placeholder="ชื่อหมวดใหม่ เช่น ทรงผม" maxlength="40">
+        <select id="wdCatType"></select>
+        <button id="wdCatAdd" class="primary" title="เพิ่มหมวด (สร้างโฟลเดอร์ให้เอง)">➕ เพิ่ม</button>
+      </div>
+      <div class="muted wd-cat-note">ใส่ได้หมวดละ 1 ชุดพร้อมกัน — อยากใส่หัวกับทรงผมพร้อมกัน ให้แยกเป็นคนละหมวด · ชนิด = ติดส่วนไหนของตัว</div>
+    </details>
+  </aside>
+
+  <!-- ═══════════ กลาง: จอ 3D ═══════════ -->
+  <section class="center">
+    <div class="toolbar">
+      <div class="seg" id="poseSeg" title="ท่าของตัวละคร">
+        <button data-v="stand" class="on">ยืน</button>
+        <button data-v="walk">เดิน</button>
+        <button data-v="look">หันหัว</button>
+        <button data-v="mouse" title="หัวหันตามเมาส์ — ขยับเมาส์เร็ว ๆ ในจอ 3D ดูว่าหัวสมูทไหม">ตามเมาส์</button>
+        <button data-v="attack">ฟัน</button>
+        <button data-v="block" title="ท่ายกโล่ (ไอเทมที่กันได้)">ยกโล่</button>
+      </div>
+      <label class="skin-pick" title="ลายหุ่นในเว็บ (ดูอย่างเดียว) — อกในช่อง 🍒 ใช้ลายนี้ด้วย · ในเกมใช้สกินที่ใส่อยู่จริง / สกิน HD ในตู้">🧍 สกินหุ่น
+        <select id="skinPick"><option value="none">สีพื้น (เดิม)</option></select>
+        <span class="chk" title="ติ๊ก = แขนเล็ก (Alex/slim)"><input type="checkbox" id="skinSlim"> แขนเล็ก</span>
+        <input type="file" id="skinPickFile" accept=".png,image/png" hidden>
+      </label>
+      <details class="view-more" id="viewMore">
+        <summary title="หุ่นทึบ/ใส · สลับมือ · กรอบแดง · ฉากมืด · หัวสมูท">👁 มุมมอง</summary>
+        <div class="view-pop">
+          <div class="vp-row"><span>หุ่น</span>
+            <div class="seg" id="bodySeg" title="หุ่นตัวละคร">
+              <button data-v="solid" class="on">ทึบ</button>
+              <button data-v="ghost">ใส</button>
+              <button data-v="hidden">ซ่อน</button>
+            </div></div>
+          <div class="vp-row"><span>มือที่ถือ</span>
+            <div class="seg" id="handSeg" title="มือที่ถือ (อาวุธ)">
+              <button data-v="0" class="on">ตามที่ออกแบบ</button>
+              <button data-v="1">สลับมือ</button>
+            </div></div>
+          <label class="chk"><input type="checkbox" id="chkProblems" checked> กรอบแดง = จุดมีปัญหา</label>
+          <label class="chk" title="ทำฉากมืด ดูตาเรืองแสง"><input type="checkbox" id="chkDark"> 🌙 ฉากมืด (ดูตาเรืองแสง)</label>
+          <label class="chk hidden" id="smoothBox" title="ปิด = ดูแบบหัวปกติของเกม (ไว้เทียบ)"><input type="checkbox" id="chkSmooth" checked> 🌀 หัวสมูท</label>
+        </div>
+      </details>
+      <button id="btnCam" title="รีเซ็ตกล้อง">⌖ กล้อง</button>
+    </div>
+    <div class="viewport">
+      <canvas id="view"></canvas>
+      <div id="emptyView" class="empty">คลิกชิ้นในรายการทางซ้ายเพื่อดูโมเดล</div>
+      <div id="smoothInfo" class="smooth-info hidden"></div>
+      <div id="chestInfo" class="chest-info hidden">🍒 สีชมพู = โมเดลอก (สีในเว็บเท่านั้น) · ในเกมเป็นลายสกิน/ชุด/เกราะที่ใส่อยู่ · รูปทรงตามไฟล์เป๊ะ</div>
+      <div class="viewhelp muted">ลากซ้าย = หมุน · ลากขวา/Shift = เลื่อน · ล้อเมาส์ = ซูม</div>
+    </div>
+    <div class="animbar">
+      <select id="animSel" title="เลือกอนิเมชั่น"></select>
+      <button id="btnPlay" title="เล่น/หยุด">⏸</button>
+      <input id="animTime" type="range" min="0" max="1000" value="0" title="เวลา">
+      <span id="animClock" class="mono muted">0.00s</span>
+      <select id="animSpeed" title="ความเร็ว">
+        <option value="0.25">x0.25</option><option value="0.5">x0.5</option>
+        <option value="1" selected>x1</option><option value="2">x2</option>
+      </select>
+      <span id="animMode" class="badge" title="ในเกมจะเล่นตอนไหน (ตั้งใน .item.json)"></span>
+      <button id="btnIcon" title="ถ่ายรูปโมเดลจากมุมกล้องตอนนี้ เป็นไอคอนในช่องเก็บของ">📷 ไอคอนจากมุมนี้</button>
+      <button id="btnIconFile" title="เลือกรูปจากเครื่อง (png/jpg/webp) เป็นไอคอนในช่องเก็บของ — ย่อเป็น 64x64 ให้เอง">🖼 ไอคอนจากรูป</button>
+      <input type="file" id="iconInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+    </div>
+  </section>
+
+  <!-- ═══════════ ขวา: ④ ตั้งค่าชิ้นที่เลือก ═══════════ -->
+  <aside class="panel right" id="rightPanel">
+    <div class="sec-head"><span class="sn">4</span> ชิ้นที่เลือก</div>
+    <div id="itemPanel" class="right-wrap">
+      <div id="itemHead" class="item-head muted">ยังไม่ได้เลือก — คลิกชิ้นในรายการทางซ้าย</div>
+      <div class="tabs" id="rightTabs">
+        <button data-t="check" class="on" title="ผลตรวจไฟล์: ใช้ได้ไหม มีอะไรต้องแก้">✅ ผลตรวจ</button>
+        <button data-t="stats" title="ชื่อ ความเสียหาย หัวสมูท เรืองแสง ฟิตอก ...">⚙ ตั้งค่า</button>
+        <button data-t="bones" title="โครงชิ้นส่วนในไฟล์ (สำหรับคนทำโมเดล)">🦴 ขั้นสูง</button>
+      </div>
+      <div class="tab-body" id="tab-check"></div>
+      <div class="tab-body hidden" id="tab-stats"></div>
+      <div class="tab-body hidden" id="tab-bones"></div>
+    </div>
+    <!-- ตู้เสื้อผ้า (wardrobe_ui.js) -->
+    <div id="wdPanel" class="right-wrap hidden">
+      <div id="wdHead" class="item-head muted">เลือกชุดในตู้เสื้อผ้าทางซ้าย</div>
+      <div class="tabs" id="wdTabs">
+        <button data-t="check" class="on" title="ผลตรวจไฟล์: ใช้ได้ไหม มีอะไรต้องแก้">✅ ผลตรวจ</button>
+        <button data-t="set" title="ชื่อ หมวด หัวสมูท ฟิตอก ...">⚙ ตั้งค่า</button>
+        <button data-t="eyes" title="ตาเรืองแสง / กระพริบตา">👁 ตา</button>
+        <button data-t="bones" title="โครงชิ้นส่วนในไฟล์ (สำหรับคนทำโมเดล)">🦴 ขั้นสูง</button>
+      </div>
+      <div class="tab-body" id="wd-check"></div>
+      <div class="tab-body hidden" id="wd-set"></div>
+      <div class="tab-body hidden" id="wd-eyes"></div>
+      <div class="tab-body hidden" id="wd-bones"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- ═══════════ ล่าง (ย่อไว้ตอนแรก): บันทึก · ย้อนกลับ · ที่อยู่ไฟล์ ═══════════ -->
+<footer class="bottom" id="bottom">
+  <div class="tabs" id="bottomTabs">
+    <button data-t="log" class="on" title="ข้อความจากโปรแกรม (ดูตอนมีปัญหา)">📜 บันทึก</button>
+    <button data-t="backup" title="ย้อนไฟล์กลับไปเวอร์ชันก่อน ๆ">↩ ย้อนกลับ</button>
+    <button data-t="paths" class="local-only">📁 ที่อยู่ไฟล์</button>
+    <button id="btnCollapse" class="right-btn" title="ย่อ/ขยาย">▾</button>
+  </div>
+  <div class="tab-body" id="tab-log"><pre id="logBox" class="log"></pre></div>
+  <div class="tab-body hidden" id="tab-backup">
+    <div class="row">
+      <button id="btnBackup">💾 สำรองตอนนี้</button>
+      <button id="btnBackupFolder" class="local-only">📁 เปิดโฟลเดอร์ backup</button>
+      <span class="muted">โปรแกรมสำรองให้เองทุกครั้งที่มีไฟล์เปลี่ยน ก่อนย้อน จะสำรองของปัจจุบันไว้ให้ก่อนเสมอ</span>
+    </div>
+    <div id="backupList"></div>
+  </div>
+  <div class="tab-body hidden" id="tab-paths">
+    <div class="row"><button id="btnEditPaths">✎ แก้ที่อยู่โฟลเดอร์</button></div>
+    <div id="pathsBox" class="mono"></div>
+  </div>
+</footer>
+
+<!-- ═══════════ หน้าต่างตั้งค่าแอดออน (settings.js) ═══════════ -->
+<div id="setModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <img id="setIconSmall" class="pack-icon" alt="">
+      <div><div id="setTitle" class="title">ตั้งค่าแอดออน</div><div class="muted" id="setSub"></div></div>
+      <button id="setClose" class="right-btn" title="ปิด">✕</button>
+    </div>
+    <div class="tabs" id="setTabs">
+      <button data-t="info" class="on">ข้อมูลแอดออน</button>
+      <button data-t="icon">ไอคอนแอดออน (หน้าปก)</button>
+      <button data-t="paths" class="local-only">ที่อยู่โฟลเดอร์</button>
+    </div>
+
+    <!-- แท็บ 1: ชื่อ / คำอธิบาย -->
+    <div class="tab-body" id="set-info">
+      <div class="form">
+        <label>ชื่อแอดออน (เห็นในหน้าเลือกแพ็กของเกม — ไทยได้)<input id="fName" maxlength="40"></label>
+        <label>คำอธิบาย<input id="fDesc" maxlength="200"></label>
+        <label>ผู้สร้าง<input id="fAuthor" maxlength="40" placeholder="ชื่อของคุณ"></label>
+        <details class="adv"><summary>ขั้นสูง: namespace · สร้างอัตโนมัติ · จำนวน backup</summary>
+          <label>namespace (คำหน้า ID ไอเทม เช่น moonveil_bunny:hat) — a-z 0-9 _<input id="fNs" maxlength="16"></label>
+          <div class="warnbox hidden" id="nsWarn">เปลี่ยน namespace แล้ว ID ไอเทมทุกชิ้นจะเปลี่ยน — ของเดิมในโลกเก่าจะหายไป</div>
+          <label class="chk"><input type="checkbox" id="fAuto"> สร้างแอดออนใหม่อัตโนมัติเมื่อไฟล์เปลี่ยน</label>
+          <label>เก็บ backup กี่ชุด<input id="fKeep" type="number" min="3" max="500"></label>
+        </details>
+        <label class="chk"><input type="checkbox" id="fOwner"> 🎮 ล็อกเจ้าของ (Xbox) — ทุกไอเทม + ตู้เสื้อผ้า คนอื่นใส่/เปิดไม่ได้</label>
+        <label>ชื่อผู้เล่น Xbox (gamertag) ของเจ้าของ — หลายชื่อคั่นด้วย ,<input id="fOwners" maxlength="300" placeholder="เช่น Steve123, Alex"></label>
+        <div class="muted" style="font-size:12px">คนอื่นใส่ชุด -> ถอดออกคืนกระเป๋าเอง · เปิดตู้เสื้อผ้าไม่ได้ · ล็อกเฉพาะบางชิ้นได้ที่ ⚙ ตั้งค่า ของชิ้นนั้น · ตัวพิมพ์เล็ก/ใหญ่ ช่องว่าง # ไม่มีผล</div>
+        <label class="chk"><input type="checkbox" id="fLock" checked disabled> 🔒 ล็อกโค้ดทุกครั้ง (บังคับ) — สุ่มรหัสใหม่ทุกครั้งที่สร้าง ไฟล์ที่ดาวน์โหลดล็อกอยู่แล้ว</label>
+        <div class="muted" style="font-size:12px">ID ไอเทมไม่เปลี่ยน (โลกเดิมยังใช้ได้) · กุญแจอยู่บนเว็บในบัญชีของคุณเท่านั้น ไม่อยู่ในไฟล์ .mcaddon — แกะได้ที่นี่ที่เดียว</div>
+      </div>
+      <div class="btnrow"><button class="primary" id="saveInfo">💾 บันทึก</button>
+        <button id="btnUnlock" title="เลือกไฟล์ .mcaddon ที่ล็อกไว้ -> ได้โฟลเดอร์ใหม่ที่ชื่อจริงทุกอย่าง (ดาวน์โหลดเป็น .zip)">🔓 แกะล็อก .mcaddon</button>
+        <input type="file" id="unlockFile" accept=".mcaddon,.zip,.mcpack" hidden></div>
+    </div>
+
+    <!-- แท็บ 2: ทำไอคอนแอดออน -->
+    <div class="tab-body hidden" id="set-icon">
+      <div class="iconmaker">
+        <div class="icon-stage">
+          <canvas id="iconCanvas" width="256" height="256" title="ลากรูปเพื่อเลื่อน · ล้อเมาส์ = ซูม"></canvas>
+          <div class="icon-previews">
+            <div><canvas id="iconSmall" width="64" height="64"></canvas><div class="muted">ขนาดในเกม</div></div>
+            <div><img id="iconNow" alt="ไอคอนตอนนี้" width="64" height="64"><div class="muted">ตอนนี้</div></div>
+          </div>
+        </div>
+        <div class="form">
+          <div class="row">
+            <button id="icUpload">🖼 อัปโหลดรูป</button>
+            <button id="icModel" title="ใช้รูปโมเดลที่เลือกอยู่ในจอ 3D">🧊 ใช้รูปโมเดล</button>
+            <button id="icClear">ล้างรูป</button>
+            <input type="file" id="icFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </div>
+          <label>ขนาดรูป <span id="icZoomV" class="muted"></span><input type="range" id="icZoom" min="10" max="400" value="100"></label>
+          <div class="row">
+            <label class="chk">พื้นหลัง <input type="color" id="icBg1" value="#3c1478"></label>
+            <label class="chk">ไล่สีไป <input type="color" id="icBg2" value="#8c2ad2"></label>
+            <label class="chk"><input type="checkbox" id="icGrad" checked> ไล่สี</label>
+            <label class="chk"><input type="checkbox" id="icTransparent"> พื้นใส</label>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="icBorder" checked> กรอบ</label>
+            <label class="chk">สีกรอบ <input type="color" id="icBorderC" value="#e8e0ff"></label>
+          </div>
+          <label>ข้อความบนไอคอน (ว่าง = ไม่มี)<input id="icText" maxlength="24"></label>
+          <div class="row">
+            <label class="chk">สีตัวอักษร <input type="color" id="icTextC" value="#ffffff"></label>
+            <label class="chk">ตำแหน่ง
+              <select id="icTextPos"><option value="bottom">ล่าง</option><option value="top">บน</option><option value="center">กลาง</option></select></label>
+            <label class="chk">ขนาด <input type="range" id="icTextS" min="16" max="90" value="40"></label>
+          </div>
+          <div class="btnrow">
+            <button class="primary" id="icSave">💾 ใช้เป็นไอคอนแอดออน</button>
+            <button id="icReset">กลับเป็นแบบเริ่มต้น</button>
+          </div>
+          <div class="muted" style="font-size:12px">ไอคอนนี้ใช้เป็น pack_icon ของแอดออน (หน้าเลือกแพ็กในเกม) และเป็นรูปหน้าปกโลกทดสอบด้วย</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- แท็บ 3: path -->
+    <div class="tab-body hidden" id="set-paths">
+      <div class="form">
+        <label>โฟลเดอร์โมเดล (ที่วางไฟล์จาก Blockbench)
+          <span class="row"><input id="pModels"><button data-pick="pModels" data-title="เลือกโฟลเดอร์โมเดล">📂 เลือก...</button></span></label>
+        <label class="chk"><input type="checkbox" id="pCopy"> ก๊อปโมเดลเดิมไปโฟลเดอร์ใหม่ด้วย</label>
+        <label>โฟลเดอร์แอดออนที่สร้างเสร็จ (output)
+          <span class="row"><input id="pOutput"><button data-pick="pOutput" data-title="เลือกโฟลเดอร์ output">📂 เลือก...</button></span></label>
+        <label>โฟลเดอร์ของเกม (com.mojang) — ว่าง = หาให้อัตโนมัติ
+          <span class="row"><input id="pGame" placeholder="อัตโนมัติ"><button data-pick="pGame" data-title="เลือกโฟลเดอร์ com.mojang ของ Minecraft">📂 เลือก...</button><button id="pGameAuto">อัตโนมัติ</button></span></label>
+        <div id="pDetected" class="mono pathlist"></div>
+      </div>
+      <div class="btnrow"><button class="primary" id="savePaths">💾 บันทึก</button></div>
+      <div class="muted" style="font-size:12px">เขียนแบบสั้น (เช่น Moonveil Bunny) = อยู่ในโฟลเดอร์โปรแกรม — ย้ายโฟลเดอร์ AddonWeb ไปที่อื่นก็ยังใช้ได้</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<button class="totop primary" id="toTop" title="กลับขึ้นบนสุด" aria-label="กลับขึ้นบนสุด">⬆</button>
+<script src="vendor/three.min.js"></script>
+<script src="viewer.js"></script>
+<script src="app.js"></script>
+<script src="settings.js"></script>
+<script src="wardrobe_ui.js"></script>
+<script src="chest_ui.js"></script>
+<script src="fx.js"></script>
+<script src="projects.js"></script>
+<script src="skin_preview.js"></script>
+<script src="easy.js"></script>
+</body>
+</html>

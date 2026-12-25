@@ -1,0 +1,240 @@
+// สร้างโดย tools/build_weapon_geo.py — ห้ามแก้มือ (แก้ตาราง LOCATORS ในสคริปต์แล้วรันใหม่)
+// geometry "locator ล้วน" ของaxe: โครง P* + bone อาวุธแบบไม่มีเมช + locator ให้ particle ของอนิเมชั่นอ้าง
+// แยกจากไฟล์เมช (mb_player_axe.geo.json) เพราะ locator ปนกับ poly_mesh แล้วเมชไม่ขึ้นในเกม (19 ก.ย.)
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.mb_axe_loc",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 8,
+				"visible_bounds_height": 8,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "PRoot",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"locators": {
+						"mb_axe_ground": [
+							0,
+							1,
+							-24
+						]
+					}
+				},
+				{
+					"name": "root",
+					"parent": "PRoot",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "PWaist",
+					"parent": "waist",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "PWaist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "PBody1",
+					"parent": "body",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "PBody2",
+					"parent": "PBody1",
+					"pivot": [
+						0,
+						18,
+						0
+					]
+				},
+				{
+					"name": "rightArm",
+					"parent": "PBody2",
+					"pivot": [
+						-5,
+						22,
+						0
+					]
+				},
+				{
+					"name": "PRightArm1",
+					"parent": "rightArm",
+					"pivot": [
+						-5.01324,
+						22,
+						0
+					]
+				},
+				{
+					"name": "PRightArm2",
+					"parent": "PRightArm1",
+					"pivot": [
+						-6.01324,
+						18,
+						-1
+					]
+				},
+				{
+					"name": "leftArm",
+					"parent": "PBody2",
+					"pivot": [
+						5,
+						22,
+						0
+					]
+				},
+				{
+					"name": "PLeftArm1",
+					"parent": "leftArm",
+					"pivot": [
+						5,
+						22,
+						0
+					]
+				},
+				{
+					"name": "PLeftArm2",
+					"parent": "PLeftArm1",
+					"pivot": [
+						6,
+						18,
+						-1
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "PHead",
+					"parent": "head",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "rightLeg",
+					"parent": "root",
+					"pivot": [
+						-1.9,
+						12,
+						0
+					]
+				},
+				{
+					"name": "PRightLeg1",
+					"parent": "rightLeg",
+					"pivot": [
+						-1.9,
+						12,
+						0
+					]
+				},
+				{
+					"name": "PRightLeg2",
+					"parent": "PRightLeg1",
+					"pivot": [
+						-2,
+						6,
+						-0.5
+					]
+				},
+				{
+					"name": "leftLeg",
+					"parent": "root",
+					"pivot": [
+						1.9,
+						12,
+						0
+					]
+				},
+				{
+					"name": "PLeftLeg1",
+					"parent": "leftLeg",
+					"pivot": [
+						1.9,
+						12,
+						0
+					]
+				},
+				{
+					"name": "PLeftLeg2",
+					"parent": "PLeftLeg1",
+					"pivot": [
+						2,
+						6,
+						-0.5
+					]
+				},
+				{
+					"name": "axe-main",
+					"parent": "PRightArm2",
+					"pivot": [
+						-5.4,
+						14.0,
+						0.0
+					],
+					"rotation": [
+						90.0,
+						0.0,
+						0.0
+					],
+					"locators": {
+						"mb_axe_head": [
+							-4.6,
+							-7.6,
+							-0.7
+						]
+					}
+				}
+			]
+		}
+	]
+}

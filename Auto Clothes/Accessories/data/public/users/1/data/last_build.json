@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "time": 1793366153.6765373,
+    "reason": "manual",
+    "ok": true,
+    "items": 1,
+    "built": 1,
+    "errors": [],
+    "scan_warnings": [],
+    "version": [
+      1,
+      0,
+      12
+    ],
+    "mcaddon": "D:\\มั่วเลย\\เว็บไวใช้\\NEW Web\\AddonWeb\\data\\public\\users\\1\\output\\plateen.mcaddon",
+    "seconds": 0.29,
+    "locked": {
+      "id": "53b7d07e3fca8732",
+      "names": 69
+    },
+    "counts": {
+      "ok": 1,
+      "warn": 0,
+      "error": 0,
+      "disabled": 0
+    }
+  },
+  "results": {
+    "test1": {
+      "id": "test1",
+      "full_id": "plateen:test1",
+      "kind": "helmet",
+      "kind_label": "หมวก",
+      "type_label": "hat",
+      "group": "armor",
+      "rel": "hat/Test1.bbmodel",
+      "config": "D:\\มั่วเลย\\เว็บไวใช้\\NEW Web\\AddonWeb\\data\\public\\users\\1\\Moonveil Bunny\\hat\\Test1.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Head' -> 'head' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "info",
+          "msg": "รูปใหญ่ 512x512 (โมเดลตั้ง 64x64) — สัดส่วนตรง ใช้ได้ปกติ"
+        },
+        {
+          "level": "fix",
+          "msg": "ลูกบาศก์หัว 2 ชิ้นทับหัวผู้เล่นพอดี -> พองออก 0.05 กันภาพกระพริบ"
+        },
+        {
+          "level": "fix",
+          "msg": "ตอนใส่: ซ่อนหัวของตัวผู้เล่น (ถอดแล้วกลับมาเอง)"
+        },
+        {
+          "level": "info",
+          "msg": "รูปมีพิกเซลกึ่งใส — ถ้าตั้งใจให้ตรงนั้นเรืองแสง เปิด ✨ เรืองแสง (แท็บ ค่าไอเทม)"
+        },
+        {
+          "level": "fix",
+          "msg": "หัวสมูท: หันตาม 60% · หน่วง 16 (ดูในเว็บ: ท่า 'หันหัว' หรือ 'มองตามเมาส์')"
+        }
+      ],
+      "status": "ok",
+      "name": "Test1",
+      "script": null,
+      "icon_key": "plateen_test1",
+      "render_controller": [
+        "controller.render.plateen.test1",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "Test1",
+        "enabled": true,
+        "durability": 0,
+        "repair_items": [],
+        "enchantable": false,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": false,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0
+        },
+        "blink": {
+          "enabled": false,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "protection": 0,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "effects_while_worn": [],
+        "hide_parts": [
+          "head"
+        ],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": true,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 16.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [],
+      "hide_parts": [
+        "head"
+      ],
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/plateen/icons/test1",
+      "smooth": true,
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      }
+    }
+  },
+  "wardrobe": {}
+}

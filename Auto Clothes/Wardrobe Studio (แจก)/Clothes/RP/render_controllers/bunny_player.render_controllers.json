@@ -1,0 +1,309 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.first_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        }
+      ]
+    },
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "head": "!((math.clamp(query.variant, 0, 69)) == 1 || (math.clamp(query.variant, 0, 69)) == 2 || (math.clamp(query.variant, 0, 69)) == 5 || (math.clamp(query.variant, 0, 69)) == 6 || (math.clamp(query.variant, 0, 69)) == 9 || (math.clamp(query.variant, 0, 69)) == 10 || (math.clamp(query.variant, 0, 69)) == 12 || (math.clamp(query.variant, 0, 69)) == 14 || (math.clamp(query.variant, 0, 69)) == 15 || (math.clamp(query.variant, 0, 69)) == 16 || (math.clamp(query.variant, 0, 69)) == 17 || (math.clamp(query.variant, 0, 69)) == 19 || (math.clamp(query.variant, 0, 69)) == 20 || (math.clamp(query.variant, 0, 69)) == 21 || (math.clamp(query.variant, 0, 69)) == 24 || (math.clamp(query.variant, 0, 69)) == 25 || (math.clamp(query.variant, 0, 69)) == 28 || (math.clamp(query.variant, 0, 69)) == 29 || (math.clamp(query.variant, 0, 69)) == 30 || (math.clamp(query.variant, 0, 69)) == 31 || (math.clamp(query.variant, 0, 69)) == 32 || (math.clamp(query.variant, 0, 69)) == 33 || (math.clamp(query.variant, 0, 69)) == 34 || (math.clamp(query.variant, 0, 69)) == 35 || (math.clamp(query.variant, 0, 69)) == 36 || (math.clamp(query.variant, 0, 69)) == 37 || (math.clamp(query.variant, 0, 69)) == 42 || (math.clamp(query.variant, 0, 69)) == 43 || (math.clamp(query.variant, 0, 69)) == 45 || (math.clamp(query.variant, 0, 69)) == 46 || (math.clamp(query.variant, 0, 69)) == 47 || (math.clamp(query.variant, 0, 69)) == 48 || (math.clamp(query.variant, 0, 69)) == 49 || (math.clamp(query.variant, 0, 69)) == 50 || (math.clamp(query.variant, 0, 69)) == 51 || (math.clamp(query.variant, 0, 69)) == 52 || (math.clamp(query.variant, 0, 69)) == 53 || (math.clamp(query.variant, 0, 69)) == 54 || (math.clamp(query.variant, 0, 69)) == 57 || (math.clamp(query.variant, 0, 69)) == 60 || (math.clamp(query.variant, 0, 69)) == 62 || (math.clamp(query.variant, 0, 69)) == 63 || (math.clamp(query.variant, 0, 69)) == 65 || (math.clamp(query.variant, 0, 69)) == 66 || (math.clamp(query.variant, 0, 69)) == 67 || (math.clamp(query.variant, 0, 69)) == 68)"
+        },
+        {
+          "hat": "!((math.clamp(query.variant, 0, 69)) == 1 || (math.clamp(query.variant, 0, 69)) == 2 || (math.clamp(query.variant, 0, 69)) == 5 || (math.clamp(query.variant, 0, 69)) == 6 || (math.clamp(query.variant, 0, 69)) == 9 || (math.clamp(query.variant, 0, 69)) == 10 || (math.clamp(query.variant, 0, 69)) == 12 || (math.clamp(query.variant, 0, 69)) == 14 || (math.clamp(query.variant, 0, 69)) == 15 || (math.clamp(query.variant, 0, 69)) == 16 || (math.clamp(query.variant, 0, 69)) == 17 || (math.clamp(query.variant, 0, 69)) == 19 || (math.clamp(query.variant, 0, 69)) == 20 || (math.clamp(query.variant, 0, 69)) == 21 || (math.clamp(query.variant, 0, 69)) == 24 || (math.clamp(query.variant, 0, 69)) == 25 || (math.clamp(query.variant, 0, 69)) == 28 || (math.clamp(query.variant, 0, 69)) == 29 || (math.clamp(query.variant, 0, 69)) == 30 || (math.clamp(query.variant, 0, 69)) == 31 || (math.clamp(query.variant, 0, 69)) == 32 || (math.clamp(query.variant, 0, 69)) == 33 || (math.clamp(query.variant, 0, 69)) == 34 || (math.clamp(query.variant, 0, 69)) == 35 || (math.clamp(query.variant, 0, 69)) == 36 || (math.clamp(query.variant, 0, 69)) == 37 || (math.clamp(query.variant, 0, 69)) == 42 || (math.clamp(query.variant, 0, 69)) == 43 || (math.clamp(query.variant, 0, 69)) == 45 || (math.clamp(query.variant, 0, 69)) == 46 || (math.clamp(query.variant, 0, 69)) == 47 || (math.clamp(query.variant, 0, 69)) == 48 || (math.clamp(query.variant, 0, 69)) == 49 || (math.clamp(query.variant, 0, 69)) == 50 || (math.clamp(query.variant, 0, 69)) == 51 || (math.clamp(query.variant, 0, 69)) == 52 || (math.clamp(query.variant, 0, 69)) == 53 || (math.clamp(query.variant, 0, 69)) == 54 || (math.clamp(query.variant, 0, 69)) == 57 || (math.clamp(query.variant, 0, 69)) == 60 || (math.clamp(query.variant, 0, 69)) == 62 || (math.clamp(query.variant, 0, 69)) == 63 || (math.clamp(query.variant, 0, 69)) == 65 || (math.clamp(query.variant, 0, 69)) == 66 || (math.clamp(query.variant, 0, 69)) == 67 || (math.clamp(query.variant, 0, 69)) == 68)"
+        }
+      ]
+    },
+    "controller.render.bunny.wd_head": {
+      "arrays": {
+        "textures": {
+          "Array.head_tex": [
+            "Texture.default",
+            "Texture.head_1",
+            "Texture.head_2",
+            "Texture.head_3",
+            "Texture.head_4",
+            "Texture.head_5",
+            "Texture.head_6",
+            "Texture.head_7",
+            "Texture.head_8",
+            "Texture.head_9",
+            "Texture.head_10",
+            "Texture.head_11",
+            "Texture.head_12",
+            "Texture.head_13",
+            "Texture.head_14",
+            "Texture.head_15",
+            "Texture.head_16",
+            "Texture.head_17",
+            "Texture.head_18",
+            "Texture.head_19",
+            "Texture.head_20",
+            "Texture.head_21",
+            "Texture.head_22",
+            "Texture.head_23",
+            "Texture.head_24",
+            "Texture.head_25",
+            "Texture.head_26",
+            "Texture.head_27",
+            "Texture.head_28",
+            "Texture.head_29",
+            "Texture.head_30",
+            "Texture.head_31",
+            "Texture.head_32",
+            "Texture.head_33",
+            "Texture.head_34",
+            "Texture.head_35",
+            "Texture.head_36",
+            "Texture.head_37",
+            "Texture.head_38",
+            "Texture.head_39",
+            "Texture.head_40",
+            "Texture.head_41",
+            "Texture.head_42",
+            "Texture.head_43",
+            "Texture.head_44",
+            "Texture.head_45",
+            "Texture.head_46",
+            "Texture.head_47",
+            "Texture.head_48",
+            "Texture.head_49",
+            "Texture.head_50",
+            "Texture.head_51",
+            "Texture.head_52",
+            "Texture.head_53",
+            "Texture.head_54",
+            "Texture.head_55",
+            "Texture.head_56",
+            "Texture.head_57",
+            "Texture.head_58",
+            "Texture.head_59",
+            "Texture.head_60",
+            "Texture.head_61",
+            "Texture.default",
+            "Texture.default",
+            "Texture.head_64",
+            "Texture.head_65",
+            "Texture.head_66",
+            "Texture.head_67",
+            "Texture.head_68",
+            "Texture.head_69"
+          ],
+          "Array.skins": [
+            "Texture.default"
+          ]
+        },
+        "geometries": {
+          "Array.head_geo": [
+            "Geometry.head_m1",
+            "Geometry.head_m1",
+            "Geometry.head_m2",
+            "Geometry.head_m3",
+            "Geometry.head_m3",
+            "Geometry.head_m5",
+            "Geometry.head_m6",
+            "Geometry.head_m7",
+            "Geometry.head_m3",
+            "Geometry.head_m9",
+            "Geometry.head_m10",
+            "Geometry.head_m11",
+            "Geometry.head_m12",
+            "Geometry.head_m3",
+            "Geometry.head_m14",
+            "Geometry.head_m15",
+            "Geometry.head_m16",
+            "Geometry.head_m17",
+            "Geometry.head_m11",
+            "Geometry.head_m19",
+            "Geometry.head_m20",
+            "Geometry.head_m21",
+            "Geometry.head_m11",
+            "Geometry.head_m3",
+            "Geometry.head_m24",
+            "Geometry.head_m25",
+            "Geometry.head_m26",
+            "Geometry.head_m7",
+            "Geometry.head_m28",
+            "Geometry.head_m29",
+            "Geometry.head_m30",
+            "Geometry.head_m31",
+            "Geometry.head_m32",
+            "Geometry.head_m33",
+            "Geometry.head_m34",
+            "Geometry.head_m35",
+            "Geometry.head_m36",
+            "Geometry.head_m37",
+            "Geometry.head_m11",
+            "Geometry.head_m7",
+            "Geometry.head_m3",
+            "Geometry.head_m3",
+            "Geometry.head_m42",
+            "Geometry.head_m42",
+            "Geometry.head_m7",
+            "Geometry.head_m45",
+            "Geometry.head_m46",
+            "Geometry.head_m46",
+            "Geometry.head_m48",
+            "Geometry.head_m49",
+            "Geometry.head_m50",
+            "Geometry.head_m51",
+            "Geometry.head_m52",
+            "Geometry.head_m53",
+            "Geometry.head_m53",
+            "Geometry.head_m3",
+            "Geometry.head_m26",
+            "Geometry.head_m57",
+            "Geometry.head_m11",
+            "Geometry.head_m3",
+            "Geometry.head_m60",
+            "Geometry.head_m3",
+            "Geometry.head_m62",
+            "Geometry.head_m63",
+            "Geometry.head_m11",
+            "Geometry.head_m65",
+            "Geometry.head_m66",
+            "Geometry.head_m66",
+            "Geometry.head_m68",
+            "Geometry.head_m11"
+          ]
+        }
+      },
+      "geometry": "Array.head_geo[math.clamp(query.variant, 0, 69)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "((math.clamp(query.variant, 0, 69)) == 62 || (math.clamp(query.variant, 0, 69)) == 63) ? Array.skins[0] : Array.head_tex[math.clamp(query.variant, 0, 69)]"
+      ]
+    },
+    "controller.render.bunny.wd_cat": {
+      "arrays": {
+        "textures": {
+          "Array.cat_tex": [
+            "Texture.default",
+            "Texture.default"
+          ],
+          "Array.skins": [
+            "Texture.default"
+          ]
+        },
+        "geometries": {
+          "Array.cat_geo": [
+            "Geometry.cat_m1",
+            "Geometry.cat_m1"
+          ]
+        }
+      },
+      "geometry": "Array.cat_geo[math.clamp(query.mark_variant, 0, 1)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "((math.clamp(query.mark_variant, 0, 1)) == 1) ? Array.skins[0] : Array.cat_tex[math.clamp(query.mark_variant, 0, 1)]"
+      ]
+    },
+    "controller.render.bunny.wd_cat_armor": {
+      "arrays": {
+        "geometries": {
+          "Array.cat_armor": [
+            "Geometry.wd_a_none",
+            "Geometry.cat_m1_a"
+          ],
+          "Array.cat_armorc": [
+            "Geometry.wd_a_none",
+            "Geometry.cat_m1_ac"
+          ]
+        }
+      },
+      "geometry": "(q.is_item_name_any('slot.armor.chest', 0, 'minecraft:chainmail_chestplate') ? Array.cat_armorc[math.clamp(query.mark_variant, 0, 1)] : Array.cat_armor[math.clamp(query.mark_variant, 0, 1)])",
+      "materials": [
+        {
+          "*": "(q.is_item_name_any('slot.armor.chest', 0, 'minecraft:leather_chestplate') ? Material.wd_armor_dye : Material.default)"
+        }
+      ],
+      "textures": [
+        "(q.is_item_name_any('slot.armor.chest', 0, 'minecraft:netherite_chestplate') ? Texture.wd_armor_netherite : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:diamond_chestplate') ? Texture.wd_armor_diamond : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:iron_chestplate') ? Texture.wd_armor_iron : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:golden_chestplate') ? Texture.wd_armor_gold : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:chainmail_chestplate') ? Texture.wd_armor_chain : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:copper_chestplate') ? Texture.wd_armor_copper : Texture.wd_armor_leather))))))"
+      ],
+      "color": {
+        "r": "(q.armor_color_slot(1, 0) + q.armor_color_slot(1, 1) + q.armor_color_slot(1, 2) > 0.0) ? q.armor_color_slot(1, 0) : 0.627",
+        "g": "(q.armor_color_slot(1, 0) + q.armor_color_slot(1, 1) + q.armor_color_slot(1, 2) > 0.0) ? q.armor_color_slot(1, 1) : 0.396",
+        "b": "(q.armor_color_slot(1, 0) + q.armor_color_slot(1, 1) + q.armor_color_slot(1, 2) > 0.0) ? q.armor_color_slot(1, 2) : 0.251",
+        "a": "1.0"
+      }
+    }
+  }
+}

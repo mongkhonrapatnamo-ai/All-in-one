@@ -1,0 +1,230 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// เลเยอร์เฉพาะแขน ทับท่าที่ c.mb_body วางไว้: กางโล่ (_n มือเปล่า/_g ถืออาวุธ x _l มือซ้าย/_r มือขวา) / กิน / กล้องส่องทางไกล
+// ไม่กางโล่ระหว่างสกิลหรือท่าตี (v.mb_block คิดใน pre_animation) — ย่อ + โล่มือซ้าย จะได้ไม่ทับท่าสกิล
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_arm_layer": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "off": "1.0"
+            }
+          ]
+        },
+        "off": {
+          "transitions": [
+            {
+              "hold_g_l": "v.mb_block_l && v.mb_armed >= 0.5"
+            },
+            {
+              "hold_n_l": "v.mb_block_l"
+            },
+            {
+              "hold_g_r": "v.mb_block_r && v.mb_armed >= 0.5"
+            },
+            {
+              "hold_n_r": "v.mb_block_r"
+            },
+            {
+              "spyglass": "v.mb_spyglass"
+            },
+            {
+              "eat": "v.mb_eat"
+            }
+          ]
+        },
+        "spyglass": {
+          "animations": [
+            {
+              "mb.spyglass": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "spyglass_end": "!v.mb_spyglass"
+            }
+          ]
+        },
+        "spyglass_end": {
+          "animations": [
+            {
+              "mb.spyglass_end": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_spyglass || q.life_time - v.mb_sh >= 0.6"
+            }
+          ]
+        },
+        "eat": {
+          "animations": [
+            {
+              "mb.eat_arm": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "!v.mb_eat"
+            }
+          ]
+        },
+        "hold_n_l": {
+          "animations": [
+            {
+              "mb.shield_n_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_n_l": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_l || !(v.mb_armed < 0.5)"
+            }
+          ]
+        },
+        "end_n_l": {
+          "animations": [
+            {
+              "mb.shield_end_n_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        },
+        "hold_g_l": {
+          "animations": [
+            {
+              "mb.shield_g_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_g_l": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_l || !(v.mb_armed >= 0.5)"
+            }
+          ]
+        },
+        "end_g_l": {
+          "animations": [
+            {
+              "mb.shield_end_g_l": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        },
+        "hold_n_r": {
+          "animations": [
+            {
+              "mb.shield_n_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_n_r": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_r || !(v.mb_armed < 0.5)"
+            }
+          ]
+        },
+        "end_n_r": {
+          "animations": [
+            {
+              "mb.shield_end_n_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        },
+        "hold_g_r": {
+          "animations": [
+            {
+              "mb.shield_g_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "end_g_r": "!v.mb_block"
+            },
+            {
+              "off": "!v.mb_block_r || !(v.mb_armed >= 0.5)"
+            }
+          ]
+        },
+        "end_g_r": {
+          "animations": [
+            {
+              "mb.shield_end_g_r": "1.0"
+            }
+          ],
+          "on_entry": [ "v.mb_sh = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "v.mb_in_skill || v.mb_skill > 0.0 || v.mb_in_attack"
+            },
+            {
+              "off": "v.mb_block || q.life_time - v.mb_sh >= 0.2917"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

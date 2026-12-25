@@ -1,0 +1,19 @@
+// render controller ของ attachable
+//   (23 ก.ย.) ลบ mb_default / mb_sword_item ของโหมดปิด combat ออกแล้ว (ไม่มีใครใช้)
+//   ห้ามใช้ "arrays" ในไฟล์ RC ของแพ็กนี้ (เกมทิ้ง RC ทั้งไฟล์ = ของหาย)
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    // ไอเทม vanilla ในมือ (attachables/mb_item_*.json ทุกไฟล์ใช้ตัวนี้)
+    //   มุมมองที่ 1 -> geometry.mb_held_item_fp + animation.mb.held_item_fp
+    //   มุมมองที่ 3 -> geometry.mb_held_item    + animation.mb.held_item_tp (ค่าล็อคของผู้ใช้)
+    //   material/texture ลอกจาก controller.render.item_default ของเกม (มีเอฟเฟกต์เอนชานต์)
+    "controller.render.mb_held_item": {
+      "geometry": "q.is_first_person ? Geometry.first_person : Geometry.default",
+      "materials": [
+        { "*": "(variable.is_enchanted ?? 0.0) ? Material.enchanted : Material.default" }
+      ],
+      "textures": [ "Texture.default", "Texture.enchanted" ]
+    }
+  }
+}

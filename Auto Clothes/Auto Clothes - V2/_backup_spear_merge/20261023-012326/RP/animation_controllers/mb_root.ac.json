@@ -1,0 +1,56 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// ตัวห่อชั้นนอก (player.entity.json เรียกตัวนี้ตัวเดียว) — init คั่นไว้เพราะ initial_state ไม่สร้างตัวคุมท่าลูก
+// c.mb_body / c.mb_fx ทำงานในมุมมองที่ 1 ด้วย (ไม่มีอะไรวาด แต่ state ไม่รีเซ็ตตอนสลับมุมมอง และเสียงตี/สกิลยังดัง)
+// ลำดับในลิสต์สำคัญ: เลเยอร์แขน/ขา/เสียง ต้องอยู่หลัง c.mb_body
+//
+// *** EpicFight-Wardrobe (24 ก.ย.) แก้มือ — แพ็กนี้ห้ามรัน build_player.py ทับ (entity/RC มีของผู้ใช้ที่แก้ขวานไว้) ***
+// โหมดหยุดท่า Epic Fight ชั่วคราว: v.mb_ext (= property mb:extanim ที่ BP/scripts/compat.js ตั้ง)
+//   ตอนแอดออนอื่นเล่นท่าทับผู้เล่น (Titan Emote / Player-Revival ท่า CPR / ล้ม) ท่าของเขาคีย์ bone ชื่อ vanilla
+//   (body/head/rightArm/…) ซึ่งเป็น "แม่" ของ bone P* ของ Epic Fight -> ถ้าท่า Epic Fight ยังเล่นอยู่ ท่าจะบวกกันเละ
+//   -> ระหว่างนั้นปิดท่า Epic Fight ทุกชั้น แล้วเปิดตัวคุมท่าของเกม (root) ในมุมมองที่ 3 แทน = ตัวละครขยับแบบผู้เล่นปกติ
+//   c.mb_fx คงไว้ (เสียง/particle เท่านั้น ไม่ขยับ bone)
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_root": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "default": "1.0"
+            }
+          ]
+        },
+        "default": {
+          "animations": [
+            {
+              "root": "v.is_first_person || v.is_paperdoll || (v.mb_ext ?? 0.0)"
+            },
+            {
+              "c.mb_body": "!v.is_paperdoll && !(v.mb_ext ?? 0.0)"
+            },
+            {
+              "c.mb_arm": "!v.is_first_person && !v.is_paperdoll && !(v.mb_ext ?? 0.0)"
+            },
+            {
+              "c.mb_leg": "!v.is_first_person && !v.is_paperdoll && !(v.mb_ext ?? 0.0)"
+            },
+            {
+              "c.mb_fx": "!v.is_paperdoll"
+            },
+            {
+              "mb.head_look": "!v.is_first_person && !v.is_paperdoll && !q.is_sleeping && !(v.mb_ext ?? 0.0)"
+            },
+            {
+              "mb.item_hold": "!v.is_first_person && !v.is_paperdoll && v.mb_gw < 0.5 && !(v.mb_ext ?? 0.0)"
+            },
+            {
+              "mb.swim_pose": "!v.is_first_person && !v.is_paperdoll && !(v.mb_ext ?? 0.0)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

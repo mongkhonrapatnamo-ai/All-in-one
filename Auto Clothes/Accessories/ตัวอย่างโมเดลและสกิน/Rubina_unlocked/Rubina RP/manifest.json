@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rubina RP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "2242c713-dd69-45ce-9ec5-ceca17d52305",
+    "version": [
+      1,
+      0,
+      861
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "da0ee4f8-109d-4a76-b33c-8e55c419ffe3",
+      "version": [
+        1,
+        0,
+        861
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d1558cb4-781e-4bf5-bd3c-fb6174de63fd",
+      "version": [
+        1,
+        0,
+        861
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.autoclothes.model.aw_sh_state_x": {
+      "loop": true,
+      "animation_length": 100000,
+      "anim_time_update": "q.anim_time < 1 ? (q.target_x_rotation + 1000) : (q.anim_time + (q.target_x_rotation + 1000 - q.anim_time) * (q.delta_time > 0 ? (1 - math.pow(0.95, math.min(q.delta_time, 0.1) * 60)) : 0.05))",
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_model_sh_mx = q.anim_time - 1000; return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.model.aw_sh_state_y": {
+      "loop": true,
+      "animation_length": 100000,
+      "anim_time_update": "q.anim_time < 1 ? (q.target_y_rotation + 1000) : (q.anim_time + (q.target_y_rotation + 1000 - q.anim_time) * (q.delta_time > 0 ? (1 - math.pow(0.95, math.min(q.delta_time, 0.1) * 60)) : 0.05))",
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_model_sh_my = q.anim_time - 1000; return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.model.aw_sh_solve": {
+      "loop": true,
+      "animation_length": 100000,
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_model_sh_tx = q.target_x_rotation; v.aw_model_sh_ty = q.target_y_rotation; v.aw_model_sh_ta = 0 - 0.5 * v.aw_model_sh_mx; v.aw_model_sh_tb = 0 - 0.5 * v.aw_model_sh_my; v.aw_model_sh_tc = 0 - 0.075 * v.aw_model_sh_my; v.aw_model_sh_va = 0 - v.aw_model_sh_tx; v.aw_model_sh_vb = 0 - v.aw_model_sh_ty; v.aw_model_sh_sa = math.sin(v.aw_model_sh_va); v.aw_model_sh_ca = math.cos(v.aw_model_sh_va); v.aw_model_sh_sb = math.sin(v.aw_model_sh_vb); v.aw_model_sh_cb = math.cos(v.aw_model_sh_vb); v.aw_model_sh_ta_s = math.sin(v.aw_model_sh_ta); v.aw_model_sh_ta_c = math.cos(v.aw_model_sh_ta); v.aw_model_sh_tb_s = math.sin(v.aw_model_sh_tb); v.aw_model_sh_tb_c = math.cos(v.aw_model_sh_tb); v.aw_model_sh_tc_s = math.sin(v.aw_model_sh_tc); v.aw_model_sh_tc_c = math.cos(v.aw_model_sh_tc); v.aw_model_sh_r00 = v.aw_model_sh_cb; v.aw_model_sh_r01 = v.aw_model_sh_sa * v.aw_model_sh_sb; v.aw_model_sh_r02 = v.aw_model_sh_ca * v.aw_model_sh_sb; v.aw_model_sh_r10 = 0; v.aw_model_sh_r11 = v.aw_model_sh_ca; v.aw_model_sh_r12 = 0 - v.aw_model_sh_sa; v.aw_model_sh_r20 = 0 - v.aw_model_sh_sb; v.aw_model_sh_r21 = v.aw_model_sh_sa * v.aw_model_sh_cb; v.aw_model_sh_r22 = v.aw_model_sh_ca * v.aw_model_sh_cb; v.aw_model_sh_t00 = v.aw_model_sh_tb_c * v.aw_model_sh_tc_c; v.aw_model_sh_t01 = v.aw_model_sh_ta_s * v.aw_model_sh_tb_s * v.aw_model_sh_tc_c - v.aw_model_sh_ta_c * v.aw_model_sh_tc_s; v.aw_model_sh_t02 = v.aw_model_sh_ta_c * v.aw_model_sh_tb_s * v.aw_model_sh_tc_c + v.aw_model_sh_ta_s * v.aw_model_sh_tc_s; v.aw_model_sh_t10 = v.aw_model_sh_tb_c * v.aw_model_sh_tc_s; v.aw_model_sh_t11 = v.aw_model_sh_ta_s * v.aw_model_sh_tb_s * v.aw_model_sh_tc_s + v.aw_model_sh_ta_c * v.aw_model_sh_tc_c; v.aw_model_sh_t12 = v.aw_model_sh_ta_c * v.aw_model_sh_tb_s * v.aw_model_sh_tc_s - v.aw_model_sh_ta_s * v.aw_model_sh_tc_c; v.aw_model_sh_t20 = 0 - v.aw_model_sh_tb_s; v.aw_model_sh_t21 = v.aw_model_sh_ta_s * v.aw_model_sh_tb_c; v.aw_model_sh_t22 = v.aw_model_sh_ta_c * v.aw_model_sh_tb_c; v.aw_model_sh_d00 = v.aw_model_sh_r00 * v.aw_model_sh_t00 + v.aw_model_sh_r10 * v.aw_model_sh_t10 + v.aw_model_sh_r20 * v.aw_model_sh_t20; v.aw_model_sh_d10 = v.aw_model_sh_r01 * v.aw_model_sh_t00 + v.aw_model_sh_r11 * v.aw_model_sh_t10 + v.aw_model_sh_r21 * v.aw_model_sh_t20; v.aw_model_sh_d20 = v.aw_model_sh_r02 * v.aw_model_sh_t00 + v.aw_model_sh_r12 * v.aw_model_sh_t10 + v.aw_model_sh_r22 * v.aw_model_sh_t20; v.aw_model_sh_d21 = v.aw_model_sh_r02 * v.aw_model_sh_t01 + v.aw_model_sh_r12 * v.aw_model_sh_t11 + v.aw_model_sh_r22 * v.aw_model_sh_t21; v.aw_model_sh_d22 = v.aw_model_sh_r02 * v.aw_model_sh_t02 + v.aw_model_sh_r12 * v.aw_model_sh_t12 + v.aw_model_sh_r22 * v.aw_model_sh_t22; v.aw_model_sh_g = (q.is_swimming || q.is_gliding || q.is_sleeping) ? 0 : 1; v.aw_model_sh_ox = v.aw_model_sh_g * math.atan2(v.aw_model_sh_d21, v.aw_model_sh_d22); v.aw_model_sh_oy = v.aw_model_sh_g * math.atan2(0 - v.aw_model_sh_d20, math.sqrt(v.aw_model_sh_d00 * v.aw_model_sh_d00 + v.aw_model_sh_d10 * v.aw_model_sh_d10)); v.aw_model_sh_oz = v.aw_model_sh_g * math.atan2(v.aw_model_sh_d10, v.aw_model_sh_d00); return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.model.aw_sh_head": {
+      "loop": true,
+      "animation_length": 100000,
+      "bones": {
+        "head": {
+          "rotation": [
+            "0 - v.aw_model_sh_ox",
+            "0 - v.aw_model_sh_oy",
+            "v.aw_model_sh_oz"
+          ]
+        }
+      }
+    }
+  }
+}

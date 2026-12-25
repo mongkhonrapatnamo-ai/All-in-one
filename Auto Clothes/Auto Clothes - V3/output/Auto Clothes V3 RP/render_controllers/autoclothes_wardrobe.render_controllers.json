@@ -1,0 +1,551 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.autoclothes.wd_skin_first_person": {
+      "geometry": "Array.g[q.property('autoclothes:wd_skin')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.aw_bl_skin ? Array.tb[q.property('autoclothes:wd_skin')] : Array.t[q.property('autoclothes:wd_skin')]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        }
+      ],
+      "arrays": {
+        "geometries": {
+          "Array.g": [
+            "Geometry.aw_empty",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic"
+          ]
+        },
+        "textures": {
+          "Array.t": [
+            "Texture.aw_empty",
+            "Texture.wd_skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e",
+            "Texture.wd_skin_d7a1c9e9b9b01969",
+            "Texture.wd_skin_3_1_2",
+            "Texture.wd_skin_2",
+            "Texture.wd_skin_240_20260116220456_1_1_1_1",
+            "Texture.wd_skin_5590b29dcce6fc8ch",
+            "Texture.wd_skin_cherry",
+            "Texture.wd_skin_1000069639_3",
+            "Texture.wd_skin_bl_2",
+            "Texture.wd_skin_img_7778",
+            "Texture.wd_skin_googrr2",
+            "Texture.wd_skin_skin_5njr",
+            "Texture.wd_skin_image_1_2",
+            "Texture.wd_skin_1000061068_1",
+            "Texture.wd_skin_pp",
+            "Texture.wd_skin_img_9797",
+            "Texture.wd_skin_266_20260420023304",
+            "Texture.wd_skin_1000003808_removebg_preview",
+            "Texture.wd_skin_napaporn",
+            "Texture.wd_skin_image"
+          ],
+          "Array.tb": [
+            "Texture.aw_empty",
+            "Texture.wd_skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e",
+            "Texture.wd_skin_d7a1c9e9b9b01969",
+            "Texture.wd_skin_3_1_2",
+            "Texture.wd_skin_2",
+            "Texture.wd_skin_240_20260116220456_1_1_1_1",
+            "Texture.wd_skin_5590b29dcce6fc8ch",
+            "Texture.wd_skin_cherry",
+            "Texture.wd_skin_1000069639_3",
+            "Texture.wd_skin_bl_2",
+            "Texture.wd_skin_img_7778",
+            "Texture.wd_skin_googrr2",
+            "Texture.wd_skin_skin_5njr",
+            "Texture.wd_skin_image_1_2",
+            "Texture.wd_skin_1000061068_1",
+            "Texture.wd_skin_pp",
+            "Texture.wd_skin_img_9797",
+            "Texture.wd_skin_266_20260420023304",
+            "Texture.wd_skin_1000003808_removebg_preview",
+            "Texture.wd_skin_napaporn",
+            "Texture.wd_skin_image"
+          ]
+        }
+      }
+    },
+    "controller.render.autoclothes.wd_skin_third_person": {
+      "geometry": "Array.g[q.property('autoclothes:wd_skin')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.aw_bl_skin ? Array.tb[q.property('autoclothes:wd_skin')] : Array.t[q.property('autoclothes:wd_skin')]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "head": "!(((q.equipped_item_any_tag('slot.armor.head', 'autoclothes:hide_head')) || (q.is_alive && q.property('autoclothes:fw_head') == 1)) || (q.is_alive && q.property('autoclothes:wd_head') == 3 || q.is_alive && q.property('autoclothes:wd_head') == 5 || q.is_alive && q.property('autoclothes:wd_head') == 6 || q.is_alive && q.property('autoclothes:wd_head') == 19 || q.is_alive && q.property('autoclothes:wd_head') == 20 || q.is_alive && q.property('autoclothes:wd_head') == 21 || q.is_alive && q.property('autoclothes:wd_head') == 22 || q.is_alive && q.property('autoclothes:wd_head') == 24 || q.is_alive && q.property('autoclothes:wd_head') == 25 || q.is_alive && q.property('autoclothes:wd_head') == 26 || q.is_alive && q.property('autoclothes:wd_head') == 27 || q.is_alive && q.property('autoclothes:wd_head') == 30 || q.is_alive && q.property('autoclothes:wd_head') == 43 || q.is_alive && q.property('autoclothes:wd_head') == 47 || q.is_alive && q.property('autoclothes:wd_head') == 48 || q.is_alive && q.property('autoclothes:wd_head') == 49 || q.is_alive && q.property('autoclothes:wd_head') == 51 || q.is_alive && q.property('autoclothes:wd_head') == 53))"
+        },
+        {
+          "hat": "!(((q.equipped_item_any_tag('slot.armor.head', 'autoclothes:hide_head')) || (q.is_alive && q.property('autoclothes:fw_head') == 1)) || (q.is_alive && q.property('autoclothes:wd_head') == 3 || q.is_alive && q.property('autoclothes:wd_head') == 5 || q.is_alive && q.property('autoclothes:wd_head') == 6 || q.is_alive && q.property('autoclothes:wd_head') == 19 || q.is_alive && q.property('autoclothes:wd_head') == 20 || q.is_alive && q.property('autoclothes:wd_head') == 21 || q.is_alive && q.property('autoclothes:wd_head') == 22 || q.is_alive && q.property('autoclothes:wd_head') == 24 || q.is_alive && q.property('autoclothes:wd_head') == 25 || q.is_alive && q.property('autoclothes:wd_head') == 26 || q.is_alive && q.property('autoclothes:wd_head') == 27 || q.is_alive && q.property('autoclothes:wd_head') == 30 || q.is_alive && q.property('autoclothes:wd_head') == 43 || q.is_alive && q.property('autoclothes:wd_head') == 47 || q.is_alive && q.property('autoclothes:wd_head') == 48 || q.is_alive && q.property('autoclothes:wd_head') == 49 || q.is_alive && q.property('autoclothes:wd_head') == 51 || q.is_alive && q.property('autoclothes:wd_head') == 53))"
+        },
+        {
+          "helmet": "!(((q.equipped_item_any_tag('slot.armor.head', 'autoclothes:hide_head')) || (q.is_alive && q.property('autoclothes:fw_head') == 1)) || (q.is_alive && q.property('autoclothes:wd_head') == 3 || q.is_alive && q.property('autoclothes:wd_head') == 5 || q.is_alive && q.property('autoclothes:wd_head') == 6 || q.is_alive && q.property('autoclothes:wd_head') == 19 || q.is_alive && q.property('autoclothes:wd_head') == 20 || q.is_alive && q.property('autoclothes:wd_head') == 21 || q.is_alive && q.property('autoclothes:wd_head') == 22 || q.is_alive && q.property('autoclothes:wd_head') == 24 || q.is_alive && q.property('autoclothes:wd_head') == 25 || q.is_alive && q.property('autoclothes:wd_head') == 26 || q.is_alive && q.property('autoclothes:wd_head') == 27 || q.is_alive && q.property('autoclothes:wd_head') == 30 || q.is_alive && q.property('autoclothes:wd_head') == 43 || q.is_alive && q.property('autoclothes:wd_head') == 47 || q.is_alive && q.property('autoclothes:wd_head') == 48 || q.is_alive && q.property('autoclothes:wd_head') == 49 || q.is_alive && q.property('autoclothes:wd_head') == 51 || q.is_alive && q.property('autoclothes:wd_head') == 53))"
+        }
+      ],
+      "arrays": {
+        "geometries": {
+          "Array.g": [
+            "Geometry.aw_empty",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic",
+            "Geometry.aw_skin_classic"
+          ]
+        },
+        "textures": {
+          "Array.t": [
+            "Texture.aw_empty",
+            "Texture.wd_skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e",
+            "Texture.wd_skin_d7a1c9e9b9b01969",
+            "Texture.wd_skin_3_1_2",
+            "Texture.wd_skin_2",
+            "Texture.wd_skin_240_20260116220456_1_1_1_1",
+            "Texture.wd_skin_5590b29dcce6fc8ch",
+            "Texture.wd_skin_cherry",
+            "Texture.wd_skin_1000069639_3",
+            "Texture.wd_skin_bl_2",
+            "Texture.wd_skin_img_7778",
+            "Texture.wd_skin_googrr2",
+            "Texture.wd_skin_skin_5njr",
+            "Texture.wd_skin_image_1_2",
+            "Texture.wd_skin_1000061068_1",
+            "Texture.wd_skin_pp",
+            "Texture.wd_skin_img_9797",
+            "Texture.wd_skin_266_20260420023304",
+            "Texture.wd_skin_1000003808_removebg_preview",
+            "Texture.wd_skin_napaporn",
+            "Texture.wd_skin_image"
+          ],
+          "Array.tb": [
+            "Texture.aw_empty",
+            "Texture.wd_skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e",
+            "Texture.wd_skin_d7a1c9e9b9b01969",
+            "Texture.wd_skin_3_1_2",
+            "Texture.wd_skin_2",
+            "Texture.wd_skin_240_20260116220456_1_1_1_1",
+            "Texture.wd_skin_5590b29dcce6fc8ch",
+            "Texture.wd_skin_cherry",
+            "Texture.wd_skin_1000069639_3",
+            "Texture.wd_skin_bl_2",
+            "Texture.wd_skin_img_7778",
+            "Texture.wd_skin_googrr2",
+            "Texture.wd_skin_skin_5njr",
+            "Texture.wd_skin_image_1_2",
+            "Texture.wd_skin_1000061068_1",
+            "Texture.wd_skin_pp",
+            "Texture.wd_skin_img_9797",
+            "Texture.wd_skin_266_20260420023304",
+            "Texture.wd_skin_1000003808_removebg_preview",
+            "Texture.wd_skin_napaporn",
+            "Texture.wd_skin_image"
+          ]
+        }
+      }
+    },
+    "controller.render.autoclothes.wd_head": {
+      "arrays": {
+        "geometries": {
+          "Array.g": [
+            "Geometry.aw_empty",
+            "Geometry.wd_head_model_40__1",
+            "Geometry.wd_head_model_40__2",
+            "Geometry.wd_head_model_14",
+            "Geometry.wd_head_model",
+            "Geometry.wd_head_anastasia_h1",
+            "Geometry.wd_head_anastasia_h2",
+            "Geometry.wd_head_model_geo_15",
+            "Geometry.wd_head_model_10_6",
+            "Geometry.wd_head_model_geo_3",
+            "Geometry.wd_head",
+            "Geometry.wd_head_godfxther_2",
+            "Geometry.wd_head_eltonn_1",
+            "Geometry.wd_head_eltonn_2",
+            "Geometry.wd_head_model_8",
+            "Geometry.wd_head_model_2",
+            "Geometry.wd_head_model_3",
+            "Geometry.wd_head_ijud1wa_kl_kloy_body1_2",
+            "Geometry.wd_head_kl_kloy_head",
+            "Geometry.wd_head_shin168",
+            "Geometry.wd_head_shin888",
+            "Geometry.wd_head_model_58_1",
+            "Geometry.wd_head_model_5",
+            "Geometry.wd_head_model_1",
+            "Geometry.wd_head_model_3_2",
+            "Geometry.wd_head_minamir",
+            "Geometry.wd_head_model_4",
+            "Geometry.wd_head_hunmodel_3",
+            "Geometry.wd_head_model_1_2",
+            "Geometry.wd_head_model_2_2",
+            "Geometry.wd_head_model_2026_07_19t092701_014",
+            "Geometry.wd_head_018",
+            "Geometry.wd_head_celestia",
+            "Geometry.wd_head_model_geo_6",
+            "Geometry.wd_head_eltonn_1_2",
+            "Geometry.wd_head_eltonn_2_2",
+            "Geometry.wd_head_model_geo_11",
+            "Geometry.wd_head_model_6",
+            "Geometry.wd_head_2",
+            "Geometry.wd_head_model2",
+            "Geometry.wd_head_remyth",
+            "Geometry.wd_head_model_7",
+            "Geometry.wd_head_matthias_voorhees",
+            "Geometry.wd_head_3",
+            "Geometry.wd_head_model_1_3",
+            "Geometry.wd_head_model_2_3",
+            "Geometry.wd_head_model_9",
+            "Geometry.wd_head_meili_02",
+            "Geometry.wd_head_model_10",
+            "Geometry.wd_head_model_2_4",
+            "Geometry.wd_head__1",
+            "Geometry.wd_head_model_p1",
+            "Geometry.wd_head_ttt120147",
+            "Geometry.wd_head_model_6_2",
+            "Geometry.wd_head_zmaddies",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty",
+            "Geometry.aw_empty"
+          ]
+        },
+        "textures": {
+          "Array.t": [
+            "Texture.aw_empty",
+            "Texture.wd_head_model_40__1",
+            "Texture.wd_head_model_40__2",
+            "Texture.wd_head_model_14",
+            "Texture.wd_head_model",
+            "Texture.wd_head_anastasia_h1",
+            "Texture.wd_head_anastasia_h2",
+            "Texture.wd_head_model_geo_15",
+            "Texture.wd_head_model_10_6",
+            "Texture.wd_head_model_geo_3",
+            "Texture.wd_head",
+            "Texture.wd_head_godfxther_2",
+            "Texture.wd_head_eltonn_1",
+            "Texture.wd_head_eltonn_2",
+            "Texture.wd_head_model_8",
+            "Texture.wd_head_model_2",
+            "Texture.wd_head_model_3",
+            "Texture.wd_head_ijud1wa_kl_kloy_body1_2",
+            "Texture.wd_head_kl_kloy_head",
+            "Texture.wd_head_shin168",
+            "Texture.wd_head_shin888",
+            "Texture.wd_head_model_58_1",
+            "Texture.wd_head_model_5",
+            "Texture.wd_head_model_1",
+            "Texture.wd_head_model_3_2",
+            "Texture.wd_head_minamir",
+            "Texture.wd_head_model_4",
+            "Texture.wd_head_hunmodel_3",
+            "Texture.wd_head_model_1_2",
+            "Texture.wd_head_model_2_2",
+            "Texture.wd_head_model_2026_07_19t092701_014",
+            "Texture.wd_head_018",
+            "Texture.wd_head_celestia",
+            "Texture.wd_head_model_geo_6",
+            "Texture.wd_head_eltonn_1_2",
+            "Texture.wd_head_eltonn_2_2",
+            "Texture.wd_head_model_geo_11",
+            "Texture.wd_head_model_6",
+            "Texture.wd_head_2",
+            "Texture.wd_head_model2",
+            "Texture.wd_head_remyth",
+            "Texture.wd_head_model_7",
+            "Texture.wd_head_matthias_voorhees",
+            "Texture.wd_head_3",
+            "Texture.wd_head_model_1_3",
+            "Texture.wd_head_model_2_3",
+            "Texture.wd_head_model_9",
+            "Texture.wd_head_meili_02",
+            "Texture.wd_head_model_10",
+            "Texture.wd_head_model_2_4",
+            "Texture.wd_head__1",
+            "Texture.wd_head_model_p1",
+            "Texture.wd_head_ttt120147",
+            "Texture.wd_head_model_6_2",
+            "Texture.wd_head_zmaddies",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty"
+          ],
+          "Array.tb": [
+            "Texture.aw_empty",
+            "Texture.wd_head_model_40__1",
+            "Texture.wd_head_model_40__2",
+            "Texture.wd_head_model_14",
+            "Texture.wd_head_model",
+            "Texture.wd_head_anastasia_h1",
+            "Texture.wd_head_anastasia_h2",
+            "Texture.wd_head_model_geo_15",
+            "Texture.wd_head_model_10_6",
+            "Texture.wd_head_model_geo_3",
+            "Texture.wd_head",
+            "Texture.wd_head_godfxther_2",
+            "Texture.wd_head_eltonn_1",
+            "Texture.wd_head_eltonn_2",
+            "Texture.wd_head_model_8",
+            "Texture.wd_head_model_2",
+            "Texture.wd_head_model_3",
+            "Texture.wd_head_ijud1wa_kl_kloy_body1_2",
+            "Texture.wd_head_kl_kloy_head",
+            "Texture.wd_head_shin168",
+            "Texture.wd_head_shin888",
+            "Texture.wd_head_model_58_1",
+            "Texture.wd_head_model_5",
+            "Texture.wd_head_model_1",
+            "Texture.wd_head_model_3_2",
+            "Texture.wd_head_minamir",
+            "Texture.wd_head_model_4",
+            "Texture.wd_head_hunmodel_3",
+            "Texture.wd_head_model_1_2",
+            "Texture.wd_head_model_2_2",
+            "Texture.wd_head_model_2026_07_19t092701_014",
+            "Texture.wd_head_018",
+            "Texture.wd_head_celestia",
+            "Texture.wd_head_model_geo_6",
+            "Texture.wd_head_eltonn_1_2",
+            "Texture.wd_head_eltonn_2_2",
+            "Texture.wd_head_model_geo_11",
+            "Texture.wd_head_model_6",
+            "Texture.wd_head_2",
+            "Texture.wd_head_model2",
+            "Texture.wd_head_remyth",
+            "Texture.wd_head_model_7",
+            "Texture.wd_head_matthias_voorhees",
+            "Texture.wd_head_3",
+            "Texture.wd_head_model_1_3",
+            "Texture.wd_head_model_2_3",
+            "Texture.wd_head_model_9",
+            "Texture.wd_head_meili_02",
+            "Texture.wd_head_model_10",
+            "Texture.wd_head_model_2_4",
+            "Texture.wd_head__1",
+            "Texture.wd_head_model_p1",
+            "Texture.wd_head_ttt120147",
+            "Texture.wd_head_model_6_2",
+            "Texture.wd_head_zmaddies",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty",
+            "Texture.aw_empty"
+          ]
+        }
+      },
+      "geometry": "Array.g[q.property('autoclothes:wd_head')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.aw_bl_head ? Array.tb[q.property('autoclothes:wd_head')] : Array.t[q.property('autoclothes:wd_head')]"
+      ]
+    },
+    "controller.render.autoclothes.aw_wsk_head_ijud1wa_kl_kloy_body1_2_chest": {
+      "arrays": {
+        "textures": {
+          "Array.ar": [
+            "Texture.default",
+            "Texture.aw_ar_cloth_1",
+            "Texture.aw_ar_chain_1",
+            "Texture.aw_ar_iron_1",
+            "Texture.aw_ar_gold_1",
+            "Texture.aw_ar_diamond_1",
+            "Texture.aw_ar_netherite_1",
+            "Texture.aw_ar_copper_1"
+          ],
+          "Array.ps": [
+            "Texture.default",
+            "Texture.wd_skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e",
+            "Texture.wd_skin_d7a1c9e9b9b01969",
+            "Texture.wd_skin_3_1_2",
+            "Texture.wd_skin_2",
+            "Texture.wd_skin_240_20260116220456_1_1_1_1",
+            "Texture.wd_skin_5590b29dcce6fc8ch",
+            "Texture.wd_skin_cherry",
+            "Texture.wd_skin_1000069639_3",
+            "Texture.wd_skin_bl_2",
+            "Texture.wd_skin_img_7778",
+            "Texture.wd_skin_googrr2",
+            "Texture.wd_skin_skin_5njr",
+            "Texture.wd_skin_image_1_2",
+            "Texture.wd_skin_1000061068_1",
+            "Texture.wd_skin_pp",
+            "Texture.wd_skin_img_9797",
+            "Texture.wd_skin_266_20260420023304",
+            "Texture.wd_skin_1000003808_removebg_preview",
+            "Texture.wd_skin_napaporn",
+            "Texture.wd_skin_image"
+          ]
+        }
+      },
+      "geometry": "v.aw_ar_chest > 0 ? Geometry.aw_wsk_head_ijud1wa_kl_kloy_body1_2_chest_a : Geometry.aw_wsk_head_ijud1wa_kl_kloy_body1_2_chest",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.aw_ar_chest > 0 ? Array.ar[v.aw_ar_chest] : Array.ps[q.property('autoclothes:wd_skin')]"
+      ],
+      "color": {
+        "r": "(v.aw_ar_chest == 1) ? 0.627 : 1.0",
+        "g": "(v.aw_ar_chest == 1) ? 0.396 : 1.0",
+        "b": "(v.aw_ar_chest == 1) ? 0.251 : 1.0",
+        "a": 1.0
+      }
+    },
+    "controller.render.autoclothes.fw_free_hat": {
+      "geometry": "Geometry.fw_free_hat",
+      "textures": [
+        "Texture.fw_free_hat"
+      ],
+      "materials": [
+        {
+          "*": "Material.aw_fw_alpha"
+        }
+      ]
+    }
+  }
+}

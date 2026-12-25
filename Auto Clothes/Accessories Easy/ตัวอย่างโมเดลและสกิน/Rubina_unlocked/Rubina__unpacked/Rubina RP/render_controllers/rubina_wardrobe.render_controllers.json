@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.rubina.aw_sk_gg_chest": {
+      "arrays": {
+        "textures": {
+          "Array.ar": [
+            "Texture.default",
+            "Texture.aw_ar_cloth_1",
+            "Texture.aw_ar_chain_1",
+            "Texture.aw_ar_iron_1",
+            "Texture.aw_ar_gold_1",
+            "Texture.aw_ar_diamond_1",
+            "Texture.aw_ar_netherite_1",
+            "Texture.aw_ar_copper_1"
+          ]
+        }
+      },
+      "geometry": "v.aw_ar_chest > 0 ? Geometry.aw_sk_gg_chest_a : Geometry.aw_sk_gg_chest",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.aw_ar_chest > 0 ? Array.ar[v.aw_ar_chest] : Texture.default"
+      ],
+      "color": {
+        "r": "(v.aw_ar_chest == 1) ? 0.627 : 1.0",
+        "g": "(v.aw_ar_chest == 1) ? 0.396 : 1.0",
+        "b": "(v.aw_ar_chest == 1) ? 0.251 : 1.0",
+        "a": 1.0
+      }
+    }
+  }
+}

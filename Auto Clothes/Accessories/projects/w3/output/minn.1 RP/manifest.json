@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "minn.1 RP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "443e949b-bca7-4c4b-a3c8-13e69bce376e",
+    "version": [
+      1,
+      0,
+      27
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a5bfd692-c23c-4e0d-adb3-ea2393669c20",
+      "version": [
+        1,
+        0,
+        27
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0469423d-e652-44ab-a0b6-2f0017f0c25e",
+      "version": [
+        1,
+        0,
+        27
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

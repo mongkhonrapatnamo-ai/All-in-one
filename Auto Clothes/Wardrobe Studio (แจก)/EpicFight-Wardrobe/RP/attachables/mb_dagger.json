@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      // identifier ต้องตรงกับ id ของไอเทมใน BP/items/ เป๊ะ ๆ
+      // (15 ก.ย. เคยเขียน "mb:katana" ทั้งที่ไอเทมชื่อ mb:onimaru_kunitsuna -> โมเดลดาบยาวไม่ขึ้นเลย)
+      "identifier": "mb:dagger",
+      // เฉพาะตอนผู้เล่นถือ (ม็อบ/ไอเทมที่ถูกขว้างไม่มีตัวแปร Epic Fight -> log error รัว)
+      "item": { "mb:dagger": "query.owner_identifier == 'minecraft:player'" },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/dagger-epicfight",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        // (19 ก.ย.) geometry.mb_dagger_attach = dagger-epicfight.geo.json (EF4) ที่ tools/build_attach_geo.py แก้ binding ให้
+        //   (23 ก.ย.) ชุด "เก็บ" ตอนใส่มือซ้าย (dagger-offhand) เกาะ PBody1 ตามคำสั่ง (ขวานยังเกาะ PBody2)
+        "default": "geometry.mb_dagger_attach"
+      },
+      // ===================== ท่าถือ (แพตเทิร์น SYLVANIS AXE) =====================
+      //  ไม่มี animation controller / ไม่มีท่าสกิล — เลือกคลิปตรง ๆ จาก 2 อย่าง
+      //     c.item_slot        'main_hand' = มือหลัก -> ชุดในมือ / อื่น ๆ = มือซ้าย -> ชุดสะพายหลัง
+      //     c.is_first_person  มุมมองที่ 1 / ที่ 3
+      //  คลิป f_*/t_* เป็นของผู้ใช้ (Blockbench export ทับได้เลย)
+      //  คลิป mb.* สร้างโดย tools/build_attach_geo.py (animations/mb_weapon_holds.animation.json)
+      //     off_hide = ซ่อน "ชุดในมือ" ทีละกระดูกตอนอาวุธอยู่มือซ้าย
+      //        เพราะชิ้นที่เกาะ leftArm/body ถูกยกขึ้นเป็นกระดูกรากแล้ว ไม่ได้เป็นลูกของ dagger-main
+      //     fp_hide = ซ่อนชุดสะพายหลังในมุมมองที่ 1 (PBody2 ไม่มีในมุมมอง 1 จะลอยผิดที่)
+      "animations": {
+        "f_off": "animation.dagger-epicfight.dagger-f-off-hand",
+        "off_hide": "animation.mb.dagger_off_hide",
+        "invis": "animation.mb.dagger_invis",
+        "fp_hide": "animation.mb.dagger_fp_hide"
+      },
+      "scripts": {
+        "animate": [
+          // (17 ก.ย.) ชุดในมือไม่วาดจาก attachable แล้ว — ตัวละครวาด geometry.mb_player_dagger เอง (มุมมอง 3; มุมมอง 1 ปิดตามคำสั่ง 17 ก.ย.)
+          { "f_off": "c.is_first_person && c.item_slot != 'main_hand'" },
+          // (17 ก.ย.) ผู้ใช้ลบคลิป dagger-t-off-hand ออกจากไฟล์ — ไม่ต้องมี: ชุดสะพายหลัง (dagger-offhand) โชว์เป็นค่าเริ่มต้นอยู่แล้ว
+          //  ส่วนชุดในมือถูก off_hide ซ่อนให้ตอนอยู่มือซ้าย
+          { "off_hide": "c.item_slot != 'main_hand'" },
+          { "invis": "q.is_invisible || c.item_slot == 'main_hand'" },
+          { "fp_hide": "c.is_first_person" }
+        ]
+      },
+      "render_controllers": [ "controller.render.mb_weapon" ]
+    }
+  }
+}

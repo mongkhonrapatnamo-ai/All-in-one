@@ -1,0 +1,38 @@
+// สร้างโดย tools/build_weapons5.py — ซ่อนอาวุธชุด 8 ต.ค. ตอนถือมือหลัก / มุมมองที่ 1 / ล่องหน
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mb.reigirisu_invis": {
+      "loop": true,
+      "bones": {
+        "reigirisu-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.guitar_invis": {
+      "loop": true,
+      "bones": {
+        "guitar-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.shield_invis": {
+      "loop": true,
+      "bones": {
+        "shield-offhand": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.mb.lance_invis": {
+      "loop": true,
+      "bones": {
+        "lance-offhand": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+	"format_version": "1.16.0",
+	"minecraft:geometry": [
+		{
+			"//": "ทับ geometry.mob_head / geometry.player_head ของเกม",
+			"//1": "ของเดิม bone ชื่อ head เฉย ๆ ไม่ระบุ binding -> เอนจินไปหา bone จากโครง vanilla",
+			"//2": "ซึ่งในโหมด combat ไม่ถูกวาดและไม่มีอนิเมชั่นหมุนหัวเลย (เราปิด root ของ vanilla ไว้)",
+			"//3": "= หัวที่สวมหันตามลำตัวอย่างเดียว ไม่ตามหัว (ผู้ใช้เจอ 13 ก.ย.)",
+			"//4": "ใส่ binding ชี้ชื่อ bone ตรง ๆ -> ผูกกับ bone head ของโมเดลที่กำลังวาดจริง",
+			"//5": "ซึ่งของเราอยู่ใต้ PHead = หมุนตามหัว (แพตเทิร์นเดียวกับ mb_held_item ที่ใช้ได้แล้ว)",
+			"//6": "ลบไฟล์นี้ = กลับไปใช้ของเกม 100%",
+			"description": {
+				"identifier": "geometry.mob_head",
+				"texture_width": 64,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "head",
+					"pivot": [0, 24, 0],
+					"binding": "'head'",
+					"cubes": [
+						{ "origin": [-4, 24, -4], "size": [8, 8, 8], "uv": [0, 0] }
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.player_head",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "head",
+					"pivot": [0, 24, 0],
+					"binding": "'head'",
+					"cubes": [
+						{ "origin": [-4, 24, -4], "size": [8, 8, 8], "uv": [0, 0] }
+					]
+				}
+			]
+		}
+	]
+}

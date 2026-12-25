@@ -1,0 +1,153 @@
+import { world, system, EquipmentSlot } from "@minecraft/server";
+import { V, ahead, enemiesAround, hit, pushOut, fx, mv } from "./util";
+import { isCasting } from "./core";
+
+/**
+ * ตัวนับคอมโบฝั่ง server (18 ก.ย. ค่ำ) — ไว้ให้ "ไม้ที่ 3 ของขวาน" ทำดาเมจเป็นหมู่ + กระเด็นตอนฟาดถึงพื้น
+ *   (2 ต.ค.) + ไม้ที่ 3 ของหอก Dark Spear = แทงพุ่ง: เส้นยาวล้อมรอบแขน + ดาเมจกล่องหน้าตัว
+ *
+ * ฝั่ง RP รู้ว่ากำลังตีไม้ไหน (state attack_1..3) แต่ส่งมาบอก server ไม่ได้
+ * -> นับซ้ำที่นี่ด้วยกติกาเดียวกับ mb_player_body.ac.json:
+ *   - คลิก = สัญญาณจาก controller.animation.mb_swing (BP/animation_controllers/mb_input.ac.json) ติด tag mbs_swing
+ *   - ไม้ถัดไปเริ่มได้ตั้งแต่ skip ของไม้ปัจจุบัน (attack_timing.json) คลิกก่อนหน้านั้น = รอถึงจุด skip
+ *   - หลังไม้จบ ยังต่อได้ภายใน (ท่าเก็บท่าของไม้นั้น + window) — เกินนั้น = เริ่มไม้ 1 ใหม่
+ *   - ใช้สกิล / เปลี่ยนไอเทม = นับใหม่
+ *   - (23 ก.ย.) โดนตี "ไม่" นับใหม่แล้ว: ฝั่ง RP ท่าตี (ลำดับ 2) ไม่ถูกท่าโดนตี (ลำดับ 3) ขัด
+ *     และท่าเก็บท่า (End) เล่นจนจบเสมอ (v.mb_end_skip_move = 0) -> หน้าต่างต่อคอมโบตรงกันทั้งสองฝั่ง
+ * ⚠ เป็นการนับ "ซ้ำ" ไม่ใช่สัญญาณจริง — ถ้าเน็ตหน่วงมาก อาจเหลื่อมกับท่าได้ 1 ไม้
+ *
+ * ปุ่มปรับอยู่ใน COMBO ข้างล่าง — ความยาวคลิปต้องตรงกับที่ `python tools/build_player.py` พิมพ์ออกมา
+ * (ตัวนั้นอ่านจากไฟล์อนิเมชั่นจริง) / cut, window ต้องตรงกับ KNOBS mb_combo_cut, mb_combo_window ในไฟล์เดียวกัน
+ */
+const COMBO = {
+    "mb:axe": {
+        len: [0.8, 0.3, 0.9],       // ความยาวคลิปตีไม้ 1/2/3 (Normal-Attack-Axe-1..3)
+        lenE: [0.4, 0.3, 0.2917],   // ท่าเก็บท่าไม้ 1/2/3 (Normal-Attack-Axe-End-1..3)
+        skip: [0.4, 0.15, 0.45],        // กดตีซ้ำตัดเข้าไม้ถัดไปได้ตั้งแต่วินาทีที่เท่าไรของไม้ 1/2/3 (attack_timing.json)
+        window: 0.3,                // v.mb_combo_window = ต่อคอมโบได้อีกกี่วิหลังท่าเก็บท่าจบ
+        // ---- ไม้ 3 ฟาดถึงพื้น ----
+        slam: {
+            hit: 3,
+            at: 0.85,           // วินาทีในคลิปไม้ 3 ที่ฟาดถึงพื้น (particle อยู่ 0.875, คลิปยาว 0.9)
+            damage: 5,          // "โดนดาเมจสัก 5"
+            knock: 0.45,        // "กระเด็นเล็กน้อย" (แรงแนวราบ)
+            knockUp: 0.25,
+            ahead: 1.5,         // จุดศูนย์กลางอยู่หน้าตัวกี่บล็อก (= locator mb_axe_ground)
+            radius: 2.5,
+        },
+    },
+    // (2 ต.ค.) Dark Spear — ตัวเลขชุดบน (len/lenE/skip) มาจาก attack_timing.json แถว "หอก" (apply_attack_timing.py เขียนให้)
+    "mb:dark_spear": {
+        len: [0.5, 0.5, 1.1],       // ความยาวคลิปตีไม้ 1/2/3 (Normal-Attack-Spear-1..3)
+        lenE: [0.2, 0.3, 0.4],      // ท่าเก็บท่าไม้ 1/2/3 (Normal-Attack-Spear-End-1..3)
+        skip: [0.25, 0.25, 0.4],        // กดตีซ้ำตัดเข้าไม้ถัดไปได้ตั้งแต่วินาทีที่เท่าไรของไม้ 1/2/3 (attack_timing.json)
+        window: 0.3,                // v.mb_combo_window
+        // ---- ไม้ 3 แทงพุ่ง (ผู้ใช้: "ระยะไปข้างหน้า 3 บล็อค รอบๆ ด้านละ 1 บล็อค ดาเมจ 10") ----
+        //   เอฟเฟกต์: เส้นยาวลาย bolt_beam ล้อมรอบแขน/ด้ามหอก พุ่งไปข้างหน้า (mb:spear_thrust_lines ยาว 3 กว้าง 0.5)
+        //   (2 ต.ค.) เดิมเป็นวงแหวนลม — ผู้ใช้สั่งเปลี่ยนเป็นเส้น "ให้ particle ยาว 3 กว้างแค่ 0.5 เพื่อให้มันเป็นเส้นยาวๆ"
+        thrust: {
+            hit: 3,
+            linesAt: 0.85,      // คลิป Normal-Attack-Spear-3: 0.8 ง้าง -> 0.9 แทงสุด (ค้างถึง 1.1) — เส้นออกกลางจังหวะพุ่ง
+            linesY: 1.33,       // ความสูงด้ามหอกตอนแทง (21 px) = แกนกลางของวงเส้น
+            at: 0.9,            // แทงสุด = ดาเมจ
+            damage: 10,
+            reach: 3,
+            halfWidth: 1,
+        },
+    },
+};
+
+const state = new Map();   // playerId -> { item, hit, start (tick), len, slamTick }
+
+function reset(id) { state.delete(id); }
+
+function onSwing(player, cfg, now) {
+    const st = state.get(player.id);
+    let hit = 1, start = now;
+    if (st && st.item === cfg) {
+        const half = st.start + Math.round(cfg.skip[st.hit - 1] * 20);
+        const end = st.start + Math.round(st.len * 20);
+        const deadline = end + Math.round((cfg.lenE[st.hit - 1] + cfg.window) * 20);
+        if (now <= deadline) {
+            hit = st.hit >= cfg.len.length ? 1 : st.hit + 1;
+            start = Math.max(now, half);   // คลิกก่อนจุด skip = ไม้ถัดไปเริ่มที่จุด skip พอดี
+        }
+    }
+    const next = { item: cfg, hit, start, len: cfg.len[hit - 1], slamTick: -1, linesTick: -1, thrustTick: -1 };
+    if (cfg.slam && hit === cfg.slam.hit) next.slamTick = start + Math.round(cfg.slam.at * 20);
+    if (cfg.thrust && hit === cfg.thrust.hit) {
+        next.linesTick = start + Math.round(cfg.thrust.linesAt * 20);
+        next.thrustTick = start + Math.round(cfg.thrust.at * 20);
+    }
+    state.set(player.id, next);
+}
+
+/** เส้นยาวล้อมรอบแขน/ด้ามหอก พุ่งไปทางที่แทง (ตำแหน่งรอบแกน + ระยะไปข้างหน้า อยู่ในไฟล์ particle) */
+function thrustLines(player, cfg) {
+    const s = cfg.thrust;
+    const dir = V.flat(player.getViewDirection());
+    const o = player.location;
+    fx(player.dimension, "mb:spear_thrust_lines", { x: o.x, y: o.y + s.linesY, z: o.z }, mv({ dir_x: dir.x, dir_y: 0, dir_z: dir.z }));
+}
+
+/** ดาเมจแทง: กล่องหน้าตัว ยาว reach กว้างข้างละ halfWidth (สูงจากเท้า -1..2.5) */
+function thrust(player, cfg) {
+    const s = cfg.thrust;
+    const dir = V.flat(player.getViewDirection());
+    const o = player.location;
+    for (const e of enemiesAround(player.dimension, o, s.reach + 2, player.id)) {
+        const rx = e.location.x - o.x, rz = e.location.z - o.z, dy = e.location.y - o.y;
+        const f = rx * dir.x + rz * dir.z;
+        const side = rx * dir.z - rz * dir.x;
+        if (f < -0.3 || f > s.reach || Math.abs(side) > s.halfWidth || dy < -1 || dy > 2.5) continue;
+        hit(player, e, s.damage);
+    }
+}
+
+function slam(player, cfg) {
+    const s = cfg.slam;
+    const dim = player.dimension;
+    const dir = V.flat(player.getViewDirection());
+    const center = ahead(player.location, dir, s.ahead, 0.5);
+    for (const e of enemiesAround(dim, center, s.radius, player.id)) {
+        hit(player, e, s.damage);
+        pushOut(e, player.location, s.knock, s.knockUp);
+    }
+}
+
+system.runInterval(() => {
+    const now = system.currentTick;
+    for (const player of world.getPlayers()) {
+        let swung = false;
+        if (player.hasTag("mbs_swing")) {
+            try { player.removeTag("mbs_swing"); } catch { }
+            swung = true;
+        }
+        let typeId = "";
+        try { typeId = player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId ?? ""; } catch { }
+        const cfg = COMBO[typeId];
+        const st = state.get(player.id);
+        if (!cfg || (st && st.item !== cfg) || isCasting(player)) {
+            if (st) reset(player.id);
+            continue;
+        }
+        if (swung) onSwing(player, cfg, now);
+        const cur = state.get(player.id);
+        if (cur && cur.slamTick >= 0 && now >= cur.slamTick) {
+            cur.slamTick = -1;
+            slam(player, cfg);
+        }
+        if (cur && cur.linesTick >= 0 && now >= cur.linesTick) {
+            cur.linesTick = -1;
+            thrustLines(player, cfg);
+        }
+        if (cur && cur.thrustTick >= 0 && now >= cur.thrustTick) {
+            cur.thrustTick = -1;
+            thrust(player, cfg);
+        }
+        // เลยหน้าต่างต่อคอมโบไปแล้ว -> ลืมคอมโบ (คลิกครั้งถัดไปนับเป็นไม้ 1)
+        if (cur && now > cur.start + Math.round((cur.len + cfg.lenE[cur.hit - 1] + cfg.window) * 20)) reset(player.id);
+    }
+}, 1);
+
+world.afterEvents.playerLeave.subscribe((e) => reset(e.playerId));

@@ -1,0 +1,302 @@
+{
+  "namespace": "bunny",
+  "menu_title": "ตู้เสื้อผ้า (Wardrobe)",
+  "categories": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "kind": "skin",
+      "slot": "variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "dmsasans_1",
+          "name": "§5§lสกิน 1",
+          "texture": "textures/entity/skin_skin/dmsasans_1",
+          "model": null,
+          "icon": "textures/ui/bunny/dmsasans_1",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "dmsasans_2",
+          "name": "§5§lสกิน 2",
+          "texture": "textures/entity/skin_skin/dmsasans_2",
+          "model": null,
+          "icon": "textures/ui/bunny/dmsasans_2",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "dmsasans_3",
+          "name": "§5§lสกิน 3",
+          "texture": "textures/entity/skin_skin/dmsasans_3",
+          "model": null,
+          "icon": "textures/ui/bunny/dmsasans_3",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "xxsharkxxs_1",
+          "name": "§5§lสกิน 1",
+          "texture": "textures/entity/skin_skin/xxsharkxxs_1",
+          "model": null,
+          "icon": "textures/ui/bunny/xxsharkxxs_1",
+          "owners": [
+            "XxSHARKxXs"
+          ]
+        },
+        {
+          "id": "xxsharkxxs_2",
+          "name": "§5§lสกิน 2",
+          "texture": "textures/entity/skin_skin/xxsharkxxs_2",
+          "model": null,
+          "icon": "textures/ui/bunny/xxsharkxxs_2",
+          "owners": [
+            "XxSHARKxXs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "kind": "overlay",
+      "slot": "mark_variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "dmsasans_squid",
+          "name": "§5§lsquid",
+          "texture": "textures/entity/accessories_skin/dmsasans_squid",
+          "model": "geometry.mb_squid",
+          "icon": "textures/ui/bunny/dmsasans_squid",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "dmsasans_yanyu",
+          "name": "§5§lyanyu",
+          "texture": "textures/entity/accessories_skin/dmsasans_yanyu",
+          "model": "geometry.mb_yanyu",
+          "icon": "textures/ui/bunny/dmsasans_yanyu",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "xxsharkxxs_ear_yanyu",
+          "name": "§5§lear_yanyu",
+          "texture": "textures/entity/accessories_skin/xxsharkxxs_ear_yanyu",
+          "model": "geometry.mb_ear_yanyu",
+          "icon": "textures/ui/bunny/xxsharkxxs_ear_yanyu",
+          "owners": [
+            "XxSHARKxXs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "name": "Head",
+      "kind": "overlay",
+      "slot": "skin_id",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "dmsasans_anastasia_h2",
+          "name": "§5§lAnastasia_H2",
+          "texture": "textures/entity/head_skin/dmsasans_anastasia_h2",
+          "model": "geometry.unknown",
+          "icon": "textures/ui/bunny/dmsasans_anastasia_h2",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "xxsharkxxs_anastasia_h1",
+          "name": "§5§lAnastasia_H1",
+          "texture": "textures/entity/head_skin/xxsharkxxs_anastasia_h1",
+          "model": "geometry.unknown",
+          "icon": "textures/ui/bunny/xxsharkxxs_anastasia_h1",
+          "owners": [
+            "XxSHARKxXs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "อก",
+      "kind": "overlay",
+      "slot": "variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "xxsharkxxs_chest",
+          "name": "§5§lChest",
+          "texture": "@outfit",
+          "model": "geometry.mb_chest",
+          "icon": "textures/ui/bunny/xxsharkxxs_chest",
+          "owners": [
+            "XxSHARKxXs"
+          ]
+        }
+      ]
+    }
+  ],
+  "models": {
+    "geometry.mb_squid": {
+      "file": "models/entity/dmsasans_squid.geo.json",
+      "textures": [
+        "textures/entity/accessories_skin/dmsasans_squid"
+      ],
+      "locked": false
+    },
+    "geometry.mb_yanyu": {
+      "file": "models/entity/dmsasans_yanyu.geo.json",
+      "textures": [
+        "textures/entity/accessories_skin/dmsasans_yanyu"
+      ],
+      "locked": false
+    },
+    "geometry.unknown": {
+      "file": "models/entity/dmsasans_anastasia_h2.geo.json",
+      "textures": [
+        "textures/entity/head_skin/dmsasans_anastasia_h2",
+        "textures/entity/head_skin/xxsharkxxs_anastasia_h1"
+      ],
+      "locked": false
+    },
+    "geometry.mb_ear_yanyu": {
+      "file": "models/entity/xxsharkxxs_ear_yanyu.geo.json",
+      "textures": [
+        "textures/entity/accessories_skin/xxsharkxxs_ear_yanyu"
+      ],
+      "locked": false
+    },
+    "geometry.mb_chest": {
+      "file": "models/entity/xxsharkxxs_chest.geo.json",
+      "textures": [],
+      "locked": false
+    }
+  },
+  "textures": {
+    "textures/entity/skin_skin/dmsasans_1": {
+      "kind": "entity"
+    },
+    "textures/entity/skin_skin/dmsasans_2": {
+      "kind": "entity"
+    },
+    "textures/entity/skin_skin/dmsasans_3": {
+      "kind": "entity"
+    },
+    "textures/entity/accessories_skin/dmsasans_squid": {
+      "kind": "entity"
+    },
+    "textures/entity/accessories_skin/dmsasans_yanyu": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/dmsasans_anastasia_h2": {
+      "kind": "entity"
+    },
+    "textures/entity/skin_skin/xxsharkxxs_1": {
+      "kind": "entity"
+    },
+    "textures/entity/skin_skin/xxsharkxxs_2": {
+      "kind": "entity"
+    },
+    "textures/entity/accessories_skin/xxsharkxxs_ear_yanyu": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/xxsharkxxs_anastasia_h1": {
+      "kind": "entity"
+    }
+  },
+  "owned_files": [
+    "textures/ui/bunny/none.png",
+    "textures/wardrobe/skin_1.png",
+    "textures/wardrobe/skin_2.png",
+    "textures/wardrobe/skin_3.png",
+    "textures/wardrobe/skin_4.png",
+    "textures/wardrobe/skin_5.png",
+    "textures/wardrobe/skin_6.png",
+    "textures/wardrobe/skin_7.png",
+    "textures/wardrobe/skin_8.png",
+    "textures/wardrobe/skin_9.png",
+    "textures/wardrobe/skin_10.png",
+    "textures/wardrobe/skin_11.png",
+    "textures/wardrobe/skin_12.png",
+    "textures/wardrobe/skin_13.png",
+    "textures/wardrobe/skin_14.png",
+    "textures/wardrobe/skin_15.png",
+    "textures/wardrobe/skin_16.png",
+    "textures/wardrobe/skin_17.png",
+    "textures/wardrobe/skin_18.png",
+    "textures/wardrobe/skin_19.png",
+    "textures/wardrobe/skin_20.png",
+    "textures/wardrobe/skin_21.png",
+    "textures/wardrobe/skin_22.png",
+    "textures/wardrobe/skin_23.png",
+    "textures/wardrobe/skin_24.png",
+    "textures/wardrobe/skin_25.png",
+    "textures/wardrobe/skin_26.png",
+    "textures/wardrobe/skin_27.png",
+    "textures/wardrobe/c1_1.png",
+    "textures/wardrobe/c1_2.png",
+    "textures/wardrobe/c1_3.png",
+    "textures/wardrobe/c1_4.png",
+    "textures/wardrobe/c2_1.png",
+    "textures/wardrobe/c2_2.png",
+    "textures/wardrobe/c2_3.png",
+    "textures/wardrobe/c2_4.png",
+    "textures/wardrobe/c2_5.png",
+    "textures/wardrobe/c1_5.png",
+    "textures/entity/skin_skin/dmsasans_1.png",
+    "textures/ui/bunny/dmsasans_1.png",
+    "textures/entity/skin_skin/dmsasans_2.png",
+    "textures/ui/bunny/dmsasans_2.png",
+    "textures/entity/skin_skin/dmsasans_3.png",
+    "textures/ui/bunny/dmsasans_3.png",
+    "models/entity/dmsasans_squid.geo.json",
+    "textures/entity/accessories_skin/dmsasans_squid.png",
+    "textures/ui/bunny/dmsasans_squid.png",
+    "models/entity/dmsasans_yanyu.geo.json",
+    "textures/entity/accessories_skin/dmsasans_yanyu.png",
+    "textures/ui/bunny/dmsasans_yanyu.png",
+    "models/entity/dmsasans_anastasia_h2.geo.json",
+    "textures/entity/head_skin/dmsasans_anastasia_h2.png",
+    "textures/ui/bunny/dmsasans_anastasia_h2.png",
+    "textures/entity/skin_skin/xxsharkxxs_1.png",
+    "textures/ui/bunny/xxsharkxxs_1.png",
+    "textures/entity/skin_skin/xxsharkxxs_2.png",
+    "textures/ui/bunny/xxsharkxxs_2.png",
+    "models/entity/xxsharkxxs_ear_yanyu.geo.json",
+    "textures/entity/accessories_skin/xxsharkxxs_ear_yanyu.png",
+    "textures/ui/bunny/xxsharkxxs_ear_yanyu.png",
+    "textures/entity/head_skin/xxsharkxxs_anastasia_h1.png",
+    "textures/ui/bunny/xxsharkxxs_anastasia_h1.png",
+    "models/entity/wardrobe_c1.geo.json",
+    "models/entity/wardrobe_c2.geo.json",
+    "models/entity/xxsharkxxs_chest.geo.json",
+    "textures/ui/bunny/xxsharkxxs_chest.png"
+  ],
+  "companion": {
+    "epicfight": "E:\\Auto Clothes\\EpicFight-Wardrobe",
+    "single": true
+  },
+  "merge_with": [],
+  "host": null
+}

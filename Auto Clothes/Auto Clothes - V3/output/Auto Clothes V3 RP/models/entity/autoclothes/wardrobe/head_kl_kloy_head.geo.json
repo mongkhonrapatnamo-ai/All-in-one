@@ -1,0 +1,300 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.autoclothes.wd.head_kl_kloy_head",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_bone5",
+          "parent": "head",
+          "pivot": [
+            -1,
+            25,
+            -4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                23,
+                -4.4
+              ],
+              "size": [
+                12,
+                8,
+                0
+              ],
+              "mirror": true,
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_Hair_1",
+          "parent": "head",
+          "pivot": [
+            0,
+            23,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -2.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.8,
+                20.5,
+                -2
+              ],
+              "size": [
+                2.2,
+                9,
+                1
+              ],
+              "uv": [
+                58,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_bone6",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -2.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.05257,
+                28.554,
+                -1.9
+              ],
+              "size": [
+                1.5,
+                2,
+                1
+              ],
+              "uv": [
+                0,
+                5
+              ]
+            },
+            {
+              "origin": [
+                4.2,
+                20,
+                -1.6
+              ],
+              "size": [
+                2.8,
+                11,
+                0
+              ],
+              "uv": [
+                60,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_bone",
+          "parent": "wd_head_kl_kloy_head_bone6",
+          "pivot": [
+            0,
+            0,
+            1.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                10,
+                3.5
+              ],
+              "size": [
+                8,
+                14.5,
+                0
+              ],
+              "uv": [
+                0,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_bone2",
+          "parent": "wd_head_kl_kloy_head_bone6",
+          "pivot": [
+            3,
+            0,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            -7.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.4,
+                9.9,
+                3.49
+              ],
+              "size": [
+                3,
+                15,
+                0
+              ],
+              "uv": [
+                16,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_bone3",
+          "parent": "wd_head_kl_kloy_head_bone2",
+          "pivot": [
+            1,
+            0,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            13.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.9,
+                9.8,
+                3.49
+              ],
+              "size": [
+                3,
+                15,
+                0
+              ],
+              "uv": [
+                22,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_kl_kloy_head_bone4",
+          "parent": "waist",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                23,
+                -3.5
+              ],
+              "size": [
+                2,
+                2,
+                0
+              ],
+              "mirror": true,
+              "uv": [
+                2,
+                2
+              ]
+            },
+            {
+              "origin": [
+                3,
+                23,
+                -3.5
+              ],
+              "size": [
+                2,
+                2,
+                0
+              ],
+              "mirror": true,
+              "uv": [
+                2,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

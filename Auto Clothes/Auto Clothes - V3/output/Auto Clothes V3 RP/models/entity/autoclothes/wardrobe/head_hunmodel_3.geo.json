@@ -1,0 +1,319 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.autoclothes.wd.head_hunmodel_3",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.017,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.05
+            },
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "inflate": 0.55,
+              "uv": [
+                32,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightArm",
+          "parent": "body",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "leftArm",
+          "parent": "body",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightLeg",
+          "parent": "root",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "leftLeg",
+          "parent": "root",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "hair_front_r1",
+          "parent": "head",
+          "pivot": [
+            -5.0,
+            30.1,
+            -4.4
+          ]
+        },
+        {
+          "name": "hair_front_r1_1",
+          "parent": "hair_front_r1",
+          "pivot": [
+            -5.0,
+            30.1,
+            -4.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                27.05,
+                -4.4
+              ],
+              "size": [
+                2,
+                3.0500000000000007,
+                0
+              ],
+              "uv": [
+                0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_r1_2",
+          "parent": "hair_front_r1_1",
+          "pivot": [
+            -5.0,
+            27.05,
+            -4.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                24,
+                -4.4
+              ],
+              "size": [
+                2,
+                3.0500000000000007,
+                0
+              ],
+              "uv": [
+                0,
+                3.05
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_l1",
+          "parent": "head",
+          "pivot": [
+            3.7,
+            25.6,
+            -4.3
+          ]
+        },
+        {
+          "name": "hair_front_l1_1",
+          "parent": "hair_front_l1",
+          "pivot": [
+            3.7,
+            25.6,
+            -4.3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2.7,
+                22.950000000000003,
+                -4.3
+              ],
+              "size": [
+                2,
+                2.6499999999999986,
+                0
+              ],
+              "uv": [
+                0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_l1_2",
+          "parent": "hair_front_l1_1",
+          "pivot": [
+            3.7,
+            22.95,
+            -4.3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2.7,
+                20.3,
+                -4.3
+              ],
+              "size": [
+                2,
+                2.650000000000002,
+                0
+              ],
+              "uv": [
+                0,
+                2.65
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_l2",
+          "parent": "head",
+          "pivot": [
+            5.0,
+            30.1,
+            -4.4
+          ]
+        },
+        {
+          "name": "hair_front_l2_1",
+          "parent": "hair_front_l2",
+          "pivot": [
+            5.0,
+            30.1,
+            -4.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                27.05,
+                -4.4
+              ],
+              "size": [
+                2,
+                3.0500000000000007,
+                0
+              ],
+              "mirror": true,
+              "uv": [
+                0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_l2_2",
+          "parent": "hair_front_l2_1",
+          "pivot": [
+            5.0,
+            27.05,
+            -4.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                24,
+                -4.4
+              ],
+              "size": [
+                2,
+                3.0500000000000007,
+                0
+              ],
+              "mirror": true,
+              "uv": [
+                0,
+                3.05
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

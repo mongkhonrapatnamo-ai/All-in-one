@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rubina:gg",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.helmet"
+      }
+    },
+    "components": {
+      "minecraft:icon": "rubina_gg",
+      "minecraft:display_name": {
+        "value": "GG แก้แล้ว"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor",
+          "rubina:hide_head",
+          "rubina:skin_gg"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "namespace": "bunny",
+  "menu_title": "ตู้เสื้อผ้า (Wardrobe)",
+  "categories": [
+    {
+      "id": "models",
+      "name": "§0§lชุดโมเดล (Models)",
+      "kind": "overlay",
+      "slot": "variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "anastasia_h1",
+          "name": "§5§lAnastasia_H1",
+          "texture": "textures/entity/models_skin/anastasia_h1",
+          "model": "geometry.unknown",
+          "icon": "textures/ui/bunny/anastasia_h1"
+        },
+        {
+          "id": "anastasia_h2",
+          "name": "§5§lAnastasia_H2",
+          "texture": "textures/entity/models_skin/anastasia_h2",
+          "model": "geometry.unknown",
+          "icon": "textures/ui/bunny/anastasia_h2"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "อก",
+      "kind": "overlay",
+      "slot": "mark_variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "chest",
+          "name": "§5§lChest",
+          "texture": "@player",
+          "model": "geometry.mb_chest",
+          "icon": "textures/ui/bunny/chest"
+        }
+      ]
+    }
+  ],
+  "models": {
+    "geometry.unknown": {
+      "file": "models/entity/anastasia_h1.geo.json",
+      "textures": [
+        "textures/entity/models_skin/anastasia_h1",
+        "textures/entity/models_skin/anastasia_h2"
+      ],
+      "locked": false
+    },
+    "geometry.mb_chest": {
+      "file": "models/entity/chest.geo.json",
+      "textures": [],
+      "locked": false
+    }
+  },
+  "textures": {
+    "textures/entity/models_skin/anastasia_h1": {
+      "kind": "entity"
+    },
+    "textures/entity/models_skin/anastasia_h2": {
+      "kind": "entity"
+    }
+  },
+  "owned_files": [
+    "textures/ui/bunny/none.png",
+    "textures/wardrobe/skin_1.png",
+    "textures/wardrobe/skin_2.png",
+    "textures/wardrobe/skin_3.png",
+    "textures/wardrobe/skin_4.png",
+    "textures/wardrobe/skin_5.png",
+    "textures/wardrobe/skin_6.png",
+    "textures/wardrobe/skin_7.png",
+    "textures/wardrobe/skin_8.png",
+    "textures/wardrobe/skin_9.png",
+    "textures/wardrobe/skin_10.png",
+    "textures/wardrobe/skin_11.png",
+    "textures/wardrobe/skin_12.png",
+    "textures/wardrobe/skin_13.png",
+    "textures/wardrobe/skin_14.png",
+    "textures/wardrobe/skin_15.png",
+    "textures/wardrobe/skin_16.png",
+    "textures/wardrobe/skin_17.png",
+    "textures/wardrobe/skin_18.png",
+    "textures/wardrobe/skin_19.png",
+    "textures/wardrobe/skin_20.png",
+    "textures/wardrobe/skin_21.png",
+    "textures/wardrobe/skin_22.png",
+    "textures/wardrobe/skin_23.png",
+    "textures/wardrobe/skin_24.png",
+    "textures/wardrobe/skin_25.png",
+    "textures/wardrobe/skin_26.png",
+    "textures/wardrobe/skin_27.png",
+    "textures/wardrobe/c1_1.png",
+    "textures/wardrobe/c1_2.png",
+    "textures/wardrobe/c1_3.png",
+    "textures/wardrobe/c1_4.png",
+    "textures/wardrobe/c2_1.png",
+    "textures/wardrobe/c2_2.png",
+    "textures/wardrobe/c2_3.png",
+    "textures/wardrobe/c2_4.png",
+    "textures/wardrobe/c2_5.png",
+    "textures/wardrobe/c1_5.png",
+    "models/entity/anastasia_h1.geo.json",
+    "textures/entity/models_skin/anastasia_h1.png",
+    "textures/ui/bunny/anastasia_h1.png",
+    "textures/entity/models_skin/anastasia_h2.png",
+    "textures/ui/bunny/anastasia_h2.png",
+    "models/entity/wardrobe_c1.geo.json",
+    "models/entity/chest.geo.json",
+    "textures/ui/bunny/chest.png"
+  ],
+  "companion": {
+    "epicfight": "E:\\Auto Clothes\\EpicFight-Wardrobe",
+    "single": true
+  },
+  "merge_with": [],
+  "host": null
+}

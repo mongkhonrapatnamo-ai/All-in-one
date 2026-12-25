@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "time": 1795089807.242736,
+    "reason": "startup",
+    "ok": true,
+    "items": 1,
+    "built": 1,
+    "errors": [],
+    "scan_warnings": [],
+    "version": [
+      1,
+      0,
+      27
+    ],
+    "mcaddon": "E:\\Auto Clothes\\Accessories\\projects\\w3\\output\\minn.1.mcaddon",
+    "seconds": 0.34,
+    "locked": {
+      "id": "99a7961634a47cd7",
+      "names": 15
+    },
+    "counts": {
+      "ok": 1,
+      "warn": 0,
+      "error": 0,
+      "disabled": 0
+    },
+    "chest": {
+      "status": "none",
+      "file": null
+    }
+  },
+  "results": {
+    "minn_1": {
+      "id": "minn_1",
+      "full_id": "minn_1:minn_1",
+      "kind": "helmet",
+      "kind_label": "หมวก",
+      "type_label": "hat",
+      "group": "armor",
+      "rel": "hat/minn_1.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories\\projects\\w3\\Moonveil Bunny\\hat\\minn_1.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Waist' -> 'waist' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Head' -> 'head' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "fix",
+          "msg": "bone 'bb_root' ไม่มีแม่ -> ผูกเข้ากับ 'head' (ดูจากตำแหน่ง)"
+        },
+        {
+          "level": "info",
+          "msg": "รูปใหญ่ 1024x1024 (โมเดลตั้ง 64x64) — สัดส่วนตรง ใช้ได้ปกติ"
+        },
+        {
+          "level": "fix",
+          "msg": "ลูกบาศก์หัว 1 ชิ้นทับหัวผู้เล่นพอดี -> พองออก 0.05 กันภาพกระพริบ"
+        },
+        {
+          "level": "fix",
+          "msg": "ตอนใส่: ซ่อนหัวของตัวผู้เล่น (ถอดแล้วกลับมาเอง)"
+        },
+        {
+          "level": "fix",
+          "msg": "🛡 ใส่เกราะทับแล้วซ่อน (อยู่ข้างในเกราะ): bb_root, head — ตั้งได้ที่ \"ซ่อนเมื่อใส่เกราะ\" (อัตโนมัติ / ซ่อน / แสดงเสมอ)"
+        }
+      ],
+      "status": "ok",
+      "name": "minn.1",
+      "script": null,
+      "icon_key": "minn_1_minn_1",
+      "render_controller": [
+        "controller.render.minn_1.minn_1",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ],
+          "part_visibility": [
+            {
+              "*": true
+            },
+            {
+              "head": "v.aw_hd_head == 0"
+            }
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "minn.1",
+        "enabled": true,
+        "durability": 0,
+        "repair_items": [],
+        "enchantable": false,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v1",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v3",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": true,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": true,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 0,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [
+          "head"
+        ],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "neck_follow": "auto",
+        "hide_under_armor": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": false,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 12.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "neck": {
+        "hanging": [],
+        "moved": []
+      },
+      "_neck_moved": [],
+      "tpl_skip": [],
+      "hide_parts": [
+        "head"
+      ],
+      "chest_fit": null,
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/minn_1/icons/minn_1",
+      "smooth": false,
+      "chain": {
+        "hair": 0,
+        "links": 0,
+        "blink": 0,
+        "template": [],
+        "look": 0
+      },
+      "armor_hide": {
+        "head": "head"
+      },
+      "armor_hide_info": {
+        "hidden": [
+          "bb_root",
+          "head"
+        ]
+      }
+    }
+  },
+  "wardrobe": {}
+}

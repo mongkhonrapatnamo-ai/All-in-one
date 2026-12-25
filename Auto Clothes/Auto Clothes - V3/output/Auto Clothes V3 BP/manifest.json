@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Auto Clothes V3 BP",
+    "description": "Made with Auto Clothes V3",
+    "uuid": "cd333422-b730-489b-a3a5-22ac5ea38f49",
+    "version": [
+      1,
+      0,
+      40
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dc987e90-a530-45ff-b4f9-acfaaf18a66b",
+      "version": [
+        1,
+        0,
+        40
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ef2c00a9-e4bf-477c-9a19-7185ba9b2b1b",
+      "version": [
+        1,
+        0,
+        40
+      ],
+      "entry": "scripts/index.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a330f8dc-ec89-4ef5-8d57-6f2e0a1b6649",
+      "version": [
+        1,
+        0,
+        40
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

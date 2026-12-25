@@ -1,0 +1,35 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.autoclothes.wd.head_ijud1wa_kl_kloy_body1_2",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "wd_head_ijud1wa_kl_kloy_body1_2_chestbody",
+          "pivot": [
+            0.02566,
+            20.76481,
+            -1.83466
+          ],
+          "rotation": [
+            -2,
+            0,
+            0
+          ],
+          "binding": "'upperbody'"
+        }
+      ]
+    }
+  ]
+}

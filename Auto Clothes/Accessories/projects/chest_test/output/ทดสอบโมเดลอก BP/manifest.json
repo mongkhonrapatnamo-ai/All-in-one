@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ทดสอบโมเดลอก BP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "a02d7798-0436-4895-8ebb-57f55e95ac3c",
+    "version": [
+      1,
+      0,
+      99
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a69ce3fd-69b0-466e-a456-69549fb1a5a3",
+      "version": [
+        1,
+        0,
+        99
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "3bca8ad4-3bcd-4bea-b03b-4599aada1894",
+      "version": [
+        1,
+        0,
+        99
+      ],
+      "entry": "scripts/index.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3209e7e4-9764-4192-aab0-94c7162adc71",
+      "version": [
+        1,
+        0,
+        99
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.autoclothes.wd.head_model_2_2",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.031,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "wd_head_model_2_2_bone2",
+          "parent": "head",
+          "pivot": [
+            5,
+            26,
+            2
+          ],
+          "rotation": [
+            0,
+            -10,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                23,
+                2
+              ],
+              "size": [
+                5,
+                7,
+                0
+              ],
+              "uv": [
+                29,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_model_2_2_bone3",
+          "parent": "head",
+          "pivot": [
+            5,
+            26,
+            2
+          ],
+          "rotation": [
+            0,
+            10,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                23,
+                2
+              ],
+              "size": [
+                5,
+                7,
+                0
+              ],
+              "uv": [
+                29,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wd_head_model_2_2_bone",
+          "parent": "head",
+          "pivot": [
+            5,
+            26,
+            2
+          ],
+          "rotation": [
+            2.75481,
+            -51.05748,
+            -21.15636
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                25,
+                1
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": [
+                18,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1",
+          "parent": "head",
+          "pivot": [
+            -0.5,
+            33.0,
+            -4.2
+          ]
+        },
+        {
+          "name": "hair_front_c1_1",
+          "parent": "hair_front_c1",
+          "pivot": [
+            -0.5,
+            33.0,
+            -4.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                29.666666666666668,
+                -4.2
+              ],
+              "size": [
+                10,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                6,
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1_2",
+          "parent": "hair_front_c1_1",
+          "pivot": [
+            -0.5,
+            29.6667,
+            -4.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                26.333333333333332,
+                -4.2
+              ],
+              "size": [
+                10,
+                3.3333333333333357,
+                0
+              ],
+              "uv": [
+                6,
+                33.33333
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1_3",
+          "parent": "hair_front_c1_2",
+          "pivot": [
+            -0.5,
+            26.3333,
+            -4.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                23,
+                -4.2
+              ],
+              "size": [
+                10,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                6,
+                36.66667
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c2",
+          "parent": "head",
+          "pivot": [
+            0.0,
+            32.0,
+            -4.1
+          ]
+        },
+        {
+          "name": "hair_front_c2_1",
+          "parent": "hair_front_c2",
+          "pivot": [
+            0.0,
+            32.0,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                28.666666666666668,
+                -4.1
+              ],
+              "size": [
+                11,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                6,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c2_2",
+          "parent": "hair_front_c2_1",
+          "pivot": [
+            0.0,
+            28.6667,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                25.333333333333332,
+                -4.1
+              ],
+              "size": [
+                11,
+                3.3333333333333357,
+                0
+              ],
+              "uv": [
+                6,
+                48.33333
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c2_3",
+          "parent": "hair_front_c2_2",
+          "pivot": [
+            0.0,
+            25.3333,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                22,
+                -4.1
+              ],
+              "size": [
+                11,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                6,
+                51.66667
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

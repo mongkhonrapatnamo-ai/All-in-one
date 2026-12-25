@@ -1,0 +1,195 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.rubina.gg.aw_hs_flap": {
+      "loop": true,
+      "animation_length": 100000,
+      "anim_time_update": "q.anim_time < 1 ? (q.cape_flap_amount + 1000) : (q.anim_time + (q.cape_flap_amount + 1000 - q.anim_time) * (q.delta_time > 0 ? (1 - math.pow(0.888889, math.min(q.delta_time, 0.1) * 60)) : 0.111111))",
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_gg_hs_flap = q.anim_time - 1000; return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.rubina.gg.aw_hs_lat": {
+      "loop": true,
+      "animation_length": 100000,
+      "anim_time_update": "q.anim_time < 1 ? (((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed) + 1000) : (q.anim_time + (((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed) + 1000 - q.anim_time) * (q.delta_time > 0 ? (1 - math.pow(0.888889, math.min(q.delta_time, 0.1) * 60)) : 0.111111))",
+      "bones": {
+        "head": {
+          "rotation": [
+            "v.aw_gg_hs_lat = q.anim_time - 1000; return 0;",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.rubina.gg.aw_eye": {
+      "loop": true,
+      "animation_length": 3.3,
+      "bones": {
+        "gg_eye": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.7": [
+              0,
+              0,
+              0
+            ],
+            "0.9": [
+              0,
+              -0.8,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.rubina.gg.aw_cape": {
+      "loop": true,
+      "bones": {
+        "part8": {
+          "rotation": [
+            "query.cape_flap_amount * (math.cos(query.modified_distance_moved * 18) * 13)",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+          ]
+        },
+        "part9": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+          ]
+        },
+        "part10": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+          ]
+        },
+        "part11": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(35 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 6"
+          ]
+        },
+        "part12": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+          ]
+        },
+        "part13": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 10"
+          ]
+        },
+        "part14": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12"
+          ]
+        },
+        "capessrtk8121": {
+          "rotation": [
+            "math.lerp(0, 70, query.cape_flap_amount) - 0",
+            180,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.rubina.gg.aw_cape2": {
+      "loop": true,
+      "bones": {
+        "part8": {
+          "rotation": [
+            "query.cape_flap_amount * (math.cos(query.modified_distance_moved * 18) * 13)",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+          ]
+        },
+        "part9": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+          ]
+        },
+        "part10": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(25 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 4"
+          ]
+        },
+        "part11": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(35 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 6"
+          ]
+        },
+        "part12": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 8"
+          ]
+        },
+        "part13": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 10"
+          ]
+        },
+        "part14": {
+          "rotation": [
+            "query.cape_flap_amount * math.cos(45 - query.modified_distance_moved * 18) * 13",
+            0,
+            "-query.modified_move_speed * math.sin(query.body_y_rotation - query.head_y_rotation(0)) * 12"
+          ]
+        },
+        "capessrtk812": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

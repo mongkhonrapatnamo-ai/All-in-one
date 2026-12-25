@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AddonWeb: ตั้งค่าไอเทม",
+  "description": "ตั้งค่าไอเทม 1 ชิ้น (แก้แล้ว Ctrl+S เว็บจะสร้างแอดออนใหม่ให้เอง)",
+  "type": "object",
+  "definitions": {
+    "effectName": {
+      "type": "string",
+      "description": "ชื่อบัพ/ดีบัพของ Minecraft",
+      "enum": ["speed", "slowness", "haste", "mining_fatigue", "strength", "instant_health", "instant_damage",
+        "jump_boost", "nausea", "regeneration", "resistance", "fire_resistance", "water_breathing", "invisibility",
+        "blindness", "night_vision", "hunger", "weakness", "poison", "wither", "health_boost", "absorption",
+        "saturation", "levitation", "fatal_poison", "conduit_power", "slow_falling", "bad_omen", "village_hero",
+        "darkness", "wind_charged", "weaving", "oozing", "infested", "trial_omen", "raid_omen"],
+      "enumDescriptions": ["วิ่งเร็ว", "ช้าลง", "ขุดเร็ว", "ขุดช้า", "ตีแรงขึ้น", "เพิ่มเลือดทันที", "ลดเลือดทันที",
+        "กระโดดสูง", "เวียนหัว", "ฟื้นเลือด", "ลดดาเมจที่โดน", "กันไฟ", "หายใจใต้น้ำ", "ล่องหน", "ตาบอด",
+        "มองในที่มืด", "หิว", "อ่อนแรง (ตีเบา)", "พิษ", "เหี่ยวเฉา", "เลือดสูงสุดเพิ่ม", "หัวใจเหลือง (เกราะเลือด)",
+        "อิ่ม", "ลอยขึ้น", "พิษถึงตาย", "พลังคอนดูอิท", "ตกช้า", "ลางร้าย", "ฮีโร่หมู่บ้าน", "ความมืด",
+        "ลมพัด (ตายแล้วระเบิดลม)", "ทอใย", "ไหลเยิ้ม", "ติดเชื้อ", "ลางทดลอง", "ลางจู่โจม"]
+    },
+    "effectWhile": {
+      "type": "array",
+      "description": "รายการบัพ เช่น [{\"effect\": \"speed\", \"level\": 1}]",
+      "items": {
+        "type": "object",
+        "required": ["effect"],
+        "properties": {
+          "effect": { "$ref": "#/definitions/effectName" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 255, "default": 1, "description": "ระดับ (1 = ระดับ I)" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "effectTimed": {
+      "type": "array",
+      "description": "รายการบัพแบบมีเวลา เช่น [{\"effect\": \"poison\", \"level\": 1, \"seconds\": 5}]",
+      "items": {
+        "type": "object",
+        "required": ["effect"],
+        "properties": {
+          "effect": { "$ref": "#/definitions/effectName" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 255, "default": 1, "description": "ระดับ (1 = ระดับ I)" },
+          "seconds": { "type": "number", "exclusiveMinimum": 0, "default": 5, "description": "นานกี่วินาที" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "คำสั่ง Minecraft (ไม่ต้องมี /) เช่น \"say hi\", \"effect @s speed 5 1\""
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "เลื่อน [x, y, z] หน่วย pixel" },
+        "rotation": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "หมุน [x, y, z] หน่วยองศา" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "description": "ชื่อไอเทมที่เห็นในเกม (พิมพ์ไทยได้)" },
+    "enabled": { "type": "boolean", "default": true, "description": "false = ไม่ใส่ไอเทมนี้ในแอดออน" },
+    "durability": { "type": "integer", "minimum": 0, "description": "ความทน (0 = ไม่มีวันพัง) ดาบเพชร 1561 / เกราะอกเพชร 528" },
+    "repair_items": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_.\\-]+:[a-z0-9_.\\-/]+$" }, "description": "ของที่ใช้ซ่อมในทั่ง เช่น [\"minecraft:diamond\"]" },
+    "enchantable": { "type": "boolean", "default": true, "description": "ลงเอนชานต์ได้ไหม" },
+    "glint": { "type": "boolean", "default": false, "description": "true = เรืองแสงวิบวับตลอด" },
+    "name_color": {
+      "type": "string", "description": "สีชื่อไอเทม",
+      "enum": ["", "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray", "dark_gray",
+        "blue", "green", "aqua", "red", "light_purple", "yellow", "white", "minecoin_gold"]
+    },
+    "keep_player_cubes": { "type": "boolean", "default": false, "description": "(ขั้นสูง) true = ไม่ลบลูกบาศก์ตัวผู้เล่นที่ติดมากับ template" },
+    "protection": { "type": "integer", "minimum": 0, "description": "[เกราะ] ค่าป้องกัน (เพชร: หมวก3 เสื้อ8 กางเกง6 รองเท้า3)" },
+    "hide_skin_layer": { "type": "boolean", "description": "[เกราะ] ซ่อนชั้นนอกของสกินตรงที่ใส่" },
+    "show_in_hand": { "type": "boolean", "description": "[เกราะ] ตอนถือในมือให้โชว์โมเดลไหม (ปกติซ่อน ไม่ให้ลอยบนตัว)" },
+    "first_person_arms": { "type": "boolean", "description": "[เกราะ] มุมบุคคลที่ 1 เห็นแขนของโมเดลแทนแขนสกิน (ค่าเริ่มต้น true)" },
+    "smooth_head": {
+      "type": "object", "description": "[หมวก] หัวสมูท: หมวกค่อย ๆ หันตามมุมมอง (แบบ Figura smoothHead) — โมเดลต้องมี bone head",
+      "properties": {
+        "enabled": { "type": "boolean", "description": "เปิด/ปิด หัวสมูท" },
+        "strength": { "type": "number", "minimum": 0, "maximum": 1, "description": "หันตามกี่ส่วนของมุมที่มอง (1 = เต็ม)" },
+        "tilt": { "type": "number", "minimum": -1, "maximum": 1, "description": "เอียงคอตอนหันซ้าย-ขวา" },
+        "delay": { "type": "number", "minimum": 1.5, "maximum": 120, "description": "ยิ่งมากยิ่งหน่วงนาน (12 = แบบ Figura)" }
+      },
+      "additionalProperties": false
+    },
+    "swing": {
+      "type": "array", "description": "[หมวก] ผม/หู/หางที่ติดหัว แกว่ง (แบบ Figura swingOnHead)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bone": { "type": "string", "description": "ชื่อ bone ในโมเดล" },
+          "dir": { "type": "number", "description": "ทิศที่ชิ้นนั้นอยู่จากกลางหัว (องศา: 0 หน้า, 90 ซ้าย, 180 หลัง)" },
+          "limits": { "type": "array", "items": { "type": "number" }, "minItems": 6, "maxItems": 6,
+                      "description": "[xต่ำ, xสูง, yต่ำ, yสูง, zต่ำ, zสูง] องศาที่แกว่งได้" }
+        },
+        "required": ["bone"], "additionalProperties": false
+      }
+    },
+    "effects_while_worn": { "$ref": "#/definitions/effectWhile", "description": "[เกราะ] บัพตอนใส่อยู่" },
+    "when_hurt": {
+      "type": "object", "description": "[เกราะ] ตอนโดนตีขณะใส่อยู่",
+      "properties": {
+        "chance": { "type": "number", "minimum": 0, "maximum": 100, "description": "โอกาสเกิด (%)" },
+        "effects_to_self": { "$ref": "#/definitions/effectTimed", "description": "บัพให้ตัวเอง" },
+        "effects_to_attacker": { "$ref": "#/definitions/effectTimed", "description": "ดีบัพใส่คนที่ตีเรา" },
+        "commands": { "$ref": "#/definitions/commands", "description": "คำสั่ง (รันในนามคนใส่)" }
+      },
+      "additionalProperties": false
+    },
+    "damage": { "type": "integer", "minimum": 0, "description": "[อาวุธ] ดาเมจตอนตี (ดาบเพชร 7, ขวานเพชร 9)" },
+    "offhand": { "type": "boolean", "description": "[อาวุธ] ถือมือซ้าย (ช่อง offhand) ได้ไหม" },
+    "shoot": {
+      "type": "object", "description": "[ธนู/หน้าไม้] การยิง",
+      "properties": {
+        "ammo": { "type": "string", "description": "กระสุน เช่น minecraft:arrow" },
+        "draw_seconds": { "type": "number", "minimum": 0.05, "maximum": 60, "description": "ง้างนานแค่ไหนถึงแรงสุด (วินาที)" }
+      },
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object", "description": "[โล่/อาวุธ] กันดาเมจแบบโล่จริง: ย่อตัวหรือกดคลิกขวาค้าง = ยกโล่ กันการโจมตีจากด้านหน้า",
+      "properties": {
+        "enabled": { "type": "boolean", "description": "เปิดการกัน" },
+        "when": { "type": "string", "enum": ["sneak", "use", "both"], "enumDescriptions": ["ย่อตัว (Shift)", "กดคลิกขวาค้าง (ถือมือหลัก)", "ทั้งสองแบบ"], "description": "ยกโล่ตอนไหน" },
+        "angle": { "type": "number", "minimum": 1, "maximum": 180, "description": "กันได้กว้างกี่องศาจากด้านหน้า (90 = ครึ่งหน้าเหมือนโล่ของเกม)" },
+        "block_percent": { "type": "number", "minimum": 0, "maximum": 100, "description": "กันดาเมจกี่ % (100 = ไม่เจ็บเลย)" },
+        "durability_cost": { "type": "integer", "minimum": 0, "description": "กันได้ 1 ครั้ง ความทนลดเท่าไหร่" },
+        "sound": { "type": "boolean", "description": "เล่นเสียงโล่ตอนกันได้" },
+        "push_attacker": { "type": "boolean", "description": "ผลักคนตีถอยไปนิดหน่อย" },
+        "pose": { "$ref": "#/definitions/view", "description": "ท่ายกโล่ (ดูในเว็บที่ปุ่ม 'ยกโล่')" }
+      },
+      "additionalProperties": false
+    },
+    "effects_while_held": { "$ref": "#/definitions/effectWhile", "description": "[อาวุธ] บัพตอนถืออยู่" },
+    "on_hit": {
+      "type": "object", "description": "[อาวุธ] ตอนตีโดนศัตรู",
+      "properties": {
+        "chance": { "type": "number", "minimum": 0, "maximum": 100, "description": "โอกาสเกิด (%)" },
+        "effects": { "$ref": "#/definitions/effectTimed", "description": "ดีบัพใส่ศัตรู" },
+        "set_fire_seconds": { "type": "number", "minimum": 0, "description": "เผาศัตรูกี่วินาที" },
+        "heal_attacker": { "type": "number", "minimum": 0, "description": "ดูดเลือดคืนให้คนตี (2 = 1 หัวใจ)" },
+        "lightning": { "type": "boolean", "description": "ฟ้าผ่าศัตรู" },
+        "commands": { "$ref": "#/definitions/commands", "description": "คำสั่ง (รันในนามคนตี @s = คนตี)" },
+        "commands_on_target": { "$ref": "#/definitions/commands", "description": "คำสั่ง (รันในนามศัตรู @s = ศัตรู)" }
+      },
+      "additionalProperties": false
+    },
+    "first_person": { "$ref": "#/definitions/view", "description": "[อาวุธ] ปรับตำแหน่งตอนมองมุมบุคคลที่ 1" },
+    "third_person": { "$ref": "#/definitions/view", "description": "[อาวุธ] ปรับตำแหน่งตอนมองมุมบุคคลที่ 3" },
+    "chest_fit": { "enum": ["auto", "wrap", "rigid", "own", "off"], "default": "auto",
+      "description": "[เกราะ] 🍒 ช่องโมเดลอก: auto = ชิ้นเล็ก (โบว์/จี้) ดันทั้งชิ้นไม่ยืด ชิ้นใหญ่ (เสื้อ/สร้อยอ้อมคอ) งอตามอก ผมวางบนอก (ชิ้นที่มีอกของตัวเอง = ไม่ดัน) / wrap = ดันแบบงอตามอกทุกชิ้น / rigid = ดันทั้งชิ้นไม่ยืดทุกชิ้น / own = ชิ้นนี้มีอกของตัวเอง (ไม่ดัน + ซ่อนโมเดลอกตอนใส่) / off = ไม่ยุ่งกับอก" },
+    "hide_under_armor": { "enum": ["auto", "hide", "show"], "default": "auto",
+      "description": "[เกราะ] 🛡 ซ่อนเมื่อใส่เกราะ (accessories อยู่ข้างในเกราะ): \"auto\" = ซ่อนของประดับ ส่วนผม/ผ้าคลุม/ปีก/หาง/หู/เขา ยังเห็น / \"hide\" = ซ่อนทุกส่วนที่เกราะทับ / \"show\" = แสดงเสมอ — เกราะอก ทับตัว+แขน · กางเกงเกราะ ทับขา · หมวกเกราะ ทับหัว" },
+    "neck_follow": { "enum": ["auto", "body", "head"], "default": "auto",
+      "description": "[เกราะ] 🧣 ส่วนที่ห้อยจากหัวลงมาบนตัว (ผ้าพันคอ/ริบบิ้นยาว/สร้อย ที่อยู่ใน group หัว): \"auto\" = ชื่อเหมือนของที่คอ (scarf/ribbon/collar/necklace/ผ้า/คอ/สร้อย) ให้ตามตัว ผมยังตามหัว / \"body\" = ห้อยใต้คอทุกชิ้นตามตัว / \"head\" = ตามหัวแบบเดิม" },
+    "fit_body": { "type": "boolean", "default": true,
+      "description": "[เกราะ] หน้าอก mesh ที่ใช้สกินผู้เล่น: ดึงส่วนที่โผล่ทะลุไหล่/หลัง/ข้างตัวกลับเข้าไป และใช้ลายที่อยู่ข้างหลังมัน (ลายไม่ซ้อน)" },
+    "skin_follow_armor": { "type": "boolean", "default": true,
+      "description": "[เกราะ] ชิ้นที่ใช้สกินผู้เล่น (ไม่มีรูปใน Blockbench): true = ใส่เกราะของเกมทับแล้วเปลี่ยนเป็นลายเกราะ ไม่ทะลุเป็นสีสกิน" },
+    "hair_physics": {
+      "description": "ผมฟิสิกส์ (โซ่ bone): group ราก hair/physics/cape/tail + ปล้องซ้อนข้างใน — true/false หรือปรับแรง",
+      "oneOf": [
+        { "type": "boolean" },
+        { "type": "object", "properties": {
+            "enabled": { "type": "boolean" },
+            "version": { "enum": ["v1", "v2", "v3"], "default": "v1",
+              "description": "v1 = เทมเพลตเดิม (ssr_tk81) / v2 = สปริงแบบ Dragonnixshop (ผมหลังเหวี่ยงแล้วแกว่งกลับ ก้ม/เงยผมตาม) / v3 = ผมสไลซ์ (ปล้องละแถว)" },
+            "style": { "enum": ["v3", "v1", "v2"], "default": "v3", "description": "V3 ใช้สูตรขยับแบบไหน: v3 = หน่วงทีละปล้อง / v1 = เทมเพลต / v2 = สปริง" },
+            "lag": { "type": "number", "minimum": 0.3, "maximum": 4, "description": "V3: ความหน่วง (1 = ปกติ, มาก = ผมขยับช้า/นุ่ม)" },
+            "flare": { "type": "number", "minimum": 0, "maximum": 90, "description": "กางตามความเร็วเดิน (องศา)" },
+            "wave": { "type": "number", "minimum": 0, "maximum": 60, "description": "คลื่นตามปล้อง (องศา)" },
+            "sway": { "type": "number", "minimum": 0, "maximum": 40, "description": "แกว่งตอนหันตัว (องศา)" } },
+          "additionalProperties": false }
+      ]
+    },
+    "blink": {
+      "description": "ตากระพริบ: group หนังตาชื่อ blink/eyelid/eye เลื่อนแล้วกลับ — true/false หรือปรับ",
+      "oneOf": [
+        { "type": "boolean" },
+        { "type": "object", "properties": {
+            "enabled": { "type": "boolean" },
+            "move": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "หนังตาเลื่อนไปไหนตอนหลับ [x, y, z] (หน่วย pixel)" },
+            "every": { "type": "number", "minimum": 0.5, "maximum": 60, "description": "กระพริบทุกกี่วินาที" },
+            "at": { "type": "number", "minimum": 0, "maximum": 59, "description": "เริ่มหลับที่วินาทีที่เท่าไหร่ของรอบ" },
+            "close": { "type": "number", "minimum": 0.02, "maximum": 3, "description": "ใช้เวลาหลับกี่วินาที" },
+            "open": { "type": "number", "minimum": 0.02, "maximum": 3, "description": "ใช้เวลาลืมตากี่วินาที" } },
+          "additionalProperties": false }
+      ]
+    },
+    "animations": {
+      "type": "object", "description": "อนิเมชั่นเล่นตอนไหน {\"ชื่อ\": \"always\"}",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string", "enum": ["always", "walking", "idle", "first_person", "third_person", "never"],
+            "enumDescriptions": ["เล่นตลอด", "ตอนเดิน", "ตอนยืนนิ่ง", "มุมบุคคลที่ 1", "มุมบุคคลที่ 3", "ไม่เล่น"] },
+          { "type": "string", "description": "เงื่อนไข molang เอง" }
+        ]
+      }
+    },
+    "components": { "type": "object", "description": "(ขั้นสูง) component ของ Minecraft ใส่เพิ่ม/ทับเองได้ เช่น {\"minecraft:cooldown\": {...}}" }
+  },
+  "additionalProperties": false
+}

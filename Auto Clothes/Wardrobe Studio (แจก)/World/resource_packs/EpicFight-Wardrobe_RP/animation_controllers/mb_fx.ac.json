@@ -1,0 +1,817 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// เสียง/particle ตามจังหวะท่า: คลิปใน animations/mb_fx.animation.json (ไม่มี bone)
+// เข้าเมื่อ state ตีตั้ง v.mb_atk_no (ไม้ 1-4, 9 = คาตานะชักตี) / สกิลตั้ง v.mb_in_skill + v.mb_skill_cur
+// ตีต่อไม้อื่น = ตัดเสียงไม้เดิม / ตีไม้เดิมซ้ำ = เล่นใหม่ / สกิลห้ามถูกตัดเสียงจนกว่าท่าสกิลจะจบ
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mb_fx": {
+      "initial_state": "init",
+      "states": {
+        "init": {
+          "transitions": [
+            {
+              "off": "1.0"
+            }
+          ]
+        },
+        "off": {
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "fx_axe_1": "v.mb_in_attack && v.mb_hold_axe && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_axe_2": "v.mb_in_attack && v.mb_hold_axe && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_axe_3": "v.mb_in_attack && v.mb_hold_axe && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_dag_1": "v.mb_in_attack && v.mb_hold_dagger && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_dag_2": "v.mb_in_attack && v.mb_hold_dagger && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_dag_3": "v.mb_in_attack && v.mb_hold_dagger && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_dag_4": "v.mb_in_attack && v.mb_hold_dagger && v.mb_atk_no == 4.0"
+            },
+            {
+              "fx_kat_1": "v.mb_in_attack && (v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_kat_2": "v.mb_in_attack && (v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_kat_3": "v.mb_in_attack && (v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_kat_draw": "v.mb_in_attack && (v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 9.0"
+            },
+            {
+              "fx_spear_1": "v.mb_in_attack && v.mb_hold_spear && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_spear_2": "v.mb_in_attack && v.mb_hold_spear && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_spear_3": "v.mb_in_attack && v.mb_hold_spear && v.mb_atk_no == 3.0"
+            }
+          ]
+        },
+        "fx_axe_1": {
+          "animations": [ "mb.fx_axe_1" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_axe_2": "v.mb_hold_axe && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_axe_3": "v.mb_hold_axe && v.mb_atk_no == 3.0"
+            },
+            {
+              "off": "v.mb_atk_no == 1.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_axe || q.life_time - v.mb_fx_st >= 0.95"
+            }
+          ]
+        },
+        "fx_axe_2": {
+          "animations": [ "mb.fx_axe_2" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_axe_1": "v.mb_hold_axe && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_axe_3": "v.mb_hold_axe && v.mb_atk_no == 3.0"
+            },
+            {
+              "off": "v.mb_atk_no == 2.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_axe || q.life_time - v.mb_fx_st >= 0.45"
+            }
+          ]
+        },
+        "fx_axe_3": {
+          "animations": [ "mb.fx_axe_3" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_axe_1": "v.mb_hold_axe && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_axe_2": "v.mb_hold_axe && v.mb_atk_no == 2.0"
+            },
+            {
+              "off": "v.mb_atk_no == 3.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_axe || q.life_time - v.mb_fx_st >= 1.05"
+            }
+          ]
+        },
+        "fx_dag_1": {
+          "animations": [ "mb.fx_dag_1" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_dag_2": "v.mb_hold_dagger && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_dag_3": "v.mb_hold_dagger && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_dag_4": "v.mb_hold_dagger && v.mb_atk_no == 4.0"
+            },
+            {
+              "off": "v.mb_atk_no == 1.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_dagger || q.life_time - v.mb_fx_st >= 0.65"
+            }
+          ]
+        },
+        "fx_dag_2": {
+          "animations": [ "mb.fx_dag_2" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_dag_1": "v.mb_hold_dagger && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_dag_3": "v.mb_hold_dagger && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_dag_4": "v.mb_hold_dagger && v.mb_atk_no == 4.0"
+            },
+            {
+              "off": "v.mb_atk_no == 2.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_dagger || q.life_time - v.mb_fx_st >= 0.45"
+            }
+          ]
+        },
+        "fx_dag_3": {
+          "animations": [ "mb.fx_dag_3" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_dag_1": "v.mb_hold_dagger && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_dag_2": "v.mb_hold_dagger && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_dag_4": "v.mb_hold_dagger && v.mb_atk_no == 4.0"
+            },
+            {
+              "off": "v.mb_atk_no == 3.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_dagger || q.life_time - v.mb_fx_st >= 0.45"
+            }
+          ]
+        },
+        "fx_dag_4": {
+          "animations": [ "mb.fx_dag_4" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_dag_1": "v.mb_hold_dagger && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_dag_2": "v.mb_hold_dagger && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_dag_3": "v.mb_hold_dagger && v.mb_atk_no == 3.0"
+            },
+            {
+              "off": "v.mb_atk_no == 4.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_dagger || q.life_time - v.mb_fx_st >= 0.75"
+            }
+          ]
+        },
+        "fx_kat_1": {
+          "animations": [ "mb.fx_kat_1" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_kat_2": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_kat_3": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_kat_draw": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 9.0"
+            },
+            {
+              "off": "v.mb_atk_no == 1.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) || q.life_time - v.mb_fx_st >= 0.35"
+            }
+          ]
+        },
+        "fx_kat_2": {
+          "animations": [ "mb.fx_kat_2" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_kat_1": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_kat_3": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 3.0"
+            },
+            {
+              "fx_kat_draw": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 9.0"
+            },
+            {
+              "off": "v.mb_atk_no == 2.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) || q.life_time - v.mb_fx_st >= 0.95"
+            }
+          ]
+        },
+        "fx_kat_3": {
+          "animations": [ "mb.fx_kat_3" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_kat_1": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_kat_2": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_kat_draw": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 9.0"
+            },
+            {
+              "off": "v.mb_atk_no == 3.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) || q.life_time - v.mb_fx_st >= 0.75"
+            }
+          ]
+        },
+        "fx_kat_draw": {
+          "animations": [ "mb.fx_kat_draw" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_kat_1": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_kat_2": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_kat_3": "(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) && v.mb_atk_no == 3.0"
+            },
+            {
+              "off": "v.mb_atk_no == 9.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!(v.mb_hold_sword && !v.mb_hold_spear && !v.mb_hold_scythe) || q.life_time - v.mb_fx_st >= 0.45"
+            }
+          ]
+        },
+        "fx_spear_1": {
+          "animations": [ "mb.fx_spear_1" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_spear_2": "v.mb_hold_spear && v.mb_atk_no == 2.0"
+            },
+            {
+              "fx_spear_3": "v.mb_hold_spear && v.mb_atk_no == 3.0"
+            },
+            {
+              "off": "v.mb_atk_no == 1.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_spear || q.life_time - v.mb_fx_st >= 0.65"
+            }
+          ]
+        },
+        "fx_spear_2": {
+          "animations": [ "mb.fx_spear_2" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_spear_1": "v.mb_hold_spear && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_spear_3": "v.mb_hold_spear && v.mb_atk_no == 3.0"
+            },
+            {
+              "off": "v.mb_atk_no == 2.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_spear || q.life_time - v.mb_fx_st >= 0.65"
+            }
+          ]
+        },
+        "fx_spear_3": {
+          "animations": [ "mb.fx_spear_3" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "fx_skill_1": "v.mb_in_skill && v.mb_skill_cur == 1.0"
+            },
+            {
+              "fx_skill_7": "v.mb_in_skill && v.mb_skill_cur == 7.0"
+            },
+            {
+              "fx_skill_8": "v.mb_in_skill && v.mb_skill_cur == 8.0"
+            },
+            {
+              "fx_skill_9": "v.mb_in_skill && v.mb_skill_cur == 9.0"
+            },
+            {
+              "fx_skill_12": "v.mb_in_skill && v.mb_skill_cur == 12.0"
+            },
+            {
+              "fx_skill_13": "v.mb_in_skill && v.mb_skill_cur == 13.0"
+            },
+            {
+              "fx_skill_14": "v.mb_in_skill && v.mb_skill_cur == 14.0"
+            },
+            {
+              "fx_skill_15": "v.mb_in_skill && v.mb_skill_cur == 15.0"
+            },
+            {
+              "off": "v.mb_in_skill"
+            },
+            {
+              "fx_spear_1": "v.mb_hold_spear && v.mb_atk_no == 1.0"
+            },
+            {
+              "fx_spear_2": "v.mb_hold_spear && v.mb_atk_no == 2.0"
+            },
+            {
+              "off": "v.mb_atk_no == 3.0 && v.mb_st > v.mb_fx_st"
+            },
+            {
+              "off": "!v.mb_hold_spear || q.life_time - v.mb_fx_st >= 1.25"
+            }
+          ]
+        },
+        "fx_skill_1": {
+          "animations": [ "mb.fx_skill_1" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 1.0 || q.life_time - v.mb_fx_st >= 1.4"
+            }
+          ]
+        },
+        "fx_skill_7": {
+          "animations": [ "mb.fx_skill_7" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 7.0 || q.life_time - v.mb_fx_st >= 2.25"
+            }
+          ]
+        },
+        "fx_skill_8": {
+          "animations": [ "mb.fx_skill_8" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 8.0 || q.life_time - v.mb_fx_st >= 1.75"
+            }
+          ]
+        },
+        "fx_skill_9": {
+          "animations": [ "mb.fx_skill_9" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 9.0 || q.life_time - v.mb_fx_st >= 2.85"
+            }
+          ]
+        },
+        "fx_skill_12": {
+          "animations": [ "mb.fx_skill_12" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 12.0 || q.life_time - v.mb_fx_st >= 4.45"
+            }
+          ]
+        },
+        "fx_skill_13": {
+          "animations": [ "mb.fx_skill_13" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 13.0 || q.life_time - v.mb_fx_st >= 2.25"
+            }
+          ]
+        },
+        "fx_skill_14": {
+          "animations": [ "mb.fx_skill_14" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 14.0 || q.life_time - v.mb_fx_st >= 3.15"
+            }
+          ]
+        },
+        "fx_skill_15": {
+          "animations": [ "mb.fx_skill_15" ],
+          "on_entry": [ "v.mb_fx_st = q.life_time;" ],
+          "transitions": [
+            {
+              "off": "!v.mb_in_skill || v.mb_skill_cur != 15.0 || q.life_time - v.mb_fx_st >= 5.65"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.autoclothes.wd.head_matthias_voorhees",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.003,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.2,
+                24.0,
+                3.1
+              ],
+              "size": [
+                13,
+                4.0,
+                0
+              ],
+              "uv": [
+                31,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_back_c1",
+          "parent": "head",
+          "pivot": [
+            -0.7,
+            24.0,
+            3.1
+          ]
+        },
+        {
+          "name": "hair_back_c1_1",
+          "parent": "hair_back_c1",
+          "pivot": [
+            -0.7,
+            24.0,
+            3.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.2,
+                20.5,
+                3.1
+              ],
+              "size": [
+                13,
+                3.5,
+                0
+              ],
+              "uv": [
+                31,
+                29.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_back_c1_2",
+          "parent": "hair_back_c1_1",
+          "pivot": [
+            -0.7,
+            20.5,
+            3.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.2,
+                17,
+                3.1
+              ],
+              "size": [
+                13,
+                3.5,
+                0
+              ],
+              "uv": [
+                31,
+                32.5
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1",
+          "parent": "head",
+          "pivot": [
+            0.0,
+            32.1,
+            -4.1
+          ]
+        },
+        {
+          "name": "hair_front_c1_1",
+          "parent": "hair_front_c1",
+          "pivot": [
+            0.0,
+            32.1,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                28.76666666666667,
+                -4.1
+              ],
+              "size": [
+                10,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                7,
+                25.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1_2",
+          "parent": "hair_front_c1_1",
+          "pivot": [
+            0.0,
+            28.7667,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                25.433333333333334,
+                -4.1
+              ],
+              "size": [
+                10,
+                3.3333333333333357,
+                0
+              ],
+              "uv": [
+                7,
+                28.33333
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair_front_c1_3",
+          "parent": "hair_front_c1_2",
+          "pivot": [
+            0.0,
+            25.4333,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                22.1,
+                -4.1
+              ],
+              "size": [
+                10,
+                3.333333333333332,
+                0
+              ],
+              "uv": [
+                7,
+                31.66667
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

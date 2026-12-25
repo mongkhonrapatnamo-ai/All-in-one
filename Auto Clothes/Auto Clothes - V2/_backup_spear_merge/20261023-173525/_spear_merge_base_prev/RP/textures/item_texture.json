@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "epicfight",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "demon_spell": {
+      "textures": "textures/items/demon_spell"
+    },   // DEMON Spell (tools/add_demon_spell.py)
+    "mb_onimaru_kunitsuna": {
+      "textures": "textures/items/katana-epicfight"
+    },
+    // ---- ขวาน / มีดคู่ (ยกมาจาก Epic Fight 4 พร้อมไอคอนของผู้ใช้) ----
+    "axe-epicfight": { "textures": "textures/items/axe-epicfight" },
+    "dagger-epicfight": { "textures": "textures/items/dagger-epicfight" },
+    "dark_spear": { "textures": "textures/items/dark_spear" },
+    "yume_katana": { "textures": "textures/items/yume_katana" },
+    "yume_shirokane": { "textures": "textures/items/yume_shirokane" },
+    "reigirisu": { "textures": "textures/items/reigirisu" },
+    "guitar": { "textures": "textures/items/guitar" },
+    "gothic": { "textures": "textures/items/gothic" },
+    "shield": { "textures": "textures/items/shield" },
+    "lance": { "textures": "textures/items/lance" },
+    "bow": { "textures": "textures/items/bow" }   // (18 ต.ค.) ธนู tools/build_bow.py / อาวุธชุด 8 ต.ค. (tools/build_weapons5.py)
+  }
+}

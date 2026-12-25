@@ -1,0 +1,72 @@
+// mb_extra.animation.json — คลิปช่วยของเรา (ไม่ใช่ของผู้ใช้)
+//  head_look / swim_pose / item_hold  (ดู mb_root.ac.json)
+//  head_look คีย์ bone "head" (ตอนนี้เป็น "ลูก" ของ PHead, pivot [0,24,0] เท่ากัน) ไม่ใช่ PHead
+//    -> หัวจริงหันเท่าเดิม และของที่เกาะ bone head (หัวม็อบที่สวม / หมวกเกราะ / หัวของแอดออนอื่น) หันตามด้วย
+//    *** ห้ามย้ายไปคีย์ PHead และห้ามสลับสาย bone กลับเป็น head > PHead (24 ก.ย.) ***
+//    เพราะคลิปคีย์ PHead "position" ด้วย (สูงสุด ~13 px) ถ้าตัวที่ถือ rotation มองตามอยู่ข้างบน
+//    offset นั้นจะโดนหมุนตามสายตา = เงยหน้า/หันข้างแล้วหัวหลุดจากคอ ดูหัวไฟล์ EpicFight_body.geo.json
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mb.head_look": {
+			"loop": true,
+			"bones": {
+				"head": {
+					"rotation": [
+						"q.target_x_rotation * 1.0",
+						"q.target_y_rotation * 1.0",
+						0
+					]
+				}
+			}
+		},
+		"animation.mb.swim_pose": {
+			"loop": true,
+			"bones": {
+				"PRoot": {
+					"rotation": [
+						"(variable.swim_amount ?? 0.0) * (90 + query.target_x_rotation) * variable.mb_swim_pitch",
+						0,
+						0
+					],
+					"position": [
+						0,
+						"(math.sin(query.target_x_rotation) * 24.0 + 3.0) * (variable.swim_amount ?? 0.0) * variable.mb_swim_pitch",
+						"(math.cos(query.target_x_rotation) * 24.0 + 9.0) * (variable.swim_amount ?? 0.0) * variable.mb_swim_pitch"
+					]
+				}
+			}
+		},
+		"animation.mb.item_hold": {
+			"loop": true,
+			"bones": {
+				"rightitem": {
+					"rotation": [
+						"(v.mb_item_rx ?? 0.0)",
+						"(v.mb_item_ry ?? 0.0)",
+						"(v.mb_item_rz ?? 0.0)"
+					],
+					"position": [
+						"(v.mb_item_x ?? 0.0)",
+						"(v.mb_item_y ?? 0.0)",
+						"(v.mb_item_z ?? 0.0)"
+					],
+					"scale": "(v.mb_item_scale ?? 1.0)"
+				},
+				"leftItem": {
+					"rotation": [
+						"(v.mb_item_rx ?? 0.0)",
+						"-(v.mb_item_ry ?? 0.0)",
+						"-(v.mb_item_rz ?? 0.0)"
+					],
+					"position": [
+						"-(v.mb_item_x ?? 0.0)",
+						"(v.mb_item_y ?? 0.0)",
+						"(v.mb_item_z ?? 0.0)"
+					],
+					"scale": "(v.mb_item_scale ?? 1.0)"
+				}
+			}
+		}
+	}
+}

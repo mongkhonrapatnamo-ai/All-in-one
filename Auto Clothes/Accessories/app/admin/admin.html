@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AddonWeb — ผู้ดูแล</title>
+<style>
+  :root { --bg: #0a0506; --glass: rgba(18, 6, 10, .82); --edge: rgba(255, 120, 140, .22); --text: #f6e9eb; --muted: #c09ba1;
+    --accent: #b3122e; --accent2: #ff5470; --ok: #4ade80; --err: #ff6b7a; --warn: #fbbf24; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(60% 50% at 15% 0%, rgba(138, 36, 51, .4), transparent 70%), var(--bg); color: var(--text);
+    font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", "Leelawadee UI", Tahoma, sans-serif; min-height: 100vh; padding: 22px 16px; }
+  .wrap { max-width: 1050px; margin: auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--glass); border: 1px solid var(--edge); border-radius: 14px; padding: 16px 18px; }
+  h1 { margin: 0; font-size: 20px; } h2 { margin: 0 0 8px; font-size: 15px; color: #ffd6dc; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill { padding: 2px 9px; border-radius: 99px; font-size: 12px; border: 1px solid var(--edge); }
+  .pill.ok { color: var(--ok); border-color: rgba(74, 222, 128, .4); } .pill.bad { color: var(--warn); border-color: rgba(251, 191, 36, .4); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--edge); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  button { font: inherit; color: var(--text); background: rgba(58, 16, 24, .8); border: 1px solid var(--edge); border-radius: 8px;
+    padding: 5px 10px; cursor: pointer; } button:hover { border-color: var(--accent2); }
+  button.danger { color: #ff9aa6; } button.danger:hover { border-color: var(--err); }
+  .link { color: var(--accent2); word-break: break-all; font-family: Consolas, monospace; }
+  .note { border-left: 3px solid var(--accent2); padding: 8px 12px; background: rgba(110, 26, 38, .2); border-radius: 0 8px 8px 0; font-size: 13px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #555; margin-right: 6px; } .dot.on { background: var(--ok); }
+  .toast { position: fixed; right: 16px; bottom: 16px; background: #1a0709; border: 1px solid var(--accent2); border-radius: 10px; padding: 10px 14px; }
+  .hidden { display: none !important; }
+  .fld { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  input:not([type=checkbox]):not([type=range]):not([type=color]), textarea { font: inherit; color: var(--text); background: rgba(40, 10, 16, .75);
+    border: 1px solid var(--edge); border-radius: 8px; padding: 6px 9px; resize: vertical; }
+  input[type=color] { width: 54px; height: 32px; border: 1px solid var(--edge); border-radius: 8px; background: none; padding: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+  .preview { position: relative; height: 230px; border-radius: 12px; border: 1px solid var(--edge); overflow: hidden;
+    background: radial-gradient(60% 50% at 20% 10%, rgba(138, 36, 51, .45), transparent 70%), #0a0506 center / cover no-repeat;
+    display: grid; place-items: center; }
+  .pvdim { position: absolute; inset: 0; background: #080204; }
+  .pvcard { position: relative; width: 210px; background: rgba(18, 6, 10, .8); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; font-size: 12px; }
+  .pvlogo { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; }
+  .pvann { margin-top: 8px; padding: 5px 7px; border-radius: 7px; font-size: 11px; white-space: pre-wrap; }
+  .pvbtn { margin-top: 10px; text-align: center; padding: 6px; border-radius: 7px; color: #fff; font-weight: 600; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card row" style="justify-content:space-between">
+    <div><h1>🛡 หน้าผู้ดูแล AddonWeb</h1><div class="muted" id="whereNote">เปิดได้เฉพาะเครื่องนี้ — คนที่เข้าผ่านลิงก์สาธารณะเปิดหน้านี้ไม่ได้</div></div>
+    <div class="row"><a id="backApp" class="hidden" href="/" style="color:var(--accent2)">← หน้าสร้างแอดออน</a><button id="btnReload">⟳ รีเฟรช</button></div>
+  </div>
+  <div class="card">
+    <h2>ลิงก์สาธารณะ</h2>
+    <div id="pubUrl" class="muted">-</div>
+    <div class="row" style="margin-top:8px"><span id="mailState" class="pill">-</span><span id="banState" class="pill">-</span>
+      <button id="btnUnban" class="hidden">ปลดแบน IP ทั้งหมด</button></div>
+  </div>
+  <div class="card">
+    <h2>🌐 เปิด / ปิดเว็บ</h2>
+    <div class="row"><span id="openState" class="pill">-</span>
+      <button id="btnOpen">เปิดเว็บ</button><button id="btnClose" class="danger">ปิดเว็บชั่วคราว</button></div>
+    <label class="fld">ข้อความตอนปิดเว็บ<textarea id="sClosed" rows="2" maxlength="300"></textarea></label>
+    <div class="muted">ปิดเว็บ = คนอื่นเข้าสู่ระบบ/สมัคร/ใช้งานไม่ได้ เห็นแค่ข้อความนี้ (ลิงก์เดิมยังเป็นลิงก์เดิม) · ไฟล์ของทุกคนยังอยู่ครบ</div>
+  </div>
+  <div class="card">
+    <h2>🎨 ตกแต่งหน้าเข้าสู่ระบบ <span class="muted">(เจ้าของเว็บเท่านั้น)</span></h2>
+    <div class="grid2">
+      <div>
+        <label class="fld">ชื่อเว็บ (ตัวแรกเป็นโลโก้)<input id="sTitle" maxlength="40"></label>
+        <label class="fld">คำอธิบายใต้ชื่อ<input id="sSub" maxlength="120"></label>
+        <label class="fld">ประกาศ (เว้นว่าง = ไม่แสดง)<textarea id="sAnn" rows="3" maxlength="300"></textarea></label>
+        <div class="row">
+          <label class="fld" style="flex:none">สีหลัก<input id="sAccent" type="color"></label>
+          <label class="fld" style="flex:1">ความมืดของรูปพื้นหลัง <span id="sDimV"></span><input id="sDim" type="range" min="0" max="90"></label>
+        </div>
+        <label class="row" style="gap:6px"><input id="sEmbers" type="checkbox"> ✨ ประกายไฟลอย (แบบหน้าทำแอดออน)</label>
+        <div class="row" style="margin-top:8px">
+          <button id="btnBg">🖼 เลือกรูปพื้นหลัง</button><button id="btnBgDel" class="danger">ลบรูป</button>
+          <input type="file" id="bgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="btnLogo">🐰 เลือกรูปโลโก้ (แทนตัว M)</button><button id="btnLogoDel" class="danger">ใช้ตัวอักษร</button>
+          <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <span class="muted" style="font-size:12px">รูปสี่เหลี่ยมจัตุรัส ไม่เกิน 2 MB · เป็นไอคอนแท็บเบราว์เซอร์ด้วย</span>
+          <button id="btnSaveSite" style="margin-left:auto">💾 บันทึก</button>
+        </div>
+      </div>
+      <div class="preview" id="pv"><div class="pvdim" id="pvDim"></div>
+        <div class="pvcard"><div class="row" style="gap:8px"><span class="pvlogo" id="pvLogo">M</span>
+          <div><b id="pvTitle">-</b><div class="muted" id="pvSub" style="font-size:11px">-</div></div></div>
+          <div class="pvann hidden" id="pvAnn"></div>
+          <div class="pvbtn" id="pvBtn">เข้าสู่ระบบ</div></div>
+        <a id="pvOpen" class="muted" style="position:absolute;right:8px;bottom:6px;font-size:12px" target="_blank">เปิดหน้าจริง ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>บัญชีทั้งหมด <span id="count" class="muted"></span></h2>
+    <div class="note" style="margin-bottom:10px">รหัสผ่านของทุกคนถูกเก็บแบบเข้ารหัสทางเดียว (scrypt) — <b>ไม่มีใครอ่านรหัสจริงได้ รวมถึงเจ้าของเครื่อง</b>
+      แต่เจ้าของทำได้: ตั้งรหัสใหม่ให้, เข้าดูพื้นที่ของบัญชี (โมเดล/แอดออน), เปิดโฟลเดอร์ของบัญชี, ลบบัญชี</div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>#</th><th>ชื่อผู้ใช้</th><th>อีเมล</th><th>สมัครเมื่อ</th><th>โมเดล</th><th>พื้นที่</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="muted">กำลังโหลด...</td></tr></tbody>
+    </table></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let tt = null;
+  const toast = (m) => { $("toast").textContent = m; $("toast").classList.remove("hidden"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.add("hidden"), 3500); };
+  // เปิดจากเว็บจริง (/owner — บัญชีเจ้าของ) หรือหน้าผู้ดูแลในเครื่อง (/admin)
+  const OWNER = location.pathname.startsWith("/owner");
+  const U = (u) => (OWNER ? u.replace(/^\/admin\//, "/owner/") : u);
+  const get = (u) => fetch(U(u), { credentials: "same-origin" }).then((r) => r.json());
+  async function post(url, body) {
+    const r = await fetch(U(url), { method: "POST", headers: { "Content-Type": "application/json", "X-AddonWeb": "1" }, body: JSON.stringify(body), credentials: "same-origin" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "ผิดพลาด");
+    return j;
+  }
+  async function load() {
+    const d = await get("/admin/users");
+    $("pubUrl").innerHTML = d.public_url ? `<span class="link">${esc(d.public_url)}</span> <button id="cp">คัดลอก</button>` :
+      "ยังไม่ได้เปิดลิงก์ (เปิดด้วย START_PUBLIC.bat)";
+    if ($("cp")) $("cp").onclick = () => navigator.clipboard.writeText(d.public_url).then(() => toast("คัดลอกลิงก์แล้ว"));
+    $("mailState").textContent = d.mail_ready ? "✔ ส่งเมลลืมรหัสได้" : "⚠ ยังไม่ได้ตั้ง Gmail (data\\public\\mail.json)";
+    $("mailState").className = "pill " + (d.mail_ready ? "ok" : "bad");
+    $("banState").textContent = `IP ที่ถูกแบน: ${d.banned.length}`;
+    $("btnUnban").classList.toggle("hidden", !d.banned.length);
+    $("count").textContent = `(${d.users.length})`;
+    $("rows").innerHTML = d.users.length ? d.users.map((u) => `<tr>
+      <td>${u.id}</td><td><span class="dot ${u.online ? "on" : ""}" title="${u.online ? "กำลังใช้งาน" : ""}"></span>${esc(u.username)}</td>
+      <td>${esc(u.email)}</td><td>${new Date(u.created * 1000).toLocaleString("th-TH")}</td><td>${u.models}</td><td>${u.size_mb} MB</td>
+      <td class="row" style="gap:6px;flex-wrap:nowrap">
+        <button data-a="view" data-id="${u.id}" title="เปิดเว็บเป็นบัญชีนี้ (ดู/แก้โมเดลของเขาได้)">👁 เข้าดู</button>
+        <button data-a="folder" data-id="${u.id}" title="เปิดโฟลเดอร์ของบัญชีนี้ใน Explorer">📁</button>
+        <button data-a="pw" data-id="${u.id}" data-n="${esc(u.username)}">🔑 ตั้งรหัสใหม่</button>
+        <button data-a="del" data-id="${u.id}" data-n="${esc(u.username)}" class="danger">🗑</button></td></tr>`).join("")
+      : `<tr><td colspan="7" class="muted">ยังไม่มีใครสมัคร</td></tr>`;
+  }
+  $("rows").addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-a]");
+    if (!b) return;
+    const id = +b.dataset.id;
+    try {
+      if (b.dataset.a === "view") { const r = await post("/admin/view", { id }); window.open(r.url, "_blank"); }
+      if (b.dataset.a === "folder") await post("/admin/folder", { id });
+      if (b.dataset.a === "pw") {
+        const pw = prompt(`ตั้งรหัสผ่านใหม่ให้ ${b.dataset.n} (8 ตัวขึ้นไป)\nบอกรหัสนี้ให้เจ้าของบัญชี แล้วให้เขาเปลี่ยนเองที่ 👤 บัญชี`);
+        if (!pw) return;
+        await post("/admin/password", { id, password: pw }); toast("ตั้งรหัสใหม่แล้ว — เครื่องที่ล็อกอินค้างไว้จะหลุด");
+      }
+      if (b.dataset.a === "del") {
+        if (!confirm(`ลบบัญชี ${b.dataset.n} และไฟล์ทั้งหมดของเขา?\nย้อนกลับไม่ได้`)) return;
+        await post("/admin/delete", { id }); toast("ลบบัญชีแล้ว"); await load();
+      }
+    } catch (err) { toast(err.message); }
+  });
+  if (OWNER) {
+    $("whereNote").textContent = "เปิดจากเว็บจริงด้วยบัญชีเจ้าของ — บัญชีอื่นเปิดหน้านี้ไม่ได้ (เห็นเป็นหน้าไม่มีอยู่)";
+    $("backApp").classList.remove("hidden");
+  }
+  $("btnReload").onclick = () => { load(); loadSite(); };
+  $("btnUnban").onclick = async () => { await post("/admin/unban", {}); toast("ปลดแบนแล้ว"); load(); };
+
+  // ── เปิด/ปิดเว็บ + ตกแต่งหน้าเข้าสู่ระบบ ──
+  let site = null;
+  function fillSite(s) {
+    site = s;
+    $("openState").textContent = s.open ? "● เว็บเปิดอยู่" : "● ปิดเว็บอยู่ (คนอื่นเข้าไม่ได้)";
+    $("openState").className = "pill " + (s.open ? "ok" : "bad");
+    $("btnOpen").classList.toggle("hidden", s.open);
+    $("btnClose").classList.toggle("hidden", !s.open);
+    $("sClosed").value = s.closed_msg; $("sTitle").value = s.title; $("sSub").value = s.subtitle; $("sAnn").value = s.announce;
+    $("sAccent").value = s.accent; $("sDim").value = s.dim; $("sEmbers").checked = !!s.embers;
+    preview();
+  }
+  function preview() {
+    const a = $("sAccent").value, t = $("sTitle").value || "Moonveil Bunny";
+    $("pv").style.backgroundImage = site && site.bg_url ? `url("${site.bg_url}")` : "";
+    $("pvDim").style.opacity = site && site.bg_url ? $("sDim").value / 100 : 0;
+    $("sDimV").textContent = $("sDim").value + "%";
+    if (site && site.logo_url) {
+      $("pvLogo").innerHTML = `<img src="${esc(site.logo_url)}" alt="" style="height:100%;width:auto;max-width:110px;object-fit:contain">`;
+      $("pvLogo").style.background = "none"; $("pvLogo").style.width = "auto"; $("pvLogo").style.height = "32px";
+    } else {
+      $("pvLogo").textContent = [...t][0].toUpperCase(); $("pvLogo").style.background = `linear-gradient(135deg, ${a}, #2a0208)`;
+      $("pvLogo").style.width = ""; $("pvLogo").style.height = "";
+    }
+    $("pvTitle").textContent = t; $("pvSub").textContent = $("sSub").value;
+    $("pvAnn").textContent = $("sAnn").value; $("pvAnn").classList.toggle("hidden", !$("sAnn").value.trim());
+    $("pvAnn").style.border = `1px solid ${a}`; $("pvAnn").style.background = a + "29";
+    $("pvBtn").style.background = a;
+  }
+  ["sTitle", "sSub", "sAnn", "sAccent", "sDim"].forEach((id) => $(id).addEventListener("input", preview));
+  const siteBody = () => ({ title: $("sTitle").value, subtitle: $("sSub").value, announce: $("sAnn").value, accent: $("sAccent").value,
+    dim: +$("sDim").value, embers: $("sEmbers").checked, closed_msg: $("sClosed").value });
+  async function saveSite(extra, okMsg) {
+    try { const r = await post("/admin/site", { site: { ...siteBody(), ...extra } }); fillSite(r.site); toast(okMsg); }
+    catch (err) { toast(err.message); }
+  }
+  $("btnSaveSite").onclick = () => saveSite({}, "บันทึกหน้าเข้าสู่ระบบแล้ว");
+  $("btnClose").onclick = () => { if (confirm("ปิดเว็บชั่วคราว? คนที่ใช้อยู่จะถูกพาออก (ไฟล์ไม่หาย)")) saveSite({ open: false }, "ปิดเว็บแล้ว"); };
+  $("btnOpen").onclick = () => saveSite({ open: true }, "เปิดเว็บแล้ว");
+  $("btnBg").onclick = () => $("bgFile").click();
+  $("bgFile").onchange = (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    if (f.size > 8 * 1024 * 1024) { toast("รูปใหญ่เกิน 8 MB"); return; }
+    const rd = new FileReader();
+    rd.onload = async () => { try { const r = await post("/admin/site_bg", { data: rd.result }); fillSite(r.site); toast("ตั้งรูปพื้นหลังแล้ว"); } catch (err) { toast(err.message); } };
+    rd.readAsDataURL(f);
+  };
+  $("btnBgDel").onclick = async () => { const r = await post("/admin/site_bg", { data: "" }); fillSite(r.site); toast("ลบรูปพื้นหลังแล้ว"); };
+  $("btnLogo").onclick = () => $("logoFile").click();
+  $("logoFile").onchange = (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    if (f.size > 2 * 1024 * 1024) { toast("รูปโลโก้ใหญ่เกิน 2 MB"); return; }
+    const rd = new FileReader();
+    rd.onload = async () => {
+      try {
+        const r = await post("/admin/site_logo", { data: await trimImage(rd.result) });
+        fillSite(r.site); toast("ตั้งโลโก้แล้ว (ตัดขอบว่างให้แล้ว)");
+      } catch (err) { toast(err.message); }
+    };
+    rd.readAsDataURL(f);
+  };
+  // ตัดขอบใสรอบโลโก้ออก (รูปโลโก้ส่วนใหญ่มีที่ว่างเยอะ ใส่ในกรอบเล็กแล้วตัวหนังสือจะจิ๋ว) — gif เก็บไว้ทั้งรูป (ภาพเคลื่อนไหว)
+  function trimImage(url) {
+    return new Promise((ok) => {
+      if (url.startsWith("data:image/gif")) return ok(url);
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+        const g = c.getContext("2d"); g.drawImage(im, 0, 0);
+        const px = g.getImageData(0, 0, c.width, c.height).data;
+        let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+        for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+          if (px[(y * c.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        }
+        if (x1 < 0 || (x0 === 0 && y0 === 0 && x1 === c.width - 1 && y1 === c.height - 1)) return ok(url);   // ไม่มีขอบใส
+        const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03);
+        x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(c.width - 1, x1 + pad); y1 = Math.min(c.height - 1, y1 + pad);
+        const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+        o.getContext("2d").drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+        ok(o.toDataURL("image/png"));
+      };
+      im.onerror = () => ok(url);
+      im.src = url;
+    });
+  }
+  $("btnLogoDel").onclick = async () => { const r = await post("/admin/site_logo", { data: "" }); fillSite(r.site); toast("กลับไปใช้ตัวอักษรแล้ว"); };
+  async function loadSite() {
+    fillSite(await get("/admin/site"));
+    const d = await get("/admin/users").catch(() => ({}));
+    $("pvOpen").href = OWNER ? "/auth" : (d.public_url || `http://127.0.0.1:${(+location.port || 8791) - 1}`) + "/auth";
+  }
+  loadSite();
+  load();
+  setInterval(load, 15000);
+})();
+</script>
+</body>
+</html>

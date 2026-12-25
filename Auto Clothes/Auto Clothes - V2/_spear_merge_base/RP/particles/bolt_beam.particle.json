@@ -1,0 +1,48 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:bolt_beam",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/bolt_beam_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_initialization": {
+				"creation_expression": "variable.mag = math.abs(variable.dir_x) + math.abs(variable.dir_y) + math.abs(variable.dir_z); variable.fx = variable.mag > 0.01 ? variable.dir_x : 0.0; variable.fz = variable.mag > 0.01 ? variable.dir_z : 1.0; variable.hl = math.sqrt(variable.fx * variable.fx + variable.fz * variable.fz); variable.hl = variable.hl > 0.01 ? variable.hl : 1.0; variable.fx = variable.fx / variable.hl; variable.fz = variable.fz / variable.hl; variable.rx = variable.fz; variable.rz = 0.0 - variable.fx; variable.reach = variable.len > 0.01 ? variable.len : 10.0; variable.k = variable.reach / 10.0; variable.thick = variable.thick > 0.01 ? variable.thick : 1.0;"
+			},
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": "130 * variable.k",
+				"max_particles": "70 * variable.k"
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.55
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": ["variable.fx * (math.clamp(variable.emitter_age * 22.0 * variable.k, 0.0, variable.reach) + (variable.particle_random_1 * 1.6 - 0.8))", 2, "variable.fz * (math.clamp(variable.emitter_age * 22.0 * variable.k, 0.0, variable.reach) + (variable.particle_random_1 * 1.6 - 0.8))"],
+				"direction": ["variable.fx", 0, "variable.fz"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.8
+			},
+			"minecraft:particle_initial_speed": 6,
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 6
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["2.6 + variable.particle_random_2 * 2.2", "math.clamp(9.6 - variable.particle_age * 15.0, 0.9, 9.6) * variable.thick"],
+				"facing_camera_mode": "direction_x",
+				"uv": {
+					"texture_width": 256,
+					"texture_height": 64,
+					"uv": [0, 0],
+					"uv_size": [256, 64]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": ["(v.particle_age / v.particle_lifetime >= 1.00) ? 1.000 : ((v.particle_age / v.particle_lifetime >= 0.50) ? math.lerp(0.506, 1.000, (v.particle_age / v.particle_lifetime - 0.50) / 0.50) : (v.particle_age / v.particle_lifetime >= 0.50) ? 0.506 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.396, 0.506, (v.particle_age / v.particle_lifetime - 0.00) / 0.50) : 0.396))", "(v.particle_age / v.particle_lifetime >= 1.00) ? 1.000 : ((v.particle_age / v.particle_lifetime >= 0.50) ? math.lerp(0.000, 1.000, (v.particle_age / v.particle_lifetime - 0.50) / 0.50) : (v.particle_age / v.particle_lifetime >= 0.50) ? 0.000 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.000, 0.000, (v.particle_age / v.particle_lifetime - 0.00) / 0.50) : 0.000))", "(v.particle_age / v.particle_lifetime >= 1.00) ? 1.000 : ((v.particle_age / v.particle_lifetime >= 0.50) ? math.lerp(0.741, 1.000, (v.particle_age / v.particle_lifetime - 0.50) / 0.50) : (v.particle_age / v.particle_lifetime >= 0.50) ? 0.741 : ((v.particle_age / v.particle_lifetime >= 0.00) ? math.lerp(0.580, 0.741, (v.particle_age / v.particle_lifetime - 0.00) / 0.50) : 0.580))", "1.0"]
+			}
+		}
+	}
+}

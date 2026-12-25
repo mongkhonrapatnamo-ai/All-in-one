@@ -1,0 +1,37 @@
+{
+  // ================================================================
+  //  attachable คาตานะ (18 ก.ย.) — เหลือหน้าที่เดียว: "ชุดสะพายหลัง" ตอนใส่มือซ้าย (แบบ Epic Fight 4)
+  //    มือหลัก: ตัวละครวาดดาบเองใน geometry.mb_player_sword (มุมมอง 3) / มุมมอง 1 ปิดหมด -> ซ่อนด้วย scale 0
+  //    มือซ้าย + มุมมอง 3: geometry.mb_katana_back (bone katana-offhand-body binding 'PBody1' — 23 ก.ย. "ดาบอยู่ส่วน PBody1") + ท่าของผู้ใช้ katana-t-off-hand
+  //  ซ่อนด้วยอนิเมชั่น scale 0 (แพตเทิร์น EF4 ที่ใช้ได้จริง) ไม่ใช่สลับ geometry — ถ้าไม่มี geometry จริง เกมจะวาดไอคอน 2D แทน
+  // ================================================================
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:onimaru_kunitsuna",
+      "item": { "mb:onimaru_kunitsuna": "query.owner_identifier == 'minecraft:player'" },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/katana-epicfight",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.mb_katana_back"
+      },
+      "animations": {
+        "t_off": "animation.katana-epicfight.katana-t-off-hand",
+        "hide": "animation.mb.katana_back_hide"
+      },
+      "scripts": {
+        "animate": [
+          { "t_off": "!c.is_first_person && c.item_slot != 'main_hand'" },
+          { "hide": "q.is_invisible || c.is_first_person || c.item_slot == 'main_hand'" }
+        ]
+      },
+      "render_controllers": [ "controller.render.mb_weapon" ]
+    }
+  }
+}

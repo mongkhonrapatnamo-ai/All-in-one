@@ -1,0 +1,197 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c.hair.front",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bBottom",
+          "parent": "body",
+          "pivot": [
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "name": "bUpper",
+          "parent": "bBottom",
+          "pivot": [
+            0,
+            18,
+            2
+          ]
+        },
+        {
+          "name": "jUpper",
+          "parent": "bUpper",
+          "pivot": [
+            0,
+            18,
+            2
+          ]
+        },
+        {
+          "name": "jUpperfrontHair",
+          "parent": "jUpper",
+          "pivot": [
+            0,
+            24,
+            -2
+          ]
+        },
+        {
+          "name": "jBottom",
+          "parent": "bBottom",
+          "pivot": [
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "name": "jBottomfrontHair",
+          "parent": "jBottom",
+          "pivot": [
+            0,
+            24,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.aerastudio_ca7c4a.skin.skin_parasite_tk_1546_f19e175c.hair.back",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bBottom",
+          "parent": "body",
+          "pivot": [
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "name": "bUpper",
+          "parent": "bBottom",
+          "pivot": [
+            0,
+            18,
+            2
+          ]
+        },
+        {
+          "name": "jUpper",
+          "parent": "bUpper",
+          "pivot": [
+            0,
+            18,
+            2
+          ]
+        },
+        {
+          "name": "jUpperbackHair",
+          "parent": "jUpper",
+          "pivot": [
+            0,
+            24,
+            2
+          ]
+        },
+        {
+          "name": "jBottom",
+          "parent": "bBottom",
+          "pivot": [
+            0,
+            12,
+            2
+          ]
+        },
+        {
+          "name": "jBottombackHair",
+          "parent": "jBottom",
+          "pivot": [
+            0,
+            24,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

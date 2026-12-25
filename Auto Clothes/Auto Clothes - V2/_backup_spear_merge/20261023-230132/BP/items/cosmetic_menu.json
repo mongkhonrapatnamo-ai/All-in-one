@@ -1,0 +1,28 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:item": {
+        "description": {
+            "identifier": "bunny:cosmetic_menu",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": "bunny_wardrobe",
+			"minecraft:display_name": {
+				"value": "Cosmetic Menu"
+			},
+            "minecraft:max_stack_size": 1,
+            "minecraft:glint": true,
+            "minecraft:hand_equipped": false,
+            "minecraft:allow_off_hand": true,
+            "minecraft:can_destroy_in_creative": false,
+            "minecraft:use_modifiers": {
+                "use_duration": 0.1,
+                "movement_modifier": 1.0
+            },
+            "minecraft:hover_text_color": "light_purple",
+            "bunny:cosmetic_menu": {}
+        }
+    }
+}

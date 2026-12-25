@@ -1,0 +1,41 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:mark_saturn_follow",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/mark_saturn_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.2
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.3
+			},
+			"minecraft:particle_motion_parametric": {
+				"relative_position": [0, "2.40 + math.sin(query.life_time * 95) * 0.11", 0],
+				"rotation": "math.sin(query.life_time * 46) * 6"
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0.95, 0.3675],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 636,
+					"texture_height": 246,
+					"uv": [0, 0],
+					"uv_size": [636, 246]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [0.639, 0.659, 0.961, 1]
+			}
+		}
+	}
+}

@@ -1,0 +1,36 @@
+// ธนู Sci-Fi Bow (เดิม tools/build_bow.py — เลิกใช้ 23 ต.ค. ห้ามรัน: ธนูปัจจุบัน = sci-fi tools/scifi_bow_install.py): มือหลัก = ตัวละครวาดเอง (mb_player_bow) / มือซ้าย = สะพายหลัง (mb_bow_attach)
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mb:bow",
+      "item": {
+        "mb:bow": "query.owner_identifier == 'minecraft:player'"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/bow",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.mb_bow_attach"
+      },
+      "animations": {
+        "invis": "animation.mb.bow_invis"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "invis": "q.is_invisible || c.item_slot == 'main_hand' || c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mb_weapon"
+      ]
+    }
+  }
+}

@@ -1,0 +1,551 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:player",
+      "materials": {
+        "default": "entity_alphatest",
+        "cape": "entity_alphatest",
+        "animated": "player_animated",
+        "spectator": "player_spectator",
+        "aw_glow": "entity_emissive_layer_alpha_blend",
+        "aw_fw_alpha": "entity_alphatest",
+        "aw_fw_blend": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/steve",
+        "cape": "textures/entity/cape_invisible",
+        "aw_empty": "textures/misc/enchanted_item_glint",
+        "wd_skin_d7a1c9e9b9b01969": "textures/autoclothes/wardrobe/skin_d7a1c9e9b9b01969",
+        "wd_skin_3_1_2": "textures/autoclothes/wardrobe/skin_3_1_2",
+        "wd_skin_2": "textures/autoclothes/wardrobe/skin_2",
+        "wd_skin_240_20260116220456_1_1_1_1": "textures/autoclothes/wardrobe/skin_240_20260116220456_1_1_1_1",
+        "wd_skin_5590b29dcce6fc8ch": "textures/autoclothes/wardrobe/skin_5590b29dcce6fc8ch",
+        "wd_skin_cherry": "textures/autoclothes/wardrobe/skin_cherry",
+        "wd_skin_1000069639_3": "textures/autoclothes/wardrobe/skin_1000069639_3",
+        "wd_skin_bl_2": "textures/autoclothes/wardrobe/skin_bl_2",
+        "wd_skin_img_7778": "textures/autoclothes/wardrobe/skin_img_7778",
+        "wd_skin_googrr2": "textures/autoclothes/wardrobe/skin_googrr2",
+        "wd_skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e": "textures/autoclothes/wardrobe/skin_skin_cch_mmaarorchaaeliiy_ee4dcd3e",
+        "wd_skin_skin_5njr": "textures/autoclothes/wardrobe/skin_skin_5njr",
+        "wd_skin_image_1_2": "textures/autoclothes/wardrobe/skin_image_1_2",
+        "wd_skin_1000061068_1": "textures/autoclothes/wardrobe/skin_1000061068_1",
+        "wd_skin_pp": "textures/autoclothes/wardrobe/skin_pp",
+        "wd_skin_img_9797": "textures/autoclothes/wardrobe/skin_img_9797",
+        "wd_skin_266_20260420023304": "textures/autoclothes/wardrobe/skin_266_20260420023304",
+        "wd_skin_1000003808_removebg_preview": "textures/autoclothes/wardrobe/skin_1000003808_removebg_preview",
+        "wd_skin_napaporn": "textures/autoclothes/wardrobe/skin_napaporn",
+        "wd_skin_image": "textures/autoclothes/wardrobe/skin_image",
+        "wd_head_model_40__1": "textures/autoclothes/wardrobe/head_model_40__1",
+        "wd_head_model_40__2": "textures/autoclothes/wardrobe/head_model_40__2",
+        "wd_head_model_14": "textures/autoclothes/wardrobe/head_model_14",
+        "wd_head_model": "textures/autoclothes/wardrobe/head_model",
+        "wd_head_anastasia_h1": "textures/autoclothes/wardrobe/head_anastasia_h1",
+        "wd_head_anastasia_h2": "textures/autoclothes/wardrobe/head_anastasia_h2",
+        "wd_head_model_geo_15": "textures/autoclothes/wardrobe/head_model_geo_15",
+        "wd_head_model_10_6": "textures/autoclothes/wardrobe/head_model_10_6",
+        "wd_head_model_geo_3": "textures/autoclothes/wardrobe/head_model_geo_3",
+        "wd_head": "textures/autoclothes/wardrobe/head",
+        "wd_head_godfxther_2": "textures/autoclothes/wardrobe/head_godfxther_2",
+        "wd_head_eltonn_1": "textures/autoclothes/wardrobe/head_eltonn_1",
+        "wd_head_eltonn_2": "textures/autoclothes/wardrobe/head_eltonn_2",
+        "wd_head_model_8": "textures/autoclothes/wardrobe/head_model_8",
+        "wd_head_model_2": "textures/autoclothes/wardrobe/head_model_2",
+        "wd_head_model_3": "textures/autoclothes/wardrobe/head_model_3",
+        "wd_head_ijud1wa_kl_kloy_body1_2": "textures/autoclothes/wardrobe/head_ijud1wa_kl_kloy_body1_2",
+        "wd_head_kl_kloy_head": "textures/autoclothes/wardrobe/head_kl_kloy_head",
+        "wd_head_shin168": "textures/autoclothes/wardrobe/head_shin168",
+        "wd_head_shin888": "textures/autoclothes/wardrobe/head_shin888",
+        "wd_head_model_58_1": "textures/autoclothes/wardrobe/head_model_58_1",
+        "wd_head_model_5": "textures/autoclothes/wardrobe/head_model_5",
+        "wd_head_model_1": "textures/autoclothes/wardrobe/head_model_1",
+        "wd_head_model_3_2": "textures/autoclothes/wardrobe/head_model_3_2",
+        "wd_head_minamir": "textures/autoclothes/wardrobe/head_minamir",
+        "wd_head_model_4": "textures/autoclothes/wardrobe/head_model_4",
+        "wd_head_hunmodel_3": "textures/autoclothes/wardrobe/head_hunmodel_3",
+        "wd_head_model_1_2": "textures/autoclothes/wardrobe/head_model_1_2",
+        "wd_head_model_2_2": "textures/autoclothes/wardrobe/head_model_2_2",
+        "wd_head_model_2026_07_19t092701_014": "textures/autoclothes/wardrobe/head_model_2026_07_19t092701_014",
+        "wd_head_018": "textures/autoclothes/wardrobe/head_018",
+        "wd_head_celestia": "textures/autoclothes/wardrobe/head_celestia",
+        "wd_head_model_geo_6": "textures/autoclothes/wardrobe/head_model_geo_6",
+        "wd_head_eltonn_1_2": "textures/autoclothes/wardrobe/head_eltonn_1_2",
+        "wd_head_eltonn_2_2": "textures/autoclothes/wardrobe/head_eltonn_2_2",
+        "wd_head_model_geo_11": "textures/autoclothes/wardrobe/head_model_geo_11",
+        "wd_head_model_6": "textures/autoclothes/wardrobe/head_model_6",
+        "wd_head_2": "textures/autoclothes/wardrobe/head_2",
+        "wd_head_model2": "textures/autoclothes/wardrobe/head_model2",
+        "wd_head_remyth": "textures/autoclothes/wardrobe/head_remyth",
+        "wd_head_model_7": "textures/autoclothes/wardrobe/head_model_7",
+        "wd_head_matthias_voorhees": "textures/autoclothes/wardrobe/head_matthias_voorhees",
+        "wd_head_3": "textures/autoclothes/wardrobe/head_3",
+        "wd_head_model_1_3": "textures/autoclothes/wardrobe/head_model_1_3",
+        "wd_head_model_2_3": "textures/autoclothes/wardrobe/head_model_2_3",
+        "wd_head_model_9": "textures/autoclothes/wardrobe/head_model_9",
+        "wd_head_meili_02": "textures/autoclothes/wardrobe/head_meili_02",
+        "wd_head_model_10": "textures/autoclothes/wardrobe/head_model_10",
+        "wd_head_model_2_4": "textures/autoclothes/wardrobe/head_model_2_4",
+        "wd_head__1": "textures/autoclothes/wardrobe/head__1",
+        "wd_head_model_p1": "textures/autoclothes/wardrobe/head_model_p1",
+        "wd_head_ttt120147": "textures/autoclothes/wardrobe/head_ttt120147",
+        "wd_head_model_6_2": "textures/autoclothes/wardrobe/head_model_6_2",
+        "wd_head_zmaddies": "textures/autoclothes/wardrobe/head_zmaddies",
+        "aw_ar_cloth_1": "textures/models/armor/cloth_1",
+        "aw_ar_chain_1": "textures/models/armor/chain_1",
+        "aw_ar_iron_1": "textures/models/armor/iron_1",
+        "aw_ar_gold_1": "textures/models/armor/gold_1",
+        "aw_ar_diamond_1": "textures/models/armor/diamond_1",
+        "aw_ar_netherite_1": "textures/models/armor/netherite_1",
+        "aw_ar_copper_1": "textures/models/armor/copper_1",
+        "fw_free_hat": "textures/autoclothes/models/free_hat"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.custom",
+        "cape": "geometry.cape",
+        "aw_empty": "geometry.autoclothes.empty",
+        "aw_skin_classic": "geometry.humanoid.custom",
+        "wd_head_model_40__1": "geometry.autoclothes.wd.head_model_40__1",
+        "wd_head_model_40__2": "geometry.autoclothes.wd.head_model_40__2",
+        "wd_head_model_14": "geometry.autoclothes.wd.head_model_14",
+        "wd_head_model": "geometry.autoclothes.wd.head_model",
+        "wd_head_anastasia_h1": "geometry.autoclothes.wd.head_anastasia_h1",
+        "wd_head_anastasia_h2": "geometry.autoclothes.wd.head_anastasia_h2",
+        "wd_head_model_geo_15": "geometry.autoclothes.wd.head_model_geo_15",
+        "wd_head_model_10_6": "geometry.autoclothes.wd.head_model_10_6",
+        "wd_head_model_geo_3": "geometry.autoclothes.wd.head_model_geo_3",
+        "wd_head": "geometry.autoclothes.wd.head",
+        "wd_head_godfxther_2": "geometry.autoclothes.wd.head_godfxther_2",
+        "wd_head_eltonn_1": "geometry.autoclothes.wd.head_eltonn_1",
+        "wd_head_eltonn_2": "geometry.autoclothes.wd.head_eltonn_2",
+        "wd_head_model_8": "geometry.autoclothes.wd.head_model_8",
+        "wd_head_model_2": "geometry.autoclothes.wd.head_model_2",
+        "wd_head_model_3": "geometry.autoclothes.wd.head_model_3",
+        "wd_head_ijud1wa_kl_kloy_body1_2": "geometry.autoclothes.wd.head_ijud1wa_kl_kloy_body1_2",
+        "wd_head_kl_kloy_head": "geometry.autoclothes.wd.head_kl_kloy_head",
+        "wd_head_shin168": "geometry.autoclothes.wd.head_shin168",
+        "wd_head_shin888": "geometry.autoclothes.wd.head_shin888",
+        "wd_head_model_58_1": "geometry.autoclothes.wd.head_model_58_1",
+        "wd_head_model_5": "geometry.autoclothes.wd.head_model_5",
+        "wd_head_model_1": "geometry.autoclothes.wd.head_model_1",
+        "wd_head_model_3_2": "geometry.autoclothes.wd.head_model_3_2",
+        "wd_head_minamir": "geometry.autoclothes.wd.head_minamir",
+        "wd_head_model_4": "geometry.autoclothes.wd.head_model_4",
+        "wd_head_hunmodel_3": "geometry.autoclothes.wd.head_hunmodel_3",
+        "wd_head_model_1_2": "geometry.autoclothes.wd.head_model_1_2",
+        "wd_head_model_2_2": "geometry.autoclothes.wd.head_model_2_2",
+        "wd_head_model_2026_07_19t092701_014": "geometry.autoclothes.wd.head_model_2026_07_19t092701_014",
+        "wd_head_018": "geometry.autoclothes.wd.head_018",
+        "wd_head_celestia": "geometry.autoclothes.wd.head_celestia",
+        "wd_head_model_geo_6": "geometry.autoclothes.wd.head_model_geo_6",
+        "wd_head_eltonn_1_2": "geometry.autoclothes.wd.head_eltonn_1_2",
+        "wd_head_eltonn_2_2": "geometry.autoclothes.wd.head_eltonn_2_2",
+        "wd_head_model_geo_11": "geometry.autoclothes.wd.head_model_geo_11",
+        "wd_head_model_6": "geometry.autoclothes.wd.head_model_6",
+        "wd_head_2": "geometry.autoclothes.wd.head_2",
+        "wd_head_model2": "geometry.autoclothes.wd.head_model2",
+        "wd_head_remyth": "geometry.autoclothes.wd.head_remyth",
+        "wd_head_model_7": "geometry.autoclothes.wd.head_model_7",
+        "wd_head_matthias_voorhees": "geometry.autoclothes.wd.head_matthias_voorhees",
+        "wd_head_3": "geometry.autoclothes.wd.head_3",
+        "wd_head_model_1_3": "geometry.autoclothes.wd.head_model_1_3",
+        "wd_head_model_2_3": "geometry.autoclothes.wd.head_model_2_3",
+        "wd_head_model_9": "geometry.autoclothes.wd.head_model_9",
+        "wd_head_meili_02": "geometry.autoclothes.wd.head_meili_02",
+        "wd_head_model_10": "geometry.autoclothes.wd.head_model_10",
+        "wd_head_model_2_4": "geometry.autoclothes.wd.head_model_2_4",
+        "wd_head__1": "geometry.autoclothes.wd.head__1",
+        "wd_head_model_p1": "geometry.autoclothes.wd.head_model_p1",
+        "wd_head_ttt120147": "geometry.autoclothes.wd.head_ttt120147",
+        "wd_head_model_6_2": "geometry.autoclothes.wd.head_model_6_2",
+        "wd_head_zmaddies": "geometry.autoclothes.wd.head_zmaddies",
+        "aw_wsk_head_ijud1wa_kl_kloy_body1_2_chest": "geometry.autoclothes.wd.head_ijud1wa_kl_kloy_body1_2.skin.chest",
+        "aw_wsk_head_ijud1wa_kl_kloy_body1_2_chest_a": "geometry.autoclothes.wd.head_ijud1wa_kl_kloy_body1_2.skin.chest.armor",
+        "fw_free_hat": "geometry.autoclothes.free_hat"
+      },
+      "scripts": {
+        "scale": "0.9375",
+        "variables": {
+          "variable.fp_melee_spear_use_attachable_rotation_z": "public",
+          "variable.tp_melee_spear_use_attachable_rotation_z": "public",
+          "variable.fp_melee_spear_attack_attachable_rotation_z": "public",
+          "variable.tp_melee_spear_attack_attachable_position_z": "public",
+          "variable.attack_time": "public",
+          "variable.item_use_normalized": "public"
+        },
+        "initialize": [
+          "v.is_holding_right = 0.0;",
+          "v.is_blinking = 0.0;",
+          "v.last_blink_time = 0.0;",
+          "v.hand_bob = 0.0;",
+          "v.melee_spear_java_to_bedrock_scale = 40.0;"
+        ],
+        "pre_animation": [
+          "v.helmet_layer_visible = !query.has_head_gear;",
+          "v.leg_layer_visible = 1.0;",
+          "v.boot_layer_visible = 1.0;",
+          "v.chest_layer_visible = 1.0;",
+          "v.attack_body_rot_y = Math.sin(360 * Math.sqrt(v.attack_time)) * 10.0;",
+          "v.tcos0 = math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / v.gliding_speed_value * 57.3;",
+          "v.first_person_item_rotation_factor = math.sin((1 - v.attack_time) * 180.0);",
+          "v.hand_bob = query.life_time < 0.01 ? 0.0 : v.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - v.hand_bob) * 0.02;",
+          "v.map_angle = math.clamp(1 - v.player_x_rotation / 45.1, 0.0, 1.0);",
+          "v.item_use_duration = query.main_hand_item_use_duration > 0.0 ? (query.main_hand_item_max_duration - (query.main_hand_item_use_duration - query.frame_alpha + 1.0)) : 0.0;",
+          "v.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;",
+          "v.riding_y_offset = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'minecraft:strider') ? -3.0 : 0.0;",
+          "v.melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
+          "v.tp_melee_spear_base_arm_rotation_x = (query.is_swimming || query.is_gliding) ? (-115.0 - query.target_x_rotation) : (query.is_crawling ? -115.0 : -30.0);",
+          "(v.melee_spear_equipped) ? {",
+          "  t.melee_spear_use_finish_raise_tick = query.kinetic_weapon_delay;",
+          "  t.melee_spear_use_finish_sway_tick = t.melee_spear_use_finish_raise_tick + query.kinetic_weapon_dismount_duration;",
+          "  t.melee_spear_use_start_sway_tick = t.melee_spear_use_finish_sway_tick - 20.0;",
+          "  t.melee_spear_use_finish_lower_tick = t.melee_spear_use_finish_raise_tick + query.kinetic_weapon_knockback_duration;",
+          "  t.melee_spear_use_start_lower_tick = t.melee_spear_use_finish_lower_tick - 40.0;",
+          "  t.melee_spear_use_finish_raise_back_tick = t.melee_spear_use_finish_raise_tick + query.kinetic_weapon_damage_duration;",
+          "  t.melee_spear_use_start_raise_back_tick = t.melee_spear_use_finish_raise_back_tick - 5.0;",
+          "  t.melee_spear_use_raise_progress = math.clamp(math.inverse_lerp(0.0, t.melee_spear_use_finish_raise_tick, v.item_use_duration), 0.0, 1.0);",
+          "  t.melee_spear_use_raise_progress_start = math.clamp(math.inverse_lerp(0.0, 0.5, t.melee_spear_use_raise_progress), 0.0, 1.0);",
+          "  t.melee_spear_use_raise_progress_middle = math.clamp(math.inverse_lerp(0.5, 0.8, t.melee_spear_use_raise_progress), 0.0, 1.0);",
+          "  t.melee_spear_use_raise_progress_end = math.clamp(math.inverse_lerp(0.8, 1.0, t.melee_spear_use_raise_progress), 0.0, 1.0);",
+          "  t.melee_spear_use_sway_progress = math.clamp(math.inverse_lerp(t.melee_spear_use_start_sway_tick, t.melee_spear_use_finish_sway_tick, v.item_use_duration), 0.0, 1.0);",
+          "  t.melee_spear_use_lower_progress = math.ease_in_out_elastic(0.0, 1.0, math.clamp(math.inverse_lerp(t.melee_spear_use_start_lower_tick, t.melee_spear_use_finish_lower_tick, v.item_use_duration - 20.0), 0.0, 1.0));",
+          "  t.melee_spear_use_raise_back_progress = math.clamp(math.inverse_lerp(t.melee_spear_use_start_raise_back_tick, t.melee_spear_use_finish_raise_back_tick, v.item_use_duration), 0.0, 1.0);",
+          "  t.melee_spear_use_sway_intensity = math.ease_out_circ(0.0, 2.0, t.melee_spear_use_sway_progress) + math.ease_in_circ(0.0, -2.0, t.melee_spear_use_raise_back_progress);",
+          "  t.melee_spear_use_sway_scale_slow = math.sin(v.item_use_duration * 19.0) * t.melee_spear_use_sway_intensity;",
+          "  t.melee_spear_use_sway_scale_fast = math.sin(v.item_use_duration * 30.0) * t.melee_spear_use_sway_intensity;",
+          "  v.fp_melee_spear_use_item_position_x = (t.melee_spear_use_raise_progress_start * 0.05 + t.melee_spear_use_raise_progress_end * -0.05 + t.melee_spear_use_sway_scale_slow * 0.005) * v.melee_spear_java_to_bedrock_scale;",
+          "  v.fp_melee_spear_use_item_position_y = (t.melee_spear_use_raise_progress_start * -0.075 + t.melee_spear_use_raise_progress_middle * 0.075 + t.melee_spear_use_sway_scale_fast * 0.01) * v.melee_spear_java_to_bedrock_scale;",
+          "  v.fp_melee_spear_use_item_position_z = (t.melee_spear_use_raise_progress_start * 0.05 + t.melee_spear_use_raise_progress_end * -0.05 + t.melee_spear_use_sway_scale_slow * 0.005) * v.melee_spear_java_to_bedrock_scale;",
+          "  v.fp_melee_spear_use_item_rotation_y = t.melee_spear_use_raise_progress * 20.0 + t.melee_spear_use_lower_progress * 20.0 + t.melee_spear_use_sway_scale_slow * 0.5 + t.melee_spear_use_raise_back_progress * -40.0;",
+          "  v.fp_melee_spear_use_item_rotation_z = math.ease_in_out_back(0.0, -60.0, t.melee_spear_use_raise_progress) + t.melee_spear_use_lower_progress * -25.0 + t.melee_spear_use_raise_back_progress * 85.0 + t.melee_spear_use_sway_scale_fast * 0.5;",
+          "  v.fp_melee_spear_use_attachable_rotation_z = math.clamp(math.inverse_lerp(0.5, 0.55, t.melee_spear_use_raise_progress), 0.0, 1.0) * -50.0 + t.melee_spear_use_sway_progress * 90.0 + t.melee_spear_use_raise_back_progress * -40.0;",
+          "  v.tp_melee_spear_use_arm_rotation_x = t.melee_spear_use_raise_progress_start * -40.0 + t.melee_spear_use_raise_progress_middle * 30.0 + t.melee_spear_use_raise_progress_end * -20.0 + t.melee_spear_use_lower_progress * 20.0 + t.melee_spear_use_raise_back_progress * 10.0;",
+          "  v.tp_melee_spear_use_arm_rotation_x = v.tp_melee_spear_use_arm_rotation_x + t.melee_spear_use_sway_scale_slow * 0.6;",
+          "  v.tp_melee_spear_use_arm_rotation_y = t.melee_spear_use_sway_scale_fast * 1.0;",
+          "  v.tp_melee_spear_use_arm_rotation_z = t.melee_spear_use_sway_scale_slow * 0.5;",
+          "  v.tp_melee_spear_use_item_rotation_x = t.melee_spear_use_raise_progress * 60.0 + t.melee_spear_use_raise_back_progress * -60.0;",
+          "  v.tp_melee_spear_use_attachable_rotation_z = t.melee_spear_use_raise_progress * 90.0 + t.melee_spear_use_sway_progress * -90.0;",
+          "  t.melee_spear_attack_duration_ratio = 1.0 / query.base_swing_duration;",
+          "  t.melee_spear_attack_raise_end = 0.05 * t.melee_spear_attack_duration_ratio;",
+          "  t.melee_spear_attack_thrust_end = 0.2 * t.melee_spear_attack_duration_ratio;",
+          "  t.melee_spear_attack_recover_start = 1.0 - (0.6 * t.melee_spear_attack_duration_ratio);",
+          "  t.melee_spear_attack_raise_progress = math.clamp(math.inverse_lerp(0.0, t.melee_spear_attack_raise_end, v.attack_time), 0.0, 1.0);",
+          "  t.melee_spear_attack_thrust_progress = math.clamp(math.inverse_lerp(t.melee_spear_attack_raise_end, t.melee_spear_attack_thrust_end, v.attack_time), 0.0, 1.0);",
+          "  t.melee_spear_attack_recover_progress = math.clamp(math.inverse_lerp(t.melee_spear_attack_recover_start, 1.0, v.attack_time), 0.0, 1.0);",
+          "  t.melee_spear_attack_raise_scale = math.ease_in_out_sine(0.0, 1.0, t.melee_spear_attack_raise_progress);",
+          "  t.melee_spear_attack_thrust_scale = math.ease_in_quad(0.0, 1.0, t.melee_spear_attack_thrust_progress);",
+          "  t.melee_spear_attack_recover_scale = math.ease_in_out_expo(0.0, 1.0, t.melee_spear_attack_recover_progress);",
+          "  v.fp_melee_spear_attack_item_position_x = (t.melee_spear_attack_raise_scale * 0.1 + t.melee_spear_attack_thrust_scale * -0.1) * v.melee_spear_java_to_bedrock_scale;",
+          "  v.fp_melee_spear_attack_item_position_y = (t.melee_spear_attack_raise_scale * -0.075 + t.melee_spear_attack_recover_scale * 0.075) * v.melee_spear_java_to_bedrock_scale;",
+          "  v.fp_melee_spear_attack_item_position_z = (t.melee_spear_attack_raise_scale * 0.65 + t.melee_spear_attack_thrust_scale * -0.65) * v.melee_spear_java_to_bedrock_scale;",
+          "  v.fp_melee_spear_attack_item_rotation_y = t.melee_spear_attack_raise_scale * 20.0 + t.melee_spear_attack_recover_scale * -20.0;",
+          "  v.fp_melee_spear_attack_item_rotation_z = t.melee_spear_attack_raise_scale * -60.0 + t.melee_spear_attack_recover_scale * 60.0;",
+          "  v.fp_melee_spear_attack_attachable_rotation_z = t.melee_spear_attack_raise_scale * 40.0 + t.melee_spear_attack_recover_scale * -40.0;",
+          "  v.tp_melee_spear_attack_arm_rotation_x = t.melee_spear_attack_raise_scale * 90.0 + t.melee_spear_attack_thrust_scale * -120.0 + t.melee_spear_attack_recover_scale * 30.0;",
+          "  v.tp_melee_spear_attack_item_rotation_x = t.melee_spear_attack_thrust_scale * 60.0 + t.melee_spear_attack_recover_scale * -60.0;",
+          "  v.tp_melee_spear_attack_attachable_position_z = (t.melee_spear_attack_thrust_scale * -0.15 + t.melee_spear_attack_recover_scale * 0.15) * v.melee_spear_java_to_bedrock_scale;",
+          "};",
+          "v.aw_spd = math.lerp(v.aw_spd ?? 0.0, math.clamp(q.modified_move_speed, 0.0, 1.5), 0.12);",
+          "v.aw_yawd = math.clamp(q.body_y_rotation - (v.aw_yawl ?? q.body_y_rotation), -15.0, 15.0);",
+          "v.aw_yawl = q.body_y_rotation;",
+          "v.aw_turn = math.lerp(v.aw_turn ?? 0.0, v.aw_yawd, 0.15);",
+          "v.aw_fall = math.lerp(v.aw_fall ?? 0.0, math.clamp(q.vertical_speed, -1.0, 1.0), 0.15);",
+          "v.aw_bseed = v.aw_bseed ?? math.random(0.0, 4.0);",
+          "v.aw_bl_skin = 0;",
+          "v.aw_bl_head = 0;",
+          "v.aw_ar_chest = (q.equipped_item_any_tag('slot.armor.chest', 'minecraft:is_armor') ? (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:leather_chestplate') ? 1 : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:chainmail_chestplate') ? 2 : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:iron_chestplate') ? 3 : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:golden_chestplate') ? 4 : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:diamond_chestplate') ? 5 : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:netherite_chestplate') ? 6 : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:copper_chestplate') ? 7 : 0))))))) : 0);"
+        ],
+        "animate": [
+          "root",
+          {
+            "wd_head_model_40__1_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 1"
+          },
+          {
+            "wd_head_model_40__2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 2"
+          },
+          {
+            "wd_head_model_14_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 3"
+          },
+          {
+            "wd_head_model_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 4"
+          },
+          {
+            "wd_head_anastasia_h1_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 5"
+          },
+          {
+            "wd_head_anastasia_h2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 6"
+          },
+          {
+            "wd_head_model_geo_15_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 7"
+          },
+          {
+            "wd_head_model_10_6_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 8"
+          },
+          {
+            "wd_head_model_geo_3_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 9"
+          },
+          {
+            "wd_head_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 10"
+          },
+          {
+            "wd_head_godfxther_2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 11"
+          },
+          {
+            "wd_head_model_8_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 14"
+          },
+          {
+            "wd_head_model_2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 15"
+          },
+          {
+            "wd_head_kl_kloy_head_physics": "q.is_alive && q.property('autoclothes:wd_head') == 18"
+          },
+          {
+            "wd_head_shin168_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 19"
+          },
+          {
+            "wd_head_shin888_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 20"
+          },
+          {
+            "wd_head_model_58_1_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 21"
+          },
+          {
+            "wd_head_model_5_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 22"
+          },
+          {
+            "wd_head_model_1_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 23"
+          },
+          {
+            "wd_head_minamir_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 25"
+          },
+          {
+            "wd_head_model_4_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 26"
+          },
+          {
+            "wd_head_hunmodel_3_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 27"
+          },
+          {
+            "wd_head_model_1_2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 28"
+          },
+          {
+            "wd_head_model_2_2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 29"
+          },
+          {
+            "wd_head_model_2026_07_19t092701_014_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 30"
+          },
+          {
+            "wd_head_018_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 31"
+          },
+          {
+            "wd_head_celestia_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 32"
+          },
+          {
+            "wd_head_model_geo_6_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 33"
+          },
+          {
+            "wd_head_model_geo_11_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 36"
+          },
+          {
+            "wd_head_2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 38"
+          },
+          {
+            "wd_head_model2_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 39"
+          },
+          {
+            "wd_head_remyth_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 40"
+          },
+          {
+            "wd_head_matthias_voorhees_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 42"
+          },
+          {
+            "wd_head_3_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 43"
+          },
+          {
+            "wd_head_model_1_3_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 44"
+          },
+          {
+            "wd_head_model_2_3_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 45"
+          },
+          {
+            "wd_head_model_9_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 46"
+          },
+          {
+            "wd_head_meili_02_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 47"
+          },
+          {
+            "wd_head_model_10_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 48"
+          },
+          {
+            "wd_head_model_10_physics": "q.is_alive && q.property('autoclothes:wd_head') == 48"
+          },
+          {
+            "wd_head_model_2_4_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 49"
+          },
+          {
+            "wd_head__1_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 50"
+          },
+          {
+            "wd_head_model_p1_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 51"
+          },
+          {
+            "wd_head_ttt120147_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 52"
+          },
+          {
+            "wd_head_zmaddies_aw_hair": "q.is_alive && q.property('autoclothes:wd_head') == 54"
+          },
+          {
+            "fw_free_hat_aw_eye": "q.is_alive && q.property('autoclothes:fw_head') == 1"
+          }
+        ],
+        "should_update_effects_offscreen": "1.0"
+      },
+      "animations": {
+        "root": "controller.animation.player.root",
+        "base_controller": "controller.animation.player.base",
+        "hudplayer": "controller.animation.player.hudplayer",
+        "humanoid_base_pose": "animation.humanoid.base_pose",
+        "look_at_target": "controller.animation.humanoid.look_at_target",
+        "look_at_target_ui": "animation.player.look_at_target.ui",
+        "look_at_target_default": "animation.humanoid.look_at_target.default",
+        "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+        "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+        "look_at_target_inverted": "animation.player.look_at_target.inverted",
+        "cape": "animation.player.cape",
+        "move.arms": "animation.player.move.arms",
+        "move.legs": "animation.player.move.legs",
+        "swimming": "animation.player.swim",
+        "swimming.no_right_arm": "animation.player.swim.no_right_arm",
+        "swimming.legs": "animation.player.swim.legs",
+        "crawling": "animation.player.crawl",
+        "crawling.no_right_arm": "animation.player.crawl.no_right_arm",
+        "crawling.legs": "animation.player.crawl.legs",
+        "riding.root": "animation.player.riding.root",
+        "riding.arms": "animation.player.riding.arms",
+        "riding.legs": "animation.player.riding.legs",
+        "holding": "animation.player.holding",
+        "holding_heavy_core": "animation.player.holding_heavy_core",
+        "brandish_spear": "animation.humanoid.brandish_spear",
+        "holding_spyglass": "animation.humanoid.holding_spyglass",
+        "charging": "animation.humanoid.charging",
+        "attack.positions": "animation.player.attack.positions",
+        "attack.rotations": "animation.player.attack.rotations",
+        "sneaking": "animation.player.sneaking",
+        "bob": "animation.player.bob",
+        "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+        "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+        "use_item_progress": "animation.humanoid.use_item_progress",
+        "skeleton_attack": "animation.skeleton.attack",
+        "sleeping": "animation.player.sleeping",
+        "first_person_base_pose": "animation.player.first_person.base_pose",
+        "first_person_empty_hand": "animation.player.first_person.empty_hand",
+        "first_person_swap_item": "animation.player.first_person.swap_item",
+        "first_person_shield_block": "animation.player.first_person.shield_block",
+        "first_person_attack_controller": "controller.animation.player.first_person_attack",
+        "first_person_attack_rotation": "animation.player.first_person.attack_rotation",
+        "first_person_vr_attack_rotation": "animation.player.first_person.vr_attack_rotation",
+        "first_person_walk": "animation.player.first_person.walk",
+        "first_person_map_controller": "controller.animation.player.first_person_map",
+        "first_person_map_hold": "animation.player.first_person.map_hold",
+        "first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
+        "first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
+        "first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
+        "first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
+        "third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+        "third_person_bow_equipped": "animation.player.bow_equipped",
+        "first_person_melee_spear_use": "animation.player.first_person.melee_spear_use",
+        "first_person_melee_spear_hold": "animation.player.first_person.melee_spear_hold",
+        "first_person_melee_spear_attack": "animation.player.first_person.melee_spear_attack",
+        "first_person_melee_spear_controller": "controller.animation.player.first_person_melee_spear",
+        "third_person_melee_spear_use": "animation.humanoid.melee_spear_use",
+        "third_person_melee_spear_hold": "animation.humanoid.melee_spear_hold",
+        "third_person_melee_spear_attack": "animation.player.melee_spear_attack",
+        "third_person_melee_spear_controller": "controller.animation.player.melee_spear",
+        "crossbow_hold": "animation.player.crossbow_hold",
+        "crossbow_controller": "controller.animation.player.crossbow",
+        "shield_block_main_hand": "animation.player.shield_block_main_hand",
+        "shield_block_off_hand": "animation.player.shield_block_off_hand",
+        "blink": "controller.animation.persona.blink",
+        "tooting_goat_horn": "animation.humanoid.tooting_goat_horn",
+        "holding_brush": "animation.humanoid.holding_brush",
+        "brushing": "animation.humanoid.brushing",
+        "wd_head_model_40__1_aw_hair": "animation.autoclothes.wd.head_model_40__1.aw_hair",
+        "wd_head_model_40__2_aw_hair": "animation.autoclothes.wd.head_model_40__2.aw_hair",
+        "wd_head_model_14_aw_hair": "animation.autoclothes.wd.head_model_14.aw_hair",
+        "wd_head_model_aw_hair": "animation.autoclothes.wd.head_model.aw_hair",
+        "wd_head_anastasia_h1_aw_hair": "animation.autoclothes.wd.head_anastasia_h1.aw_hair",
+        "wd_head_anastasia_h2_aw_hair": "animation.autoclothes.wd.head_anastasia_h2.aw_hair",
+        "wd_head_model_geo_15_aw_hair": "animation.autoclothes.wd.head_model_geo_15.aw_hair",
+        "wd_head_model_10_6_aw_hair": "animation.autoclothes.wd.head_model_10_6.aw_hair",
+        "wd_head_model_geo_3_aw_hair": "animation.autoclothes.wd.head_model_geo_3.aw_hair",
+        "wd_head_aw_hair": "animation.autoclothes.wd.head.aw_hair",
+        "wd_head_godfxther_2_aw_hair": "animation.autoclothes.wd.head_godfxther_2.aw_hair",
+        "wd_head_model_8_aw_hair": "animation.autoclothes.wd.head_model_8.aw_hair",
+        "wd_head_model_2_aw_hair": "animation.autoclothes.wd.head_model_2.aw_hair",
+        "wd_head_kl_kloy_head_physics": "animation.autoclothes.wd.head_kl_kloy_head.physics",
+        "wd_head_shin168_aw_hair": "animation.autoclothes.wd.head_shin168.aw_hair",
+        "wd_head_shin888_aw_hair": "animation.autoclothes.wd.head_shin888.aw_hair",
+        "wd_head_model_58_1_aw_hair": "animation.autoclothes.wd.head_model_58_1.aw_hair",
+        "wd_head_model_5_aw_hair": "animation.autoclothes.wd.head_model_5.aw_hair",
+        "wd_head_model_1_aw_hair": "animation.autoclothes.wd.head_model_1.aw_hair",
+        "wd_head_minamir_aw_hair": "animation.autoclothes.wd.head_minamir.aw_hair",
+        "wd_head_model_4_aw_hair": "animation.autoclothes.wd.head_model_4.aw_hair",
+        "wd_head_hunmodel_3_aw_hair": "animation.autoclothes.wd.head_hunmodel_3.aw_hair",
+        "wd_head_model_1_2_aw_hair": "animation.autoclothes.wd.head_model_1_2.aw_hair",
+        "wd_head_model_2_2_aw_hair": "animation.autoclothes.wd.head_model_2_2.aw_hair",
+        "wd_head_model_2026_07_19t092701_014_aw_hair": "animation.autoclothes.wd.head_model_2026_07_19t092701_014.aw_hair",
+        "wd_head_018_aw_hair": "animation.autoclothes.wd.head_018.aw_hair",
+        "wd_head_celestia_aw_hair": "animation.autoclothes.wd.head_celestia.aw_hair",
+        "wd_head_model_geo_6_aw_hair": "animation.autoclothes.wd.head_model_geo_6.aw_hair",
+        "wd_head_model_geo_11_aw_hair": "animation.autoclothes.wd.head_model_geo_11.aw_hair",
+        "wd_head_2_aw_hair": "animation.autoclothes.wd.head_2.aw_hair",
+        "wd_head_model2_aw_hair": "animation.autoclothes.wd.head_model2.aw_hair",
+        "wd_head_remyth_aw_hair": "animation.autoclothes.wd.head_remyth.aw_hair",
+        "wd_head_matthias_voorhees_aw_hair": "animation.autoclothes.wd.head_matthias_voorhees.aw_hair",
+        "wd_head_3_aw_hair": "animation.autoclothes.wd.head_3.aw_hair",
+        "wd_head_model_1_3_aw_hair": "animation.autoclothes.wd.head_model_1_3.aw_hair",
+        "wd_head_model_2_3_aw_hair": "animation.autoclothes.wd.head_model_2_3.aw_hair",
+        "wd_head_model_9_aw_hair": "animation.autoclothes.wd.head_model_9.aw_hair",
+        "wd_head_meili_02_aw_hair": "animation.autoclothes.wd.head_meili_02.aw_hair",
+        "wd_head_model_10_aw_hair": "animation.autoclothes.wd.head_model_10.aw_hair",
+        "wd_head_model_10_physics": "animation.autoclothes.wd.head_model_10.physics",
+        "wd_head_model_2_4_aw_hair": "animation.autoclothes.wd.head_model_2_4.aw_hair",
+        "wd_head__1_aw_hair": "animation.autoclothes.wd.head__1.aw_hair",
+        "wd_head_model_p1_aw_hair": "animation.autoclothes.wd.head_model_p1.aw_hair",
+        "wd_head_ttt120147_aw_hair": "animation.autoclothes.wd.head_ttt120147.aw_hair",
+        "wd_head_zmaddies_aw_hair": "animation.autoclothes.wd.head_zmaddies.aw_hair",
+        "fw_free_hat_aw_eye": "animation.autoclothes.free_hat.aw_eye"
+      },
+      "render_controllers": [
+        {
+          "controller.render.player.first_person_spectator": "variable.is_first_person && query.is_spectator"
+        },
+        {
+          "controller.render.player.third_person_spectator": "!variable.is_first_person && !variable.map_face_icon && query.is_spectator"
+        },
+        {
+          "controller.render.player.first_person": "(variable.is_first_person && !query.is_spectator) && !(q.property('autoclothes:wd_skin') == 2 || q.property('autoclothes:wd_skin') == 3 || q.property('autoclothes:wd_skin') == 4 || q.property('autoclothes:wd_skin') == 5 || q.property('autoclothes:wd_skin') == 6 || q.property('autoclothes:wd_skin') == 7 || q.property('autoclothes:wd_skin') == 8 || q.property('autoclothes:wd_skin') == 9 || q.property('autoclothes:wd_skin') == 10 || q.property('autoclothes:wd_skin') == 11 || q.property('autoclothes:wd_skin') == 1 || q.property('autoclothes:wd_skin') == 12 || q.property('autoclothes:wd_skin') == 13 || q.property('autoclothes:wd_skin') == 14 || q.property('autoclothes:wd_skin') == 15 || q.property('autoclothes:wd_skin') == 16 || q.property('autoclothes:wd_skin') == 17 || q.property('autoclothes:wd_skin') == 18 || q.property('autoclothes:wd_skin') == 19 || q.property('autoclothes:wd_skin') == 20)"
+        },
+        {
+          "controller.render.player.third_person": "(!variable.is_first_person && !variable.map_face_icon && !query.is_spectator) && !(q.property('autoclothes:wd_skin') == 2 || q.property('autoclothes:wd_skin') == 3 || q.property('autoclothes:wd_skin') == 4 || q.property('autoclothes:wd_skin') == 5 || q.property('autoclothes:wd_skin') == 6 || q.property('autoclothes:wd_skin') == 7 || q.property('autoclothes:wd_skin') == 8 || q.property('autoclothes:wd_skin') == 9 || q.property('autoclothes:wd_skin') == 10 || q.property('autoclothes:wd_skin') == 11 || q.property('autoclothes:wd_skin') == 1 || q.property('autoclothes:wd_skin') == 12 || q.property('autoclothes:wd_skin') == 13 || q.property('autoclothes:wd_skin') == 14 || q.property('autoclothes:wd_skin') == 15 || q.property('autoclothes:wd_skin') == 16 || q.property('autoclothes:wd_skin') == 17 || q.property('autoclothes:wd_skin') == 18 || q.property('autoclothes:wd_skin') == 19 || q.property('autoclothes:wd_skin') == 20)"
+        },
+        {
+          "controller.render.player.map": "variable.map_face_icon"
+        },
+        {
+          "controller.render.autoclothes.wd_skin_first_person": "variable.is_first_person && !query.is_spectator && q.is_alive && q.property('autoclothes:wd_skin') > 0"
+        },
+        {
+          "controller.render.autoclothes.wd_skin_third_person": "!variable.is_first_person && !variable.map_face_icon && !query.is_spectator && q.is_alive && q.property('autoclothes:wd_skin') > 0"
+        },
+        {
+          "controller.render.autoclothes.wd_head": "!variable.is_first_person && !variable.map_face_icon && !query.is_spectator && q.is_alive && q.property('autoclothes:wd_head') > 0"
+        },
+        {
+          "controller.render.autoclothes.aw_wsk_head_ijud1wa_kl_kloy_body1_2_chest": "!variable.is_first_person && !variable.map_face_icon && !query.is_spectator && q.is_alive && (q.is_alive && q.property('autoclothes:wd_head') == 17)"
+        },
+        {
+          "controller.render.autoclothes.fw_free_hat": "!variable.is_first_person && !variable.map_face_icon && !query.is_spectator && q.is_alive && q.is_alive && q.property('autoclothes:fw_head') == 1"
+        }
+      ],
+      "enable_attachables": true
+    }
+  }
+}

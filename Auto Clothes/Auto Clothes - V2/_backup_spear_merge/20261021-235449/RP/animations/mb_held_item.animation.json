@@ -1,0 +1,47 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.mb.held_item_fp": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": [180, 0, -180],
+					"position": [0.5, 2.5, -13.5],
+					"scale": 1
+				},
+				"PRoot": {
+					"position": [0, 29, 0]
+				},
+				"PRightArm1": {
+					"rotation": [29.1653, 2.2434, -70.1866],
+					"position": [-8.21712, -47.52664, 1.63937]
+				},
+				"PRightArm2": {
+					"rotation": [-50, 0, 0]
+				},
+				"PLeftArm1": {
+					"rotation": [22.126, 78.9516, -113.8311],
+					"position": [-1.7521, -38.94497, -20.49588]
+				},
+				"PLeftArm2": {
+					"rotation": [0, 0, 30]
+				},
+				"bone": {
+					"rotation": [20, 0, -25]
+				},
+				"bone2": {
+					"position": [-2, 0, 0]
+				}
+			}
+		},
+		"animation.mb.held_item_tp": {
+			"loop": true,
+			"bones": {
+				"rightitem": {
+					"rotation": [0, 0, -180],
+					"position": [0.5, 1.5, -26.5]
+				}
+			}
+		}
+	}
+}

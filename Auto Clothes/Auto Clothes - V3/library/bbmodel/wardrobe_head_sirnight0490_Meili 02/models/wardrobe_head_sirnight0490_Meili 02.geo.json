@@ -1,0 +1,131 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.wardrobe_head_sirnight0490_meili_02",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "Waist",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "Head",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "parent": "Waist",
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "inflate": 0.5,
+              "uv": [
+                32,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                14.2,
+                -3.5
+              ],
+              "size": [
+                3.0,
+                11.0,
+                0.0
+              ],
+              "uv": [
+                8,
+                21
+              ]
+            },
+            {
+              "origin": [
+                4.5,
+                15.2,
+                -2.5
+              ],
+              "size": [
+                3.0,
+                11.0,
+                0.0
+              ],
+              "pivot": [
+                5,
+                24,
+                -3
+              ],
+              "rotation": [
+                0,
+                180,
+                0
+              ],
+              "uv": [
+                8,
+                21
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                2,
+                3
+              ],
+              "size": [
+                12,
+                26,
+                0
+              ],
+              "uv": [
+                38,
+                29
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

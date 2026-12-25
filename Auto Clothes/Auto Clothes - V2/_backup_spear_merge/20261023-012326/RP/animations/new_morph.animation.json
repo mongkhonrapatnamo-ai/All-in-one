@@ -1,0 +1,160 @@
+{
+	"format_version" : "1.8.0",
+	"animations": {
+		"animation.morph.zombie_first_person.empty_hand": {
+			"loop": true,
+			"bones": {
+				"rightarm": {
+					"position": [ 13.5, -7.0, 12.0 ],
+					"rotation": [ "90.0 + variable.is_using_vr * 7.5", "-45.0 + variable.is_using_vr * 7.5", "90.0 + variable.is_using_vr * -2.5" ]
+				},
+				"leftarm": {
+					"position": [ -13.5, -7.0, 12.0 ],
+					"rotation": [ "90.0 - variable.is_using_vr * 7.5", "-45.0 + variable.is_using_vr * 7.5", "90.0 + variable.is_using_vr * -2.5" ]
+				}
+			}
+		},
+
+		"animation.morph.humanoid_first_person.attack_rotation": {
+			"loop": true,
+			"bones": {
+				"rightarm": {
+					"position": [ "math.clamp(-15.5 * math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0), -7.0, 999.0) * math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0)* 0.0", "math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) * 7.5 - variable.first_person_rotation_factor * variable.attack_time * 15.0 + variable.short_arm_offset_right", "math.sin(variable.first_person_rotation_factor * variable.attack_time * 120.0) * 1.75" ],
+					"rotation": [ "0.0", "math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 280.0) * -15.0", "0.0" ]
+				},
+				"leftarm": {
+					"position": [ "math.clamp(-15.5 * math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0), -7.0, 999.0) * math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0)* 0.0", "math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) * 7.5 - variable.first_person_rotation_factor * variable.attack_time * 15.0 + variable.short_arm_offset_right", "math.sin(variable.first_person_rotation_factor * variable.attack_time * 120.0) * 1.75" ],
+					"rotation": [ "0.0", "math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 280.0) * -15.0", "0.0" ]
+				}
+			}
+		},
+
+		"animation.zombie.attack_bare_hand": {
+			"loop": true,
+			"bones": {
+				"leftarm": {
+					"rotation": [ "-90.0 - ((math.sin(variable.attack_time * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - variable.attack_time) * (1.0 - variable.attack_time)) * 180.0) * 57.3) * 0.4) - (math.sin(query.life_time * 76.776372) * 2.865) - this", "5.73 - ((math.sin(variable.attack_time * 180.0) * 57.3) * 0.6) - this", "math.cos(query.life_time * 103.13244) * -2.865 - 2.865 - this" ]
+				},
+				"rightarm": {
+					"rotation": [ "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(variable.attack_time * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - variable.attack_time) * (1.0 - variable.attack_time)) * 180.0) * 57.3) * 0.4) + (math.sin(query.life_time * 76.776372) * 2.865) - this", "(math.sin(variable.attack_time * 180.0) * 57.3) * 0.6 - 5.73 - this", "math.cos(query.life_time * 103.13244) * 2.865 + 2.865 - this" ]
+				}
+			}
+		},
+
+		"animation.morph.sneaking": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"position": [ 0.0, -2.0, 0.0 ]
+				},
+				"head": {
+					"position": [ 0.0, -1.0, 0.0 ]
+				},
+				"leftarm": {
+					"rotation": [ -5.7, 0.0, 0.0 ]
+				},
+				"leftleg": {
+					"rotation": [ -28.0, 0.0, 0.0 ]
+				},
+				"rightarm": {
+					"rotation": [ -5.7, 0.0, 0.0 ]
+				},
+				"rightleg": {
+					"rotation": [ -28.0, 0.0, 0.0 ]
+				},
+				"waist": {
+					"position": [ 0.0, 1.25, 0.0 ],
+					"rotation": [ "28.0 - this", 0.0, 0.0 ]
+				}
+			}
+		},
+
+		"animation.morph.sneaking_1_0": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"position": [ 0.0, -2.0, 0.0 ]
+				},
+				"head": {
+					"position": [ 0.0, -1.0, 0.0 ]
+				},
+				"leftarm": {
+					"rotation": [ -5.7, 0.0, 0.0 ]
+				},
+				"leftleg": {
+					"rotation": [ -28.0, 0.0, 0.0 ]
+				},
+				"rightarm": {
+					"rotation": [ -5.7, 0.0, 0.0 ]
+				},
+				"rightleg": {
+					"rotation": [ -28.0, 0.0, 0.0 ]
+				}/*,
+				"root": {
+					//"position" : [ 0.0, 1.25, 0.0 ],
+					"rotation": [ "28.0 - this", 0.0, 0.0 ]
+				}*/
+			}
+		},
+
+		"animation.morph.sleeping": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"head": {
+					"rotation": [ "30.0 - this", "-this", "-this" ]
+				},
+				"waist": {
+					"position": [ "24.0 * math.cos(query.body_y_rotation) * math.cos(query.sleep_rotation) - 24.0 * math.sin(query.body_y_rotation) * math.sin(query.sleep_rotation)", 0.0, "24.0 * math.cos(query.body_y_rotation) * math.sin(query.sleep_rotation) + 24.0 * math.sin(query.body_y_rotation) * math.cos(query.sleep_rotation)" ],
+					"rotation": [ -90.0, "270.0 - query.sleep_rotation - query.body_y_rotation", 0.0 ]
+				}
+			}
+		},
+
+		"animation.morph.iron_golem.attack": {
+			"loop": true,
+			"bones": {
+				"arm0": {
+					"rotation": [ "-114 + ((1.5 * math.abs(math.mod(variable.attack_time, 10) - 5) - 2.5) / 5) * 57.3", 0.0, 0.0 ]
+				},
+				"arm1": {
+					"rotation": [ "-114 + ((1.5 * math.abs(math.mod(variable.attack_time, 10) - 5) - 2.5) / 5) * 57.3", 0.0, 0.0 ]
+				}
+			}
+		},
+
+	
+
+"animation.morph.quadruped.walk" : {
+	//"anim_time_update" : "query.modified_move_speed",
+	"loop" : true,
+	"bones" : {
+		"leg0" : {
+			"rotation" : [ "variable.tcos0", 0.0, 0.0 ]
+		},
+		"leg1" : {
+			"rotation" : [ "-variable.tcos0", 0.0, 0.0 ]
+		},
+		"leg2" : {
+			"rotation" : [ "variable.tcos0", 0.0, 0.0 ]
+		},
+		"leg3" : {
+			"rotation" : [ "-variable.tcos0", 0.0, 0.0 ]
+		}
+	}
+},
+
+"animation.morph.chicken.move": {
+	"loop": true,
+	"bones": {
+	  "leg0": {
+		"rotation": [ "variable.tcos0", 0.0, 0.0 ]
+	  },
+	  "leg1": {
+		"rotation": [ "-variable.tcos0", 0.0, 0.0 ]
+	  }
+	}
+  }
+
+	}
+}

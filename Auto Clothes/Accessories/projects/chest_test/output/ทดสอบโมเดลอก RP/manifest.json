@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ทดสอบโมเดลอก RP",
+    "description": "ขอบคุณที่ใช้บริการนะคะ",
+    "uuid": "3209e7e4-9764-4192-aab0-94c7162adc71",
+    "version": [
+      1,
+      0,
+      99
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7fa351aa-a4a2-48ee-b9e6-6bc5083cc1b4",
+      "version": [
+        1,
+        0,
+        99
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a02d7798-0436-4895-8ebb-57f55e95ac3c",
+      "version": [
+        1,
+        0,
+        99
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Moonveil Bunny"
+    ]
+  }
+}

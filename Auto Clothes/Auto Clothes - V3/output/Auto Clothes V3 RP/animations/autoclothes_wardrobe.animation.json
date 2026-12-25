@@ -1,0 +1,3338 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.autoclothes.wd.head_model_40__1.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.48)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.48)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_40__2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.48)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.48)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.74)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_14.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_r1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_l1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 18.72) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 18.72)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_anastasia_h1.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_r1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_anastasia_h2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_r1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_geo_15.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_r1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 1.52)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.5067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.5067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.5067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_10_6.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 5.68)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 1.42)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 1.42)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 1.42)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 1.42)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_geo_3.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.62)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 0.655)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 0.655)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 0.655)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 0.655)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 10.91) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 5.455)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 5.455)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_godfxther_2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.39)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 25.5) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 25.5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_8.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c3": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c3_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c3_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c3_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c3_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_kl_kloy_head.physics": {
+      "loop": true,
+      "bones": {
+        "wd_head_kl_kloy_head_Hair_1": {
+          "rotation": [
+            "math.clamp(v.aw_spd * 38 - v.aw_fall * 18 + math.sin(q.life_time * 80 + 0) * 0.8, -5, 15)",
+            "math.clamp(v.aw_turn * 1.5, -12, 12)",
+            "math.clamp(-v.aw_turn * 2.5, -12, 12)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_shin168.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 5.42) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.8067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.8067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.8067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_shin888.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 7.06) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 2.3533)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 2.3533)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 2.3533)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_58_1.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.21)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.7367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.7367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.7367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_5.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 10.91) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 3.6367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 3.6367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 3.6367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_1.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 1.08)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_minamir.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 5.37)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 2.685)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 2.685)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 28.36)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 14.18)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 14.18)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.38)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, 0.476)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, 0.476)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, 0.476)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, 0.476)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_5": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, 0.476)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_4.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_l1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_l1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.39)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.39)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 0.5975)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_hunmodel_3.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.2)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.6)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.6)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 9.19)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 4.595)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 4.595)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.2)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.6)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.6)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_1_2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 1.08)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 0.61)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.2033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.2033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.2033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_2_2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 1.08)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.36)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 0.61)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.2033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.2033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.2033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_2026_07_19t092701_014.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.78)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.39)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.39)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.78)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 1.39)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 1.39)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_018.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_r1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 1.76)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, 0.352)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, 0.352)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, 0.352)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, 0.352)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_5": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, 0.352)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_celestia.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 5.42) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.8067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.8067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.8067)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 4.88)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.6267)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.6267)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.6267)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_geo_6.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.25)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.0833)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.0833)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.0833)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 4.43) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.4767)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.4767)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.4767)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_geo_11.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 32.88) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 32.88)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model2.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, -(math.lerp(0, 30, q.cape_flap_amount)) / 3)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 6.1) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 2.0333)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 2.0333)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 2.0333)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_remyth.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 4.88)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 2.44)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 2.44)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 4.88)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 2.44)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 2.44)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_matthias_voorhees.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 0.6)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.2)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_3.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 1)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "0",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 13, 0)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.5 + 4.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_1_3.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_2_3.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_9.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, -(math.lerp(0, 30, q.cape_flap_amount)) / 4)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_meili_02.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 7.48) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 2.4933)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 2.4933)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 2.4933)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_10.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_r1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 1)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_l1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 1)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_l2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l2_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.05)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 7.83)",
+            0,
+            0
+          ]
+        },
+        "hair_front_r2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_r2_5": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 7.83)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l1_5": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, 1.566)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.05)",
+            0,
+            0
+          ]
+        },
+        "hair_front_l2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_l2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_10.physics": {
+      "loop": true,
+      "bones": {
+        "wd_head_model_10_hair": {
+          "rotation": [
+            "math.clamp(v.aw_spd * 38 - v.aw_fall * 18 + math.sin(q.life_time * 80 + 0) * 0.8, -5, 15)",
+            "math.clamp(v.aw_turn * 1.5, -12, 12)",
+            "math.clamp(-v.aw_turn * 2.5, -12, 12)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_2_4.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_r1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_l1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 10.91) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 3.6367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 3.6367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 3.6367)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 76.5) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, 76.5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head__1.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c2_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_c2_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.71)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 0.6775)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 0.6775)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 0.6775)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 0.6775)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_model_p1.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_r1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_r1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_r1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_l1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 3.5 + 3.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_2": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.25 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_3": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_4": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.75 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_back_l1_5": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(88 - q.modified_distance_moved * 18) * 6.5, -(math.lerp(0, 30, q.cape_flap_amount)) / 5)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.5 + 2.25 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.71)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.9033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.9033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.9033)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.48) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_front_c2_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 8.125, 0.87)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 4.375 + 4.0625 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 8.125, 0.87)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.3125 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 8.125, 0.87)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 6.25 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c2_4": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(66 - q.modified_distance_moved * 18) * 8.125, 0.87)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.1875 + 2.8125 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_ttt120147.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 2.62)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 0.8733)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 0.8733)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 0.8733)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    },
+    "animation.autoclothes.wd.head_zmaddies.aw_hair": {
+      "loop": true,
+      "bones": {
+        "hair_back_c1": {
+          "rotation": [
+            "math.lerp(0, 30, q.cape_flap_amount) - q.target_x_rotation",
+            0,
+            0
+          ]
+        },
+        "hair_back_c1_1": {
+          "rotation": [
+            "math.max(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 13, -(math.lerp(0, 30, q.cape_flap_amount)) / 1)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7 + 6.5 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1": {
+          "rotation": [
+            "math.min(math.lerp(0, 30, q.cape_flap_amount), 3.05)",
+            0,
+            0
+          ]
+        },
+        "hair_front_c1_1": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(0 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 5.8333 + 5.4167 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_2": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(22 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 7.0833 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        },
+        "hair_front_c1_3": {
+          "rotation": [
+            "math.min(q.cape_flap_amount * math.cos(44 - q.modified_distance_moved * 18) * 10.8333, 1.0167)",
+            0,
+            "q.modified_move_speed * math.sin(q.body_y_rotation - q.head_y_rotation(0)) * 8.3333 + 3.75 * ((math.sin(q.body_y_rotation) * q.movement_direction(2) + math.cos(q.body_y_rotation) * q.movement_direction(0)) * q.modified_move_speed)"
+          ]
+        }
+      }
+    }
+  }
+}

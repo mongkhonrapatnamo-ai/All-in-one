@@ -1,0 +1,34 @@
+// สร้างโดย tools/build_bow.py — ลูกธนูปกติ (ยิงปกติ ดาเมจ 20) — หมุนตามทิศแบบลูกธนูของเกม + หาง mb:bow_trail_normal
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mb:bow_arrow",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/attachables/bow"
+      },
+      "geometry": {
+        "default": "geometry.mb_bow_arrow"
+      },
+      "particle_effects": {
+        "trail": "mb:bow_trail_normal"
+      },
+      "animations": {
+        "fly": "animation.mb.projectile_fly",
+        "trail": "animation.mb.bow_arrow_trail"
+      },
+      "scripts": {
+        "animate": [
+          "fly",
+          "trail"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mb_projectile"
+      ]
+    }
+  }
+}

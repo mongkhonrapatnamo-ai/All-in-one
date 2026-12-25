@@ -1,0 +1,154 @@
+// สร้างโดย tools/build_player.py — ห้ามแก้มือ (แก้ในสคริปต์แล้วรัน python tools/build_player.py)
+// ห้ามใช้ "arrays" (23 ก.ย. พบว่าเกมทิ้ง RC ทั้งไฟล์ = ตัวละคร/อาวุธหาย) -> ลายสกิลเลือกด้วย ternary จาก v.mb_wd_skin
+// player.first_person / third_person ทับของเกม (ชื่อเดียวกัน) — geometry เป็น Geometry.vanilla_body (customSlim)
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.player.first_person": {
+      "geometry": "(variable.is_first_person || variable.is_paperdoll) ? Geometry.vanilla_body : Geometry.mb_player_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.mb_wd_skin == 1 ? Texture.wd_skin_1 : (v.mb_wd_skin == 2 ? Texture.wd_skin_2 : (v.mb_wd_skin == 3 ? Texture.wd_skin_3 : (v.mb_wd_skin == 4 ? Texture.wd_skin_4 : (v.mb_wd_skin == 5 ? Texture.wd_skin_5 : (v.mb_wd_skin == 6 ? Texture.wd_skin_6 : (v.mb_wd_skin == 7 ? Texture.wd_skin_7 : (v.mb_wd_skin == 8 ? Texture.wd_skin_8 : (v.mb_wd_skin == 9 ? Texture.wd_skin_9 : (v.mb_wd_skin == 10 ? Texture.wd_skin_10 : (v.mb_wd_skin == 11 ? Texture.wd_skin_11 : (v.mb_wd_skin == 12 ? Texture.wd_skin_12 : (v.mb_wd_skin == 13 ? Texture.wd_skin_13 : (v.mb_wd_skin == 14 ? Texture.wd_skin_14 : (v.mb_wd_skin == 15 ? Texture.wd_skin_15 : (v.mb_wd_skin == 16 ? Texture.wd_skin_16 : (v.mb_wd_skin == 17 ? Texture.wd_skin_17 : (v.mb_wd_skin == 18 ? Texture.wd_skin_18 : (v.mb_wd_skin == 19 ? Texture.wd_skin_19 : (v.mb_wd_skin == 20 ? Texture.wd_skin_20 : (v.mb_wd_skin == 21 ? Texture.wd_skin_21 : (v.mb_wd_skin == 22 ? Texture.wd_skin_22 : (v.mb_wd_skin == 23 ? Texture.wd_skin_23 : (v.mb_wd_skin == 24 ? Texture.wd_skin_24 : (v.mb_wd_skin == 25 ? Texture.wd_skin_25 : (v.mb_wd_skin == 26 ? Texture.wd_skin_26 : (v.mb_wd_skin == 27 ? Texture.wd_skin_27 : (v.mb_wd_skin == 28 ? Texture.wd_skin_28 : (v.mb_wd_skin == 29 ? Texture.wd_skin_29 : (v.mb_wd_skin == 30 ? Texture.wd_skin_30 : (v.mb_wd_skin == 31 ? Texture.wd_skin_31 : (v.mb_wd_skin == 32 ? Texture.wd_skin_32 : (Texture.default))))))))))))))))))))))))))))))))"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "rightSleeve": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'filled_map'"
+        },
+        {
+          "leftArm": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        },
+        {
+          "leftSleeve": "(query.get_equipped_item_name(0, 1) == 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield') || (query.get_equipped_item_name('off_hand') == 'filled_map' && !query.item_is_charged) || (!query.item_is_charged && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))"
+        }
+      ]
+    },
+    "controller.render.player.third_person": {
+      "geometry": "Geometry.vanilla_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.mb_wd_skin == 1 ? Texture.wd_skin_1 : (v.mb_wd_skin == 2 ? Texture.wd_skin_2 : (v.mb_wd_skin == 3 ? Texture.wd_skin_3 : (v.mb_wd_skin == 4 ? Texture.wd_skin_4 : (v.mb_wd_skin == 5 ? Texture.wd_skin_5 : (v.mb_wd_skin == 6 ? Texture.wd_skin_6 : (v.mb_wd_skin == 7 ? Texture.wd_skin_7 : (v.mb_wd_skin == 8 ? Texture.wd_skin_8 : (v.mb_wd_skin == 9 ? Texture.wd_skin_9 : (v.mb_wd_skin == 10 ? Texture.wd_skin_10 : (v.mb_wd_skin == 11 ? Texture.wd_skin_11 : (v.mb_wd_skin == 12 ? Texture.wd_skin_12 : (v.mb_wd_skin == 13 ? Texture.wd_skin_13 : (v.mb_wd_skin == 14 ? Texture.wd_skin_14 : (v.mb_wd_skin == 15 ? Texture.wd_skin_15 : (v.mb_wd_skin == 16 ? Texture.wd_skin_16 : (v.mb_wd_skin == 17 ? Texture.wd_skin_17 : (v.mb_wd_skin == 18 ? Texture.wd_skin_18 : (v.mb_wd_skin == 19 ? Texture.wd_skin_19 : (v.mb_wd_skin == 20 ? Texture.wd_skin_20 : (v.mb_wd_skin == 21 ? Texture.wd_skin_21 : (v.mb_wd_skin == 22 ? Texture.wd_skin_22 : (v.mb_wd_skin == 23 ? Texture.wd_skin_23 : (v.mb_wd_skin == 24 ? Texture.wd_skin_24 : (v.mb_wd_skin == 25 ? Texture.wd_skin_25 : (v.mb_wd_skin == 26 ? Texture.wd_skin_26 : (v.mb_wd_skin == 27 ? Texture.wd_skin_27 : (v.mb_wd_skin == 28 ? Texture.wd_skin_28 : (v.mb_wd_skin == 29 ? Texture.wd_skin_29 : (v.mb_wd_skin == 30 ? Texture.wd_skin_30 : (v.mb_wd_skin == 31 ? Texture.wd_skin_31 : (v.mb_wd_skin == 32 ? Texture.wd_skin_32 : (Texture.default))))))))))))))))))))))))))))))))"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "helmet": "variable.helmet_layer_visible"
+        },
+        {
+          "leftLegging": "variable.leg_layer_visible"
+        },
+        {
+          "rightLegging": "variable.leg_layer_visible"
+        },
+        {
+          "leftBoot": "variable.boot_layer_visible"
+        },
+        {
+          "rightBoot": "variable.boot_layer_visible"
+        },
+        {
+          "leftSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "rightSock": "variable.boot_layer_visible && variable.leg_layer_visible"
+        },
+        {
+          "bodyArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "leftArmArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "rightArmArmor": "variable.chest_layer_visible && !query.has_cape"
+        },
+        {
+          "belt": "variable.chest_layer_visible && variable.leg_layer_visible"
+        }
+      ]
+    },
+    "controller.render.mb_player_body": {
+      "geometry": "Geometry.mb_player_body",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.mb_wd_skin == 1 ? Texture.wd_skin_1 : (v.mb_wd_skin == 2 ? Texture.wd_skin_2 : (v.mb_wd_skin == 3 ? Texture.wd_skin_3 : (v.mb_wd_skin == 4 ? Texture.wd_skin_4 : (v.mb_wd_skin == 5 ? Texture.wd_skin_5 : (v.mb_wd_skin == 6 ? Texture.wd_skin_6 : (v.mb_wd_skin == 7 ? Texture.wd_skin_7 : (v.mb_wd_skin == 8 ? Texture.wd_skin_8 : (v.mb_wd_skin == 9 ? Texture.wd_skin_9 : (v.mb_wd_skin == 10 ? Texture.wd_skin_10 : (v.mb_wd_skin == 11 ? Texture.wd_skin_11 : (v.mb_wd_skin == 12 ? Texture.wd_skin_12 : (v.mb_wd_skin == 13 ? Texture.wd_skin_13 : (v.mb_wd_skin == 14 ? Texture.wd_skin_14 : (v.mb_wd_skin == 15 ? Texture.wd_skin_15 : (v.mb_wd_skin == 16 ? Texture.wd_skin_16 : (v.mb_wd_skin == 17 ? Texture.wd_skin_17 : (v.mb_wd_skin == 18 ? Texture.wd_skin_18 : (v.mb_wd_skin == 19 ? Texture.wd_skin_19 : (v.mb_wd_skin == 20 ? Texture.wd_skin_20 : (v.mb_wd_skin == 21 ? Texture.wd_skin_21 : (v.mb_wd_skin == 22 ? Texture.wd_skin_22 : (v.mb_wd_skin == 23 ? Texture.wd_skin_23 : (v.mb_wd_skin == 24 ? Texture.wd_skin_24 : (v.mb_wd_skin == 25 ? Texture.wd_skin_25 : (v.mb_wd_skin == 26 ? Texture.wd_skin_26 : (v.mb_wd_skin == 27 ? Texture.wd_skin_27 : (v.mb_wd_skin == 28 ? Texture.wd_skin_28 : (v.mb_wd_skin == 29 ? Texture.wd_skin_29 : (v.mb_wd_skin == 30 ? Texture.wd_skin_30 : (v.mb_wd_skin == 31 ? Texture.wd_skin_31 : (v.mb_wd_skin == 32 ? Texture.wd_skin_32 : (Texture.default))))))))))))))))))))))))))))))))"
+      ],
+      "is_hurt_color": {},
+      // EpicFight-Wardrobe (24 ก.ย.): ซ่อนท่อนของตัวคนตอนใส่ชิ้นที่ "แทนที่" ท่อนนั้น
+      //  (โมเดลหัวที่ครอบหัวมิด / สกินหัวแบบสวมช่องหมวก -> ซ่อนหัวจริง ไม่งั้นหัวสองหัววาดทับที่เดียวกันแล้วกระพริบ)
+      //  part_visibility ไม่ลามไป bone ลูก (vanilla ปิด body แต่ยังเปิดแขนได้) -> ระบุทุก bone ที่ถือกล่อง
+      //  คีย์ต้องเป็น [A-Za-z0-9_*] เท่านั้น — ชื่อ bone มีขีดทำให้ RC พังทั้งลิสต์ (ตัวละครหาย)
+      "part_visibility": [
+        { "*": true },
+        { "head": "!(v.mb_hide_head ?? 0.0)" },
+        { "PBody1": "!(v.mb_hide_body ?? 0.0)" },
+        { "PBody2": "!(v.mb_hide_body ?? 0.0)" },
+        { "PRightArm1": "!(v.mb_hide_arms ?? 0.0)" },
+        { "PRightArm2": "!(v.mb_hide_arms ?? 0.0)" },
+        { "PLeftArm1": "!(v.mb_hide_arms ?? 0.0)" },
+        { "PLeftArm2": "!(v.mb_hide_arms ?? 0.0)" },
+        { "PRightLeg1": "!(v.mb_hide_legs ?? 0.0)" },
+        { "PRightLeg2": "!(v.mb_hide_legs ?? 0.0)" },
+        { "PLeftLeg1": "!(v.mb_hide_legs ?? 0.0)" },
+        { "PLeftLeg2": "!(v.mb_hide_legs ?? 0.0)" }
+      ]
+    },
+    "controller.render.mb_player_sword": {
+      "geometry": "Geometry.mb_player_sword",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [ "Texture.mb_sword" ],
+      "is_hurt_color": {}
+    },
+    "controller.render.mb_player_axe": {
+      "geometry": "Geometry.mb_player_axe",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [ "Texture.mb_axe" ],
+      "is_hurt_color": {}
+    },
+    "controller.render.mb_player_dagger": {
+      "geometry": "Geometry.mb_player_dagger",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [ "Texture.mb_dagger" ],
+      "is_hurt_color": {}
+    },
+    "controller.render.mb_axe_loc": {
+      "geometry": "Geometry.mb_axe_loc",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [ "Texture.mb_axe" ]
+    }
+  }
+}

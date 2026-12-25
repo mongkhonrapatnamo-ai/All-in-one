@@ -1,0 +1,31 @@
+// สร้างโดย tools/build_bow.py — Pink Bow — ยิงด้วยสคริปต์ (BP/scripts/bow.js) ไม่ใช้ลูกธนูในกระเป๋า / ตีธรรมดา = ต่อยแบบถือของ
+// use_modifiers + food = ปุ่ม 'กดค้าง' (ง้าง / สกิล 2) (q.is_using_item) — ต้องมีสองตัวนี้ (ดู onimaru_kunitsuna.json)
+{
+  "format_version": "1.20.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:bow",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.bow"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bow",
+      "minecraft:display_name": {
+        "value": "Pink Bow"
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:allow_off_hand": true,
+      "minecraft:use_modifiers": {
+        "use_duration": 99999,
+        "movement_modifier": 1
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      }
+    }
+  }
+}

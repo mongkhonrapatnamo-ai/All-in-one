@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      // identifier ต้องตรงกับ id ของไอเทมใน BP/items/ เป๊ะ ๆ
+      // (15 ก.ย. เคยเขียน "mb:katana" ทั้งที่ไอเทมชื่อ mb:onimaru_kunitsuna -> โมเดลดาบยาวไม่ขึ้นเลย)
+      "identifier": "mb:axe",
+      // เฉพาะตอนผู้เล่นถือ (ม็อบ/ไอเทมที่ถูกขว้างไม่มีตัวแปร Epic Fight -> log error รัว)
+      "item": { "mb:axe": "query.owner_identifier == 'minecraft:player'" },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/axe-epicfight",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        // (19 ก.ย.) geometry.mb_axe_attach = axe-epicfight.geo.json (EF4) ที่ tools/build_attach_geo.py แก้ให้:
+        //   axe-offhand binding body -> PBody2 (ชุดสะพายหลังตามลำตัวทุกท่า) + bone axe-fp-off (มุมมองที่ 1 มือซ้าย)
+        "default": "geometry.mb_axe_attach"
+      },
+      // ===================== ท่าถือ (แพตเทิร์น SYLVANIS AXE) =====================
+      //  ไม่มี animation controller / ไม่มีท่าสกิล — เลือกคลิปตรง ๆ จาก 2 อย่าง
+      //     c.item_slot        'main_hand' = มือหลัก -> ชุดในมือ / อื่น ๆ = มือซ้าย -> ชุดสะพายหลัง
+      //     c.is_first_person  มุมมองที่ 1 / ที่ 3
+      //  คลิป f_*/t_* เป็นของผู้ใช้ (Blockbench export ทับได้เลย)
+      //  คลิป mb.* สร้างโดย tools/build_attach_geo.py (animations/mb_weapon_holds.animation.json)
+      //     off_hide = ซ่อน "ชุดในมือ" ตอนอาวุธอยู่มือซ้าย
+      //     fp_off / fp_off_hide = ขวานในมือซ้ายมุมมองที่ 1 (bone axe-fp-off) โชว์เฉพาะมุมมอง 1 + มือซ้าย
+      //        ปุ่มปรับท่า: FP_OFF_POSE ใน tools/build_attach_geo.py แล้วรันใหม่
+      "animations": {
+        "f_off": "animation.axe-epicfight.axe-f-off-hand",
+        "t_off": "animation.axe-epicfight.axe-t-off-hand",
+        "off_hide": "animation.mb.axe_off_hide",
+        "invis": "animation.mb.axe_invis",
+        "fp_off": "animation.mb.axe_fp_off",
+        "fp_off_hide": "animation.mb.axe_fp_off_hide"
+      },
+      "scripts": {
+        "animate": [
+          // (17 ก.ย.) ชุดในมือไม่วาดจาก attachable แล้ว — ตัวละครวาด geometry.mb_player_axe เอง (มุมมอง 3; มุมมอง 1 ปิดตามคำสั่ง 17 ก.ย.)
+          { "f_off": "c.is_first_person && c.item_slot != 'main_hand'" },
+          { "t_off": "!c.is_first_person && c.item_slot != 'main_hand'" },
+          { "off_hide": "c.item_slot != 'main_hand'" },
+          { "invis": "q.is_invisible || c.item_slot == 'main_hand'" },
+          // (19 ก.ย.) มุมมองที่ 1 + มือซ้าย: โชว์ขวานในมือซ้าย (axe-fp-off เกาะ leftArm) ซ่อนชุดสะพายหลัง (PBody2 ไม่มีในมุมมอง 1)
+          { "fp_off": "c.is_first_person && c.item_slot != 'main_hand'" },
+          { "fp_off_hide": "!c.is_first_person || c.item_slot == 'main_hand'" }
+        ]
+      },
+      "render_controllers": [ "controller.render.mb_weapon" ]
+    }
+  }
+}

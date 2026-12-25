@@ -1,0 +1,46 @@
+// ===== ตั้งค่าไอเทม: hat/model (50) 3).bbmodel  (ชนิด: หมวก) =====
+// แก้ไฟล์นี้ใน VS Code แล้วกด Ctrl+S  -> เว็บจะสร้างแอดออนใหม่ให้เองอัตโนมัติ
+// เอาเมาส์ชี้ชื่อช่องเพื่อดูคำอธิบาย / กด Ctrl+Space เพื่อดูตัวเลือกที่ใส่ได้
+// ช่องไหนไม่อยากใช้ ลบทิ้งได้เลย (จะใช้ค่าเริ่มต้นแทน)
+{
+  "$schema": "../../app/schema/item.schema.json",
+  "name": "Model (50) 3)",      // ชื่อไอเทมในเกม
+  "enabled": true,                // false = ไม่เอาไอเทมนี้ใส่แอดออน
+  "durability": 363,              // ความทน (0 = ไม่มีวันพัง)
+  "repair_items": ["minecraft:diamond"],   // ของที่ใช้ซ่อมในทั่ง ([] = ซ่อมไม่ได้)
+  "enchantable": true,            // ลงเอนชานต์ได้ไหม
+  "glint": false,                 // true = ไอเทมเรืองแสงวิบวับตลอด
+  "glow_alpha": true,            // true = ตา/ลายเรืองแสง: ตรงที่ลดความทึบ (opacity) ในรูปจะเรืองแสง (entity_emissive_alpha)
+  "name_color": "",               // สีชื่อ เช่น "gold", "red", "aqua" ("" = ปกติ)
+  "protection": 3,               // ค่าป้องกัน (เกราะเพชร: หมวก3 เสื้อ8 กางเกง6 รองเท้า3)
+  "hide_skin_layer": false,       // true = ซ่อนชั้นนอกของสกินตรงที่ใส่
+  // ซ่อนส่วนของตัวผู้เล่นตอนใส่ (ถอดแล้วกลับมาเอง) เช่น ["head"] = หัวจริงหาย เหลือแต่หัวโมเดล
+  //   ใช้ได้: "head" หัว / "body" ตัว / "arms" แขน / "legs" ขา
+  //   "auto" = โมเดลมีลูกบาศก์หัวเต็มหัว -> ซ่อนหัวจริงให้เอง (ไม่งั้นชั้นหมวกของสกินบังหน้าโมเดล)
+  "hide_parts": "auto",
+  "show_in_hand": false,          // true = ตอนถือในมือก็โชว์โมเดล (ปกติซ่อนไว้ ไม่ให้ลอยบนตัว)
+  // บัพตอนใส่อยู่ เช่น [{"effect": "speed", "level": 1}]
+  "effects_while_worn": [],
+  // ตอนโดนตีขณะใส่อยู่
+  "when_hurt": {
+    "chance": 100,                // โอกาสเกิด (%)
+    "effects_to_self": [],        // เช่น [{"effect": "regeneration", "level": 1, "seconds": 3}]
+    "effects_to_attacker": [],    // เช่น [{"effect": "poison", "level": 1, "seconds": 3}]
+    "commands": []                // คำสั่ง (รันในนามคนใส่) เช่น ["particle minecraft:heart_particle ~ ~2 ~"]
+  },
+  // หัวสมูท: หัว/หมวกค่อย ๆ หันตามมุมมอง (แบบ Figura smoothHead) — ดูในเว็บ ท่า "หันหัว" / "มองตามเมาส์"
+  "smooth_head": {
+    "enabled": false,
+    "strength": 0.6,              // หันตามกี่ส่วนของมุมที่มอง (1 = เต็ม, 0.6 = 60%)
+    "tilt": 0.2,                  // เอียงคอตอนหันซ้าย-ขวา (0 = ไม่เอียง)
+    "delay": 12                   // ยิ่งมากยิ่งหน่วงนาน (12 = แบบ Figura)
+  },
+  // ผม/หู/หางที่ติดหัว แกว่ง (แบบ Figura swingOnHead) เช่น
+  //   [{"bone": "bone2", "dir": 180, "limits": [-15, 2, -13, 10, -13, 10]}]
+  "swing": [],
+  // อนิเมชั่นเล่นตอนไหน: "always" ตลอด / "walking" ตอนเดิน / "idle" ตอนยืน /
+  //   "first_person" / "third_person" / "never" ไม่เล่น / หรือใส่ molang เอง
+  "animations": {},
+  // (ขั้นสูง) ใส่ component ของ Minecraft เพิ่มเองได้ตรงนี้ เช่น {"minecraft:cooldown": {...}}
+  "components": {}
+}

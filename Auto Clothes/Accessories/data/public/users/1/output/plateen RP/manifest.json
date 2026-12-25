@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "plateen RP",
+    "description": "Made with AddonWeb",
+    "uuid": "e426567f-1472-4862-bed2-6c71894cc15a",
+    "version": [
+      1,
+      0,
+      12
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "df0208c3-edcd-4b37-b304-bdef03fe3c73",
+      "version": [
+        1,
+        0,
+        12
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dab25853-fd3f-41ee-9fcd-396d330ce3f0",
+      "version": [
+        1,
+        0,
+        12
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "plateen"
+    ]
+  }
+}

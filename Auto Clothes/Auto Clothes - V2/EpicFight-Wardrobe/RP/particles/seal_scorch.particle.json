@@ -1,0 +1,63 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "shadow:seal_scorch",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particle/seal_scorch_texture"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 34
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.3
+			},
+			"minecraft:emitter_shape_disc": {
+				"offset": [
+					0,
+					0.05,
+					0
+				],
+				"radius": 10,
+				"plane_normal": "y",
+				"direction": "outwards"
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.85
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"1.80 + variable.particle_random_4 * 1.90",
+					"1.80 + variable.particle_random_4 * 1.90"
+				],
+				"facing_camera_mode": "emitter_transform_xz",
+				"uv": {
+					"texture_width": 96,
+					"texture_height": 96,
+					"uv": [
+						0,
+						0
+					],
+					"uv_size": [
+						96,
+						96
+					]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "variable.particle_age / variable.particle_lifetime",
+					"gradient": {
+						"0.0": "#FFFFFFFF",
+						"0.15": "#FFFFFFFF",
+						"0.7": "#FFFFFFD0",
+						"1.0": "#FFFFFF00"
+					}
+				}
+			}
+		}
+	}
+}

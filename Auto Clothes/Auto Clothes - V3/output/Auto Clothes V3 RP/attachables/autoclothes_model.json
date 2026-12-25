@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "autoclothes:model",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/autoclothes/models/model",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.autoclothes.model",
+        "hidden": "geometry.autoclothes.empty"
+      },
+      "render_controllers": [
+        "controller.render.autoclothes.model"
+      ],
+      "animations": {
+        "aw_sh_state_x": "animation.autoclothes.model.aw_sh_state_x",
+        "aw_sh_state_y": "animation.autoclothes.model.aw_sh_state_y",
+        "aw_sh_solve": "animation.autoclothes.model.aw_sh_solve",
+        "aw_sh_head": "animation.autoclothes.model.aw_sh_head"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.aw_in_hand = c.item_slot == 'main_hand' || c.item_slot == 'off_hand';"
+        ],
+        "animate": [
+          "aw_sh_state_x",
+          "aw_sh_state_y",
+          "aw_sh_solve",
+          "aw_sh_head"
+        ]
+      }
+    }
+  }
+}

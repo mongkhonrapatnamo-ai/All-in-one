@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════
+  วิธีเปิดเว็บ Moonveil Bunny บน Oracle Cloud (ฟรี) — เปิด 24 ชม. ปิดคอมได้ ลิงก์ถาวร
+═══════════════════════════════════════════════════════════════
+ได้อะไร
+  - ลิงก์ถาวรไม่เปลี่ยน เช่น  https://moonveilbunny.duckdns.org   (มือถือ/ไอแพด/คอม เปิดได้หมด)
+  - เว็บอยู่บนเครื่องของ Oracle — ปิดคอมคุณได้ เว็บยังเปิดอยู่ / ไฟดับ-เน็ตหลุดที่บ้านไม่กระทบ
+  - เปิด/ปิดเว็บ + ตกแต่งหน้าเข้าสู่ระบบ ได้จากมือถือที่  https://<ลิงก์>/owner
+ต้องรู้ก่อน (บอกตรง ๆ)
+  - Oracle "Always Free" ฟรีถาวร แต่ตอนสมัครต้องใส่บัตรเครดิต/เดบิตยืนยันตัวตน (ไม่ตัดเงิน ถ้าใช้แค่ของ Always Free)
+  - เครื่องฟรีที่ "ว่างมาก ๆ ติดกัน 7 วัน" Oracle อาจเรียกคืน -> กันได้โดยอัปเกรดบัญชีเป็น Pay As You Go
+    (ยังฟรีถ้าใช้แค่ขนาด Always Free — ระวังอย่าสร้างเครื่องใหญ่เกินที่บอกข้างล่าง)
+  - ขั้น [1]-[4] ทำบนคอม (หน้าเว็บ Oracle ใช้บนมือถือลำบาก) ทำครั้งเดียว — หลังจากนั้นใช้มือถืออย่างเดียวได้
+
+───────────────────────────────────────────────────────────────
+[1] สมัคร Oracle Cloud (ทำเอง ~15 นาที)
+    1) เข้า https://www.oracle.com/cloud/free/  > Start for free
+    2) Home Region เลือก "Singapore" (ใกล้ไทยสุด — เปลี่ยนทีหลังไม่ได้)
+    3) ใส่บัตรยืนยัน > รอเมลว่าบัญชีพร้อม
+
+[2] สร้างเครื่อง (VM)
+    1) เมนู ☰ > Compute > Instances > Create instance
+    2) Image: กด Change image > Ubuntu > "Canonical Ubuntu 24.04"
+    3) Shape: กด Change shape > Ampere > VM.Standard.A1.Flex  ตั้ง 2 OCPU / 12 GB
+       (ฟรีรวมได้ถึง 4 OCPU / 24 GB) — ถ้าขึ้น "Out of capacity" ลองใหม่ภายหลัง
+       หรือใช้ AMD "VM.Standard.E2.1.Micro" แทน (ฟรีเหมือนกัน แต่แรม 1 GB ใช้พร้อมกันได้น้อยกว่า)
+    4) Networking: ปล่อยค่าเดิม (ต้องมี "Assign a public IPv4 address" ติ๊กอยู่)
+    5) Add SSH keys: เลือก "Generate a key pair for me" > กด "Save private key"
+       เก็บไฟล์ไว้ที่  C:\keys\oracle.key   (ห้ามหาย ห้ามแชร์ — เป็นกุญแจเข้าเครื่อง)
+    6) Create > รอจนขึ้น RUNNING > จด "Public IP address" (เช่น 152.67.xx.xx)
+
+[3] เปิดประตูเว็บ (พอร์ต 80 / 443)
+    หน้า Instance > คลิกชื่อ Subnet > Security Lists > Default Security List > Add Ingress Rules
+      Source CIDR: 0.0.0.0/0   IP Protocol: TCP   Destination Port Range: 80,443   > Add
+    (ไฟร์วอลล์ในเครื่อง สคริปต์เปิดให้เองแล้ว)
+
+[4] ลิงก์ถาวรฟรีด้วย DuckDNS
+    1) เข้า https://www.duckdns.org > เข้าสู่ระบบด้วย Google
+    2) ช่อง sub domain พิมพ์ชื่อที่อยากได้ เช่น moonveilbunny > add domain
+    3) ช่อง current ip ใส่ Public IP จากข้อ [2] > update ip
+    4) จด "token" ที่อยู่บนหน้าเว็บ (ไว้ให้เครื่องอัปเดต IP เอง — ห้ามแชร์)
+
+[5] ส่งเว็บขึ้นเครื่อง (คำสั่งเดียว บนคอม)
+    1) เปิดโฟลเดอร์ AddonWeb > คลิกแถบที่อยู่ด้านบน พิมพ์ powershell > Enter
+    2) วางคำสั่งนี้ (แก้ 5 ค่า: IP / ที่อยู่กุญแจ / โดเมน / token / ชื่อบัญชีของคุณ) แล้ว Enter
+       powershell -ExecutionPolicy Bypass -File deploy\oracle\upload_to_oracle.ps1 -Ip 152.67.xx.xx -Key C:\keys\oracle.key -Domain moonveilbunny.duckdns.org -DuckToken ใส่token -Owner plateen -FirstTime
+       - -FirstTime = ย้ายบัญชี + ไฟล์ของทุกคน + Gmail ที่ตั้งไว้ ขึ้นไปด้วย (ใช้ครั้งแรกครั้งเดียว)
+       - -Owner = ชื่อบัญชีเจ้าของเว็บ (เปิดหน้า /owner ได้)
+       - ครั้งแรกจะถาม "Are you sure you want to continue connecting" -> ไม่ต้องตอบ สคริปต์ตอบให้เอง
+    3) รอ 3-10 นาที จนขึ้น "เสร็จ! ลิงก์ถาวร: https://..."
+    4) เปิดลิงก์ (ครั้งแรกรอ 1-2 นาทีให้ระบบขอใบรับรอง https) — ลองเปิดจากมือถือได้เลย
+    5) ใช้แบบ Oracle แล้ว ไม่ต้องเปิด START_PUBLIC.bat อีก (ถ้าเปิด ข้อมูลจะแยกเป็นสองที่)
+
+───────────────────────────────────────────────────────────────
+ใช้งานประจำวัน
+  - เปิด/ปิดเว็บ, ตกแต่งหน้าเข้าสู่ระบบ, ดูบัญชี:  https://<ลิงก์>/owner  (เข้าด้วยบัญชีเจ้าของ)
+  - ปิดเว็บอยู่แต่อยากเข้า: หน้าเว็บกด "เจ้าของเว็บ? เข้าสู่ระบบ" > ไป /owner > เปิดเว็บ
+  - แก้โปรแกรมบนคอมแล้วอยากอัปเดตเว็บ: รันคำสั่งข้อ [5] อีกครั้ง "โดยไม่ใส่ -FirstTime"
+      (บัญชี/ไฟล์ของทุกคนบนเซิร์ฟเวอร์ไม่ถูกทับ)
+  - สำรองข้อมูลบนเซิร์ฟเวอร์ลงคอม (บัญชี + ไฟล์ทุกคน):
+      scp -r -i C:\keys\oracle.key ubuntu@152.67.xx.xx:AddonWeb/data/public C:\backup_moonveil
+
+แก้ปัญหา
+  - เปิดลิงก์ไม่ขึ้น: เช็กข้อ [3] (พอร์ต 80,443) / เช็กว่า IP ใน DuckDNS ตรงกับเครื่อง / รอ 2 นาทีแล้วลองใหม่
+  - ดูว่าเว็บล่มเพราะอะไร:
+      ssh -i C:\keys\oracle.key ubuntu@152.67.xx.xx "sudo journalctl -u addonweb -n 50"
+  - สั่งเปิดเว็บใหม่:
+      ssh -i C:\keys\oracle.key ubuntu@152.67.xx.xx "sudo systemctl restart addonweb"
+  - หน้าผู้ดูแลแบบเดิม (สำรอง ถ้า /owner ใช้ไม่ได้): รันบนคอม
+      ssh -i C:\keys\oracle.key -L 8791:127.0.0.1:8791 ubuntu@152.67.xx.xx
+    ค้างหน้าต่างไว้ แล้วเปิด http://127.0.0.1:8791 บนคอม
+  - ส่งเมลลืมรหัสไม่ได้: แก้ data\public\mail.json บนคอม (ต้องเป็นรหัสแอป 16 ตัว)
+    แล้วส่งขึ้นไปไฟล์เดียว (ห้ามใช้ -FirstTime ซ้ำ เพราะจะทับบัญชีบนเซิร์ฟเวอร์):
+      scp -i C:\keys\oracle.key data\public\mail.json ubuntu@152.67.xx.xx:AddonWeb/data/public/mail.json

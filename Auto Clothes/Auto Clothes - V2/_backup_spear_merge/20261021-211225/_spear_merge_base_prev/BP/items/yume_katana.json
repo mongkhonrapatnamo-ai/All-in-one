@@ -1,0 +1,36 @@
+// สร้างโดย tools/build_yume.py — คาตานะ Yume — docx: ตีธรรมดา 20 (คาตานะเดิม 12)
+// use_modifiers + food = ปุ่ม 'กดค้าง' ของสกิล 2 (q.is_using_item) — ต้องมีสองตัวนี้ (ดู onimaru_kunitsuna.json)
+{
+  "format_version": "1.20.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mb:yume_katana",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "yume_katana",
+      "minecraft:display_name": {
+        "value": "Yume Katana"
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 20,
+      "minecraft:enchantable": {
+        "value": 14,
+        "slot": "sword"
+      },
+      "minecraft:allow_off_hand": true,
+      "minecraft:use_modifiers": {
+        "use_duration": 99999,
+        "movement_modifier": 1
+      },
+      "minecraft:food": {
+        "can_always_eat": true
+      }
+    }
+  }
+}

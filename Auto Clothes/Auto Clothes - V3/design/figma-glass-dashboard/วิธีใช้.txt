@@ -1,0 +1,35 @@
+Auto Clothes V3 — Glass Dashboard (ไฟล์สร้างงานออกแบบใน Figma)
+================================================================
+
+ทำไมต้องมี plugin นี้
+  บัญชี Figma เป็นแพ็กเกจ Starter ซึ่งให้ Claude สั่งงาน Figma ผ่าน MCP ได้ไม่กี่ครั้งต่อเดือน
+  (1 พ.ย. 2026 ใช้ครบแล้ว) เลยเอา script ที่เตรียมไว้มาทำเป็น plugin ให้กดรันเองในแอป Figma
+  ได้ผลเหมือนกันทุกอย่าง และไม่กินโควตา
+
+ไฟล์ Figma ที่สร้างไว้ให้แล้ว (ตอนนี้ยังว่าง)
+  Auto Clothes V3 — Dashboard (Glass)
+  https://www.figma.com/design/zPgf8K9kXPDcUTevyBbEDT
+
+วิธีรัน (ต้องใช้แอป Figma desktop — plugin ที่ยังไม่ publish รันบนเว็บไม่ได้)
+  1. ติดตั้ง Figma desktop (ฟรี) จาก https://www.figma.com/downloads/  (เครื่องนี้ยังไม่มี)
+  2. เปิดไฟล์ด้านบนในแอป
+  3. เมนู  Plugins > Development > Import plugin from manifest...
+     แล้วเลือกไฟล์ manifest.json ในโฟลเดอร์นี้
+  4. เมนู  Plugins > Development > Auto Clothes — Glass Dashboard
+     รอสักครู่ จะขึ้นข้อความ "✓ สร้าง Dashboard + UI Kit เสร็จ"
+
+ได้อะไร
+  - "Dashboard — Glass (Auto Clothes V3)"  หน้าจอ 1440×1024
+      พื้นหลังไล่สี + วงสีเบลอ, การ์ดกระจกฝ้า (Background blur 28 + เงานุ่ม)
+      แถบเมนูซ้าย / แถบบน (ไอเทม · ตู้เสื้อผ้า · คลังไฟล์ + ค้นหา + ปุ่มสร้างแอดออน)
+      การ์ดตัวเลข 4 ใบ / พรีวิว 3D / แผงตั้งค่าตา-ผม-แว่นตา / ตารางชุด / ประวัติการสร้าง / กิจกรรมล่าสุด
+  - "Glass UI Kit — Auto Clothes V3"  ชิ้นส่วนที่ใช้ซ้ำได้
+      Variables "AC Glass" (สี/มุมโค้ง/ระยะ), Text styles AC/*, Effect styles Glass/Card, Glass/Dark
+      Components: ไอคอน 20 อัน, Segment, Status Pill, Button, Toggle, Nav Item, KPI Card, Outfit Row
+  ตัวเลขในหน้าจอเป็นข้อมูลตัวอย่าง (บางส่วนมาจาก build v1.0.37)
+
+หมายเหตุ
+  - กดรันซ้ำได้: plugin จะลบเฉพาะของที่ตัวเองสร้างไว้ก่อนแล้วสร้างใหม่ ไม่แตะอย่างอื่นในไฟล์
+  - ฟอนต์: ใช้ Anuphan (ถ้าไม่มีจะใช้ IBM Plex Sans Thai / Noto Sans Thai แทน)
+    เพราะ Segoe UI / Leelawadee UI ที่เว็บ V3 ใช้ไม่มีใน Figma
+  - ถ้ามีคำเตือน ดูได้ที่ Plugins > Development > Show/Hide console

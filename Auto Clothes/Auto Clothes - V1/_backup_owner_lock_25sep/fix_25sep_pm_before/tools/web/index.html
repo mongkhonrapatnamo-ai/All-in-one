@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardrobe Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">👗</div>
+    <div>
+      <div class="title">Wardrobe Studio <span class="badge">web</span></div>
+      <div class="sub">แก้ชุดในโฟลเดอร์ที่เลือกไว้ข้างล่างเท่านั้น</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="status" class="status ok">พร้อม</span>
+    <button id="btn-build" class="btn primary">💾 บันทึก &amp; สร้างแอดออน</button>
+    <button id="btn-game-pack" class="btn" title="แพ็คเป็น .mcaddon อย่างเดียว ไม่ยุ่งกับโลก">📦 แพ็ค .mcaddon</button>
+    <button id="btn-game-auto" class="btn" title="เปิด = ทุกครั้งที่ build จะยัดแอดออนเข้าโลกทดสอบ + export World.mcworld ให้เอง">🔁 อัตโนมัติ: ปิด</button>
+    <button id="btn-game-enter" class="btn primary" style="background:#16a34a" title="ยัดแอดออน (ตู้เสื้อผ้า + Epic Fight) เข้าโลกทดสอบ แล้วเปิด World.mcworld เข้า Minecraft">🎮 เข้าเกม</button>
+  </div>
+</header>
+
+<!-- ═══════ แถบโปรเจกต์: บอกว่า "ตอนนี้กำลังแก้โฟลเดอร์ไหน" ═══════ -->
+<section id="projectbar" class="projectbar">
+  <div class="pb-main">
+    <span class="pb-dot" id="pb-dot"></span>
+    <div class="pb-text">
+      <div class="pb-line1">
+        <span class="pb-label">กำลังทำโปรเจกต์</span>
+        <span class="pb-name" id="pb-name">…</span>
+        <span id="host-badge" class="badge" style="background:#f59e0b;color:#000" hidden>โหมดแทรก</span>
+        <span id="companion-badge" class="badge" style="background:#22c55e;color:#000" hidden>คู่ Epic Fight (แพ็กแยก)</span>
+        <span class="pb-count" id="pb-count"></span>
+      </div>
+      <div class="pb-path mono" id="ws-path" title="คลิกเพื่อคัดลอก path">…</div>
+    </div>
+  </div>
+  <div class="pb-side">
+    <select id="ws-select" class="select" title="เปลี่ยนโฟลเดอร์ที่กำลังแก้"></select>
+    <button id="btn-ws-refresh" class="btn ghost" title="สแกนโฟลเดอร์ใหม่">⟳</button>
+    <button id="btn-ws-new" class="btn ghost">＋ โปรเจกต์ใหม่</button>
+    <button id="btn-open" class="btn ghost" title="เปิดโฟลเดอร์นี้ใน File Explorer">📂 เปิดโฟลเดอร์</button>
+    <button id="btn-prune2" class="btn ghost" title="ลบไฟล์รูป/โมเดลในโฟลเดอร์นี้ที่ไม่มีชุดไหนใช้แล้ว">🧹 ลบไฟล์ที่ไม่ได้ใช้</button>
+  </div>
+  <div class="pb-ef" id="pb-ef" hidden></div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="add">➕ เพิ่มชุด</button>
+  <button class="tab" data-tab="wardrobe">👚 ตู้เสื้อผ้า <span id="tab-count" class="pill">0</span></button>
+  <button class="tab" data-tab="models">🔗 โมเดล &amp; สกิน</button>
+  <button class="tab" data-tab="library">📚 คลังจากโฟลเดอร์อื่น</button>
+  <button class="tab" data-tab="compat">🤝 ใช้ร่วมกับแอดออนอื่น</button>
+  <button class="tab" data-tab="build">🛠 สร้าง / ส่งออก</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════ เพิ่มชุด ═══════════════ -->
+<section id="tab-add" class="pane active">
+  <div class="col col-left">
+    <div id="dropzone" class="dropzone">
+      <div class="dz-title">⬇ ลากไฟล์ทั้งชุดมาวางตรงนี้</div>
+      <div class="dz-sub">.geo.json = โมเดล &nbsp;|&nbsp; .png = สกิน / ไอคอน<br>วางทีเดียวหลายไฟล์ได้ โปรแกรมจะแยกให้เอง<br><b>วาง .zip หรือทั้งโฟลเดอร์ = เพิ่มทีละหลายชุด</b></div>
+      <input type="file" id="dz-input" multiple hidden>
+    </div>
+    <div class="row">
+      <button id="btn-bulk-zip" class="btn sm grow">📦 นำเข้า .zip หลายชุด</button>
+      <button id="btn-bulk-folder" class="btn sm grow">📁 นำเข้าทั้งโฟลเดอร์</button>
+      <input type="file" id="bulk-zip-input" accept=".zip" hidden>
+      <input type="file" id="bulk-folder-input" webkitdirectory directory multiple hidden>
+    </div>
+    <div class="row">
+      <button id="btn-bulk-owner" class="btn sm grow" title="โฟลเดอร์ที่ตั้งชื่อตามชื่อ Xbox ข้างในมีรูปสกิน + โฟลเดอร์หมวด (head / accessories ...) — ชุดทั้งหมดจะเห็นได้แค่คนชื่อนั้น">👤 นำเข้าโฟลเดอร์ชื่อ Xbox (ล็อกเฉพาะคน)</button>
+      <input type="file" id="bulk-owner-input" webkitdirectory directory multiple hidden>
+    </div>
+
+    <div class="slot" id="slot-model" data-kind="model">
+      <div class="slot-head"><span>◼ โมเดล (Model)</span><span class="slot-status">ว่าง</span></div>
+      <div class="slot-body">
+        <div class="slot-thumb">＋</div>
+        <div class="slot-info">
+          <div class="slot-name muted">ไฟล์ .geo.json — ถ้าชุดนี้เป็นสกินล้วนไม่ต้องใส่ก็ได้</div>
+          <div class="slot-actions">
+            <button class="btn sm slot-browse">เลือกไฟล์</button>
+            <button class="btn sm slot-clear">ล้าง</button>
+            <input type="file" class="slot-input" accept=".json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot" id="slot-texture" data-kind="texture">
+      <div class="slot-head"><span>🎨 สกิน (Texture)</span><span class="slot-status">ว่าง</span></div>
+      <div class="slot-body">
+        <div class="slot-thumb">＋</div>
+        <div class="slot-info">
+          <div class="slot-name muted">ไฟล์ .png ที่แปะบนโมเดล / บนตัวผู้เล่น</div>
+          <div class="slot-actions">
+            <button class="btn sm slot-browse">เลือกไฟล์</button>
+            <button class="btn sm slot-clear">ล้าง</button>
+            <input type="file" class="slot-input" accept="image/*" hidden>
+          </div>
+        </div>
+      </div>
+      <div class="row small" style="margin-top:8px">
+        <span class="muted">ลายที่ใช้</span>
+        <select id="tex-mode" class="select grow">
+          <option value="file">ไฟล์สกิน (.png) ข้างบน</option>
+          <option value="outfit">👗 ตามชุดในตู้ + สกินผู้เล่น (ใส่ชุด = ลายชุด / ไม่ใส่ = สกินผู้เล่น) — แนะนำ</option>
+          <option value="player">🧍 สกินของผู้เล่นเท่านั้น (ใส่ชุดในตู้แล้วไม่เปลี่ยนตาม)</option>
+        </select>
+        <input type="checkbox" id="player-skin-check" hidden>
+      </div>
+    </div>
+
+    <div class="slot" id="slot-icon" data-kind="icon">
+      <div class="slot-head"><span>🖼 ไอคอน (Icon)</span><span class="slot-status">ว่าง</span></div>
+      <div class="slot-body">
+        <div class="slot-thumb">＋</div>
+        <div class="slot-info">
+          <div class="slot-name muted">รูปเล็กที่โชว์ในเมนู — เว้นไว้ให้สร้างอัตโนมัติได้</div>
+          <div class="slot-actions">
+            <button class="btn sm slot-browse">เลือกไฟล์</button>
+            <button class="btn sm slot-clear">ล้าง</button>
+            <input type="file" class="slot-input" accept="image/*" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card note">
+      ℹ โมเดลบางตัวใช้ได้กับ texture บางอันเท่านั้น<br>
+      ตั้งค่าคู่ที่ใช้ด้วยกันได้ที่แท็บ «โมเดล &amp; สกิน» — ถ้าล็อกไว้ โปรแกรมจะไม่ยอมให้จับคู่ผิด
+    </div>
+  </div>
+
+  <div class="col col-mid">
+    <div class="card">
+      <label class="lbl">หมวดที่จะเก็บชุดนี้</label>
+      <div class="row">
+        <select id="cat-select" class="select grow"></select>
+        <button id="btn-cat-new" class="btn sm">＋ หมวดใหม่</button>
+      </div>
+      <div id="cat-info" class="muted small"></div>
+
+      <label class="lbl">ชื่อชุด (โชว์ในเมนูในเกม)</label>
+      <input id="name-input" class="input" placeholder="เช่น  ชุดเมด (Maid Dress)">
+
+      <div class="row wrap">
+        <label class="lbl inline">สีชื่อ</label>
+        <select id="color-select" class="select"></select>
+        <label class="check"><input type="checkbox" id="bold-check" checked> ตัวหนา</label>
+      </div>
+      <div id="name-preview" class="muted small"></div>
+
+      <label class="lbl">👤 ล็อกให้เฉพาะคน (ชื่อ Xbox) — เว้นว่าง = ทุกคนเห็น</label>
+      <input id="owners-input" class="input" placeholder="เช่น  XxSHARKxXs   (หลายคนคั่นด้วย , )">
+    </div>
+
+    <div class="card">
+      <label class="lbl">หรือหยิบจากที่เคยใส่ไว้แล้วในแอดออนนี้</label>
+      <div class="row"><span class="muted w48">โมเดล</span><select id="lib-model" class="select grow"></select></div>
+      <div class="row"><span class="muted w48">สกิน</span><select id="lib-texture" class="select grow"></select></div>
+      <div id="pair-note" class="warn small"></div>
+    </div>
+
+    <button id="btn-add" class="btn primary big">✨ เพิ่มเข้าตู้เสื้อผ้า</button>
+    <button id="btn-clear" class="btn block">ล้างช่องทั้งหมด</button>
+  </div>
+
+  <div class="col col-right">
+    <div class="row between">
+      <span class="lbl">ตัวอย่าง</span>
+      <div class="seg" id="view-mode">
+        <button data-mode="3d" class="active">3D</button>
+        <button data-mode="skin">สกิน</button>
+        <button data-mode="icon">ไอคอน</button>
+      </div>
+    </div>
+    <div class="viewer-wrap">
+      <div id="viewer" class="viewer"></div>
+      <img id="preview-img" class="preview-img" alt="" hidden>
+      <div id="preview-msg" class="preview-msg">ลากโมเดลหรือสกินมาวางเพื่อดูตัวอย่าง</div>
+    </div>
+    <div class="row">
+      <button id="btn-snapshot" class="btn grow">🎯 ใช้มุมนี้ทำไอคอน</button>
+      <button id="btn-reset-view" class="btn">↺ มุมเริ่มต้น</button>
+    </div>
+    <div class="row between small muted">
+      <label class="check"><input type="checkbox" id="mannequin-check" checked> โชว์ตัวผู้เล่นเทียบขนาด</label>
+      <span>ลาก = หมุน | ลูกกลิ้ง = ซูม | ดับเบิลคลิก = รีเซ็ต</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ตู้เสื้อผ้า ═══════════════ -->
+<section id="tab-wardrobe" class="pane">
+  <div class="col col-wide">
+    <div class="row between wrap">
+      <span class="lbl big" id="ward-title">ชุดทั้งหมดในตู้</span>
+      <span class="muted small" id="ward-where"></span>
+      <span class="push"></span>
+      <button id="btn-cat-new2" class="btn sm">＋ หมวดใหม่</button>
+    </div>
+    <div class="muted small">ลบชุด = ลบไฟล์รูป/โมเดลที่ตู้ก๊อปเข้ามาให้ทิ้งด้วยทันที (ถ้าไม่มีชุดอื่นใช้อยู่)</div>
+    <div id="ward-list" class="list card"></div>
+  </div>
+  <div class="col col-right">
+    <span class="lbl">รายละเอียดชุดที่เลือก</span>
+    <div class="viewer-wrap">
+      <div id="detail-viewer" class="viewer"></div>
+      <div id="detail-msg" class="preview-msg">เลือกชุดจากรายการทางซ้าย</div>
+    </div>
+    <pre id="detail-info" class="card mono small">ยังไม่ได้เลือกชุด</pre>
+    <div class="row wrap">
+      <button id="btn-opt-up" class="btn">▲</button>
+      <button id="btn-opt-down" class="btn">▼</button>
+      <button id="btn-opt-rename" class="btn">✎ เปลี่ยนชื่อ</button>
+      <button id="btn-opt-icon" class="btn">🖼 เปลี่ยนไอคอน</button>
+      <input type="file" id="opt-icon-file" accept="image/*" hidden>
+      <button id="btn-opt-icon-snap" class="btn" title="ใช้มุมที่เห็นอยู่เป็นไอคอน">🎯</button>
+      <button id="btn-opt-texture" class="btn" title="สลับระหว่างไฟล์สกิน กับสกินของผู้เล่นในเกม">🧍 สลับสกิน</button>
+      <button id="btn-opt-owners" class="btn" title="ให้ชุดนี้เห็น/ใส่ได้เฉพาะผู้เล่นชื่อ Xbox ที่กำหนด">👤 เจ้าของ</button>
+      <button id="btn-opt-delete" class="btn danger push">🗑 ลบชุดนี้</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ โมเดล & สกิน ═══════════════ -->
+<section id="tab-models" class="pane">
+  <div class="col half">
+    <span class="lbl big">โมเดลที่มีในแอดออน</span>
+    <div id="model-list" class="list card"></div>
+  </div>
+  <div class="col half">
+    <span class="lbl big">texture ที่จับคู่กับโมเดลนี้ได้</span>
+    <div class="card grow-col">
+      <div id="bind-title" class="lbl">เลือกโมเดลทางซ้ายก่อน</div>
+      <label class="check"><input type="checkbox" id="bind-lock" disabled> 🔒 ล็อก — ให้ใช้ได้เฉพาะ texture ที่ติ๊กไว้เท่านั้น</label>
+      <div id="bind-list" class="list inner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ คลังจากโฟลเดอร์อื่น ═══════════════ -->
+<section id="tab-library" class="pane">
+  <div class="col col-wide">
+    <div class="card">
+      <div class="row wrap">
+        <label class="lbl inline">โฟลเดอร์ที่จะค้น</label>
+        <select id="lib-root-select" class="select"></select>
+        <input id="lib-root" class="input grow" placeholder="หรือพิมพ์ path เอง เช่น D:\Project moon">
+        <button id="btn-lib-scan" class="btn primary">🔍 ค้นหา</button>
+      </div>
+      <div class="row wrap small muted">
+        อ่านอย่างเดียว — ไฟล์ต้นทางจะไม่ถูกแก้ ระบบจะก๊อปเข้าแอดออนที่กำลังทำเมื่อกด «ใช้»
+        <span class="push"></span>
+        <div class="seg" id="lib-filter">
+          <button data-f="all" class="active">ทั้งหมด</button>
+          <button data-f="model">โมเดล</button>
+          <button data-f="texture">สกิน</button>
+          <button data-f="icon">ไอคอน/ไอเท็ม</button>
+        </div>
+        <input id="lib-search" class="input" placeholder="กรองชื่อ…" style="width:160px">
+      </div>
+    </div>
+    <div id="lib-count" class="muted small"></div>
+    <div id="lib-grid" class="grid"></div>
+  </div>
+  <div class="col col-right">
+    <span class="lbl">ดูตัวอย่างจากคลัง</span>
+    <div class="viewer-wrap">
+      <div id="lib-viewer" class="viewer"></div>
+      <div id="lib-msg" class="preview-msg">กด «ดู» ที่ไฟล์ในคลัง</div>
+    </div>
+    <div id="lib-detail" class="card mono small">—</div>
+    <div class="row">
+      <button id="btn-lib-use-model" class="btn grow" disabled>ใช้เป็นโมเดล</button>
+      <button id="btn-lib-use-texture" class="btn grow" disabled>ใช้เป็นสกิน</button>
+      <button id="btn-lib-use-icon" class="btn grow" disabled>ใช้เป็นไอคอน</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ใช้ร่วมกับแอดออนอื่น ═══════════════ -->
+<section id="tab-compat" class="pane">
+  <div class="col col-wide">
+    <div class="card">
+      <span class="lbl big">🤝 ใช้ร่วมกับแอดออนอื่นที่แก้ตัวผู้เล่นเหมือนกัน</span>
+      <p class="muted small" style="line-height:1.6">
+        เกมยอมให้มี <b>player.entity.json</b> / <b>player.json</b> ได้แค่ไฟล์เดียว — แพ็คที่อยู่บนสุดชนะ แพ็คอื่นถูกทับหมด
+        ถ้าใช้ตู้เสื้อผ้าคู่กับแอดออนอื่นที่แก้ผู้เล่นด้วย (เช่น ปีก / หาง / แปลงร่าง) ให้ติ๊กแอดออนนั้นด้านล่าง
+        โปรแกรมจะ<b>รวม</b>ของเขาเข้าไฟล์ของเราให้ (texture, โมเดล, animation, render controller, component group)
+        แล้วเวลาเข้าเกม <b>วางแพ็ค Wardrobe ไว้บนสุด</b>ของรายการ
+      </p>
+      <div class="row wrap">
+        <button id="btn-compat-refresh" class="btn sm">⟳ สแกนใหม่</button>
+        <span class="muted small">แหล่งที่ค้น: โฟลเดอร์ใน config + แพ็คที่ติดตั้งในเกม (com.mojang)</span>
+        <span class="push"></span>
+        <button id="btn-compat-save" class="btn primary">💾 บันทึกและสร้างไฟล์ใหม่</button>
+      </div>
+      <div class="row wrap" style="margin-top:8px">
+        <span class="muted small">🟢 <b>โหมดคู่ Epic Fight (แพ็กแยก)</b>: ตู้เสื้อผ้าไม่มีไฟล์ผู้เล่นของตัวเอง ใช้ "ช่องเสียบ" ที่ Epic Fight เปิดไว้ (ต้องรัน build_wardrobe_host.py ฝั่ง Epic Fight ก่อน) — ในโลกวาง RP ของตู้เสื้อผ้าเหนือ Epic Fight</span>
+        <span class="push"></span>
+        <button id="btn-companion-on" class="btn sm">🟢 เปิดโหมดคู่ Epic Fight…</button>
+        <button id="btn-companion-off" class="btn sm ghost">ปิดโหมดคู่</button>
+      </div>
+    </div>
+    <div id="compat-list" class="list card"></div>
+  </div>
+  <div class="col col-right">
+    <div class="card">
+      <span class="lbl big">ไฟล์ฐานจากเกม (vanilla)</span>
+      <p class="muted small">ไฟล์ตู้เสื้อผ้าสร้างทับจากไฟล์ผู้เล่นของเกมเวอร์ชันที่ติดตั้งอยู่ ถ้าเกมอัปเดตแล้วขึ้น error «unknown variable» ให้กดดึงใหม่</p>
+      <pre id="vanilla-info" class="mono small muted">…</pre>
+      <button id="btn-vanilla-sync" class="btn block">⟳ ดึงไฟล์ vanilla จากเกมที่ติดตั้งอยู่</button>
+    </div>
+    <div class="card">
+      <span class="lbl big">ลำดับแพ็คในเกม</span>
+      <p class="muted small" style="line-height:1.6">
+        ในหน้าตั้งค่าโลก → Resource Packs / Behavior Packs<br>
+        ลาก <b>Wardrobe</b> ขึ้นไป<b>บนสุด</b> (บนสุด = ทับทุกอัน)<br>
+        แอดออนที่รวมไว้แล้ววางไว้ล่างกว่าได้ ของเขายังทำงานเพราะเรารวมมาให้แล้ว
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ สร้าง / ส่งออก ═══════════════ -->
+<section id="tab-build" class="pane">
+  <div class="col half">
+    <div class="card">
+      <span class="lbl big">สร้างไฟล์แอดออน</span>
+      <p class="muted small">ทุกครั้งที่เพิ่ม/ลบชุด โปรแกรมจะสร้างไฟล์ให้ใหม่อัตโนมัติอยู่แล้ว ปุ่มพวกนี้ไว้ใช้ตอนอยากสั่งเอง</p>
+      <button id="btn-build2" class="btn primary block">🔨 สร้างไฟล์แอดออนใหม่ทั้งหมด</button>
+      <button id="btn-check" class="btn block">🔍 ตรวจสอบอย่างเดียว (ไม่เขียนไฟล์)</button>
+      <button id="btn-prune" class="btn block">🧹 ลบไฟล์ที่ไม่ได้ใช้</button>
+      <button id="btn-trash" class="btn block ghost" title="ไฟล์ที่ถูกลบไปจะอยู่ในนี้ ลากกลับมาเองได้">♻ เปิดถังขยะ (ไฟล์ที่ลบไปแล้ว)</button>
+      <button id="btn-reload" class="btn block">⟳ โหลด wardrobe.json ใหม่ (ถ้าแก้จากโหมดเดสก์ท็อป)</button>
+      <button id="btn-open-data" class="btn block">📄 เปิด wardrobe.json</button>
+      <button id="btn-shutdown" class="btn block danger">⏻ ปิดโปรแกรม (ปิดเซิร์ฟเวอร์)</button>
+    </div>
+    <div class="card">
+      <span class="lbl big">โปรเจกต์ใหม่ (โหมดหลายแอดออน)</span>
+      <p class="muted small">สร้างตู้เสื้อผ้าอีกตู้จากแม่แบบเปล่า ได้ UUID ใหม่ ไม่ชนกับตู้เดิม</p>
+      <div class="row"><span class="muted w64">สร้างใน</span><input id="ws-new-parent" class="input grow"></div>
+      <div class="row"><span class="muted w64">ชื่อ</span><input id="ws-new-name" class="input grow" placeholder="เช่น Wardrobe2"></div>
+      <button id="btn-ws-create" class="btn block">＋ สร้างโปรเจกต์</button>
+    </div>
+  </div>
+  <div class="col half">
+    <div class="card">
+      <span class="lbl big">เอาไปใช้ในเกม</span>
+      <p class="muted small">ส่งออกเป็น .mcaddon ไว้แจก หรือก๊อปเข้าเกมตรง ๆ เพื่อลองเล่น</p>
+      <button id="btn-export" class="btn primary block">📦 ส่งออกเป็น .mcaddon</button>
+      <button id="btn-install" class="btn block">🎮 ติดตั้งลงเกม (development packs)</button>
+      <button id="btn-open2" class="btn block">📂 เปิดโฟลเดอร์แอดออน</button>
+    </div>
+    <div class="card">
+      <span class="lbl big">โลกทดสอบ (ยัดแอดออนเข้าโลก → เข้าเกม)</span>
+      <p class="muted small">แบบเดียวกับ Auto Addon Injector: ก๊อปแพ็กเข้าโลกแม่แบบ บวม version +1 เปิด cheats/experiments แพ็คเป็น World.mcworld แล้วเปิดเข้า Minecraft (เกม import โลกใหม่ให้เอง) — โหมดคู่ Epic Fight จะยัด Epic Fight เข้าไปด้วยและวาง RP ตู้เสื้อผ้าไว้บนสุด</p>
+      <div class="row"><span class="muted w64">โลกแม่แบบ</span><input id="game-world" class="input grow"></div>
+      <div class="row"><span class="muted w64">ไฟล์ .mcworld</span><input id="game-map" class="input grow"></div>
+      <div class="row"><span class="muted w64">แพ็กเพิ่ม</span><textarea id="game-extra" class="input grow" rows="2" placeholder="โฟลเดอร์แอดออนอื่นที่อยากใส่เข้าโลกด้วย บรรทัดละ 1"></textarea></div>
+      <div class="row wrap">
+        <label class="small"><input type="checkbox" id="game-bump"> บวม version ต้นฉบับ +1 ทุกครั้ง</label>
+        <label class="small"><input type="checkbox" id="game-close"> ปิด Minecraft ที่เปิดค้างก่อนเข้าเกม</label>
+      </div>
+      <div id="game-addons" class="muted small" style="white-space:pre-wrap"></div>
+      <div class="row wrap">
+        <button id="btn-game-cfg" class="btn sm">💾 บันทึกตั้งค่า</button>
+        <button id="btn-game-inject" class="btn sm">⬇ ยัดเข้าโลก + export อย่างเดียว</button>
+        <button id="btn-game-map" class="btn sm ghost">📂 เปิดโฟลเดอร์ Map</button>
+      </div>
+    </div>
+    <div class="card">
+      <span class="lbl big">🗂 โฟลเดอร์ Epic Fight (โหมดคู่)</span>
+      <p class="muted small" style="line-height:1.6">
+        โปรเจกต์ Epic Fight ตัวจริง = <b>ต้นฉบับ อ่านอย่างเดียว</b> ไม่มีอะไรเขียนทับ<br>
+        Auto Clothes เก็บ <b>สำเนา (มิเรอร์)</b> ไว้ในตัวเองแล้วใช้สำเนานั้นยัดเข้าโลก/บวม version
+        — แก้ไฟล์ในมิเรอร์ไม่มีประโยชน์ เดี๋ยวโดนทับ ให้แก้ที่ต้นฉบับแล้วกดดึงใหม่
+      </p>
+      <pre id="ef-info" class="mono small muted">—</pre>
+      <button id="btn-ef-sync" class="btn block">⟳ ดึงไฟล์จากโปรเจกต์ Epic Fight มาลงมิเรอร์</button>
+      <button id="btn-ef-open" class="btn block ghost">📂 เปิดโฟลเดอร์มิเรอร์</button>
+    </div>
+    <div class="card">
+      <span class="lbl big">ตั้งค่าโฟลเดอร์</span>
+      <p class="muted small">ที่ให้โปรแกรมไปหาแอดออน (ช่องเลือกด้านบน) และที่ให้หาไฟล์มาใช้ (แท็บคลัง) — บรรทัดละ 1 โฟลเดอร์</p>
+      <label class="lbl">โฟลเดอร์แอดออน</label>
+      <textarea id="cfg-roots" class="input mono" rows="3"></textarea>
+      <label class="lbl">โฟลเดอร์คลังไฟล์</label>
+      <textarea id="cfg-lib-roots" class="input mono" rows="3"></textarea>
+      <button id="btn-cfg-save" class="btn block">บันทึกการตั้งค่า</button>
+    </div>
+    <pre id="stats" class="card mono small"></pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="logbar">
+  <div class="row between small muted">
+    <span>บันทึกการทำงาน</span>
+    <button id="btn-log-clear" class="btn xs ghost">ล้าง</button>
+  </div>
+  <div id="log" class="log"></div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <input id="modal-input" class="input" hidden>
+    <div class="modal-buttons" id="modal-buttons"></div>
+  </div>
+</div>
+
+<script src="/vendor/three.min.js"></script>
+<script src="/static/viewer.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

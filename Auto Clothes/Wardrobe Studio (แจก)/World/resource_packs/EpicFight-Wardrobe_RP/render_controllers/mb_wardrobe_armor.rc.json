@@ -1,0 +1,25 @@
+// สร้างโดย Auto Clothes (chest_armor.py) — แก้ที่โปรแกรม ห้ามแก้มือ
+// เกราะนูนตามอก: ช่อง K ใส่ชุดอก + ใส่เกราะอกของเกม -> วาดเปลือก (ลายตามชนิดเกราะที่ใส่)
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.mb_wd_armor_2": {
+      "geometry": "(v.mb_wd_2 <= 16 ? (v.mb_wd_2 <= 8 ? (v.mb_wd_2 <= 4 ? (v.mb_wd_2 <= 2 ? (v.mb_wd_2 <= 1 ? (v.mb_wd_2 <= 0 ? Geometry.wd_a_none : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:chainmail_chestplate') ? Geometry.wd_ac2_1 : Geometry.wd_a2_1)) : Geometry.wd_a_none) : (v.mb_wd_2 <= 3 ? Geometry.wd_a_none : Geometry.wd_a_none)) : (v.mb_wd_2 <= 6 ? (v.mb_wd_2 <= 5 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 7 ? Geometry.wd_a_none : Geometry.wd_a_none))) : (v.mb_wd_2 <= 12 ? (v.mb_wd_2 <= 10 ? (v.mb_wd_2 <= 9 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 11 ? Geometry.wd_a_none : Geometry.wd_a_none)) : (v.mb_wd_2 <= 14 ? (v.mb_wd_2 <= 13 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 15 ? Geometry.wd_a_none : Geometry.wd_a_none)))) : (v.mb_wd_2 <= 24 ? (v.mb_wd_2 <= 20 ? (v.mb_wd_2 <= 18 ? (v.mb_wd_2 <= 17 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 19 ? Geometry.wd_a_none : Geometry.wd_a_none)) : (v.mb_wd_2 <= 22 ? (v.mb_wd_2 <= 21 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 23 ? Geometry.wd_a_none : Geometry.wd_a_none))) : (v.mb_wd_2 <= 28 ? (v.mb_wd_2 <= 26 ? (v.mb_wd_2 <= 25 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 27 ? Geometry.wd_a_none : Geometry.wd_a_none)) : (v.mb_wd_2 <= 30 ? (v.mb_wd_2 <= 29 ? Geometry.wd_a_none : Geometry.wd_a_none) : (v.mb_wd_2 <= 31 ? Geometry.wd_a_none : Geometry.wd_a_none)))))",
+      "materials": [
+        {
+          "*": "(q.is_item_name_any('slot.armor.chest', 0, 'minecraft:leather_chestplate') ? Material.wd_armor_dye : Material.default)"
+        }
+      ],
+      "textures": [
+        "(q.is_item_name_any('slot.armor.chest', 0, 'minecraft:netherite_chestplate') ? Texture.wd_armor_netherite : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:diamond_chestplate') ? Texture.wd_armor_diamond : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:iron_chestplate') ? Texture.wd_armor_iron : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:golden_chestplate') ? Texture.wd_armor_gold : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:chainmail_chestplate') ? Texture.wd_armor_chain : (q.is_item_name_any('slot.armor.chest', 0, 'minecraft:copper_chestplate') ? Texture.wd_armor_copper : Texture.wd_armor_leather))))))"
+      ],
+      "color": {
+        "r": "(q.armor_color_slot(1, 0) + q.armor_color_slot(1, 1) + q.armor_color_slot(1, 2) > 0.0) ? q.armor_color_slot(1, 0) : 0.627",
+        "g": "(q.armor_color_slot(1, 0) + q.armor_color_slot(1, 1) + q.armor_color_slot(1, 2) > 0.0) ? q.armor_color_slot(1, 1) : 0.396",
+        "b": "(q.armor_color_slot(1, 0) + q.armor_color_slot(1, 1) + q.armor_color_slot(1, 2) > 0.0) ? q.armor_color_slot(1, 2) : 0.251",
+        "a": "1.0"
+      },
+      "is_hurt_color": {}
+    }
+  }
+}

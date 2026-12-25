@@ -1,0 +1,256 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.wardrobe_head_mauy_wan_model_3",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "Waist",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "Head",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "parent": "Waist",
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "inflate": 0.5,
+              "uv": [
+                32,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bone",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "parent": "Head",
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                24,
+                -4
+              ],
+              "size": [
+                4,
+                7,
+                0
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                3,
+                24,
+                -4
+              ],
+              "size": [
+                4,
+                7,
+                0
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "mirror": true
+            },
+            {
+              "origin": [
+                -2,
+                30,
+                -6
+              ],
+              "size": [
+                4,
+                4,
+                0
+              ],
+              "pivot": [
+                -1,
+                31,
+                -5
+              ],
+              "rotation": [
+                131.71961,
+                -24.0841,
+                -106.27314
+              ],
+              "uv": [
+                57,
+                2
+              ]
+            },
+            {
+              "origin": [
+                3,
+                31,
+                2
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "pivot": [
+                4,
+                31,
+                3
+              ],
+              "rotation": [
+                -41.98724,
+                10.90483,
+                -17.21981
+              ],
+              "uv": [
+                0,
+                19
+              ]
+            },
+            {
+              "origin": [
+                3,
+                31,
+                2
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "pivot": [
+                4,
+                31,
+                3
+              ],
+              "rotation": [
+                -53.7194,
+                15.65572,
+                -52.58234
+              ],
+              "uv": [
+                0,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                31,
+                2
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "pivot": [
+                -4,
+                31,
+                3
+              ],
+              "rotation": [
+                -54.71984,
+                27.15581,
+                -25.91354
+              ],
+              "uv": [
+                0,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                31,
+                2
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "pivot": [
+                -4,
+                31,
+                3
+              ],
+              "rotation": [
+                -30.90686,
+                10.58927,
+                17.06488
+              ],
+              "uv": [
+                0,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bone2",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "parent": "bone"
+        }
+      ]
+    }
+  ]
+}

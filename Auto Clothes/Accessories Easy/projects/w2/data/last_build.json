@@ -1,0 +1,497 @@
+{
+  "summary": {
+    "time": 1794944900.9817214,
+    "reason": "startup",
+    "ok": true,
+    "items": 2,
+    "built": 2,
+    "errors": [],
+    "scan_warnings": [],
+    "version": [
+      1,
+      0,
+      104
+    ],
+    "mcaddon": "E:\\Auto Clothes\\Accessories\\projects\\w2\\output\\aueigoodd.mcaddon",
+    "seconds": 0.3,
+    "locked": {
+      "id": "0bdc3d1b3cd22b71",
+      "names": 211
+    },
+    "counts": {
+      "ok": 1,
+      "warn": 1,
+      "error": 0,
+      "disabled": 0
+    },
+    "chest": {
+      "status": "none",
+      "file": null
+    }
+  },
+  "results": {
+    "aueigoodd_glasses": {
+      "id": "aueigoodd_glasses",
+      "full_id": "aueigoodd:aueigoodd_glasses",
+      "kind": "leggings",
+      "kind_label": "กางเกง",
+      "type_label": "pants",
+      "group": "armor",
+      "rel": "pants/aueigoodd_glasses.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories\\projects\\w2\\Moonveil Bunny\\pants\\aueigoodd_glasses.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Waist' -> 'waist' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Head' -> 'head' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "fix",
+          "msg": "bone 'eye' ไม่มีแม่ -> ผูกเข้ากับ 'head' (ดูจากตำแหน่ง)"
+        },
+        {
+          "level": "info",
+          "msg": "รูปใหญ่ 512x512 (โมเดลตั้ง 64x64) — สัดส่วนตรง ใช้ได้ปกติ"
+        },
+        {
+          "level": "info",
+          "msg": "ผมเป็นแผ่นสไลซ์ (ลูกบาศก์ชื่อ part/aw_cape/hair...) 2 ช่อ 11 แผ่น -> ต่อเป็นปล้องซ้อนกัน (group hair_strip...) ให้ผมฟิสิกส์ขยับได้ — ใน Blockbench ไม่ต้องแก้ (เกมขยับได้แค่ group ไม่ใช่ลูกบาศก์)"
+        },
+        {
+          "level": "info",
+          "msg": "ตัด bone เปล่า 1 อัน (กลุ่มที่ไม่มีชิ้นในเกม เช่นกลุ่มที่ซ่อนไว้) -> ไฟล์เล็กลง เกมไม่ต้องคำนวณเปล่า ๆ"
+        },
+        {
+          "level": "info",
+          "msg": "ตา: ในโมเดลมีอนิเมชั่นของตัวเองอยู่แล้ว -> ใช้ของคุณ ไม่สร้างของเทมเพลตทับ"
+        },
+        {
+          "level": "fix",
+          "msg": "ตอนใส่: ซ่อนหัวของตัวผู้เล่น (ถอดแล้วกลับมาเอง)"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์: ยืดแผ่นผม 9 ปล้องให้ซ้อนกันแบบเทมเพลต (งอแล้วไม่เห็นรอยขาด — ลายยังตรงทุกพิกเซล)"
+        },
+        {
+          "level": "fix",
+          "msg": "หัวสมูท: หันตาม 60% · หน่วง 20 (ดูในเว็บ: ท่า 'หันหัว' หรือ 'มองตามเมาส์')"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์/ตากระพริบ จากอนิเมชั่นของเทมเพลตแอดออน (ssr_tk81) ตัวจริง: cape, cape2"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์ V3 (ผมสไลซ์) สูตร V2: 2 กลุ่ม 9 ปล้อง · ย่อแล้วผมกางหลบตัว"
+        },
+        {
+          "level": "info",
+          "msg": "อนิเมชั่นจากเทมเพลตแยกไฟล์ใน RP/animations: aueigoodd_aueigoodd_glasses.hair_front.animation.json, aueigoodd_aueigoodd_glasses.hair_back.animation.json"
+        }
+      ],
+      "status": "ok",
+      "name": "aueigooddแว่น",
+      "script": null,
+      "icon_key": "aueigoodd_aueigoodd_glasses",
+      "render_controller": [
+        "controller.render.aueigoodd.aueigoodd_glasses",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "aueigooddแว่น",
+        "enabled": true,
+        "durability": 0,
+        "repair_items": [],
+        "enchantable": false,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v3",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v2",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": false,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": false,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 0,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [
+          "head"
+        ],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": true,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 20.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [
+        "eye"
+      ],
+      "hide_parts": [
+        "head"
+      ],
+      "chest_fit": null,
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/aueigoodd/icons/aueigoodd_glasses",
+      "smooth": true,
+      "v2_scripts": [
+        [
+          "v.aw_aueigoodd_glasses_h3_sway = 0;",
+          "v.aw_aueigoodd_glasses_h3_vel = 0;",
+          "v.aw_aueigoodd_glasses_h3_prev = q.head_y_rotation(0);",
+          "v.aw_aueigoodd_glasses_h3_sm = q.head_x_rotation(0);",
+          "v.aw_aueigoodd_glasses_h3_pitch = 0;"
+        ],
+        [
+          "v.aw_aueigoodd_glasses_h3_d = q.head_y_rotation(0) - v.aw_aueigoodd_glasses_h3_prev;",
+          "v.aw_aueigoodd_glasses_h3_d = v.aw_aueigoodd_glasses_h3_d > 180 ? v.aw_aueigoodd_glasses_h3_d - 360 : (v.aw_aueigoodd_glasses_h3_d < -180 ? v.aw_aueigoodd_glasses_h3_d + 360 : v.aw_aueigoodd_glasses_h3_d);",
+          "v.aw_aueigoodd_glasses_h3_d = math.clamp(v.aw_aueigoodd_glasses_h3_d, -8.0, 8.0);",
+          "v.aw_aueigoodd_glasses_h3_vel = v.aw_aueigoodd_glasses_h3_vel - (v.aw_aueigoodd_glasses_h3_d * 0.018);",
+          "v.aw_aueigoodd_glasses_h3_vel = v.aw_aueigoodd_glasses_h3_vel - (v.aw_aueigoodd_glasses_h3_sway * 0.015);",
+          "v.aw_aueigoodd_glasses_h3_vel = v.aw_aueigoodd_glasses_h3_vel * 0.88;",
+          "v.aw_aueigoodd_glasses_h3_sway = math.clamp(v.aw_aueigoodd_glasses_h3_sway + v.aw_aueigoodd_glasses_h3_vel, -4, 4);",
+          "v.aw_aueigoodd_glasses_h3_prev = q.head_y_rotation(0);",
+          "v.aw_aueigoodd_glasses_h3_sm = math.clamp(v.aw_aueigoodd_glasses_h3_sm + (q.head_x_rotation(0) - v.aw_aueigoodd_glasses_h3_sm) / 25, -30, 30);",
+          "v.aw_aueigoodd_glasses_h3_pitch = v.aw_aueigoodd_glasses_h3_sm * 0.48;"
+        ]
+      ],
+      "chain": {
+        "hair": 2,
+        "links": 9,
+        "blink": 0,
+        "template": [
+          "capessrtk81",
+          "capessrtk812",
+          "part1",
+          "part10",
+          "part11",
+          "part12",
+          "part13",
+          "part14",
+          "part2",
+          "part3",
+          "part4",
+          "part5",
+          "part6",
+          "part7",
+          "part8",
+          "part9"
+        ],
+        "look": 0
+      }
+    },
+    "modeltk1532": {
+      "id": "modeltk1532",
+      "full_id": "aueigoodd:modeltk1532",
+      "kind": "leggings",
+      "kind_label": "กางเกง",
+      "type_label": "pants",
+      "group": "armor",
+      "rel": "pants/modeltk1532.bbmodel",
+      "config": "E:\\Auto Clothes\\Accessories\\projects\\w2\\Moonveil Bunny\\pants\\modeltk1532.item.json",
+      "report": [
+        {
+          "level": "info",
+          "msg": "แปลงจาก .bbmodel ให้เอง (ไม่ต้อง Export ใน Blockbench)"
+        },
+        {
+          "level": "warn",
+          "msg": "ชิ้นที่ปิดตา (Visibility) ไว้ใน Blockbench 1 ชิ้น ไม่ได้ใส่ในเกม — ถ้าแค่ซ่อนไว้ตอนแก้งาน ติ๊ก \"ใส่ชิ้นที่ปิดตาไว้ด้วย\" (include_hidden) ในเว็บ"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Waist' -> 'waist' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "fix",
+          "msg": "เปลี่ยนชื่อ bone 'Head' -> 'head' (ให้ตรงกับตัวละคร Minecraft)"
+        },
+        {
+          "level": "fix",
+          "msg": "bone 'eye' ไม่มีแม่ -> ผูกเข้ากับ 'head' (ดูจากตำแหน่ง)"
+        },
+        {
+          "level": "info",
+          "msg": "รูปใหญ่ 512x512 (โมเดลตั้ง 64x64) — สัดส่วนตรง ใช้ได้ปกติ"
+        },
+        {
+          "level": "info",
+          "msg": "ผมเป็นแผ่นสไลซ์ (ลูกบาศก์ชื่อ part/aw_cape/hair...) 2 ช่อ 11 แผ่น -> ต่อเป็นปล้องซ้อนกัน (group hair_strip...) ให้ผมฟิสิกส์ขยับได้ — ใน Blockbench ไม่ต้องแก้ (เกมขยับได้แค่ group ไม่ใช่ลูกบาศก์)"
+        },
+        {
+          "level": "info",
+          "msg": "ตา: ในโมเดลมีอนิเมชั่นของตัวเองอยู่แล้ว -> ใช้ของคุณ ไม่สร้างของเทมเพลตทับ"
+        },
+        {
+          "level": "fix",
+          "msg": "ตอนใส่: ซ่อนหัวของตัวผู้เล่น (ถอดแล้วกลับมาเอง)"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์: ยืดแผ่นผม 9 ปล้องให้ซ้อนกันแบบเทมเพลต (งอแล้วไม่เห็นรอยขาด — ลายยังตรงทุกพิกเซล)"
+        },
+        {
+          "level": "fix",
+          "msg": "หัวสมูท: หันตาม 60% · หน่วง 20 (ดูในเว็บ: ท่า 'หันหัว' หรือ 'มองตามเมาส์')"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์/ตากระพริบ จากอนิเมชั่นของเทมเพลตแอดออน (ssr_tk81) ตัวจริง: cape, cape2"
+        },
+        {
+          "level": "fix",
+          "msg": "ผมฟิสิกส์ V3 (ผมสไลซ์) สูตร V2: 2 กลุ่ม 9 ปล้อง · ย่อแล้วผมกางหลบตัว"
+        },
+        {
+          "level": "info",
+          "msg": "อนิเมชั่นจากเทมเพลตแยกไฟล์ใน RP/animations: aueigoodd_modeltk1532.hair_front.animation.json, aueigoodd_modeltk1532.hair_back.animation.json"
+        }
+      ],
+      "status": "warn",
+      "name": "aueigoodd",
+      "script": null,
+      "icon_key": "aueigoodd_modeltk1532",
+      "render_controller": [
+        "controller.render.aueigoodd.modeltk1532",
+        {
+          "geometry": "v.aw_in_hand ? Geometry.hidden : Geometry.default",
+          "materials": [
+            {
+              "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+            }
+          ],
+          "textures": [
+            "Texture.default",
+            "Texture.enchanted"
+          ]
+        }
+      ],
+      "texture_path": null,
+      "icon_path": null,
+      "anim_files": [],
+      "settings": {
+        "name": "aueigoodd",
+        "enabled": true,
+        "durability": 0,
+        "repair_items": [],
+        "enchantable": false,
+        "glint": false,
+        "name_color": "",
+        "animations": {},
+        "keep_player_cubes": false,
+        "glow_alpha": false,
+        "hair_physics": {
+          "enabled": true,
+          "version": "v3",
+          "flare": 30.0,
+          "wave": 13.0,
+          "sway": 7.0,
+          "style": "v2",
+          "lag": 1.0
+        },
+        "blink": {
+          "enabled": false,
+          "move": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "every": 3.3,
+          "at": 0.7,
+          "close": 0.2,
+          "open": 0.3
+        },
+        "eye_look": {
+          "enabled": false,
+          "left": 0.5,
+          "right": 0.5,
+          "up": 0.5,
+          "down": 0.5,
+          "flip": false
+        },
+        "include_hidden": false,
+        "keep_hidden": [],
+        "protection": 0,
+        "hide_skin_layer": false,
+        "show_in_hand": false,
+        "first_person_arms": true,
+        "effects_while_worn": [],
+        "hide_parts": [
+          "head"
+        ],
+        "skin_follow_armor": true,
+        "skin_follow_items": [],
+        "fit_body": true,
+        "chest_bounce": {
+          "enabled": true,
+          "idle": true,
+          "bend": 2.0,
+          "stiff": 0.025,
+          "bounce": 0.06
+        },
+        "owner_lock": {
+          "enabled": false,
+          "owners": []
+        },
+        "chest_fit": "auto",
+        "when_hurt": {
+          "chance": 100.0,
+          "effects_to_self": [],
+          "effects_to_attacker": [],
+          "commands": []
+        },
+        "smooth_head": {
+          "enabled": true,
+          "strength": 0.6,
+          "tilt": 0.2,
+          "delay": 20.0
+        },
+        "swing": []
+      },
+      "embedded_texture": true,
+      "designed_hand": null,
+      "tpl_skip": [
+        "eye"
+      ],
+      "hide_parts": [
+        "head"
+      ],
+      "chest_fit": null,
+      "chest": {
+        "names": [],
+        "why": ""
+      },
+      "outfit_ext": [],
+      "icon_source": "auto",
+      "icon_texture": "textures/aueigoodd/icons/modeltk1532",
+      "smooth": true,
+      "v2_scripts": [
+        [
+          "v.aw_modeltk1532_h3_sway = 0;",
+          "v.aw_modeltk1532_h3_vel = 0;",
+          "v.aw_modeltk1532_h3_prev = q.head_y_rotation(0);",
+          "v.aw_modeltk1532_h3_sm = q.head_x_rotation(0);",
+          "v.aw_modeltk1532_h3_pitch = 0;"
+        ],
+        [
+          "v.aw_modeltk1532_h3_d = q.head_y_rotation(0) - v.aw_modeltk1532_h3_prev;",
+          "v.aw_modeltk1532_h3_d = v.aw_modeltk1532_h3_d > 180 ? v.aw_modeltk1532_h3_d - 360 : (v.aw_modeltk1532_h3_d < -180 ? v.aw_modeltk1532_h3_d + 360 : v.aw_modeltk1532_h3_d);",
+          "v.aw_modeltk1532_h3_d = math.clamp(v.aw_modeltk1532_h3_d, -8.0, 8.0);",
+          "v.aw_modeltk1532_h3_vel = v.aw_modeltk1532_h3_vel - (v.aw_modeltk1532_h3_d * 0.018);",
+          "v.aw_modeltk1532_h3_vel = v.aw_modeltk1532_h3_vel - (v.aw_modeltk1532_h3_sway * 0.015);",
+          "v.aw_modeltk1532_h3_vel = v.aw_modeltk1532_h3_vel * 0.88;",
+          "v.aw_modeltk1532_h3_sway = math.clamp(v.aw_modeltk1532_h3_sway + v.aw_modeltk1532_h3_vel, -4, 4);",
+          "v.aw_modeltk1532_h3_prev = q.head_y_rotation(0);",
+          "v.aw_modeltk1532_h3_sm = math.clamp(v.aw_modeltk1532_h3_sm + (q.head_x_rotation(0) - v.aw_modeltk1532_h3_sm) / 25, -30, 30);",
+          "v.aw_modeltk1532_h3_pitch = v.aw_modeltk1532_h3_sm * 0.48;"
+        ]
+      ],
+      "chain": {
+        "hair": 2,
+        "links": 9,
+        "blink": 0,
+        "template": [
+          "capessrtk81",
+          "capessrtk812",
+          "part1",
+          "part10",
+          "part11",
+          "part12",
+          "part13",
+          "part14",
+          "part2",
+          "part3",
+          "part4",
+          "part5",
+          "part6",
+          "part7",
+          "part8",
+          "part9"
+        ],
+        "look": 0
+      }
+    }
+  },
+  "wardrobe": {}
+}

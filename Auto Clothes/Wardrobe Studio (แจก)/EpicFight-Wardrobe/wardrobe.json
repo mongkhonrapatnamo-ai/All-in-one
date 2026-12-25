@@ -1,0 +1,1729 @@
+{
+  "namespace": "bunny",
+  "menu_title": "ตู้เสื้อผ้า (Wardrobe)",
+  "categories": [
+    {
+      "id": "head",
+      "name": "Head",
+      "kind": "overlay",
+      "slot": "variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "nanfa7202_anastasia_anastasia_h1",
+          "name": "§5§lAnastasia (Anastasia_H1)",
+          "texture": "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h1",
+          "model": "geometry.nanfa7202_anastasia_h1_f",
+          "icon": "textures/ui/bunny/nanfa7202_anastasia_anastasia_h1",
+          "owners": [
+            "Nanfa7202"
+          ]
+        },
+        {
+          "id": "nanfa7202_anastasia_anastasia_h2",
+          "name": "§5§lAnastasia (Anastasia_H2)",
+          "texture": "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h2",
+          "model": "geometry.nanfa7202_anastasia_h2_fb",
+          "icon": "textures/ui/bunny/nanfa7202_anastasia_anastasia_h2",
+          "owners": [
+            "Nanfa7202"
+          ]
+        },
+        {
+          "id": "passakorn22",
+          "name": "§5§lสุริยะ นาคราช",
+          "texture": "textures/entity/head_skin/passakorn22",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/passakorn22",
+          "owners": [
+            "passakorn22"
+          ]
+        },
+        {
+          "id": "deknumza_semagute_jiu_liu",
+          "name": "§5§lsemagute jiu liu",
+          "texture": "textures/entity/head_skin/deknumza_semagute_jiu_liu",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/deknumza_semagute_jiu_liu",
+          "owners": [
+            "deknumza"
+          ]
+        },
+        {
+          "id": "patsaporn02_rin_kato",
+          "name": "§5§lRin kato",
+          "texture": "textures/entity/head_skin/patsaporn02_rin_kato",
+          "model": "geometry.patsaporn02_model_8",
+          "icon": "textures/ui/bunny/patsaporn02_rin_kato",
+          "owners": [
+            "Patsaporn02"
+          ]
+        },
+        {
+          "id": "phat9761_nitro",
+          "name": "§5§lNitro",
+          "texture": "textures/entity/head_skin/phat9761_nitro",
+          "model": "geometry.phat9761_model2",
+          "icon": "textures/ui/bunny/phat9761_nitro",
+          "owners": [
+            "Phat9761"
+          ]
+        },
+        {
+          "id": "jellowbear_cherry",
+          "name": "§5§lcherry",
+          "texture": "textures/entity/head_skin/jellowbear_cherry",
+          "model": "geometry.wd_std_head_fb",
+          "icon": "textures/ui/bunny/jellowbear_cherry",
+          "owners": [
+            "Jellowbear"
+          ]
+        },
+        {
+          "id": "soldsquash80176_ryuzaki_zavada",
+          "name": "§5§lRyuzaki Zavada",
+          "texture": "textures/entity/head_skin/soldsquash80176_ryuzaki_zavada",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/soldsquash80176_ryuzaki_zavada",
+          "owners": [
+            "SoldSquash80176"
+          ]
+        },
+        {
+          "id": "whxsqz_ryuzaki_zayuri",
+          "name": "§5§lRyuzaki Zayuri",
+          "texture": "textures/entity/head_skin/whxsqz_ryuzaki_zayuri",
+          "model": "geometry.whxsqz_model_6_2_fb",
+          "icon": "textures/ui/bunny/whxsqz_ryuzaki_zayuri",
+          "owners": [
+            "whxsqz"
+          ]
+        },
+        {
+          "id": "vestsin_tingting",
+          "name": "§5§ltingting",
+          "texture": "textures/entity/head_skin/vestsin_tingting",
+          "model": "geometry.vestsin_zmaddies",
+          "icon": "textures/ui/bunny/vestsin_tingting",
+          "owners": [
+            "vestsin"
+          ]
+        },
+        {
+          "id": "ko1789xdee",
+          "name": "§5§lМихаил Морозов",
+          "texture": "textures/entity/head_skin/ko1789xdee",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/ko1789xdee",
+          "owners": [
+            "ko1789xdee"
+          ]
+        },
+        {
+          "id": "bread4876_luffy",
+          "name": "§5§lLuffy",
+          "texture": "textures/entity/head_skin/bread4876_luffy",
+          "model": "geometry.bread4876_ttt120147",
+          "icon": "textures/ui/bunny/bread4876_luffy",
+          "owners": [
+            "bread4876"
+          ]
+        },
+        {
+          "id": "imurnew_kamiya_toma",
+          "name": "§5§lKamiya Tōma",
+          "texture": "textures/entity/head_skin/imurnew_kamiya_toma",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/imurnew_kamiya_toma",
+          "owners": [
+            "IMURNEW"
+          ]
+        },
+        {
+          "id": "smile14494_zeraith_bladehart",
+          "name": "§5§lZeraith Bladehart",
+          "texture": "textures/entity/head_skin/smile14494_zeraith_bladehart",
+          "model": "geometry.smile14494_remyth",
+          "icon": "textures/ui/bunny/smile14494_zeraith_bladehart",
+          "owners": [
+            "Smile14494"
+          ]
+        },
+        {
+          "id": "perinwza007_liriryora",
+          "name": "§5§lliriryora",
+          "texture": "textures/entity/head_skin/perinwza007_liriryora",
+          "model": "geometry.perinwza007_model_10_6",
+          "icon": "textures/ui/bunny/perinwza007_liriryora",
+          "owners": [
+            "perinwza007"
+          ]
+        },
+        {
+          "id": "xillm010267_kozarova_hina",
+          "name": "§5§lKozarova Hina",
+          "texture": "textures/entity/head_skin/xillm010267_kozarova_hina",
+          "model": "geometry.xillm010267_modelgeo_15_fb",
+          "icon": "textures/ui/bunny/xillm010267_kozarova_hina",
+          "owners": [
+            "Xillm010267"
+          ]
+        },
+        {
+          "id": "maypewdekuan_darling_winter",
+          "name": "§5§lDarling Winter",
+          "texture": "textures/entity/head_skin/maypewdekuan_darling_winter",
+          "model": "geometry.maypewdekuan_model_5",
+          "icon": "textures/ui/bunny/maypewdekuan_darling_winter",
+          "owners": [
+            "Maypewdekuan"
+          ]
+        },
+        {
+          "id": "natchaa054_lita",
+          "name": "§5§llita",
+          "texture": "textures/entity/head_skin/natchaa054_lita",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/natchaa054_lita",
+          "owners": [
+            "natchaa054"
+          ]
+        },
+        {
+          "id": "midnight_252701_fiona",
+          "name": "§5§lFiona",
+          "texture": "textures/entity/head_skin/midnight_252701_fiona",
+          "model": "geometry.midnight_252701_meili_02",
+          "icon": "textures/ui/bunny/midnight_252701_fiona",
+          "owners": [
+            "Midnight 252701"
+          ]
+        },
+        {
+          "id": "jeongmin6556_hoshino_sayana",
+          "name": "§5§lhoshino sayana",
+          "texture": "textures/entity/head_skin/jeongmin6556_hoshino_sayana",
+          "model": "geometry.jeongmin6556_sayana1",
+          "icon": "textures/ui/bunny/jeongmin6556_hoshino_sayana",
+          "owners": [
+            "Jeongmin6556"
+          ]
+        },
+        {
+          "id": "humguyaisus69_heo_mumyeong",
+          "name": "§5§lheo Mumyeong",
+          "texture": "textures/entity/head_skin/humguyaisus69_heo_mumyeong",
+          "model": "geometry.humguyaisus69_godfxther_2",
+          "icon": "textures/ui/bunny/humguyaisus69_heo_mumyeong",
+          "owners": [
+            "HumGuyaisus69"
+          ]
+        },
+        {
+          "id": "kukesan04_xiao_weihan",
+          "name": "§5§lXiao Weihan",
+          "texture": "textures/entity/head_skin/kukesan04_xiao_weihan",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/kukesan04_xiao_weihan",
+          "owners": [
+            "KukeSaN04"
+          ]
+        },
+        {
+          "id": "dmsasans_aranop_nilsamut",
+          "name": "§5§lAranop Nilsamut",
+          "texture": "textures/entity/head_skin/dmsasans_aranop_nilsamut",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/dmsasans_aranop_nilsamut",
+          "owners": [
+            "DMSASANS"
+          ]
+        },
+        {
+          "id": "natnicha21687_violot_maxwell",
+          "name": "§5§lViolot maxwell",
+          "texture": "textures/entity/head_skin/natnicha21687_violot_maxwell",
+          "model": "geometry.natnicha21687_model",
+          "icon": "textures/ui/bunny/natnicha21687_violot_maxwell",
+          "owners": [
+            "Natnicha21687"
+          ]
+        },
+        {
+          "id": "yuta58803641_minami_sera",
+          "name": "§5§lMinami Sera",
+          "texture": "textures/entity/head_skin/yuta58803641_minami_sera",
+          "model": "geometry.yuta58803641_minamir",
+          "icon": "textures/ui/bunny/yuta58803641_minami_sera",
+          "owners": [
+            "Yuta58803641"
+          ]
+        },
+        {
+          "id": "pukpik2494_pp",
+          "name": "§5§lPP",
+          "texture": "textures/entity/head_skin/pukpik2494_pp",
+          "model": "geometry.wd_std_head_b",
+          "icon": "textures/ui/bunny/pukpik2494_pp",
+          "owners": [
+            "PUKPIK2494"
+          ]
+        },
+        {
+          "id": "kalensia0o_jemila_lui",
+          "name": "§5§lJemiLa lui",
+          "texture": "textures/entity/head_skin/kalensia0o_jemila_lui",
+          "model": "geometry.wd_std_head_fb",
+          "icon": "textures/ui/bunny/kalensia0o_jemila_lui",
+          "owners": [
+            "KaLenSia0O"
+          ]
+        },
+        {
+          "id": "satdelachanx_matthias_voorhees",
+          "name": "§5§lMatthias Voorhees",
+          "texture": "textures/entity/head_skin/satdelachanx_matthias_voorhees",
+          "model": "geometry.satdelachanx_matthias_voorhees",
+          "icon": "textures/ui/bunny/satdelachanx_matthias_voorhees",
+          "owners": [
+            "Satdelachanx"
+          ]
+        },
+        {
+          "id": "wriothesley7103_dottore_018",
+          "name": "§5§lDottore (018)",
+          "texture": "textures/entity/head_skin/wriothesley7103_dottore_018",
+          "model": "geometry.wriothesley7103_018",
+          "icon": "textures/ui/bunny/wriothesley7103_dottore_018",
+          "owners": [
+            "wriothesley7103"
+          ]
+        },
+        {
+          "id": "wriothesley7103_dottore_celestia",
+          "name": "§5§lDottore (Celestia)",
+          "texture": "textures/entity/head_skin/wriothesley7103_dottore_celestia",
+          "model": "geometry.wriothesley7103_celestia",
+          "icon": "textures/ui/bunny/wriothesley7103_dottore_celestia",
+          "owners": [
+            "wriothesley7103"
+          ]
+        },
+        {
+          "id": "wriothesley7103_dottore_modelgeo_6",
+          "name": "§5§lDottore (model.geo 6)",
+          "texture": "textures/entity/head_skin/wriothesley7103_dottore_modelgeo_6",
+          "model": "geometry.wriothesley7103_modelgeo_6",
+          "icon": "textures/ui/bunny/wriothesley7103_dottore_modelgeo_6",
+          "owners": [
+            "wriothesley7103"
+          ]
+        },
+        {
+          "id": "aiiii916_run",
+          "name": "§5§lRun",
+          "texture": "textures/entity/head_skin/aiiii916_run",
+          "model": "geometry.aiiii916_modelgeo_11",
+          "icon": "textures/ui/bunny/aiiii916_run",
+          "owners": [
+            "Aiiii916"
+          ]
+        },
+        {
+          "id": "dizzysheep98_kanin",
+          "name": "§5§lKanin",
+          "texture": "textures/entity/head_skin/dizzysheep98_kanin",
+          "model": "geometry.dizzysheep98_model",
+          "icon": "textures/ui/bunny/dizzysheep98_kanin",
+          "owners": [
+            "DizzySheep98"
+          ]
+        },
+        {
+          "id": "prit170_anchisa_rattanaphiphat",
+          "name": "§5§lAnchisa Rattanaphiphat",
+          "texture": "textures/entity/head_skin/prit170_anchisa_rattanaphiphat",
+          "model": "geometry.prit170_model",
+          "icon": "textures/ui/bunny/prit170_anchisa_rattanaphiphat",
+          "owners": [
+            "prit170"
+          ]
+        },
+        {
+          "id": "eeeesmi_thokwan",
+          "name": "§5§lThokwan",
+          "texture": "textures/entity/head_skin/eeeesmi_thokwan",
+          "model": "geometry.eeeesmi_model",
+          "icon": "textures/ui/bunny/eeeesmi_thokwan",
+          "owners": [
+            "Eeeesmi"
+          ]
+        },
+        {
+          "id": "nw7453_shirasaki_mio_alex",
+          "name": "§5§lShirasaki Mio (alex)",
+          "texture": "textures/entity/head_skin/nw7453_shirasaki_mio_alex",
+          "model": "geometry.nw7453_model_2026_07_19t092701014",
+          "icon": "textures/ui/bunny/nw7453_shirasaki_mio_alex",
+          "owners": [
+            "NW7453"
+          ]
+        },
+        {
+          "id": "nw7453_shirasaki_mio_alex_2026_06_15t095340996",
+          "name": "§5§lShirasaki Mio (alex - 2026-06-15T095340.996)",
+          "texture": "textures/entity/head_skin/nw7453_shirasaki_mio_alex_2026_06_15t095340996",
+          "model": "geometry.nw7453_model_2026_07_19t092701014_f",
+          "icon": "textures/ui/bunny/nw7453_shirasaki_mio_alex_2026_06_15t095340996",
+          "owners": [
+            "NW7453"
+          ]
+        },
+        {
+          "id": "nw7453_shirasaki_mio_image_1_2",
+          "name": "§5§lShirasaki Mio (image-1-2)",
+          "texture": "textures/entity/head_skin/nw7453_shirasaki_mio_image_1_2",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/nw7453_shirasaki_mio_image_1_2",
+          "owners": [
+            "NW7453"
+          ]
+        },
+        {
+          "id": "nw7453_shirasaki_mio_img_3587_1",
+          "name": "§5§lShirasaki Mio (IMG_3587_1)",
+          "texture": "textures/entity/head_skin/nw7453_shirasaki_mio_img_3587_1",
+          "model": "geometry.wd_std_head_fb",
+          "icon": "textures/ui/bunny/nw7453_shirasaki_mio_img_3587_1",
+          "owners": [
+            "NW7453"
+          ]
+        },
+        {
+          "id": "nw7453_shirasaki_mio_napaporn",
+          "name": "§5§lShirasaki Mio (Napaporn)",
+          "texture": "textures/entity/head_skin/nw7453_shirasaki_mio_napaporn",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/nw7453_shirasaki_mio_napaporn",
+          "owners": [
+            "NW7453"
+          ]
+        },
+        {
+          "id": "nomsod8144_shiki_kuro",
+          "name": "§5§lShiki Kuro",
+          "texture": "textures/entity/head_skin/nomsod8144_shiki_kuro",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/nomsod8144_shiki_kuro",
+          "owners": [
+            "NOMSOD8144"
+          ]
+        },
+        {
+          "id": "sam33662336_ming_1000013180",
+          "name": "§5§lMing (1000013180)",
+          "texture": "textures/entity/head_skin/sam33662336_ming_1000013180",
+          "model": "geometry.sam33662336_model",
+          "icon": "textures/ui/bunny/sam33662336_ming_1000013180",
+          "owners": [
+            "SAM33662336"
+          ]
+        },
+        {
+          "id": "sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10",
+          "name": "§5§lMing (alex_-_2026-04-16T173631.630_13_12_15_1_1_4_10)",
+          "texture": "textures/entity/head_skin/sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10",
+          "model": "geometry.sam33662336_model",
+          "icon": "textures/ui/bunny/sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10",
+          "owners": [
+            "SAM33662336"
+          ]
+        },
+        {
+          "id": "cewtable9660_mateo",
+          "name": "§5§lMateo",
+          "texture": "textures/entity/head_skin/cewtable9660_mateo",
+          "model": "geometry.wd_std_head_fb",
+          "icon": "textures/ui/bunny/cewtable9660_mateo",
+          "owners": [
+            "CEWTABLE9660"
+          ]
+        },
+        {
+          "id": "tot4381_narongrit_fahkhamram",
+          "name": "§5§lNarongrit Fahkhamram",
+          "texture": "textures/entity/head_skin/tot4381_narongrit_fahkhamram",
+          "model": "geometry.tot4381_model_58_1",
+          "icon": "textures/ui/bunny/tot4381_narongrit_fahkhamram",
+          "owners": [
+            "tot4381"
+          ]
+        },
+        {
+          "id": "h3l3na45_saito_hina_untitled203_20260921153543",
+          "name": "§5§lSaito Hina (Untitled203_20260921153543)",
+          "texture": "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153543",
+          "model": "geometry.h3l3na45_model",
+          "icon": "textures/ui/bunny/h3l3na45_saito_hina_untitled203_20260921153543",
+          "owners": [
+            "H3l3na45"
+          ]
+        },
+        {
+          "id": "h3l3na45_saito_hina_untitled203_20260921153546",
+          "name": "§5§lSaito Hina (Untitled203_20260921153546)",
+          "texture": "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153546",
+          "model": "geometry.h3l3na45_model",
+          "icon": "textures/ui/bunny/h3l3na45_saito_hina_untitled203_20260921153546",
+          "owners": [
+            "H3l3na45"
+          ]
+        },
+        {
+          "id": "pearlboobooko_saito_boo",
+          "name": "§5§lSaito Boo",
+          "texture": "textures/entity/head_skin/pearlboobooko_saito_boo",
+          "model": "geometry.pearlboobooko_model_1",
+          "icon": "textures/ui/bunny/pearlboobooko_saito_boo",
+          "owners": [
+            "PearlBooBooko"
+          ]
+        },
+        {
+          "id": "smxlxxx2_stella_de_lamour",
+          "name": "§5§lStella de L‘amour",
+          "texture": "textures/entity/head_skin/smxlxxx2_stella_de_lamour",
+          "model": "geometry.smxlxxx2_model_2",
+          "icon": "textures/ui/bunny/smxlxxx2_stella_de_lamour",
+          "owners": [
+            "smxlxxx2"
+          ]
+        },
+        {
+          "id": "fioneg_li_xinyang",
+          "name": "§5§lหลี่ ซินหยาง (Li Xinyang)",
+          "texture": "textures/entity/head_skin/fioneg_li_xinyang",
+          "model": "geometry.fioneg_model_p1",
+          "icon": "textures/ui/bunny/fioneg_li_xinyang",
+          "owners": [
+            "FioneG"
+          ]
+        },
+        {
+          "id": "novelgoose3835_yuki_takahashi_shin168",
+          "name": "§5§lYuki Takahashi (shin168)",
+          "texture": "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin168",
+          "model": "geometry.novelgoose3835_shin168",
+          "icon": "textures/ui/bunny/novelgoose3835_yuki_takahashi_shin168",
+          "owners": [
+            "NovelGoose3835"
+          ]
+        },
+        {
+          "id": "novelgoose3835_yuki_takahashi_shin888",
+          "name": "§5§lYuki Takahashi (shin888)",
+          "texture": "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin888",
+          "model": "geometry.novelgoose3835_shin888",
+          "icon": "textures/ui/bunny/novelgoose3835_yuki_takahashi_shin888",
+          "owners": [
+            "NovelGoose3835"
+          ]
+        },
+        {
+          "id": "snowypaper7739_aston_joe_calip_aston_1580",
+          "name": "§5§lAston Joe Calip (Aston) (1580)",
+          "texture": "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1580",
+          "model": "geometry.snowypaper7739_eltonn",
+          "icon": "textures/ui/bunny/snowypaper7739_aston_joe_calip_aston_1580",
+          "owners": [
+            "SnowyPaper7739"
+          ]
+        },
+        {
+          "id": "snowypaper7739_aston_joe_calip_aston_1581",
+          "name": "§5§lAston Joe Calip (Aston) (1581)",
+          "texture": "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1581",
+          "model": "geometry.snowypaper7739_eltonn",
+          "icon": "textures/ui/bunny/snowypaper7739_aston_joe_calip_aston_1581",
+          "owners": [
+            "SnowyPaper7739"
+          ]
+        },
+        {
+          "id": "acutebass8498_prite",
+          "name": "§5§lprite",
+          "texture": "textures/entity/head_skin/acutebass8498_prite",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/acutebass8498_prite",
+          "owners": [
+            "AcuteBass8498"
+          ]
+        },
+        {
+          "id": "rinnn4451_akisora_minato",
+          "name": "§5§lAkisora Minato",
+          "texture": "textures/entity/head_skin/rinnn4451_akisora_minato",
+          "model": "geometry.wd_std_head_b",
+          "icon": "textures/ui/bunny/rinnn4451_akisora_minato",
+          "owners": [
+            "rinnn4451"
+          ]
+        },
+        {
+          "id": "moel_moel6303_kurokawa_kureha",
+          "name": "§5§lKurokawa Kureha",
+          "texture": "textures/entity/head_skin/moel_moel6303_kurokawa_kureha",
+          "model": "geometry.moel_moel6303_1",
+          "icon": "textures/ui/bunny/moel_moel6303_kurokawa_kureha",
+          "owners": [
+            "Moel Moel6303"
+          ]
+        },
+        {
+          "id": "pastelfish79479_sakurai_hota",
+          "name": "§5§lSakurai Hota",
+          "texture": "textures/entity/head_skin/pastelfish79479_sakurai_hota",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/pastelfish79479_sakurai_hota",
+          "owners": [
+            "PastelFish79479"
+          ]
+        },
+        {
+          "id": "nemo_n5017_kaleb_dremor",
+          "name": "§5§lKaleb Dremor",
+          "texture": "textures/entity/head_skin/nemo_n5017_kaleb_dremor",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/nemo_n5017_kaleb_dremor",
+          "owners": [
+            "Nemo N5017"
+          ]
+        },
+        {
+          "id": "kivw_garnet",
+          "name": "§5§lgarnet",
+          "texture": "textures/entity/head_skin/kivw_garnet",
+          "model": "geometry.kivw_model_3",
+          "icon": "textures/ui/bunny/kivw_garnet",
+          "owners": [
+            "kivw"
+          ]
+        },
+        {
+          "id": "bonusok_lucas_maxwell",
+          "name": "§5§lLucas Maxwell",
+          "texture": "textures/entity/head_skin/bonusok_lucas_maxwell",
+          "model": "geometry.wd_std_head",
+          "icon": "textures/ui/bunny/bonusok_lucas_maxwell",
+          "owners": [
+            "bonusok"
+          ]
+        },
+        {
+          "id": "ijud1wa_pixie_fernandez_kl_kloy_head",
+          "name": "§5§lPixie Fernandez (kl_kloy_head)",
+          "texture": "@outfit",
+          "model": "geometry.ijud1wa_kl_kloy_head",
+          "icon": "textures/ui/bunny/ijud1wa_pixie_fernandez_kl_kloy_head",
+          "owners": [
+            "ijud1wa"
+          ]
+        },
+        {
+          "id": "ijud1wa_pixie_fernandez_ijud1wa_kl_kloy_body1_2",
+          "name": "§5§lPixie Fernandez (ijud1wa_kl_kloy_body1_2)",
+          "texture": "@outfit",
+          "model": "geometry.ijud1wa_ijud1wa_kl_kloy_body1_2",
+          "icon": "textures/ui/bunny/ijud1wa_pixie_fernandez_ijud1wa_kl_kloy_body1_2",
+          "owners": [
+            "ijud1wa"
+          ]
+        },
+        {
+          "id": "ijud1wa_pixie_fernandez_1000021346_9",
+          "name": "§5§lPixie Fernandez (1000021346_9)",
+          "texture": "textures/entity/head_skin/ijud1wa_pixie_fernandez_1000021346_9",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/ijud1wa_pixie_fernandez_1000021346_9",
+          "owners": [
+            "ijud1wa"
+          ]
+        },
+        {
+          "id": "moonlight70695_chryssa_diallo",
+          "name": "§5§lChryssa Diallo",
+          "texture": "textures/entity/head_skin/moonlight70695_chryssa_diallo",
+          "model": "geometry.moonlight70695_hunmodel_3",
+          "icon": "textures/ui/bunny/moonlight70695_chryssa_diallo",
+          "owners": [
+            "moonlight70695"
+          ]
+        },
+        {
+          "id": "zentergg_elton_joe_calip_1233_4",
+          "name": "§5§lElton joe calip (1233_4)",
+          "texture": "textures/entity/head_skin/zentergg_elton_joe_calip_1233_4",
+          "model": "geometry.zentergg_eltonn",
+          "icon": "textures/ui/bunny/zentergg_elton_joe_calip_1233_4",
+          "owners": [
+            "ZenterGG"
+          ]
+        },
+        {
+          "id": "zentergg_elton_joe_calip_1581",
+          "name": "§5§lElton joe calip (1581)",
+          "texture": "textures/entity/head_skin/zentergg_elton_joe_calip_1581",
+          "model": "geometry.zentergg_eltonn",
+          "icon": "textures/ui/bunny/zentergg_elton_joe_calip_1581",
+          "owners": [
+            "ZenterGG"
+          ]
+        },
+        {
+          "id": "golfgap49501_marin_aikaren_model",
+          "name": "§5§lMarin Aikaren (model)",
+          "texture": "textures/entity/head_skin/golfgap49501_marin_aikaren_model",
+          "model": "geometry.golfgap49501_model",
+          "icon": "textures/ui/bunny/golfgap49501_marin_aikaren_model",
+          "owners": [
+            "Golfgap49501"
+          ]
+        },
+        {
+          "id": "golfgap49501_marin_aikaren_googrr2",
+          "name": "§5§lMarin Aikaren (googrr2)",
+          "texture": "textures/entity/head_skin/golfgap49501_marin_aikaren_googrr2",
+          "model": "geometry.wd_std_head_f",
+          "icon": "textures/ui/bunny/golfgap49501_marin_aikaren_googrr2",
+          "owners": [
+            "Golfgap49501"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "อก",
+      "kind": "overlay",
+      "slot": "mark_variant",
+      "icon": "",
+      "none_name": "§4§lไม่ใส่ (None)",
+      "none_icon": "textures/ui/bunny/none",
+      "options": [
+        {
+          "id": "nanfa7202",
+          "name": "อก",
+          "texture": "@outfit",
+          "model": "geometry.mb_chest",
+          "icon": "textures/ui/bunny/nanfa7202",
+          "owners": [
+            "Nanfa7202",
+            "vestsin",
+            "Yuta58803641",
+            "Eeeesmi",
+            "smxlxxx2",
+            "FioneG",
+            "Moel Moel6303",
+            "moonlight70695",
+            "Golfgap49501"
+          ]
+        }
+      ]
+    }
+  ],
+  "models": {
+    "geometry.nanfa7202_anastasia_h1_f": {
+      "file": "models/entity/nanfa7202_anastasia_anastasia_h1.geo.json",
+      "textures": [
+        "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h1"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.nanfa7202_anastasia_h2_fb": {
+      "file": "models/entity/nanfa7202_anastasia_anastasia_h2.geo.json",
+      "textures": [
+        "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h2"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.mb_chest": {
+      "file": "models/entity/nanfa7202.geo.json",
+      "textures": [],
+      "locked": false
+    },
+    "geometry.wd_std_head": {
+      "file": "models/entity/passakorn22.geo.json",
+      "textures": [
+        "textures/entity/head_skin/passakorn22",
+        "textures/entity/head_skin/deknumza_semagute_jiu_liu",
+        "textures/entity/head_skin/soldsquash80176_ryuzaki_zavada",
+        "textures/entity/head_skin/imurnew_kamiya_toma",
+        "textures/entity/head_skin/dmsasans_aranop_nilsamut",
+        "textures/entity/head_skin/nw7453_shirasaki_mio_napaporn",
+        "textures/entity/head_skin/nomsod8144_shiki_kuro",
+        "textures/entity/head_skin/acutebass8498_prite",
+        "textures/entity/head_skin/nemo_n5017_kaleb_dremor",
+        "textures/entity/head_skin/bonusok_lucas_maxwell"
+      ],
+      "locked": false,
+      "hide": 0
+    },
+    "geometry.patsaporn02_model_8": {
+      "file": "models/entity/patsaporn02_rin_kato.geo.json",
+      "textures": [
+        "textures/entity/head_skin/patsaporn02_rin_kato"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.phat9761_model2": {
+      "file": "models/entity/phat9761_nitro.geo.json",
+      "textures": [
+        "textures/entity/head_skin/phat9761_nitro"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.wd_std_head_fb": {
+      "file": "models/entity/jellowbear_cherry.geo.json",
+      "textures": [
+        "textures/entity/head_skin/jellowbear_cherry",
+        "textures/entity/head_skin/kalensia0o_jemila_lui",
+        "textures/entity/head_skin/nw7453_shirasaki_mio_img_3587_1",
+        "textures/entity/head_skin/cewtable9660_mateo"
+      ],
+      "locked": false,
+      "hide": 0
+    },
+    "geometry.whxsqz_model_6_2_fb": {
+      "file": "models/entity/whxsqz_ryuzaki_zayuri.geo.json",
+      "textures": [
+        "textures/entity/head_skin/whxsqz_ryuzaki_zayuri"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.vestsin_zmaddies": {
+      "file": "models/entity/vestsin_tingting.geo.json",
+      "textures": [
+        "textures/entity/head_skin/vestsin_tingting"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.wd_std_head_f": {
+      "file": "models/entity/ko1789xdee.geo.json",
+      "textures": [
+        "textures/entity/head_skin/ko1789xdee",
+        "textures/entity/head_skin/natchaa054_lita",
+        "textures/entity/head_skin/kukesan04_xiao_weihan",
+        "textures/entity/head_skin/nw7453_shirasaki_mio_image_1_2",
+        "textures/entity/head_skin/pastelfish79479_sakurai_hota",
+        "textures/entity/head_skin/ijud1wa_pixie_fernandez_1000021346_9",
+        "textures/entity/head_skin/golfgap49501_marin_aikaren_googrr2"
+      ],
+      "locked": false,
+      "hide": 0
+    },
+    "geometry.bread4876_ttt120147": {
+      "file": "models/entity/bread4876_luffy.geo.json",
+      "textures": [
+        "textures/entity/head_skin/bread4876_luffy"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.smile14494_remyth": {
+      "file": "models/entity/smile14494_zeraith_bladehart.geo.json",
+      "textures": [
+        "textures/entity/head_skin/smile14494_zeraith_bladehart"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.perinwza007_model_10_6": {
+      "file": "models/entity/perinwza007_liriryora.geo.json",
+      "textures": [
+        "textures/entity/head_skin/perinwza007_liriryora"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.xillm010267_modelgeo_15_fb": {
+      "file": "models/entity/xillm010267_kozarova_hina.geo.json",
+      "textures": [
+        "textures/entity/head_skin/xillm010267_kozarova_hina"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.maypewdekuan_model_5": {
+      "file": "models/entity/maypewdekuan_darling_winter.geo.json",
+      "textures": [
+        "textures/entity/head_skin/maypewdekuan_darling_winter"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.midnight_252701_meili_02": {
+      "file": "models/entity/midnight_252701_fiona.geo.json",
+      "textures": [
+        "textures/entity/head_skin/midnight_252701_fiona"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.jeongmin6556_sayana1": {
+      "file": "models/entity/jeongmin6556_hoshino_sayana.geo.json",
+      "textures": [
+        "textures/entity/head_skin/jeongmin6556_hoshino_sayana"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.humguyaisus69_godfxther_2": {
+      "file": "models/entity/humguyaisus69_heo_mumyeong.geo.json",
+      "textures": [
+        "textures/entity/head_skin/humguyaisus69_heo_mumyeong"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.natnicha21687_model": {
+      "file": "models/entity/natnicha21687_violot_maxwell.geo.json",
+      "textures": [
+        "textures/entity/head_skin/natnicha21687_violot_maxwell"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.yuta58803641_minamir": {
+      "file": "models/entity/yuta58803641_minami_sera.geo.json",
+      "textures": [
+        "textures/entity/head_skin/yuta58803641_minami_sera"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.wd_std_head_b": {
+      "file": "models/entity/pukpik2494_pp.geo.json",
+      "textures": [
+        "textures/entity/head_skin/pukpik2494_pp",
+        "textures/entity/head_skin/rinnn4451_akisora_minato"
+      ],
+      "locked": false,
+      "hide": 0
+    },
+    "geometry.satdelachanx_matthias_voorhees": {
+      "file": "models/entity/satdelachanx_matthias_voorhees.geo.json",
+      "textures": [
+        "textures/entity/head_skin/satdelachanx_matthias_voorhees"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.wriothesley7103_018": {
+      "file": "models/entity/wriothesley7103_dottore_018.geo.json",
+      "textures": [
+        "textures/entity/head_skin/wriothesley7103_dottore_018"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.wriothesley7103_celestia": {
+      "file": "models/entity/wriothesley7103_dottore_celestia.geo.json",
+      "textures": [
+        "textures/entity/head_skin/wriothesley7103_dottore_celestia"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.wriothesley7103_modelgeo_6": {
+      "file": "models/entity/wriothesley7103_dottore_modelgeo_6.geo.json",
+      "textures": [
+        "textures/entity/head_skin/wriothesley7103_dottore_modelgeo_6"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.aiiii916_modelgeo_11": {
+      "file": "models/entity/aiiii916_run.geo.json",
+      "textures": [
+        "textures/entity/head_skin/aiiii916_run"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.dizzysheep98_model": {
+      "file": "models/entity/dizzysheep98_kanin.geo.json",
+      "textures": [
+        "textures/entity/head_skin/dizzysheep98_kanin"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.prit170_model": {
+      "file": "models/entity/prit170_anchisa_rattanaphiphat.geo.json",
+      "textures": [
+        "textures/entity/head_skin/prit170_anchisa_rattanaphiphat"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.eeeesmi_model": {
+      "file": "models/entity/eeeesmi_thokwan.geo.json",
+      "textures": [
+        "textures/entity/head_skin/eeeesmi_thokwan"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.nw7453_model_2026_07_19t092701014": {
+      "file": "models/entity/nw7453_shirasaki_mio_alex.geo.json",
+      "textures": [
+        "textures/entity/head_skin/nw7453_shirasaki_mio_alex"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.nw7453_model_2026_07_19t092701014_f": {
+      "file": "models/entity/nw7453_shirasaki_mio_alex_2026_06_15t095340996.geo.json",
+      "textures": [
+        "textures/entity/head_skin/nw7453_shirasaki_mio_alex_2026_06_15t095340996"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.sam33662336_model": {
+      "file": "models/entity/sam33662336_ming_1000013180.geo.json",
+      "textures": [
+        "textures/entity/head_skin/sam33662336_ming_1000013180",
+        "textures/entity/head_skin/sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.tot4381_model_58_1": {
+      "file": "models/entity/tot4381_narongrit_fahkhamram.geo.json",
+      "textures": [
+        "textures/entity/head_skin/tot4381_narongrit_fahkhamram"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.h3l3na45_model": {
+      "file": "models/entity/h3l3na45_saito_hina_untitled203_20260921153543.geo.json",
+      "textures": [
+        "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153543",
+        "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153546"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.pearlboobooko_model_1": {
+      "file": "models/entity/pearlboobooko_saito_boo.geo.json",
+      "textures": [
+        "textures/entity/head_skin/pearlboobooko_saito_boo"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.smxlxxx2_model_2": {
+      "file": "models/entity/smxlxxx2_stella_de_lamour.geo.json",
+      "textures": [
+        "textures/entity/head_skin/smxlxxx2_stella_de_lamour"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.fioneg_model_p1": {
+      "file": "models/entity/fioneg_li_xinyang.geo.json",
+      "textures": [
+        "textures/entity/head_skin/fioneg_li_xinyang"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.novelgoose3835_shin168": {
+      "file": "models/entity/novelgoose3835_yuki_takahashi_shin168.geo.json",
+      "textures": [
+        "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin168"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.novelgoose3835_shin888": {
+      "file": "models/entity/novelgoose3835_yuki_takahashi_shin888.geo.json",
+      "textures": [
+        "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin888"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.snowypaper7739_eltonn": {
+      "file": "models/entity/snowypaper7739_aston_joe_calip_aston_1580.geo.json",
+      "textures": [
+        "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1580",
+        "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1581"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.moel_moel6303_1": {
+      "file": "models/entity/moel_moel6303_kurokawa_kureha.geo.json",
+      "textures": [
+        "textures/entity/head_skin/moel_moel6303_kurokawa_kureha"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.kivw_model_3": {
+      "file": "models/entity/kivw_garnet.geo.json",
+      "textures": [
+        "textures/entity/head_skin/kivw_garnet"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.ijud1wa_kl_kloy_head": {
+      "file": "models/entity/ijud1wa_pixie_fernandez_kl_kloy_head.geo.json",
+      "textures": [],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.ijud1wa_ijud1wa_kl_kloy_body1_2": {
+      "file": "models/entity/ijud1wa_pixie_fernandez_ijud1wa_kl_kloy_body1_2.geo.json",
+      "textures": [],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.moonlight70695_hunmodel_3": {
+      "file": "models/entity/moonlight70695_chryssa_diallo.geo.json",
+      "textures": [
+        "textures/entity/head_skin/moonlight70695_chryssa_diallo"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.zentergg_eltonn": {
+      "file": "models/entity/zentergg_elton_joe_calip_1233_4.geo.json",
+      "textures": [
+        "textures/entity/head_skin/zentergg_elton_joe_calip_1233_4",
+        "textures/entity/head_skin/zentergg_elton_joe_calip_1581"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    },
+    "geometry.golfgap49501_model": {
+      "file": "models/entity/golfgap49501_marin_aikaren_model.geo.json",
+      "textures": [
+        "textures/entity/head_skin/golfgap49501_marin_aikaren_model"
+      ],
+      "locked": false,
+      "hide": [
+        "head"
+      ]
+    }
+  },
+  "textures": {
+    "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h1": {
+      "kind": "entity",
+      "source": "bbmodel:Anastasia_H1.bbmodel"
+    },
+    "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h2": {
+      "kind": "entity",
+      "source": "bbmodel:Anastasia_H2.bbmodel"
+    },
+    "textures/entity/head_skin/passakorn22": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/deknumza_semagute_jiu_liu": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/patsaporn02_rin_kato": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/phat9761_nitro": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/jellowbear_cherry": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/soldsquash80176_ryuzaki_zavada": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/whxsqz_ryuzaki_zayuri": {
+      "kind": "entity",
+      "source": "bbmodel:model (6) (2).bbmodel"
+    },
+    "textures/entity/head_skin/vestsin_tingting": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/ko1789xdee": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/bread4876_luffy": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/imurnew_kamiya_toma": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/smile14494_zeraith_bladehart": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/perinwza007_liriryora": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/xillm010267_kozarova_hina": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/maypewdekuan_darling_winter": {
+      "kind": "entity",
+      "source": "bbmodel:model 5.bbmodel"
+    },
+    "textures/entity/head_skin/natchaa054_lita": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/midnight_252701_fiona": {
+      "kind": "entity",
+      "source": "bbmodel:Meili 02.bbmodel"
+    },
+    "textures/entity/head_skin/jeongmin6556_hoshino_sayana": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/humguyaisus69_heo_mumyeong": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/kukesan04_xiao_weihan": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/dmsasans_aranop_nilsamut": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/natnicha21687_violot_maxwell": {
+      "kind": "entity",
+      "source": "bbmodel:model.bbmodel"
+    },
+    "textures/entity/head_skin/yuta58803641_minami_sera": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/pukpik2494_pp": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/kalensia0o_jemila_lui": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/satdelachanx_matthias_voorhees": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/wriothesley7103_dottore_018": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/wriothesley7103_dottore_celestia": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/wriothesley7103_dottore_modelgeo_6": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/aiiii916_run": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/dizzysheep98_kanin": {
+      "kind": "entity",
+      "source": "bbmodel:หัวตี๋.bbmodel"
+    },
+    "textures/entity/head_skin/prit170_anchisa_rattanaphiphat": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/eeeesmi_thokwan": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/nw7453_shirasaki_mio_alex": {
+      "kind": "entity",
+      "source": "bbmodel:model - 2026-07-19T092701.014.bbmodel"
+    },
+    "textures/entity/head_skin/nw7453_shirasaki_mio_alex_2026_06_15t095340996": {
+      "kind": "entity",
+      "source": "bbmodel:model - 2026-07-19T092701.014.bbmodel"
+    },
+    "textures/entity/head_skin/nw7453_shirasaki_mio_image_1_2": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/nw7453_shirasaki_mio_img_3587_1": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/nw7453_shirasaki_mio_napaporn": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/nomsod8144_shiki_kuro": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/sam33662336_ming_1000013180": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/cewtable9660_mateo": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/tot4381_narongrit_fahkhamram": {
+      "kind": "entity",
+      "source": "bbmodel:model (58) (1).bbmodel"
+    },
+    "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153543": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153546": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/pearlboobooko_saito_boo": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/smxlxxx2_stella_de_lamour": {
+      "kind": "entity",
+      "source": "bbmodel:model (2).bbmodel"
+    },
+    "textures/entity/head_skin/fioneg_li_xinyang": {
+      "kind": "entity",
+      "source": "bbmodel:model (p1).bbmodel"
+    },
+    "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin168": {
+      "kind": "entity",
+      "source": "bbmodel:shin168.bbmodel"
+    },
+    "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin888": {
+      "kind": "entity",
+      "source": "bbmodel:shin888.bbmodel"
+    },
+    "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1580": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1581": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/acutebass8498_prite": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/rinnn4451_akisora_minato": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/moel_moel6303_kurokawa_kureha": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/pastelfish79479_sakurai_hota": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/nemo_n5017_kaleb_dremor": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/kivw_garnet": {
+      "kind": "entity",
+      "source": "bbmodel:model 3.bbmodel"
+    },
+    "textures/entity/head_skin/bonusok_lucas_maxwell": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/ijud1wa_pixie_fernandez_1000021346_9": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/moonlight70695_chryssa_diallo": {
+      "kind": "entity",
+      "source": "bbmodel:Hunmodel 3.bbmodel"
+    },
+    "textures/entity/head_skin/zentergg_elton_joe_calip_1233_4": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/zentergg_elton_joe_calip_1581": {
+      "kind": "entity"
+    },
+    "textures/entity/head_skin/golfgap49501_marin_aikaren_model": {
+      "kind": "entity",
+      "source": "bbmodel:model.bbmodel"
+    },
+    "textures/entity/head_skin/golfgap49501_marin_aikaren_googrr2": {
+      "kind": "entity"
+    }
+  },
+  "owned_files": [
+    "textures/ui/bunny/none.png",
+    "textures/wardrobe/skin_1.png",
+    "textures/wardrobe/skin_2.png",
+    "textures/wardrobe/skin_3.png",
+    "textures/wardrobe/skin_4.png",
+    "textures/wardrobe/skin_5.png",
+    "textures/wardrobe/skin_6.png",
+    "textures/wardrobe/skin_7.png",
+    "textures/wardrobe/skin_8.png",
+    "textures/wardrobe/skin_9.png",
+    "textures/wardrobe/skin_10.png",
+    "textures/wardrobe/skin_11.png",
+    "textures/wardrobe/skin_12.png",
+    "textures/wardrobe/skin_13.png",
+    "textures/wardrobe/skin_14.png",
+    "textures/wardrobe/skin_15.png",
+    "textures/wardrobe/skin_16.png",
+    "textures/wardrobe/skin_17.png",
+    "textures/wardrobe/skin_18.png",
+    "textures/wardrobe/skin_19.png",
+    "textures/wardrobe/skin_20.png",
+    "textures/wardrobe/skin_21.png",
+    "textures/wardrobe/skin_22.png",
+    "textures/wardrobe/skin_23.png",
+    "textures/wardrobe/skin_24.png",
+    "textures/wardrobe/skin_25.png",
+    "textures/wardrobe/skin_26.png",
+    "textures/wardrobe/skin_27.png",
+    "textures/wardrobe/c1_1.png",
+    "textures/wardrobe/c1_2.png",
+    "textures/wardrobe/c1_3.png",
+    "textures/wardrobe/c1_4.png",
+    "textures/wardrobe/c2_1.png",
+    "textures/wardrobe/c2_2.png",
+    "textures/wardrobe/c2_3.png",
+    "textures/wardrobe/c2_4.png",
+    "textures/wardrobe/c2_5.png",
+    "textures/wardrobe/c1_5.png",
+    "textures/wardrobe/c1_6.png",
+    "textures/wardrobe/c1_7.png",
+    "textures/wardrobe/c1_8.png",
+    "textures/wardrobe/c1_9.png",
+    "textures/wardrobe/c1_10.png",
+    "textures/wardrobe/c1_11.png",
+    "textures/wardrobe/c1_12.png",
+    "textures/wardrobe/c1_13.png",
+    "textures/wardrobe/c1_14.png",
+    "textures/wardrobe/c1_15.png",
+    "textures/wardrobe/c1_16.png",
+    "textures/wardrobe/c1_17.png",
+    "textures/wardrobe/c1_18.png",
+    "textures/wardrobe/c1_19.png",
+    "textures/wardrobe/c1_20.png",
+    "textures/wardrobe/c1_21.png",
+    "textures/wardrobe/c1_22.png",
+    "textures/wardrobe/c1_23.png",
+    "textures/wardrobe/c1_24.png",
+    "textures/wardrobe/c1_25.png",
+    "textures/wardrobe/c1_26.png",
+    "textures/wardrobe/c1_27.png",
+    "textures/wardrobe/c1_28.png",
+    "textures/wardrobe/c1_29.png",
+    "textures/wardrobe/c1_30.png",
+    "textures/wardrobe/c1_31.png",
+    "textures/wardrobe/c1_32.png",
+    "textures/wardrobe/c1_33.png",
+    "textures/wardrobe/c1_34.png",
+    "textures/wardrobe/c1_35.png",
+    "textures/wardrobe/c1_36.png",
+    "textures/wardrobe/c1_37.png",
+    "textures/wardrobe/c1_38.png",
+    "textures/wardrobe/c1_39.png",
+    "textures/wardrobe/c1_40.png",
+    "textures/wardrobe/c1_41.png",
+    "textures/wardrobe/c1_42.png",
+    "textures/wardrobe/c1_43.png",
+    "textures/wardrobe/c1_44.png",
+    "textures/wardrobe/c1_45.png",
+    "textures/wardrobe/c1_46.png",
+    "textures/wardrobe/c1_47.png",
+    "textures/wardrobe/c1_48.png",
+    "textures/wardrobe/c1_49.png",
+    "textures/wardrobe/c1_50.png",
+    "textures/wardrobe/c1_51.png",
+    "textures/wardrobe/c1_52.png",
+    "textures/wardrobe/c1_53.png",
+    "textures/wardrobe/c1_54.png",
+    "textures/wardrobe/c1_55.png",
+    "textures/wardrobe/c1_56.png",
+    "models/entity/nanfa7202_anastasia_anastasia_h1.geo.json",
+    "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h1.png",
+    "textures/ui/bunny/nanfa7202_anastasia_anastasia_h1.png",
+    "models/entity/nanfa7202_anastasia_anastasia_h2.geo.json",
+    "textures/entity/head_skin/nanfa7202_anastasia_anastasia_h2.png",
+    "textures/ui/bunny/nanfa7202_anastasia_anastasia_h2.png",
+    "models/entity/nanfa7202.geo.json",
+    "textures/ui/bunny/nanfa7202.png",
+    "models/entity/passakorn22.geo.json",
+    "textures/entity/head_skin/passakorn22.png",
+    "textures/ui/bunny/passakorn22.png",
+    "textures/entity/head_skin/deknumza_semagute_jiu_liu.png",
+    "textures/ui/bunny/deknumza_semagute_jiu_liu.png",
+    "models/entity/patsaporn02_rin_kato.geo.json",
+    "textures/entity/head_skin/patsaporn02_rin_kato.png",
+    "textures/ui/bunny/patsaporn02_rin_kato.png",
+    "models/entity/phat9761_nitro.geo.json",
+    "textures/entity/head_skin/phat9761_nitro.png",
+    "textures/ui/bunny/phat9761_nitro.png",
+    "models/entity/jellowbear_cherry.geo.json",
+    "textures/entity/head_skin/jellowbear_cherry.png",
+    "textures/ui/bunny/jellowbear_cherry.png",
+    "textures/entity/head_skin/soldsquash80176_ryuzaki_zavada.png",
+    "textures/ui/bunny/soldsquash80176_ryuzaki_zavada.png",
+    "models/entity/whxsqz_ryuzaki_zayuri.geo.json",
+    "textures/entity/head_skin/whxsqz_ryuzaki_zayuri.png",
+    "textures/ui/bunny/whxsqz_ryuzaki_zayuri.png",
+    "models/entity/vestsin_tingting.geo.json",
+    "textures/entity/head_skin/vestsin_tingting.png",
+    "textures/ui/bunny/vestsin_tingting.png",
+    "models/entity/ko1789xdee.geo.json",
+    "textures/entity/head_skin/ko1789xdee.png",
+    "textures/ui/bunny/ko1789xdee.png",
+    "models/entity/bread4876_luffy.geo.json",
+    "textures/entity/head_skin/bread4876_luffy.png",
+    "textures/ui/bunny/bread4876_luffy.png",
+    "textures/entity/head_skin/imurnew_kamiya_toma.png",
+    "textures/ui/bunny/imurnew_kamiya_toma.png",
+    "models/entity/smile14494_zeraith_bladehart.geo.json",
+    "textures/entity/head_skin/smile14494_zeraith_bladehart.png",
+    "textures/ui/bunny/smile14494_zeraith_bladehart.png",
+    "models/entity/perinwza007_liriryora.geo.json",
+    "textures/entity/head_skin/perinwza007_liriryora.png",
+    "textures/ui/bunny/perinwza007_liriryora.png",
+    "models/entity/xillm010267_kozarova_hina.geo.json",
+    "textures/entity/head_skin/xillm010267_kozarova_hina.png",
+    "textures/ui/bunny/xillm010267_kozarova_hina.png",
+    "models/entity/maypewdekuan_darling_winter.geo.json",
+    "textures/entity/head_skin/maypewdekuan_darling_winter.png",
+    "textures/ui/bunny/maypewdekuan_darling_winter.png",
+    "textures/entity/head_skin/natchaa054_lita.png",
+    "textures/ui/bunny/natchaa054_lita.png",
+    "models/entity/midnight_252701_fiona.geo.json",
+    "textures/entity/head_skin/midnight_252701_fiona.png",
+    "textures/ui/bunny/midnight_252701_fiona.png",
+    "models/entity/jeongmin6556_hoshino_sayana.geo.json",
+    "textures/entity/head_skin/jeongmin6556_hoshino_sayana.png",
+    "textures/ui/bunny/jeongmin6556_hoshino_sayana.png",
+    "models/entity/humguyaisus69_heo_mumyeong.geo.json",
+    "textures/entity/head_skin/humguyaisus69_heo_mumyeong.png",
+    "textures/ui/bunny/humguyaisus69_heo_mumyeong.png",
+    "textures/entity/head_skin/kukesan04_xiao_weihan.png",
+    "textures/ui/bunny/kukesan04_xiao_weihan.png",
+    "textures/entity/head_skin/dmsasans_aranop_nilsamut.png",
+    "textures/ui/bunny/dmsasans_aranop_nilsamut.png",
+    "models/entity/natnicha21687_violot_maxwell.geo.json",
+    "textures/entity/head_skin/natnicha21687_violot_maxwell.png",
+    "textures/ui/bunny/natnicha21687_violot_maxwell.png",
+    "models/entity/yuta58803641_minami_sera.geo.json",
+    "textures/entity/head_skin/yuta58803641_minami_sera.png",
+    "textures/ui/bunny/yuta58803641_minami_sera.png",
+    "models/entity/pukpik2494_pp.geo.json",
+    "textures/entity/head_skin/pukpik2494_pp.png",
+    "textures/ui/bunny/pukpik2494_pp.png",
+    "textures/entity/head_skin/kalensia0o_jemila_lui.png",
+    "textures/ui/bunny/kalensia0o_jemila_lui.png",
+    "models/entity/satdelachanx_matthias_voorhees.geo.json",
+    "textures/entity/head_skin/satdelachanx_matthias_voorhees.png",
+    "textures/ui/bunny/satdelachanx_matthias_voorhees.png",
+    "models/entity/wriothesley7103_dottore_018.geo.json",
+    "textures/entity/head_skin/wriothesley7103_dottore_018.png",
+    "textures/ui/bunny/wriothesley7103_dottore_018.png",
+    "models/entity/wriothesley7103_dottore_celestia.geo.json",
+    "textures/entity/head_skin/wriothesley7103_dottore_celestia.png",
+    "textures/ui/bunny/wriothesley7103_dottore_celestia.png",
+    "models/entity/wriothesley7103_dottore_modelgeo_6.geo.json",
+    "textures/entity/head_skin/wriothesley7103_dottore_modelgeo_6.png",
+    "textures/ui/bunny/wriothesley7103_dottore_modelgeo_6.png",
+    "models/entity/aiiii916_run.geo.json",
+    "textures/entity/head_skin/aiiii916_run.png",
+    "textures/ui/bunny/aiiii916_run.png",
+    "models/entity/dizzysheep98_kanin.geo.json",
+    "textures/entity/head_skin/dizzysheep98_kanin.png",
+    "textures/ui/bunny/dizzysheep98_kanin.png",
+    "models/entity/prit170_anchisa_rattanaphiphat.geo.json",
+    "textures/entity/head_skin/prit170_anchisa_rattanaphiphat.png",
+    "textures/ui/bunny/prit170_anchisa_rattanaphiphat.png",
+    "models/entity/eeeesmi_thokwan.geo.json",
+    "textures/entity/head_skin/eeeesmi_thokwan.png",
+    "textures/ui/bunny/eeeesmi_thokwan.png",
+    "models/entity/nw7453_shirasaki_mio_alex.geo.json",
+    "textures/entity/head_skin/nw7453_shirasaki_mio_alex.png",
+    "textures/ui/bunny/nw7453_shirasaki_mio_alex.png",
+    "models/entity/nw7453_shirasaki_mio_alex_2026_06_15t095340996.geo.json",
+    "textures/entity/head_skin/nw7453_shirasaki_mio_alex_2026_06_15t095340996.png",
+    "textures/ui/bunny/nw7453_shirasaki_mio_alex_2026_06_15t095340996.png",
+    "textures/entity/head_skin/nw7453_shirasaki_mio_image_1_2.png",
+    "textures/ui/bunny/nw7453_shirasaki_mio_image_1_2.png",
+    "textures/entity/head_skin/nw7453_shirasaki_mio_img_3587_1.png",
+    "textures/ui/bunny/nw7453_shirasaki_mio_img_3587_1.png",
+    "textures/entity/head_skin/nw7453_shirasaki_mio_napaporn.png",
+    "textures/ui/bunny/nw7453_shirasaki_mio_napaporn.png",
+    "textures/entity/head_skin/nomsod8144_shiki_kuro.png",
+    "textures/ui/bunny/nomsod8144_shiki_kuro.png",
+    "models/entity/sam33662336_ming_1000013180.geo.json",
+    "textures/entity/head_skin/sam33662336_ming_1000013180.png",
+    "textures/ui/bunny/sam33662336_ming_1000013180.png",
+    "textures/entity/head_skin/sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10.png",
+    "textures/ui/bunny/sam33662336_ming_alex_2026_04_16t173631630_13_12_15_1_1_4_10.png",
+    "textures/entity/head_skin/cewtable9660_mateo.png",
+    "textures/ui/bunny/cewtable9660_mateo.png",
+    "models/entity/tot4381_narongrit_fahkhamram.geo.json",
+    "textures/entity/head_skin/tot4381_narongrit_fahkhamram.png",
+    "textures/ui/bunny/tot4381_narongrit_fahkhamram.png",
+    "models/entity/h3l3na45_saito_hina_untitled203_20260921153543.geo.json",
+    "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153543.png",
+    "textures/ui/bunny/h3l3na45_saito_hina_untitled203_20260921153543.png",
+    "textures/entity/head_skin/h3l3na45_saito_hina_untitled203_20260921153546.png",
+    "textures/ui/bunny/h3l3na45_saito_hina_untitled203_20260921153546.png",
+    "models/entity/pearlboobooko_saito_boo.geo.json",
+    "textures/entity/head_skin/pearlboobooko_saito_boo.png",
+    "textures/ui/bunny/pearlboobooko_saito_boo.png",
+    "models/entity/smxlxxx2_stella_de_lamour.geo.json",
+    "textures/entity/head_skin/smxlxxx2_stella_de_lamour.png",
+    "textures/ui/bunny/smxlxxx2_stella_de_lamour.png",
+    "models/entity/fioneg_li_xinyang.geo.json",
+    "textures/entity/head_skin/fioneg_li_xinyang.png",
+    "textures/ui/bunny/fioneg_li_xinyang.png",
+    "models/entity/novelgoose3835_yuki_takahashi_shin168.geo.json",
+    "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin168.png",
+    "textures/ui/bunny/novelgoose3835_yuki_takahashi_shin168.png",
+    "models/entity/novelgoose3835_yuki_takahashi_shin888.geo.json",
+    "textures/entity/head_skin/novelgoose3835_yuki_takahashi_shin888.png",
+    "textures/ui/bunny/novelgoose3835_yuki_takahashi_shin888.png",
+    "models/entity/snowypaper7739_aston_joe_calip_aston_1580.geo.json",
+    "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1580.png",
+    "textures/ui/bunny/snowypaper7739_aston_joe_calip_aston_1580.png",
+    "textures/entity/head_skin/snowypaper7739_aston_joe_calip_aston_1581.png",
+    "textures/ui/bunny/snowypaper7739_aston_joe_calip_aston_1581.png",
+    "textures/entity/head_skin/acutebass8498_prite.png",
+    "textures/ui/bunny/acutebass8498_prite.png",
+    "textures/entity/head_skin/rinnn4451_akisora_minato.png",
+    "textures/ui/bunny/rinnn4451_akisora_minato.png",
+    "models/entity/moel_moel6303_kurokawa_kureha.geo.json",
+    "textures/entity/head_skin/moel_moel6303_kurokawa_kureha.png",
+    "textures/ui/bunny/moel_moel6303_kurokawa_kureha.png",
+    "textures/entity/head_skin/pastelfish79479_sakurai_hota.png",
+    "textures/ui/bunny/pastelfish79479_sakurai_hota.png",
+    "textures/entity/head_skin/nemo_n5017_kaleb_dremor.png",
+    "textures/ui/bunny/nemo_n5017_kaleb_dremor.png",
+    "models/entity/kivw_garnet.geo.json",
+    "textures/entity/head_skin/kivw_garnet.png",
+    "textures/ui/bunny/kivw_garnet.png",
+    "textures/entity/head_skin/bonusok_lucas_maxwell.png",
+    "textures/ui/bunny/bonusok_lucas_maxwell.png",
+    "models/entity/ijud1wa_pixie_fernandez_kl_kloy_head.geo.json",
+    "textures/ui/bunny/ijud1wa_pixie_fernandez_kl_kloy_head.png",
+    "models/entity/ijud1wa_pixie_fernandez_ijud1wa_kl_kloy_body1_2.geo.json",
+    "textures/ui/bunny/ijud1wa_pixie_fernandez_ijud1wa_kl_kloy_body1_2.png",
+    "textures/entity/head_skin/ijud1wa_pixie_fernandez_1000021346_9.png",
+    "textures/ui/bunny/ijud1wa_pixie_fernandez_1000021346_9.png",
+    "models/entity/moonlight70695_chryssa_diallo.geo.json",
+    "textures/entity/head_skin/moonlight70695_chryssa_diallo.png",
+    "textures/ui/bunny/moonlight70695_chryssa_diallo.png",
+    "models/entity/zentergg_elton_joe_calip_1233_4.geo.json",
+    "textures/entity/head_skin/zentergg_elton_joe_calip_1233_4.png",
+    "textures/ui/bunny/zentergg_elton_joe_calip_1233_4.png",
+    "textures/entity/head_skin/zentergg_elton_joe_calip_1581.png",
+    "textures/ui/bunny/zentergg_elton_joe_calip_1581.png",
+    "models/entity/golfgap49501_marin_aikaren_model.geo.json",
+    "textures/entity/head_skin/golfgap49501_marin_aikaren_model.png",
+    "textures/ui/bunny/golfgap49501_marin_aikaren_model.png",
+    "textures/entity/head_skin/golfgap49501_marin_aikaren_googrr2.png",
+    "textures/ui/bunny/golfgap49501_marin_aikaren_googrr2.png",
+    "textures/wardrobe/c1_57.png",
+    "textures/wardrobe/c1_58.png",
+    "textures/wardrobe/c1_59.png",
+    "textures/wardrobe/c1_60.png",
+    "textures/wardrobe/c1_61.png",
+    "textures/wardrobe/c1_64.png",
+    "textures/wardrobe/c1_65.png",
+    "textures/wardrobe/c1_66.png",
+    "textures/wardrobe/c1_67.png",
+    "textures/wardrobe/c1_68.png",
+    "textures/wardrobe/c1_69.png",
+    "models/entity/wardrobe_c1.geo.json",
+    "models/entity/wardrobe_c2.geo.json",
+    "models/entity/wardrobe_armor.geo.json",
+    "render_controllers/mb_wardrobe_armor.rc.json"
+  ],
+  "companion": {
+    "single": true
+  },
+  "merge_with": [],
+  "host": null
+}
